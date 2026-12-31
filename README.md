@@ -11,6 +11,8 @@ AWS 認定資格 **CLF-C02（AWS Certified Cloud Practitioner）** と **SAA-C03
 - 全 601 件のオリジナル教材が、作成 → 一次レビュー → 独立技術監修の 3 者分離を経て `verified`（100%）になっています。
 - **非公式・非提携**の個人学習ツールです。AWS 公式問題・過去問の再現ではなく、合格を保証するものでもありません。
 
+**公開状況（2026-12-31）**: [https://racoma-dev.github.io/clouddrill/](https://racoma-dev.github.io/clouddrill/) で公開中です（HTTPS 強制、GitHub Pages）。公開リポジトリは [https://github.com/racoma-dev/clouddrill](https://github.com/racoma-dev/clouddrill)（Public）、デプロイは `.github/workflows/deploy-pages.yml`（GitHub Actions）で行います。独自ドメイン `clouddrill.racoma.dev` は Cloudflare DNS の CNAME 未設定のため未接続です（次の任意設定）。
+
 > **重要（評価について）**  
 > 公式試験の換算スコアは CLF-C02 が **700 / 1000**、SAA-C03 が **720 / 1000** です。CloudDrill の正答率・模試結果は **「CloudDrill 独自評価」** であり、公式の換算スコア・合否判定とは別物です。公式スコアへの換算、合否予測、合格率・合格見込みの表示は行いません。試験仕様は 2026-12-29 時点の公式試験ガイドで確認しています（詳細: [`docs/EXAM_SPECS.md`](docs/EXAM_SPECS.md)）。
 
@@ -125,7 +127,7 @@ AWS 認定資格 **CLF-C02（AWS Certified Cloud Practitioner）** と **SAA-C03
         │  Zod 検証・content:validate・ビルド時に同梱
         ▼
   dist/（HTML / CSS / JS / JSON / SVG / PNG / WOFF2 / manifest / sw.js）
-        │  明示承認後のみ、無料静的ホスティングへアップロード（またはローカル配信）
+        │  承認済みの GitHub Actions で GitHub Pages へデプロイ（またはローカル配信）
         ▼
 [学習者のブラウザ]
   ├─ React SPA（ハッシュルーティング `#/...`、`base: './'`）
@@ -145,9 +147,9 @@ AWS 認定資格 **CLF-C02（AWS Certified Cloud Practitioner）** と **SAA-C03
 - **バックエンドなし**: サーバー、サーバーレス関数、外部 DB、BaaS（Supabase / Firebase 等）、AWS アカウント、ログイン・認証、API キー、有料 AI API、解析 SDK、広告、外部フォント配信、CDN、埋め込み画像は **すべて 0**。
 - **実行時通信**: 同一オリジンの静的アセット取得のみ。外部通信は利用者が明示的に開く出典・参考リンク遷移だけです（`rel="noopener noreferrer"`）。
 - **プライバシー**: 個人情報を入力・収集せず、学習データを端末外へ送信しません。データの書き出し・復元・削除は利用者が `#/settings/data` で行います。
-- **月額 0 円**: 無料の静的ホスティング（第一候補 Cloudflare Pages Direct Upload、代替 GitHub Pages / Netlify Free。詳細 [`docs/COST.md`](docs/COST.md)）またはローカル配信で運用。有料プラン・独自ドメイン・有料 API は導入しません。
-- **厳格 CSP**: インラインスクリプトを持たず、テーマ初期化は `public/theme-init.js` に外部化。`unsafe-eval` は不使用で、Zod は `z.config({ jitless: true })` により JIT 評価（`Function('')`）を無効化し、CSP 違反 0 件を E2E（`tests/e2e/csp.spec.ts` 4/4）で確認しています。
-- **公開は未実施・承認制**: `git push`・PR 作成・デプロイ・リポジトリ公開・外部公開は、利用者の明示許可があるまで行いません。
+- **月額 0 円**: 無料の **GitHub Pages**（Public リポジトリ `racoma-dev/clouddrill`、`https://racoma-dev.github.io/clouddrill/`）で公開中。予備は Cloudflare Pages / Netlify Free（詳細 [`docs/COST.md`](docs/COST.md)）。有料プラン・有料ドメイン・有料 API は導入しません。
+- **厳格 CSP**: インラインスクリプトを持たず、テーマ初期化は `public/theme-init.js` に外部化。`unsafe-eval` は不使用で、Zod は `z.config({ jitless: true })` により JIT 評価（`Function('')`）を無効化し、CSP 違反 0 件を E2E（`tests/e2e/csp.spec.ts` 4/4）および公開 URL の P10-08 実測で確認しています。
+- **公開済み・追加変更は承認制**: 2026-12-31 に利用者承認のもとで初回公開（Public リポジトリ化・GitHub Pages デプロイ）を完了しました。公開後の `git push`・PR 作成・手動デプロイ・設定変更は、引き続き利用者の明示許可があるまで行いません。
 
 ---
 
@@ -212,15 +214,16 @@ pnpm build
 
 `dist/` に静的ファイル（`index.html`、`assets/*`、`icons/*`、`manifest.webmanifest`、`sw.js` 等）が出力されます。`dist/` は `.gitignore` 対象です。ローカル確認は `pnpm preview --host 127.0.0.1 --port 4173` または `python3 -m http.server 4173 -d dist` で行います。ハッシュルーティングのためサーバー側 SPA リライトは不要で、サブパス配信でも `base: './'` により動作します。
 
-### 無料静的ホスティング手順（承認後のみ）
+### 公開状況と無料静的ホスティング
 
-手順の正本は [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) です。**このリポジトリから自動で公開・push・デプロイ・PR 作成は行いません。利用者の明示許可を得てから実施します。**
+手順の正本は [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) です。**2026-12-31 に利用者承認のもと、GitHub Pages（Public リポジトリ `racoma-dev/clouddrill`）への初回公開を完了しました。**
 
-1. 公開前チェック（`typecheck` / `lint` / `test:unit` / `test:content` / `content:validate` / `build` / 主要導線 / 外部通信 0 / オフライン / ライセンス）を実行・記録する。
-2. 公開先の最新の無料枠・規約・アカウント条件を公式情報で再確認する。
-3. 第一候補の **Cloudflare Pages**（Direct Upload 推奨: リポジトリ公開不要、`dist/` をアップロード、無料 `*.pages.dev`）へ配信する。代替は **GitHub Pages**（無料利用にはリポジトリ公開が必要なため明示承認必須）と **Netlify Free**。Vercel Hobby は非商用条件を確認できる場合のみ。
-4. 公開 URL で HTTPS・Service Worker・オフライン・主要導線・CSP・免責表示を確認する。
-5. 公開しない場合もローカル静的配信で全機能を利用でき、月額 0 円を維持できます。
+1. 公開 URL: **https://racoma-dev.github.io/clouddrill/**（HTTPS 強制・GitHub Pages プロジェクトページ）
+2. 公開リポジトリ: **https://github.com/racoma-dev/clouddrill**（Public）
+3. デプロイ方式: `.github/workflows/deploy-pages.yml`（GitHub Actions）。初回公開は Run **`#52904315505`**（build 47s / deploy 8s、`typecheck` / `lint` / `test:unit` / `test:content` / `build` / `deploy-pages` 全ステップ成功）。
+4. 公開後疎通確認（P10-08・2026-12-31）: HTTP/2 200・`strict-transport-security: max-age=31556952`、`manifest.webmanifest` / `sw.js` 各 HTTP 200、Playwright（Chromium）でタイトル「ようこそ | CloudDrill」・`#/practice` / `#/services` / `#/diagrams` / `#/settings` の遷移とリロード正常・コンソール/ページエラー 0・HTTP 4xx/5xx 0・外部オリジン通信 0・CSP 違反 0・Service Worker 登録（`count: 1`、`scope: https://racoma-dev.github.io/clouddrill/`）を確認。
+5. **未実施の任意設定**: 独自ドメイン `clouddrill.racoma.dev` は Cloudflare DNS の CNAME が未設定のため**未接続**です（手順は `docs/DEPLOYMENT.md` 4.3.2）。
+6. 公開後の変更は、利用者の明示許可を得てから `push`・デプロイ・PR 作成を行います。予備ホストは **Cloudflare Pages** で、ローカル静的配信でも全機能を利用でき月額 0 円を維持できます。
 
 ### デモモードの使い方
 
@@ -311,7 +314,7 @@ pnpm build
 - **模試 UI**: 公式形式の 65 問模試に対応しています。分野別・弱点復習の 20 問ミニ模試ロジックはありますが、専用の開始 UI は未提供です。
 - **教材の難易度分布**: 検証警告は 2 件（`clf-c02: practical 0/150`、`saa-c03: beginner 0/200`）で、エラーではありません。
 - **PWA の制約**: Service Worker は HTTPS または `localhost` でのみ動作します。プッシュ通知・バックグラウンド同期は未実装です。iOS は「ホーム画面に追加」のみ対応です。外部の出典リンクはオフラインでは開けません。
-- **公開状況**: 未公開です。`git push`・PR 作成・デプロイ・リポジトリ公開は利用者の明示許可待ちです（ホスティングの最新無料条件の公開前再確認も未実施）。
+- **公開状況（2026-12-31）**: **公開済み**です。公開 URL は https://racoma-dev.github.io/clouddrill/（HTTPS 強制）、公開リポジトリは https://github.com/racoma-dev/clouddrill（Public）、デプロイは `.github/workflows/deploy-pages.yml`（GitHub Actions Run `#52904315505`、build 47s / deploy 8s、全ステップ成功）。P10-08 実測で HTTP/2 200・`strict-transport-security: max-age=31556952`、`manifest.webmanifest` / `sw.js` 各 HTTP 200、Chromium 実ブラウザで主要 4 ルート遷移・リロード正常、コンソール/ページエラー 0・HTTP 4xx/5xx 0・外部オリジン通信 0・CSP 違反 0・Service Worker 登録（`count: 1`、`scope: https://racoma-dev.github.io/clouddrill/`）を確認しました。**独自ドメイン `clouddrill.racoma.dev` は Cloudflare DNS の CNAME 未設定のため未接続**（次の任意設定）。実機スマホ・Safari 実機・スクリーンリーダー手動確認・Lighthouse CLI 実測は引き続き未実施です。公開後の `git push`・PR 作成・デプロイは利用者の明示許可があるまで行いません。
 - **最終検証**: 最終自動検証（`typecheck` / `lint` / `validate:content` / `build` / 単体 84 / 教材 26 / E2E 26）と Wave 9 のクロスブラウザ・200% ズーム・大容量復元の実測を完了し、**Claude Opus 5.6 最終独立再レビュー（W9-4B）で「完了可（重大な残存・回帰なし）」**の判定を得ています。詳細は [`docs/PROGRESS.md`](docs/PROGRESS.md) と [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) を参照してください。
 
 ### 今後の改善予定（未実装・次期候補）
@@ -322,8 +325,9 @@ pnpm build
 - 学習計画結果の永続化と比較、復習上限の設定 UI。
 - エクスポート範囲の拡張（設定・進行中セッション等の検討）。
 - 教材増加に備えた資格・分野単位の遅延読み込みと事前キャッシュサイズ計測。
-- 多言語化・英語 UI、E2E／アクセシビリティ検査の CI 連携（無料枠内・公開承認後）。
-- 実機スマートフォン・Safari 実機・スクリーンリーダー手動確認、Lighthouse CLI 実測（必要に応じて公開前に追加検証）。
+- 多言語化・英語 UI、E2E／アクセシビリティ検査の CI 連携（無料枠内）。
+- 独自ドメイン `clouddrill.racoma.dev` の Cloudflare DNS（CNAME / DNS only）接続と GitHub Pages Custom domain / Enforce HTTPS 設定（未実施・任意、手順は `docs/DEPLOYMENT.md` 4.3.2）。
+- 実機スマートフォン・Safari 実機・スクリーンリーダー手動確認、Lighthouse CLI 実測（必要に応じて追加検証）。
 - 新規資格の追加（`ARCHITECTURE.md` の手順に従う）。
 
 ---

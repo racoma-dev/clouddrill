@@ -1,6 +1,6 @@
 # COST.md — 月額 0 円運用・外部サービス非依存
 
-最終更新: 2026-12-31 / 状態: 採用ホスティング（GitHub Pages）の無料条件確認を反映（ワークフロー整備済み・デプロイ未実施）
+最終更新: 2026-12-31 / 状態: GitHub Pages 初回公開済み・P10-08 実測完了（公開 URL `https://racoma-dev.github.io/clouddrill/`、外部通信 0・月額 0 円維持。独自ドメインは DNS 未設定で未接続）
 関連: `REQUIREMENTS.md`（完全無料運用制約）、`DECISIONS.md`（ADR-0001 / 0007 / 0009 / 0010）、`DEPLOYMENT.md`、`AGENTS.md`（禁止事項）。
 
 ## 1. 方針
@@ -43,8 +43,8 @@
 
 | 項目 | 月額 | 前提・条件 |
 | --- | --- | --- |
-| 静的ホスティング | **0 円** | **GitHub Pages（採用）** の無料枠（Public リポジトリ、1 GB、帯域目安 100 GB/月）の範囲内。`https://racoma-dev.github.io/clouddrill/` で配信 |
-| 独自ドメイン | **0 円** | `racoma.dev` は取得済みの既存ドメインで、そのサブドメイン（例: `clouddrill.racoma.dev`）を Cloudflare DNS の CNAME で接続する方針。新規のドメイン取得・有料プランは行わない |
+| 静的ホスティング | **0 円** | **GitHub Pages（採用）** の無料枠（Public リポジトリ、1 GB、帯域目安 100 GB/月）の範囲内。2026-12-31 公開済み。`https://racoma-dev.github.io/clouddrill/` で配信（HTTPS 強制） |
+| 独自ドメイン | **0 円** | `racoma.dev` は取得済みの既存ドメインで、そのサブドメイン（`clouddrill.racoma.dev`）を Cloudflare DNS の CNAME（DNS only）で接続する方針。**2026-12-31 時点では CNAME 未設定のため未接続**（次の任意設定）。新規のドメイン取得・有料プランは行わない |
 | TLS/HTTPS 証明書 | **0 円** | 無料ホスティングの標準機能（自動証明書） |
 | バックエンド / サーバーレス | **0 円** | 使用しない |
 | データベース / BaaS | **0 円** | 使用しない（Supabase / Firebase 等を導入しない） |
@@ -89,7 +89,7 @@
 
 ### 4.2 採用構成と代替
 
-- **採用（2026-12-31 利用者承認済み）: GitHub Pages** — Public リポジトリ `racoma-dev/clouddrill` + GitHub Actions（`.github/workflows/deploy-pages.yml`）。配信はまず `https://racoma-dev.github.io/clouddrill/`。Cloudflare DNS で `racoma.dev` のサブドメイン（例: `clouddrill.racoma.dev`）を CNAME（DNS only）で接続する予定（手順は `DEPLOYMENT.md`）。追加費用なし。
+- **採用（2026-12-31 利用者承認済み・同日公開済み）: GitHub Pages** — Public リポジトリ `racoma-dev/clouddrill` + GitHub Actions（`.github/workflows/deploy-pages.yml`）。公開 URL は `https://racoma-dev.github.io/clouddrill/`（GitHub Actions Run `#52904315505`、build 47s / deploy 8s、全ステップ成功）。Cloudflare DNS で `racoma.dev` のサブドメイン（`clouddrill.racoma.dev`）を CNAME（DNS only）で接続する設定は **未実施（CNAME 未設定のため未接続、次の任意設定。手順は `DEPLOYMENT.md` 4.3.2）**。追加費用なし。
 - **予備: Cloudflare Pages** — Private リポジトリ要件・帯域超過・HTTP レスポンスヘッダー設定が必要になった場合の移行先。無料枠の帯域が大きく、Direct Upload でリポジトリ公開なしに配信できる。
 - その他の候補: Netlify Free、Vercel Hobby（非商用条件を確認できる場合のみ）。
 - 公開しない選択も尊重する。その場合もローカル配信・静的ファイルとしての動作確認を行い、月額 0 円を維持する。
@@ -106,7 +106,7 @@
 | オフラインキャッシュ | PWA Service Worker（`vite-plugin-pwa`） | なし | 同一オリジンのビルド成果物のみを事前キャッシュ。外部キャッシュ・外部 API なし |
 | データ保存 | ブラウザ内（設定: `localStorage`、学習データ: `IndexedDB` / Dexie） | なし | 端末外に送信しない。エクスポート / インポートはローカルファイル |
 | 認証・API | なし | なし | ログイン・API キー・外部 DB なし |
-| 配信 | 静的ホスティング（公開時） | 配信元のみ | 任意の静的ファイルサーバーへ交換可能。ローカル配信でも同等に動作 |
+| 配信 | 静的ホスティング（GitHub Pages 公開済み） | 配信元のみ | 同一オリジンのみ。任意の静的ファイルサーバーへ交換可能。ローカル配信でも同等に動作 |
 | ビルド | Node.js / pnpm パッケージ取得 | ビルド時のみ | 実行時不要。依存は `pnpm-lock.yaml` で固定し、取得済みならオフラインビルド可能 |
 
 ### 5.2 検証手順（リリース前・変更時に実施）
@@ -147,10 +147,11 @@
 | 端末内ストレージ分離（設定・学習データ・デモ）・エクスポート/インポート | 2026-12-29 | QA / 実装 | 成功。単体テスト・E2E Scenario E / F（50MB 上限・破損/モード不一致拒否・デモ分離・補助状態復元）。大容量復元実測: 10.00MB 2.02 秒 / 18.00MB 3.00 秒 / 37.87MB 6.23 秒（全件リロード後一致・エラー 0） | `TEST_REPORT.md` 第 3.1・3.3・3.6 章、`docs/DATABASE.md`、`docs/BACKUP.md` |
 | CSP 設定確認 | 2026-12-29 | QA（Kimi） | 成功。`tests/e2e/csp.spec.ts` 4/4、`securitypolicyviolation` **0 件**、`'unsafe-eval'` なし、`public/theme-init.js` 外部化、Zod `jitless: true`。Firefox / WebKit でも CSP 違反 0 件。OGP / Twitter Card 追加で CSP は無緩和 | `TEST_REPORT.md` 第 3.3・3.4・5 章、`index.html` |
 | 依存ライセンス・無料条件確認 | 2026-12-29 | 実装 / 文書 | OSS ライセンス一覧をヘルプ（S34）・README に記載。有料・テレメトリ・外部通信依存なし。当時は無料ホスティングの最新無料枠・規約の公開前再確認（P10-02）は未実施 | `README.md`、`PROGRESS.md` 第 6 章、`TASKS.md` P10-02 |
-| 採用ホスティング（GitHub Pages）無料条件確認 | 2026-12-31 | 文書 / インフラ設定 | GitHub Pages: Public リポジトリ無料・公開サイト 1 GB・帯域目安 100 GB/月、GitHub Actions: Public リポジトリ無料で採用。Cloudflare Pages は予備として維持。利用者が Public リポジトリ `racoma-dev/clouddrill` + GitHub Actions + `racoma.dev` サブドメイン接続（Cloudflare DNS）を承認。`.github/workflows/deploy-pages.yml` 作成・YAML 検証済み（**デプロイ実行・カスタムドメイン接続・公開後スモークは未実施**） | `DECISIONS.md` ADR-0010、`DEPLOYMENT.md`、`.github/workflows/deploy-pages.yml` |
+| 採用ホスティング（GitHub Pages）無料条件確認 | 2026-12-31 | 文書 / インフラ設定 | GitHub Pages: Public リポジトリ無料・公開サイト 1 GB・帯域目安 100 GB/月、GitHub Actions: Public リポジトリ無料で採用。Cloudflare Pages は予備として維持。利用者が Public リポジトリ `racoma-dev/clouddrill` + GitHub Actions + `racoma.dev` サブドメイン接続（Cloudflare DNS）を承認。`.github/workflows/deploy-pages.yml` 作成・YAML 検証済み。同日初回公開を実施（Run `#52904315505`、build 47s / deploy 8s、`typecheck` / `lint` / `test:unit` / `test:content` / `build` / `deploy-pages` 全ステップ成功）。カスタムドメイン接続（Cloudflare DNS）は未実施 | `DECISIONS.md` ADR-0010、`DEPLOYMENT.md`、`.github/workflows/deploy-pages.yml` |
+| 公開 URL 実測（P10-08）・外部通信 0・月額 0 円維持 | 2026-12-31 | QA / FE | 公開 URL `https://racoma-dev.github.io/clouddrill/`（HTTPS 強制）。`curl -sI`: `HTTP/2 200`・`strict-transport-security: max-age=31556952`。`manifest.webmanifest`: HTTP 200、`sw.js`: HTTP 200。Playwright（Chromium）: タイトル「ようこそ \| CloudDrill」、`#/practice`・`#/services`・`#/diagrams`・`#/settings` 遷移＆リロード正常、コンソール/ページエラー 0、HTTP 4xx/5xx 0、**外部オリジン通信 0**、CSP 違反 0、Service Worker 登録（`count: 1`、`scope: https://racoma-dev.github.io/clouddrill/`）。有料サービス・追加課金なしで **月額 0 円を維持** | `PROGRESS.md` 第 6・8 章、`TEST_REPORT.md` 第 7 章、`TASKS.md` P10-08 |
 
 - 証拠は要約（コマンド・結果・日付）のみを残し、生ログや秘密情報を文書に貼らない。
-- 上記 2026-12-29 の実測で実行時の外部サービス非依存を確認済み。2026-12-31 に採用ホスティング（GitHub Pages）の無料枠・条件を確認し、デプロイワークフローを整備した。ただし **実際のデプロイ・公開（push・マージ・ワークフロー実行・カスタムドメイン設定・公開後スモーク）は未実施**であり、公開済み・疎通確認済みとしては扱わない。実機スマホ・Safari 実機・スクリーンリーダー手動・Lighthouse CLI 実測も未実施のまま記録する。
+- 上記 2026-12-29 の実測で実行時の外部サービス非依存を確認済み。2026-12-31 に採用ホスティング（GitHub Pages）の無料枠・条件を確認し、利用者承認のもと **GitHub Pages へ初回公開**（`.github/workflows/deploy-pages.yml` Run `#52904315505`、build 47s / deploy 8s、全ステップ成功）して **公開 URL `https://racoma-dev.github.io/clouddrill/` で P10-08 実測を完了**した。公開 URL 実測でも **外部オリジン通信 0**・CSP 違反 0・HTTP 4xx/5xx 0 を確認し、**月額 0 円を維持**している。**未実施は独自ドメイン `clouddrill.racoma.dev` の Cloudflare DNS 接続（DNS 未設定のため未接続、次の任意設定）** と、実機スマホ・Safari 実機・スクリーンリーダー手動・Lighthouse CLI 実測のみを残件として記録する。
 
 ## 6. コストガードレール
 
@@ -164,5 +165,5 @@
 ## 7. 公開・デプロイの制約
 
 - **無断の外部公開・push・PR 作成・デプロイは禁止**。2026-12-31 に利用者が GitHub Pages（Public リポジトリ `racoma-dev/clouddrill` + GitHub Actions 自動デプロイ）および `racoma.dev` サブドメイン接続を承認済みだが、実装担当・エージェントによる `git push`・PR 作成・デプロイ実行は個別の明示許可があるまで行わない。
-- 公開手順（Phase 10）: ビルド → ローカルプレビュー → 検証（5.2）→ 費用・無料枠確認 → PM 確認 → 利用者承認 → GitHub Pages へデプロイ → 公開 URL で疎通・リクエスト監査を再確認 → `PROGRESS.md` に記録。ステータスは 2026-12-31 時点で「採用ホスティング確定・ワークフロー整備済み（`.github/workflows/deploy-pages.yml`）・デプロイ未実施」。
+- 公開手順（Phase 10）: ビルド → ローカルプレビュー → 検証（5.2）→ 費用・無料枠確認 → PM 確認 → 利用者承認 → GitHub Pages へデプロイ → 公開 URL で疎通・リクエスト監査を再確認 → `PROGRESS.md` に記録。2026-12-31 時点のステータスは **「GitHub Pages 初回公開完了・P10-08 疎通実測済み（`https://racoma-dev.github.io/clouddrill/`、Run `#52904315505`）」**。独自ドメイン `clouddrill.racoma.dev` の Cloudflare DNS 接続のみ未実施（CNAME 未設定のため未接続、次の任意設定）。
 - 公開後も、無料枠・規約の変更を定期確認（四半期ごと、および通知があったとき）し、必要なら別の無料静的ホストまたはローカル配信へ切り替える。

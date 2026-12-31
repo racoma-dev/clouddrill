@@ -1,7 +1,7 @@
 # PROGRESS.md — CloudDrill 進捗管理（唯一の進捗正本）
 
-最終更新: 2026-12-29 / 更新者: DeepSeek（文書担当、Wave 9 最終同期）
-状態: Wave 9 の残課題解消・最終実測・クロスブラウザ検証、および **Claude Opus 5.6 最終独立再レビュー（W9-4B）「完了可（重大な残存・回帰なし）」**を反映した最終版。**未実施・未検証・承認待ちの項目は完了として記載していない。**
+最終更新: 2026-12-31 / 更新者: DeepSeek（文書担当、Phase 10 公開反映）
+状態: 2026-12-31 に利用者承認のもと **GitHub Pages（Public リポジトリ `racoma-dev/clouddrill`）へ初回公開**し、公開 URL `https://racoma-dev.github.io/clouddrill/` で **P10-08 実測を完了**。Phase 10 は公開完了（独自ドメイン `clouddrill.racoma.dev` の Cloudflare DNS 接続は未実施の任意残件）。**未実施・未検証の項目は完了として記載していない。**
 
 ---
 
@@ -10,7 +10,7 @@
 - 進捗の正本は本ファイル。変更時は「最終更新」「更新者」「更新履歴」を更新する。
 - 教材の完成数は **`verified` のみ** を数える。`draft` / `reviewed` / `needs_revision` / `archived` は別列に記録し、完成数に含めない。
 - テスト・QA・レビューは「実施日・実施者・コマンド・結果（成功 / 失敗 / 未実施）」を記録する。未実行を空欄や成功で埋めない。
-- 完了判定は PM が行う。本書は Wave 9 の最終実測・Opus 5.6 W9-4B「完了可」・最終文書同期を反映済み。
+- 完了判定は PM が行う。本書は Wave 9 の最終実測・Opus 5.6 W9-4B「完了可」・2026-12-31 の GitHub Pages 初回公開と P10-08 実測を反映済み。
 - 数値は `validate:content`・`report:content`・実測結果と一致させる。
 - 詳細な検証実測は [`TEST_REPORT.md`](TEST_REPORT.md)、教材レビュー記録は [`CONTENT_REVIEW_LOG.md`](CONTENT_REVIEW_LOG.md)、教材カバレッジは [`QUESTION_COVERAGE.md`](QUESTION_COVERAGE.md)、設計判断は [`DECISIONS.md`](DECISIONS.md) を参照。
 
@@ -20,7 +20,7 @@
 
 | 項目 | 状態 | 根拠・備考 |
 | --- | --- | --- |
-| 現在フェーズ | **Phase 0〜9 の実装・検証・独立レビュー完了（Opus 5.6 W9-4B「完了可」）／Phase 10 リリース準備完了・未公開／Phase 11 公開後未着手** | Wave 1〜9。公開承認待ち |
+| 現在フェーズ | **Phase 0〜10 完了（2026-12-31 GitHub Pages 初回公開・P10-08 実測済み）／Phase 11 公開後定期運用は未着手** | Wave 1〜9 + 2026-12-31 公開。独自ドメイン DNS 接続は任意の未実施残件 |
 | アプリ実装 | **34 画面すべて実装済み** | S01〜S34。ルート・機能・PWA・データ管理・デモモード・ヘルプ実装済み。Wave 9 で N-1〜N-3・N-5・P8-05 解消 |
 | 教材データ | **601 / 601 件が `verified`（100%）** | CLF 150・SAA 200・図鑑 94・比較 25・カード 100・構成図 12・レッスン 20。`validate:content` 0 errors / 2 warnings |
 | 静的検証・ビルド | **すべて成功** | `typecheck`・`lint`（0 warnings）・`validate:content`・`build` 成功（2026-12-29 W9 再実行） |
@@ -31,8 +31,8 @@
 | 大容量バックアップ復元 | **10.00MB / 2.02 秒、18.00MB / 3.00 秒、37.87MB / 6.23 秒** | Chromium UI 経由の実測。リロード後完全一致・エラー 0。50MB 上限ちょうどは未計測 |
 | 教材レビュー | **3 者分離で 601/601 `verified`** | 作成 DeepSeek → 一次レビュー Kimi → 独立技術監修 Opus 5.6 |
 | 独立コード・セキュリティ・UI レビュー | **Opus 5.6 最終独立再レビュー（W9-4B）判定「完了可（重大な残存・回帰なし）」** | R-1・R-2・R-3 すべて解消確認、並行 QA W9-4A も全件合格完了 |
-| 公開 | **未公開（承認待ち）** | `git push`・PR 作成・デプロイ・リポジトリ公開は利用者の明示承認があるまで未実施 |
-| 残件 | 実機スマホ・Safari 実機・スクリーンリーダー手動、Lighthouse、50MB 上限ちょうど、転載照合、公開手続き、v1.1 課題・軽微 polish | 第 9 章・第 10 章 |
+| 公開 | **公開済み（2026-12-31 利用者承認・GitHub Pages）** | 公開 URL `https://racoma-dev.github.io/clouddrill/`（HTTPS 強制）、公開リポジトリ `https://github.com/racoma-dev/clouddrill`（Public）、`.github/workflows/deploy-pages.yml`（GitHub Actions Run `#52904315505`、build 47s / deploy 8s、全ステップ成功）。P10-08 実測完了（HTTP/2 200・HSTS `max-age=31556952`、`manifest.webmanifest` / `sw.js` 各 HTTP 200、Chromium で主要 4 ルート遷移＆リロード正常、コンソール/ページエラー 0・HTTP 4xx/5xx 0・外部オリジン通信 0・CSP 違反 0・SW 登録 `count: 1` / scope `https://racoma-dev.github.io/clouddrill/`） |
+| 残件 | 実機スマホ・Safari 実機・スクリーンリーダー手動、Lighthouse、50MB 上限ちょうど、転載照合、独自ドメイン `clouddrill.racoma.dev` の DNS 接続（未実施・任意）、Phase 11 定期運用、v1.1 課題・軽微 polish | 第 9 章・第 10 章 |
 
 ---
 
@@ -50,8 +50,8 @@
 | 7 | オンボーディング・計画・設定・データ・デモ・ヘルプ（8 画面） | **完了** | S01・S02・S03・S05・S31〜S34 を実装。E2E Scenario E（バックアップ／復元・破損等拒否）・Scenario F（デモ分離）で確認。design-scan 0 件。Wave 9 で N-2 解消（デモ初期化時の選択資格維持、Firefox/WebKit 確認）・N-3 / R-3 解消（復元時の `localStorage` 書き込み失敗を項目名付き警告と対処案内、次操作開始時クリア） | なし（50MB 上限ちょうどの復元時間は未計測、37.87MB まで実測） |
 | 8 | UX・A11y・モーション・SEO・性能 | **一部完了（P8-02 の実機スクリーンリーダー手動のみ未実施）** | P8-01（DESIGN 準拠・design-scan 44 件 0 件・AD 目視）、P8-03（横はみ出し・コントラスト・reduced motion・200% ズーム相当 640px / DPR 2 で横はみ出し 0px）、P8-04（コピー・免責）、P8-05（`index.html` に外部 URL・外部画像ゼロの静的 OGP / Twitter Card タグ 8 件、CSP 無緩和）、P8-06（モーション）、P8-07（遅延読み込み・コード分割・初回 JS gzip 約 250KB）、P8-08（外部通信 0・オフライン）、P8-09（ライセンス・出典・禁止表現）、P8-10（独立レビュー）完了 | P8-02 実機スクリーンリーダー手動確認は未実施（自動検査・200% ズーム・キーボードフォーカスは通過） |
 | 9 | QA・回帰テスト・独立レビュー・監査 | **完了（Opus 5.6 W9-4B「完了可」・一部手動未実施）** | 単体 10 ファイル / 84、教材 2 ファイル / 26、E2E 26 passed / 0 failed / 0 skipped（約 3.6 分）、design-scan 44 件 0、CSP 4/4、外部通信 0、Firefox / WebKit 実ブラウザ全ステップ PASS、200% ズーム相当 0px、大容量復元実測（最大 37.87MB / 6.23 秒）、P9-01 `docs/TRACEABILITY.md` 40 要件、Opus 5.6 W9-4B「完了可」。本書・`TEST_REPORT.md` に実測を記録 | P9-05 実機スクリーンリーダー手動は未実施。P9-09 は Safari 実機・実機スマホが未確認。Lighthouse・外部問題集との機械的転載照合・50MB 上限ちょうどは未実施 |
-| 10 | リリース準備・承認・公開判断 | **リリース準備完了・未公開（承認待ち）** | P10-01（本番ビルド・プレビュー・サブパス配信）、P10-03（ライセンス・出典）、P10-04（既知の制約・未確認範囲の記録）、P10-05（完成条件チェック）、P10-09（リリース記録）完了。`dist/` 静的配信可能 | P10-02 無料ホストの最新規約・無料枠の公開前再確認は未実施。**P10-06 公開・push 承認は未取得**、P10-07 デプロイ・P10-08 公開後スモークは未実施 |
-| 11 | 公開後運用・改善・教材更新 | **未着手（公開後）** | 公開前の変更に対する回帰テスト・独立レビュー（P11-04、Wave 9 の変更・Opus W9-4B を含む）と文書・ADR 保守（P11-07）は実施済み | P11-01 定期確認、P11-02 公開後の教材更新、P11-03 フィードバック受付、P11-05 費用・依存の定期確認、P11-06 脆弱性確認、P11-08 改善計画見直しは未着手（公開後） |
+| 10 | リリース準備・承認・公開判断 | **完了（2026-12-31 公開済み・P10-08 実測済み）** | P10-01（本番ビルド・プレビュー・サブパス配信）、P10-02（GitHub Pages 無料条件確認・採用確定）、P10-03（ライセンス・出典）、P10-04（既知の制約・未確認範囲の記録）、P10-05（完成条件チェック）、P10-06（利用者承認取得 2026-12-31）、P10-07（GitHub Pages 初回公開・公開 URL `https://racoma-dev.github.io/clouddrill/`・Run `#52904315505` build 47s / deploy 8s 全ステップ成功）、P10-08（公開後疎通・リクエスト監査実測）、P10-09（リリース記録・文書同期）完了 | 独自ドメイン `clouddrill.racoma.dev` の Cloudflare DNS CNAME 接続・GitHub Pages Custom domain / Enforce HTTPS 設定は未実施（DNS 未設定のため未接続、次の任意設定）。実機スマホ・Safari 実機・スクリーンリーダー手動・Lighthouse CLI 実測は未実施のまま |
+| 11 | 公開後運用・改善・教材更新 | **未着手（2026-12-31 公開済み・定期運用は未着手）** | 公開前の変更に対する回帰テスト・独立レビュー（P11-04、Wave 9 の変更・Opus W9-4B を含む）と文書・ADR 保守（P11-07）は実施済み | P11-01 定期確認、P11-02 公開後の教材更新、P11-03 フィードバック受付、P11-05 費用・依存の定期確認、P11-06 脆弱性確認、P11-08 改善計画見直しは未着手（公開後の定期運用） |
 
 ---
 
@@ -163,8 +163,10 @@
 | Lighthouse CLI 実測 | Lighthouse | **未実施** | — | — | 未計測のためスコア数値は記載しない |
 | 50MB 上限ちょうどの復元所要時間 | 実測 | **未実施（37.87MB まで実測済み）** | — | — | 10.00MB / 18.00MB / 37.87MB は実測済み。50MB 上限ちょうどは未計測 |
 | 外部問題集との機械的転載照合 | 機械照合 | **未実施** | — | — | 全問オリジナル・出典記録・レビュー記録はあり。機械照合はなし |
-| 無料ホスティング最新条件確認 | 公式規約確認 | **未実施** | — | — | 公開前の最新条件再確認（P10-02）は未実施 |
-| 公開承認・push・PR・デプロイ | 利用者の明示許可 | **未実施（承認待ち）** | — | — | 未公開。明示承認があるまで実施しない |
+| 無料ホスティング最新条件確認 | 公式規約確認 | **完了（P10-02）** | 2026-12-31 | 文書 / PM | GitHub Pages（Public リポジトリ無料・公開サイト 1 GB・帯域目安 100 GB/月、GitHub Actions 標準ランナー無料）を確認し採用確定。`COST.md`・`DECISIONS.md` ADR-0010 に記録 |
+| 公開承認・デプロイ | 利用者の明示許可・GitHub Actions | **完了（P10-06 / P10-07）** | 2026-12-31 | PM → FE | 利用者承認済み。Public リポジトリ `racoma-dev/clouddrill`、`.github/workflows/deploy-pages.yml` Run `#52904315505`（build 47s / deploy 8s、`typecheck` / `lint` / `test:unit` / `test:content` / `build` / `deploy-pages` 全ステップ成功）、公開 URL `https://racoma-dev.github.io/clouddrill/`（HTTPS 強制）。公開後の push・PR・デプロイは引き続き個別の明示許可制 |
+| 公開後疎通・リクエスト監査（P10-08） | `curl -sI`・Playwright（Chromium）実ブラウザ | **成功（実測完了）** | 2026-12-31 | QA / FE | `curl -sI https://racoma-dev.github.io/clouddrill/`: `HTTP/2 200`・`strict-transport-security: max-age=31556952`。`manifest.webmanifest`: HTTP 200、`sw.js`: HTTP 200。Playwright（Chromium）: タイトル「ようこそ \| CloudDrill」、`#/practice`・`#/services`・`#/diagrams`・`#/settings` の遷移＆リロード正常、コンソール/ページエラー 0、HTTP 4xx/5xx 0、外部オリジン通信 0、CSP 違反（`securitypolicyviolation`）0、Service Worker 登録確認（`count: 1`、`scope: https://racoma-dev.github.io/clouddrill/`） |
+| 独自ドメイン接続（`clouddrill.racoma.dev`） | Cloudflare DNS CNAME / GitHub Pages Custom domain | **未実施（DNS 未設定のため未接続）** | — | — | 次の任意設定。手順は `DEPLOYMENT.md` 4.3.2 |
 
 ---
 
@@ -227,6 +229,7 @@
 | 2026-12-29 | Wave 9-2A / 4A 最終検証 | 自動検証・QA | Kimi K3.2 Flash | **全件合格** | `typecheck` / `lint` / `validate:content` / `build`、単体 10 ファイル / 84 passed、教材 2 / 26 passed、E2E 26 passed（約 3.6 分）、Firefox / WebKit 全ステップ PASS、200% ズーム 0px、大容量復元 10.00/18.00/37.87MB 実測 | `TEST_REPORT.md` 第 3・5 章 |
 | 2026-12-29 | Wave 9-4B 最終独立再レビュー | 独立レビュー | Claude Opus 5.6（読み取り専用） | **完了可（重大な残存・回帰なし）** | R-1・R-2・R-3 すべて解消確認、並行 QA W9-4A 全件合格完了。任意の軽微メモ 4 件は v1.1 軽微改善として記録 | `DECISIONS.md` ADR-0015、`TEST_REPORT.md` 第 6.2 章 |
 | 2026-12-29 | Wave 9 最終文書同期 | 文書更新 | DeepSeek（文書担当） | 6 管理文書を最終同期 | README / TASKS / PROGRESS / TEST_REPORT / DECISIONS / COST 更新 | 各文書 |
+| 2026-12-31 | GitHub Pages 初回公開・公開後疎通確認（P10-02 / P10-06 / P10-07 / P10-08） | 公開・デプロイ・疎通実測 | 利用者承認 / FE・QA | **公開成功・P10-08 実測完了** | 公開 URL `https://racoma-dev.github.io/clouddrill/`・Public リポジトリ `https://github.com/racoma-dev/clouddrill`・Run `#52904315505`（build 47s / deploy 8s、全ステップ成功）。HTTP/2 200・HSTS `max-age=31556952`、`manifest.webmanifest` / `sw.js` 200、Chromium で主要 4 ルート遷移＆リロード正常・エラー 0・外部通信 0・CSP 違反 0・SW 登録 `count: 1`。独自ドメインは未接続 | `README.md`・`TASKS.md`・`PROGRESS.md`・`COST.md`・`DEPLOYMENT.md`・`DECISIONS.md`・`TEST_REPORT.md` |
 
 ---
 
@@ -240,8 +243,8 @@
 4. **スクリーンリーダー（NVDA / VoiceOver）**: 未確認。自動検査（フォーカス・代替テキスト・コントラスト・200% ズーム相当・キーボードフォーカス等）のみ。
 5. **50MB 上限ちょうどの復元所要時間**: 未計測。10.00MB（2.02 秒）・18.00MB（3.00 秒）・37.87MB（6.23 秒）までは Chromium UI 経由で実測済み。
 6. **外部問題集との機械的な転載照合**: 未実施（全問オリジナル・出典記録・3 者分離レビューは実施済み）。
-7. **無料ホスティングの最新無料枠・規約確認（P10-02）**: 未実施（公開前の手続き）。
-8. **公開（push・PR・デプロイ・公開後スモーク）**: 未実施（利用者の明示承認待ち）。
+7. **独自ドメイン接続**: `clouddrill.racoma.dev`（Cloudflare DNS）は CNAME 未設定のため未接続。GitHub Pages Custom domain / Enforce HTTPS 設定・TLS 証明書発行・独自ドメインでの疎通確認は未実施（次の任意設定、手順は `DEPLOYMENT.md` 4.3.2）。
+8. **公開後の定期運用**: GitHub Pages 初回公開と P10-08 疎通確認は 2026-12-31 に完了したが、Phase 11 の定期確認・フィードバック受付・公開後の教材更新・定期脆弱性確認（P11-01〜03・05・06・08）は未着手。
 
 ### 9.2 既知の制限・不具合（記録済み）
 
@@ -278,11 +281,11 @@
 
 | # | 内容 | 影響 | 再開条件・対応 |
 | --- | --- | --- | --- |
-| 1 | 公開・push・PR 作成・デプロイの承認が未取得 | 公開不可 | 利用者の明示承認を得るまで P10-06 以降を実施しない（P10-02 の最新ホスト条件再確認も公開前に実施） |
+| 1 | 独自ドメイン `clouddrill.racoma.dev` の Cloudflare DNS CNAME 接続が未実施（CNAME 未設定のため未接続） | 公開は `https://racoma-dev.github.io/clouddrill/` で利用可能。独自ドメインは未提供 | 次の任意設定として `DEPLOYMENT.md` 4.3.2 の手順（CNAME DNS only・Custom domain・Enforce HTTPS）を実施し、`https://clouddrill.racoma.dev/` で疎通確認する |
 | 2 | 実機スマホ・Safari 実機・スクリーンリーダー手動・Lighthouse CLI の未確認 | 品質保証の範囲が自動検証＋Firefox / WebKit 実ブラウザ検証に限定 | 必要に応じて追加検証を計画する。未実施を成功として扱わない |
 | 3 | 50MB 上限ちょうどの復元時間、外部問題集との機械的転載照合が未実施 | 特定条件での追加保証なし（37.87MB までは実測済み） | 必要に応じて別途検証 |
 | 4 | 教材難易度分布の警告 2 件・M-7（CLF 68.3% / SAA 65.6%）・v1.1 軽微 polish | 学習品質・UX の軽微な改善余地 | v1.1 課題として管理。M-7 は状態遷移ルールに従って再レビューする |
-| 5 | Phase 11 の公開後運用が未着手 | 公開後の継続運用 | 公開承認後に P11-01〜03・05・06・08 を開始する |
+| 5 | Phase 11 の公開後運用が未着手 | 公開後の継続運用 | 2026-12-31 に公開済み。P11-01〜03・05・06・08 の定期運用を開始する |
 
 ---
 
@@ -294,3 +297,4 @@
 | 2026-12-29 | DeepSeek（文書担当） | 並行作業で作成された `DESIGN.md`（記入済み）、pnpm/Vite/React 基盤、共通 UI、ルート骨格を確認した内容を反映。実装担当の検証結果は未確認のため「未確認」と記載 |
 | 2026-12-29 | DeepSeek（文書担当、W8-2） | 全実測・QA・独立レビュー結果を反映した最終更新。Phase 0〜11 の状態、教材 601/601 `verified`、検証結果（単体 70・教材 26・E2E 26/26・design-scan 44 件 0・外部通信 0・CSP 違反 0）、役割別実績と計画差（Codex 枠切れによる一次レビュー Sol → Kimi 交代等）、既知の制約・未検証項目・v1.1 課題（M-7、N-1〜N-5）を記録。公開・push・PR は承認待ちのため未実施と明記 |
 | 2026-12-29 | DeepSeek（文書担当、Wave 9 最終同期） | Wave 9 の残課題解消（N-1/R-1、N-2、N-3/R-3、N-5/R-2、P8-05、P2-10、P9-01、M-7 可視化）と Codex 復活後の Sol 復帰、最終検証（単体 10 ファイル / 84 passed、教材 2 / 26 passed、E2E 26 passed 約 3.6 分、Firefox / WebKit 全ステップ PASS、200% ズーム相当 0px、大容量復元 10.00/18.00/37.87MB 実測）、Opus 5.6 W9-4B **「完了可」**を反映。未実施の実機・Safari 実機・スクリーンリーダー・Lighthouse・50MB 上限ちょうど・転載照合・公開手続きは正直に残件として維持 |
+| 2026-12-31 | DeepSeek（文書担当、Phase 10 公開反映） | 2026-12-31 の利用者承認と **GitHub Pages 初回公開**（Public リポジトリ `racoma-dev/clouddrill`、公開 URL `https://racoma-dev.github.io/clouddrill/`、`.github/workflows/deploy-pages.yml` Run `#52904315505` build 47s / deploy 8s 全ステップ成功）および **P10-08 実測**（HTTP/2 200・HSTS `max-age=31556952`、`manifest.webmanifest` / `sw.js` 200、Chromium でタイトル「ようこそ \| CloudDrill」・4 ルート遷移＆リロード正常・エラー 0・HTTP 4xx/5xx 0・外部オリジン通信 0・CSP 違反 0・SW 登録 `count: 1`）を反映。Phase 10 を完了、P10-02 / P10-06 / P10-07 / P10-08 を `[x]` に更新。独自ドメイン `clouddrill.racoma.dev` は CNAME 未設定で未接続（次の任意設定）、実機・Safari 実機・SR・Lighthouse は未実施のまま維持 |

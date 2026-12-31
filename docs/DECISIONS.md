@@ -1,6 +1,6 @@
 # DECISIONS.md — 設計判断ログ（ADR）
 
-最終更新: 2026-12-31 / 状態: GitHub Pages 採用確定（ADR-0010 更新・利用者承認済み）
+最終更新: 2026-12-31 / 状態: GitHub Pages 公開・P10-08 疎通確認済み（ADR-0010 更新・独自ドメインは DNS 設定待ち）
 
 ## 記録ルール
 
@@ -338,8 +338,8 @@ CDN・外部フォント・解析・画像ホスト等を利用すると、無�
 
 ## ADR-0010: 無料静的ホスティングの選定と公開承認制（GitHub Pages 採用）
 
-- **状態**: 採用（2026-12-31 利用者承認済み）
-- **日付**: 2026-12-29（提案）／2026-12-31（採用確定）
+- **状態**: 採用（2026-12-31 利用者承認済み・同日 GitHub Pages 公開・P10-08 疎通確認済み）
+- **日付**: 2026-12-29（提案）／2026-12-31（採用確定・初回公開）
 - **承認**: 2026-12-31 に利用者が、Public リポジトリ `racoma-dev/clouddrill` + GitHub Actions 自動デプロイ + 将来の Cloudflare DNS 管理による `racoma.dev` サブドメイン接続を承認した。
 
 ### 背景
@@ -364,7 +364,7 @@ CDN・外部フォント・解析・画像ホスト等を利用すると、無�
 
 - **良い面**: 無料・HTTPS 標準・追加契約不要で公開でき、既存アプリの相対パス出力と CSP メタタグによりアプリ改修が不要。GitHub リポジトリと一体化して CI で検証してから配信できる。独自ドメイン接続時も Cloudflare DNS で CNAME を向けるだけで静的ホスティングを交換可能な構成を保てる。
 - **制約・リスク**: 無料枠・規約は変更されうる。GitHub Pages の無料公開は Public リポジトリを伴い、ソース・教材が公開される点に注意（学年・個人情報・秘密情報は置かない）。GitHub Pages は HTTP レスポンスヘッダーのカスタム設定ができないため、CSP は `<meta>` 方式を維持する。帯域は目安 100 GB/月（ソフトリミット）、サイト容量 1 GB の範囲で運用する。Cloudflare の CNAME は初回 TLS 証明書発行と Let's Encrypt 自動更新のため **DNS only（灰色雲）** とし、Proxy（オレンジ雲）は使わない。初回 TLS 発行・Enforce HTTPS 完了まではカスタムドメインでの HTTPS 配信ができない。
-- **公開状態の記録**: 2026-12-31 時点ではワークフローと手順を整備した段階であり、デプロイ完了・カスタムドメイン接続・公開後スモークは未実施である。実施結果は `PROGRESS.md` 等に別途記録する。
+- **公開状態の記録**: **GitHub Pages 公開・P10-08 疎通確認済み（`https://racoma-dev.github.io/clouddrill/`）**。2026-12-31 に `.github/workflows/deploy-pages.yml`（GitHub Actions Run `#52904315505`、build 47s / deploy 8s、`typecheck` / `lint` / `test:unit` / `test:content` / `build` / `deploy-pages` 全ステップ成功）で初回公開し、`curl -sI` で `HTTP/2 200`・`strict-transport-security: max-age=31556952`、`manifest.webmanifest` / `sw.js` 各 HTTP 200、Playwright（Chromium）でタイトル「ようこそ | CloudDrill」・`#/practice` / `#/services` / `#/diagrams` / `#/settings` 遷移＆リロード正常・コンソール/ページエラー 0・HTTP 4xx/5xx 0・外部オリジン通信 0・CSP 違反 0・Service Worker 登録（`count: 1`、`scope: https://racoma-dev.github.io/clouddrill/`）を実測した。**Cloudflare DNS での `racoma.dev` サブドメイン（`clouddrill.racoma.dev`）接続は DNS 設定待ち（CNAME 未設定のため未接続、次の任意設定）**。実施結果の詳細は `PROGRESS.md`・`TEST_REPORT.md` に記録する。
 
 ### 検討した代替案
 
@@ -574,12 +574,12 @@ W7-9 の独立レビューは「条件付き可」で、N-1〜N-5 の既知制�
    - 任意の軽微メモ 4 件（別タブで模試が破棄・置換された場合の案内改善、`data-page.tsx` の成功メッセージクリア、デモ開始直後の資格切替競合時のエラーログ扱い、`diag-011` 改善後の線交差・一部エッジラベルの語中改行）は次期 v1.1 軽微改善として記録する。
 4. **未実施・未確認事項を完了扱いにしない**
    - 実機スマホ（iOS Safari / Android Chrome）、Safari 実機、スクリーンリーダー（NVDA / VoiceOver）手動確認、Lighthouse CLI 実測、50MB 上限ちょうどの復元時間、外部問題集との機械的転載照合は未実施のまま記録する。
-   - 公開前のホスティング最新条件確認（P10-02）、公開承認（P10-06）、デプロイ（P10-07）、公開後スモーク（P10-08）、公開後運用（Phase 11 の残項目）は未実施のまま記録する。公開は別途、利用者の明示承認を必要とする（ADR-0010）。
+   - 公開前のホスティング最新条件確認（P10-02）、公開承認（P10-06）、デプロイ（P10-07）、公開後スモーク（P10-08）、公開後運用（Phase 11 の残項目）は未実施のまま記録する。公開は別途、利用者の明示承認を必要とする（ADR-0010）。〔2026-12-31 追記: P10-02 / P10-06 / P10-07 / P10-08 は完了し GitHub Pages 公開済み。ADR-0010 参照。Phase 11 定期運用は未着手〕
 
 ### 結果
 
 - **良い面**: W7-9 の「条件付き可」で残っていた N-1〜N-3・N-5 の実害のある課題を解消し、P8-05 / P2-10 / P9-01 の非機能未整備も解消した。クロスブラウザ・200% ズーム・大容量復元まで実測し、Opus 5.6 の「完了可」判定を得た。`verified` 教材 601/601 は維持し、M-7 は可視化のみで保護した。
-- **制約・リスク**: M-7 の本文改訂と v1.1 軽微 polish（`diag-011` 等）は未解消。未実施の手動確認・Lighthouse・50MB 上限ちょうど・転載照合・公開手続きは別途残る。リリース準備完了・未公開の状態であり、公開には利用者の明示承認が必要。
+- **制約・リスク**: M-7 の本文改訂と v1.1 軽微 polish（`diag-011` 等）は未解消。未実施の手動確認・Lighthouse・50MB 上限ちょうど・転載照合・公開手続きは別途残る。リリース準備完了・未公開の状態であり、公開には利用者の明示承認が必要。〔2026-12-31 追記: GitHub Pages 公開・P10-08 疎通確認済み。独自ドメイン DNS 接続と定期運用は未実施。ADR-0010 参照〕
 - **関連文書**: `README.md`、`docs/TASKS.md`、`docs/PROGRESS.md`、`docs/TEST_REPORT.md`、`docs/COST.md`、`docs/TRACEABILITY.md`、`docs/templates/README.md`、`docs/DECISIONS.md`（ADR-0014）。
 
 ### 検討した代替案

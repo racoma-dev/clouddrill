@@ -1,8 +1,8 @@
 # DEPLOYMENT.md — ローカル起動・本番ビルド・無料静的ホスティング公開
 
-最終更新: 2026-12-31 / 状態: GitHub Pages 採用・デプロイワークフロー整備版（デプロイ未実施・カスタムドメイン未接続）
+最終更新: 2026-12-31 / 状態: GitHub Pages 初回公開済み・P10-08 実測完了（公開 URL `https://racoma-dev.github.io/clouddrill/`、Cloudflare DNS による独自ドメイン接続のみ未実施）
 
-> **重要**: 2026-12-31 に利用者が **GitHub Pages（Public リポジトリ `racoma-dev/clouddrill` + GitHub Actions 自動デプロイ）** および Cloudflare DNS 管理の `racoma.dev` サブドメイン接続を承認した（`DECISIONS.md` ADR-0010）。ただし、エージェント・実装担当による `git push`・PR 作成・デプロイ実行・リポジトリ公開設定変更は、**個別の明示的な許可があるまで禁止**である（`AGENTS.md`）。本書は手順の文書化であり、2026-12-31 時点の成果物はワークフロー（`.github/workflows/deploy-pages.yml`）と文書のみで、**デプロイ・公開・疎通確認は未実施**である。
+> **重要**: 2026-12-31 に利用者が **GitHub Pages（Public リポジトリ `racoma-dev/clouddrill` + GitHub Actions 自動デプロイ）** および Cloudflare DNS 管理の `racoma.dev` サブドメイン接続を承認し（`DECISIONS.md` ADR-0010）、同日に **GitHub Pages へ初回公開**した。公開 URL は `https://racoma-dev.github.io/clouddrill/`（HTTPS 強制）、初回デプロイは `.github/workflows/deploy-pages.yml` の GitHub Actions Run `#52904315505`（build 47s / deploy 8s、`typecheck` / `lint` / `test:unit` / `test:content` / `build` / `deploy-pages` 全ステップ成功）、公開後疎通確認（P10-08）も同日実測完了した（4.3.3）。ただし、エージェント・実装担当による公開後の `git push`・PR 作成・デプロイ実行・リポジトリ公開設定変更は、**個別の明示的な許可があるまで禁止**である（`AGENTS.md`）。**独自ドメイン `clouddrill.racoma.dev` の接続（4.3.2）は CNAME 未設定のため未実施**であり、次の任意設定である。
 
 ## 1. 前提環境
 
@@ -78,7 +78,7 @@ python3 -m http.server 4173 -d dist
   - 初回・通常の配信 URL: `https://racoma-dev.github.io/clouddrill/`（プロジェクトページのサブパス配信）
   - カスタムドメイン接続後: `https://clouddrill.racoma.dev/`（例。Cloudflare DNS 設定と GitHub 側の Custom domain / Enforce HTTPS 完了後）
 - **予備: Cloudflare Pages**（Private リポジトリ要件・帯域超過・HTTP レスポンスヘッダーが必要になった場合の移行先）
-- 2026-12-31 時点の状態: ワークフロー `.github/workflows/deploy-pages.yml` を作成し YAML 構文を検証済み。**初回デプロイ・Pages 設定・Cloudflare DNS 設定・TLS 証明書発行・公開後スモークはすべて未実施**。
+- 2026-12-31 時点の状態: ワークフロー `.github/workflows/deploy-pages.yml` により **GitHub Pages へ初回公開済み**（Run `#52904315505`、build 47s / deploy 8s、全ステップ成功）。**公開後疎通確認（P10-08）も実測完了**（4.3.3）。**Cloudflare DNS 設定・Custom domain / Enforce HTTPS 設定・TLS 証明書発行・`https://clouddrill.racoma.dev/` での疎通確認は未実施**（CNAME 未設定のため独自ドメインは未接続、次の任意設定）。
 
 ### 4.1 共通の公開前チェック
 
@@ -139,11 +139,11 @@ python3 -m http.server 4173 -d dist
 
 1. リポジトリの Settings > Pages > Build and deployment で **Source を「GitHub Actions」** に設定する。
 2. `main` ブランチへ push するか、Actions タブから `Deploy CloudDrill to GitHub Pages` を `workflow_dispatch` で実行する。
-3. ワークフロー成功後、`https://racoma-dev.github.io/clouddrill/` で疎通・HTTPS・Service Worker・主要導線を確認する（**2026-12-31 時点では未実施**）。
+3. ワークフロー成功後、`https://racoma-dev.github.io/clouddrill/` で疎通・HTTPS・Service Worker・主要導線を確認する（**2026-12-31 に実施済み・4.3.3 参照**）。
 
 #### 4.3.2 Cloudflare DNS で `racoma.dev` サブドメイン（例: `clouddrill.racoma.dev`）を接続する手順
 
-`racoma.dev` は Cloudflare で取得・DNS 管理済みのドメイン。追加費用なしで GitHub Pages に接続する。**初回デプロイ完了後に実施する**（未デプロイの状態でカスタムドメインを設定しても配信内容がない）。
+`racoma.dev` は Cloudflare で取得・DNS 管理済みのドメイン。追加費用なしで GitHub Pages に接続する。**初回デプロイは 2026-12-31 に完了済み**であり、以下は **未実施の次の任意設定**（CNAME 未設定のため `clouddrill.racoma.dev` は未接続）である。
 
 1. **Cloudflare ダッシュボード** → 対象ゾーン `racoma.dev` → **DNS** → Records で以下を追加する。
    - **Type**: `CNAME`
@@ -161,7 +161,22 @@ python3 -m http.server 4173 -d dist
    - 旧 URL `https://racoma-dev.github.io/clouddrill/` の扱い（リダイレクト等）を確認し、PWA のキャッシュ・学習データ（オリジン単位の `localStorage` / IndexedDB）がドメイン変更で引き継がれない点を案内する必要があるか判断する。
 6. 問題時は Cloudflare の CNAME を削除し、GitHub Settings > Pages の Custom domain を解除して `https://racoma-dev.github.io/clouddrill/` 配信に戻す。
 
-> **2026-12-31 時点の状態**: 上記手順は文書化のみで、Cloudflare DNS レコード追加・Custom domain 設定・DNS Check・Enforce HTTPS・`https://clouddrill.racoma.dev/` での疎通確認は **すべて未実施**。公開済み・疎通確認済みとは記録しない。
+> **2026-12-31 時点の状態**: 初回デプロイ（4.3.1）と P10-08 疎通確認（4.3.3）は完了済み。一方、上記 Cloudflare DNS レコード追加（`CNAME` / `clouddrill` → `racoma-dev.github.io` / DNS only）・Custom domain 設定・DNS Check・Enforce HTTPS・`https://clouddrill.racoma.dev/` での疎通確認は **すべて未実施**（CNAME 未設定のため独自ドメインは未接続）。独自ドメインが利用可能と記録しない。
+
+#### 4.3.3 公開後疎通確認（P10-08・2026-12-31 実測完了）
+
+公開 URL `https://racoma-dev.github.io/clouddrill/`（HTTPS 強制）で以下を実測した。
+
+- HTTP 確認: `curl -sI https://racoma-dev.github.io/clouddrill/` → `HTTP/2 200`、`strict-transport-security: max-age=31556952`。`manifest.webmanifest` は HTTP 200、`sw.js` は HTTP 200。
+- Playwright（Chromium）実ブラウザ:
+  - タイトル「ようこそ | CloudDrill」
+  - `#/practice`・`#/services`・`#/diagrams`・`#/settings` の遷移およびリロードが正常
+  - コンソールエラー 0・ページエラー 0
+  - HTTP 4xx / 5xx 0
+  - 外部オリジン通信 0
+  - CSP 違反（`securitypolicyviolation`）0
+  - Service Worker 登録確認（`count: 1`、`scope: https://racoma-dev.github.io/clouddrill/`）
+- 記録: `PROGRESS.md` 第 6・8 章、`TEST_REPORT.md` 第 7 章、`TASKS.md` P10-08。
 
 ### 4.4 Netlify Free（代替候補）
 

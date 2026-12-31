@@ -1,10 +1,10 @@
 # TEST_REPORT.md — CloudDrill 検証・テスト・レビュー実測報告
 
-最終更新: 2026-12-29 / 更新者: DeepSeek（文書担当、Wave 9 最終同期）／ Opus 5.6 W9-4B「完了可」
-対象チェックアウト: `/home/ubuntu/.t3/projects/clouddrill`（2026-12-29 時点）
+最終更新: 2026-12-31 / 更新者: DeepSeek（文書担当、公開・P10-08 実測反映）／ Opus 5.6 W9-4B「完了可」・2026-12-31 公開後疎通確認
+対象チェックアウト: `clouddrill` リポジトリ（2026-12-29 時点のローカル検証および 2026-12-31 時点の公開 URL 実測）
 関連文書: [`PROGRESS.md`](PROGRESS.md)（進捗正本）、[`TASKS.md`](TASKS.md)、[`DECISIONS.md`](DECISIONS.md)、[`TRACEABILITY.md`](TRACEABILITY.md)、[`CONTENT_REVIEW_LOG.md`](CONTENT_REVIEW_LOG.md)、[`QUESTION_COVERAGE.md`](QUESTION_COVERAGE.md)
 
-> 本書は **2026-12-29 に実行して確認できた実測結果のみ** を記載する。未実施・未確認の項目は「未検証項目・環境上の制約」に明記し、成功として扱わない。公開・`git push`・PR 作成・デプロイは利用者の明示承認待ちのため **未実施**。
+> 本書は **実行して確認できた実測結果のみ** を記載する。未実施・未確認の項目は「未検証項目・環境上の制約」に明記し、成功として扱わない。2026-12-31 に利用者承認のもと GitHub Pages（`https://racoma-dev.github.io/clouddrill/`）へ初回公開し、P10-08 の公開後疎通確認を実測した（第 7 章）。公開後の `git push`・PR 作成・デプロイは引き続き利用者の明示許可が必要。
 
 ---
 
@@ -25,7 +25,8 @@
 | サブパス静的配信 | `/sub/index.html#/practice` 正常動作（HTTP 4xx / 5xx 0 件） |
 | 教材 3 者分離レビュー | **601 / 601 件 = 100% `verified`**（作成 DeepSeek → 一次レビュー Kimi → 独立技術監修 Opus 5.6） |
 | 独立コード・セキュリティ・UI レビュー | Opus 5.6 最終独立再レビュー **W9-4B「完了可（重大な残存・回帰なし）」**（R-1・R-2・R-3 解消確認、W9-4A 全件合格） |
-| 未検証項目 | Lighthouse 実測、実機スマホ・Safari 実機・スクリーンリーダー手動確認、50MB 上限ちょうどの復元所要時間、外部問題集との機械的転載照合は **未実施** |
+| 公開 URL 疎通確認（P10-08・2026-12-31 実測） | **成功**。`https://racoma-dev.github.io/clouddrill/` で `HTTP/2 200`・`strict-transport-security: max-age=31556952`、`manifest.webmanifest` / `sw.js` 各 HTTP 200。Playwright（Chromium）でタイトル「ようこそ \| CloudDrill」・`#/practice` / `#/services` / `#/diagrams` / `#/settings` 遷移＆リロード正常・コンソール/ページエラー 0・HTTP 4xx/5xx 0・外部オリジン通信 0・CSP 違反 0・Service Worker 登録（`count: 1`、`scope: https://racoma-dev.github.io/clouddrill/`） |
+| 未検証項目 | Lighthouse 実測、実機スマホ・Safari 実機・スクリーンリーダー手動確認、50MB 上限ちょうどの復元所要時間、外部問題集との機械的転載照合、独自ドメイン `clouddrill.racoma.dev` の DNS 接続は **未実施** |
 
 ---
 
@@ -172,7 +173,7 @@
 | バックエンド・有料サービス・外部送信 | なし（0 円・バックエンドレス） | コード・依存・実行時リクエスト監査。学習データは `IndexedDB` / `localStorage` のみ |
 | 教材の状態分離 | `verified` 601 / それ以外 0 | `validate:content`・`report:content`・教材テスト |
 
-> 注: 実測は **Chromium（Playwright）自動検証**に加え、**Firefox / WebKit 実ブラウザ**（主要 7 導線）と **200% ズーム相当（640px / DPR 2）** を確認済み。実機スマホ・Safari 実機・スクリーンリーダーでの手動確認は第 7 章のとおり未実施。WCAG 2.2 AA を目標としているが、完全適合を保証するものではない。
+> 注: 実測は **Chromium（Playwright）自動検証**に加え、**Firefox / WebKit 実ブラウザ**（主要 7 導線）と **200% ズーム相当（640px / DPR 2）** を確認済み。実機スマホ・Safari 実機・スクリーンリーダーでの手動確認は第 8 章のとおり未実施。WCAG 2.2 AA を目標としているが、完全適合を保証するものではない。
 
 ---
 
@@ -213,9 +214,34 @@
 
 ---
 
-## 7. 未検証項目・環境上の制約（正直な記録）
+## 7. 公開 URL 疎通確認（P10-08・2026-12-31 実測）
 
-以下は **2026-12-29 時点で未実施・未確認** であり、成功・完了として扱わない。
+2026-12-31 に利用者承認のもと **GitHub Pages（Public リポジトリ `racoma-dev/clouddrill`）** へ初回公開し、公開 URL **`https://racoma-dev.github.io/clouddrill/`**（HTTPS 強制）で以下を実測した。
+
+| 項目 | 実測結果 |
+| --- | --- |
+| デプロイ方式 | `.github/workflows/deploy-pages.yml`（GitHub Actions） |
+| 初回デプロイ Run | **`#52904315505`**（build 47s / deploy 8s、`typecheck` / `lint` / `test:unit` / `test:content` / `build` / `deploy-pages` 全ステップ成功） |
+| 公開 URL ヘッダー（`curl -sI https://racoma-dev.github.io/clouddrill/`） | `HTTP/2 200`、`strict-transport-security: max-age=31556952` |
+| `manifest.webmanifest` | HTTP 200 |
+| `sw.js` | HTTP 200 |
+| Playwright（Chromium）タイトル | 「ようこそ \| CloudDrill」 |
+| ルート遷移・リロード | `#/practice`・`#/services`・`#/diagrams`・`#/settings` の遷移およびリロードが正常 |
+| コンソールエラー / ページエラー | 0 / 0 |
+| HTTP 4xx / 5xx | 0 |
+| 外部オリジン通信 | 0 |
+| CSP 違反（`securitypolicyviolation`） | 0 |
+| Service Worker 登録 | `count: 1`、`scope: https://racoma-dev.github.io/clouddrill/` |
+
+- 公開リポジトリ（Public）: `https://github.com/racoma-dev/clouddrill`
+- 独自ドメイン `clouddrill.racoma.dev`（Cloudflare DNS 管理）: **CNAME 未設定のため未接続（次の任意設定）**。DNS 接続・Custom domain / Enforce HTTPS 設定・独自ドメインでの疎通確認は未実施（手順は `DEPLOYMENT.md` 4.3.2）。
+- 実機スマホ・Safari 実機・スクリーンリーダー手動確認・Lighthouse CLI 実測は引き続き未実施（第 8 章）。
+
+---
+
+## 8. 未検証項目・環境上の制約（正直な記録）
+
+以下は **2026-12-31 時点で未実施・未確認** であり、成功・完了として扱わない（2026-12-31 に GitHub Pages 公開と P10-08 実測は完了）。
 
 | # | 未検証項目 | 状況・制約 |
 | --- | --- | --- |
@@ -225,7 +251,7 @@
 | 4 | **スクリーンリーダー（NVDA / VoiceOver）** | 未実施。自動検査（フォーカス・代替テキスト・コントラスト・44px・200% ズーム相当・キーボードフォーカス等）のみ確認 |
 | 5 | **50MB 上限ちょうどの端末復元所要時間** | 未計測。10.00MB（2.02 秒）・18.00MB（3.00 秒）・37.87MB（6.23 秒）は Chromium UI 経由で実測済み |
 | 6 | **外部問題集との機械的な転載照合** | 未実施。全問オリジナル・出典記録・レビュー記録はあるが、外部問題集との機械的照合は行っていない |
-| 7 | **無料ホスティングの最新条件確認・公開** | 未実施。P10-02 の最新無料枠・規約確認、P10-06 公開承認、デプロイ、公開後スモークは未実施（明示承認待ち） |
+| 7 | **独自ドメイン接続（`clouddrill.racoma.dev`）** | 未実施。Cloudflare DNS の CNAME 未設定のため未接続。GitHub Pages Custom domain / Enforce HTTPS 設定・独自ドメインでの疎通確認は未実施（次の任意設定）。GitHub Pages の無料条件確認・公開承認・初回デプロイ・P10-08 疎通確認は 2026-12-31 に完了済み（第 7 章） |
 
 ### 7.1 既知の軽微・中程度事項（記録済み）
 
@@ -243,7 +269,7 @@
 
 ---
 
-## 8. 再現用コマンド一覧
+## 9. 再現用コマンド一覧
 
 ```bash
 pnpm install --frozen-lockfile
@@ -262,9 +288,10 @@ node scripts/design-scan.mjs http://127.0.0.1:4173 / /welcome ...  # 起動中�
 
 ---
 
-## 9. 更新履歴
+## 10. 更新履歴
 
 | 日付 | 更新者 | 内容 |
 | --- | --- | --- |
 | 2026-12-29 | DeepSeek（文書担当、W8-2） | 新規作成。静的検証・ビルド、自動テスト（単体 9 ファイル / 70、教材 2 ファイル / 26、E2E 26/26）、デザイン検査 44 スキャン 0 件、セキュリティ・0 円制約・アクセシビリティ実測、教材 3 者分離 601/601 `verified`、独立レビュー条件充足、未検証項目・既知の制限（M-7、N-1〜N-5）を記録 |
 | 2026-12-29 | DeepSeek（文書担当、Wave 9 最終同期） | Wave 9 の実測を反映。単体 **10 ファイル / 84 passed**・教材 **2 ファイル / 26 passed**・E2E **26 passed（約 3.6 分）**、Firefox / WebKit 実ブラウザ全ステップ PASS、200% ズーム相当（640px / DPR 2）0px、大容量バックアップ復元実測表（10.00MB 2.02 秒 / 18.00MB 3.00 秒 / 37.87MB 6.23 秒）、Opus 5.6 W9-4B **「完了可（重大な残存・回帰なし）」**、R-1〜R-3 解消、M-7 可視化・v1.1 軽微 polish、未実施項目を更新 |
+| 2026-12-31 | DeepSeek（文書担当、公開・P10-08 実測反映） | 対象チェックアウトの絶対パス表記をリポジトリ相対表現へ変更。第 7 章「公開 URL 疎通確認（P10-08・2026-12-31 実測）」を追加（GitHub Pages 初回公開・Run `#52904315505` build 47s / deploy 8s 全ステップ成功、`HTTP/2 200`・HSTS `max-age=31556952`、`manifest.webmanifest` / `sw.js` 200、Playwright Chromium でタイトル「ようこそ \| CloudDrill」・4 ルート遷移＆リロード正常・エラー 0・HTTP 4xx/5xx 0・外部オリジン通信 0・CSP 違反 0・Service Worker 登録 `count: 1`）。未実施項目を独自ドメイン DNS 接続ほかへ更新 |
