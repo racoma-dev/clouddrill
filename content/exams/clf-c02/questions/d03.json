@@ -1,0 +1,3458 @@
+[
+  {
+    "id": "clf-d03-001",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "infrastructure",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS グローバルインフラストラクチャにおける AWS リージョンの説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "世界各地の地理的な領域であり、複数のアベイラビリティーゾーンで構成される。"
+      },
+      {
+        "id": "B",
+        "text": "単一のデータセンターであり、電源とネットワークを他の設備と共有する。"
+      },
+      {
+        "id": "C",
+        "text": "複数のリージョンにまたがって配置された単一の障害ドメインである。"
+      },
+      {
+        "id": "D",
+        "text": "コンテンツをキャッシュするためだけに設けられたエッジロケーションの集合である。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「世界各地の地理的な領域であり、複数のアベイラビリティーゾーンで構成される」です。リージョンは地理的に離れた場所に設けられた AWS の拠点で、それぞれが複数のアベイラビリティーゾーン（AZ）から構成されます。「単一のデータセンターであり、電源とネットワークを他の設備と共有する」は AZ の構成要素に近い説明で、リージョン全体ではありません。「複数のリージョンにまたがって配置された単一の障害ドメインである」は誤りで、各リージョンは他のリージョンから障害とデータが分離されるよう設計されています。「コンテンツをキャッシュするためだけに設けられたエッジロケーションの集合である」は CloudFront が使うエッジロケーションの説明であり、リージョンとは役割が異なります。",
+    "optionExplanations": {
+      "A": "正解です。リージョンは地理的な領域で、独立性の高い複数の AZ を含みます。",
+      "B": "不正解です。単一のデータセンターではなく、リージョンは複数の AZ から成ります。",
+      "C": "不正解です。リージョンは他のリージョンと分離された障害ドメインであり、複数リージョンにまたがりません。",
+      "D": "不正解です。エッジロケーションは CloudFront などのコンテンツ配信に使う拠点で、リージョンとは別の概念です。"
+    },
+    "keyPoints": [
+      "リージョンは地理的な領域で、複数のアベイラビリティーゾーンを含む。",
+      "リージョン間は障害やデータが分離されており、選択時はレイテンシ、法令、コスト、サービス提供状況を考慮する。",
+      "エッジロケーションはコンテンツ配信用の拠点であり、リージョンや AZ とは区別する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "infrastructure",
+      "global-infrastructure",
+      "region"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Global infrastructure",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド: リージョンとアベイラビリティーゾーン",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-002",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "infrastructure",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "アベイラビリティーゾーン（AZ）の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "1 つのリージョン内で、独立した電源・冷却・ネットワークを持つ 1 つ以上のデータセンターからなる。"
+      },
+      {
+        "id": "B",
+        "text": "世界中に配置され、Amazon CloudFront がコンテンツをキャッシュする拠点である。"
+      },
+      {
+        "id": "C",
+        "text": "複数のリージョンをまたいで接続された専用の仮想ネットワークである。"
+      },
+      {
+        "id": "D",
+        "text": "オンプレミスのデータセンターに設置する AWS の専用ハードウェアである。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「1 つのリージョン内で、独立した電源・冷却・ネットワークを持つ 1 つ以上のデータセンターからなる」です。AZ はリージョン内の分離された場所に配置された 1 つ以上のデータセンターで、電源、冷却、ネットワークが独立しているため、1 つの AZ に障害が起きても他の AZ への影響を抑えられます。「世界中に配置され、Amazon CloudFront がコンテンツをキャッシュする拠点である」はエッジロケーション、「複数のリージョンをまたいで接続された専用の仮想ネットワークである」は VPC やリージョン間接続の説明に近く、「オンプレミスのデータセンターに設置する AWS の専用ハードウェアである」は AWS Outposts の説明です。",
+    "optionExplanations": {
+      "A": "正解です。AZ は独立したインフラを持つデータセンター群で、リージョン内の障害分離の単位です。",
+      "B": "不正解です。世界中の拠点でコンテンツをキャッシュするのはエッジロケーションです。",
+      "C": "不正解です。AZ は仮想ネットワークではなく、リージョン内の物理的なインフラの単位です。",
+      "D": "不正解です。オンプレミスに設置する AWS のハードウェアは AWS Outposts です。"
+    },
+    "keyPoints": [
+      "AZ はリージョン内で電源・冷却・ネットワークが独立したデータセンター群である。",
+      "複数 AZ にリソースを分散すると単一障害点を減らせる。",
+      "エッジロケーションや Outposts と AZ を混同しない。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-ebs"
+    ],
+    "tags": [
+      "infrastructure",
+      "global-infrastructure",
+      "availability-zone"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Global infrastructure",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド: リージョンとアベイラビリティーゾーン",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-003",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "infrastructure",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon CloudFront がコンテンツを配信する際に利用する、ユーザーに近い場所に置かれた拠点を何と呼ぶか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "アベイラビリティーゾーン"
+      },
+      {
+        "id": "B",
+        "text": "リージョン"
+      },
+      {
+        "id": "C",
+        "text": "エッジロケーション"
+      },
+      {
+        "id": "D",
+        "text": "AWS Outposts"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「エッジロケーション」です。エッジロケーションは世界中の主要都市などに配置された拠点で、CloudFront はユーザーに近いエッジロケーションからコンテンツを配信し、レイテンシを抑えます。「アベイラビリティーゾーン」と「リージョン」は AWS のリージョンやデータセンターの構成単位、「AWS Outposts」はオンプレミスに設置する AWS の専用ハードウェアです。",
+    "optionExplanations": {
+      "A": "不正解です。AZ はリージョン内のデータセンター群であり、CloudFront のエッジ配信拠点の名前ではありません。",
+      "B": "不正解です。リージョンは地理的な領域で、エッジロケーションより広い概念です。",
+      "C": "正解です。エッジロケーションはコンテンツのキャッシュや配信に使われるユーザー近接の拠点です。",
+      "D": "不正解です。AWS Outposts はオンプレミスに設置する AWS のハードウェアです。"
+    },
+    "keyPoints": [
+      "CloudFront はエッジロケーションを使ってコンテンツをキャッシュし、低レイテンシで配信する。",
+      "エッジロケーションはリージョンや AZ とは別に多数の場所に配置される。",
+      "CloudFront は S3 の静的コンテンツや動的コンテンツの配信に使える。"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront"
+    ],
+    "tags": [
+      "infrastructure",
+      "global-infrastructure",
+      "edge-location"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: What is Amazon CloudFront?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Global infrastructure",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-004",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "infrastructure",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "次の要件に適した AWS のインフラ拡張はどれか。",
+    "scenario": "ある企業は、都市部のユーザー向けに応答時間を 1 桁ミリ秒程度に抑えるアプリケーションを、AWS のサービスと運用モデルを保ったままリージョン外の都市近郊で実行したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Outposts"
+      },
+      {
+        "id": "B",
+        "text": "AWS Wavelength"
+      },
+      {
+        "id": "C",
+        "text": "Amazon CloudFront のエッジロケーション"
+      },
+      {
+        "id": "D",
+        "text": "AWS Local Zones"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「AWS Local Zones」です。AWS Local Zones はリージョンを拡張する形で都市部に近い場所に配置され、単一桁ミリ秒のレイテンシが求められるワークロードを実行できます。「AWS Outposts」は自社施設に設置するハードウェア、「AWS Wavelength」は 5G 通信事業者のネットワーク内で使うための仕組み、「Amazon CloudFront のエッジロケーション」は主にキャッシュとコンテンツ配信に使う拠点です。",
+    "optionExplanations": {
+      "A": "不正解です。Outposts は顧客のオンプレミス施設に設置するもので、この要件の都市向け拡張とは異なります。",
+      "B": "不正解です。Wavelength は 5G ネットワークのエッジ向けであり、一般的な都市近郊向けの拡張は Local Zones です。",
+      "C": "不正解です。エッジロケーションは CloudFront などのキャッシュ配信に使う拠点で、任意のアプリケーションを実行する場所ではありません。",
+      "D": "正解です。Local Zones はリージョン外の都市近郊に置かれる拡張で、低レイテンシ処理に適します。"
+    },
+    "keyPoints": [
+      "Local Zones はリージョン外の都市近郊に置かれ、低レイテンシのワークロード向けに利用する。",
+      "Wavelength は 5G 通信事業者のネットワーク向けのエッジコンピューティング。",
+      "Outposts は顧客施設内、エッジロケーションはコンテンツ配信用と区別する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "infrastructure",
+      "global-infrastructure",
+      "local-zones",
+      "wavelength"
+    ],
+    "references": [
+      {
+        "title": "AWS Local Zones",
+        "url": "https://aws.amazon.com/about-aws/global-infrastructure/localzones/"
+      },
+      {
+        "title": "AWS Wavelength デベロッパーガイド: What is AWS Wavelength?",
+        "url": "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-005",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "infrastructure",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "次の要件に適したサービスはどれか。",
+    "scenario": "工場の設備データを拠点内で処理する必要があり、データの拠点外への持ち出しが制限されている。AWS の API と運用モデルを維持しつつ、自社施設に AWS が管理するハードウェアを設置したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Wavelength を自社のデータセンターに設置する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Local Zones を自社のサーバー室に構築する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Outposts を自社施設に設置し、リージョンと連携して利用する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon CloudFront のエッジロケーションを自社設備として契約する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「AWS Outposts を自社施設に設置し、リージョンと連携して利用する」です。AWS Outposts は AWS が管理するハードウェアを顧客のオンプレミスやコロケーション施設に設置し、AWS のサービスと API を拠点内で利用できるようにします。「AWS Wavelength を自社のデータセンターに設置する」は通信事業者の 5G ネットワーク向け、「AWS Local Zones を自社のサーバー室に構築する」は AWS が都市部に運用するリージョン拡張で顧客施設には設置しません。「Amazon CloudFront のエッジロケーションを自社設備として契約する」はコンテンツ配信サービスであり、拠点内で任意のワークロードを実行するための設備ではありません。",
+    "optionExplanations": {
+      "A": "不正解です。Wavelength は通信事業者の 5G ネットワーク内に設けるもので、自社データセンターへ持ち込むサービスではありません。",
+      "B": "不正解です。Local Zones は AWS が都市部に設けるリージョン拡張で、顧客のサーバー室に構築するものではありません。",
+      "C": "正解です。Outposts は AWS 管理のハードウェアを顧客施設に設置し、リージョンと一貫した運用を実現します。",
+      "D": "不正解です。CloudFront はエッジロケーションを活用したコンテンツ配信サービスです。"
+    },
+    "keyPoints": [
+      "Outposts は AWS のインフラとサービスを顧客施設内に拡張し、低レイテンシやデータ所在要件に対応する。",
+      "Local Zones は AWS が運用する都市部の拡張、Wavelength は 5G ネットワーク向けのエッジである。",
+      "Outposts は AWS がハードウェアを管理し、リージョンと連携する点が特徴である。"
+    ],
+    "relatedServices": [
+      "aws-outposts"
+    ],
+    "tags": [
+      "infrastructure",
+      "global-infrastructure",
+      "outposts",
+      "hybrid"
+    ],
+    "references": [
+      {
+        "title": "AWS Outposts ユーザーガイド: What is AWS Outposts?",
+        "url": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-006",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "infrastructure",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS グローバルインフラストラクチャの説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "1 つのリージョンは複数のアベイラビリティーゾーンで構成される。"
+      },
+      {
+        "id": "B",
+        "text": "1 つのアベイラビリティーゾーンは複数のリージョンにまたがって配置される。"
+      },
+      {
+        "id": "C",
+        "text": "エッジロケーションは、ユーザーに近い場所でコンテンツを配信・キャッシュするために利用される。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Local Zones は独立したリージョンとして扱われ、親リージョンとは連携しない。"
+      },
+      {
+        "id": "E",
+        "text": "リージョン内のすべてのアベイラビリティーゾーンは単一の電源系統とネットワークを共有する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "正解は「1 つのリージョンは複数のアベイラビリティーゾーンで構成される」と「エッジロケーションは、ユーザーに近い場所でコンテンツを配信・キャッシュするために利用される」です。リージョンは複数の AZ を含み、CloudFront などはエッジロケーションを使ってユーザー近くでコンテンツをキャッシュします。「1 つのアベイラビリティーゾーンは複数のリージョンにまたがって配置される」は逆で、AZ は 1 つのリージョン内に閉じています。「AWS Local Zones は独立したリージョンとして扱われ、親リージョンとは連携しない」は誤りで、Local Zones は親リージョンの拡張として連携します。「リージョン内のすべてのアベイラビリティーゾーンは単一の電源系統とネットワークを共有する」も誤りで、AZ は電源・冷却・ネットワークが独立するよう設計されています。",
+    "optionExplanations": {
+      "A": "正解です。リージョンは地理的に離れた複数の AZ で構成されます。",
+      "B": "不正解です。AZ はリージョン内の単位であり、複数リージョンにまたがることはありません。",
+      "C": "正解です。エッジロケーションはユーザー近くでキャッシュやコンテンツ配信を行う拠点です。",
+      "D": "不正解です。Local Zones はリージョンの拡張であり、親リージョンと連携して利用します。",
+      "E": "不正解です。AZ は独立した電源・冷却・ネットワークを持つよう設計されています。"
+    },
+    "keyPoints": [
+      "リージョンは複数 AZ から成り、AZ はリージョン内で障害分離された単位である。",
+      "エッジロケーションはコンテンツ配信とキャッシュに使われる。",
+      "Local Zones は親リージョンの拡張であり、独立したリージョンではない。"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront"
+    ],
+    "tags": [
+      "infrastructure",
+      "global-infrastructure",
+      "availability-zones",
+      "edge-location"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Global infrastructure",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      },
+      {
+        "title": "AWS Local Zones",
+        "url": "https://aws.amazon.com/about-aws/global-infrastructure/localzones/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-007",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "infrastructure",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS の操作方式に関する説明として、最も適切なものはどれか。",
+    "scenario": "運用チームは、同じ設定の Amazon EC2 インスタンスを毎週決まった手順で作成する作業を、画面操作ではなくスクリプトから自動化したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS CLI はブラウザでグラフィカルに操作する画面であり、スクリプトからは呼び出せない。"
+      },
+      {
+        "id": "B",
+        "text": "AWS SDK は OS のコマンドラインから AWS を操作する専用ツールであり、プログラミング言語からは利用できない。"
+      },
+      {
+        "id": "C",
+        "text": "AWS マネジメントコンソールはブラウザから操作する GUI であり、スクリプトによる自動化には AWS CLI または AWS SDK を利用する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS マネジメントコンソールは REST API を提供するため、画面操作だけでバッチ処理の自動実行に最も適している。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「AWS マネジメントコンソールはブラウザから操作する GUI であり、スクリプトによる自動化には AWS CLI または AWS SDK を利用する」です。AWS マネジメントコンソールはブラウザ上の GUI で手動操作に向いており、反復処理を自動化するにはコマンドラインの AWS CLI や、各プログラミング言語向けの AWS SDK を使います。「AWS CLI はブラウザでグラフィカルに操作する画面であり、スクリプトからは呼び出せない」は CLI を GUI と取り違えており、「AWS SDK は OS のコマンドラインから AWS を操作する専用ツールであり、プログラミング言語からは利用できない」は SDK の役割を CLI と混同しています。「AWS マネジメントコンソールは REST API を提供するため、画面操作だけでバッチ処理の自動実行に最も適している」は API を内部的に利用しますが、スクリプトによる自動化の手段として CLI や SDK が適切です。",
+    "optionExplanations": {
+      "A": "不正解です。AWS CLI はコマンドラインから AWS を操作するツールであり、GUI ではありません。",
+      "B": "不正解です。AWS SDK はプログラミング言語から AWS の API を呼び出すためのライブラリ群です。",
+      "C": "正解です。GUI のコンソールに対し、CLI と SDK はスクリプトやアプリケーションからの自動化に利用します。",
+      "D": "不正解です。マネジメントコンソールは GUI であり、定型的な自動化には CLI や SDK、IaC を使います。"
+    },
+    "keyPoints": [
+      "マネジメントコンソールはブラウザベースの GUI で、手動操作や確認に使う。",
+      "AWS CLI はコマンドライン、AWS SDK はプログラミング言語から AWS を操作する。",
+      "定型的な作成・変更を自動化する場合はスクリプトや IaC を検討する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "infrastructure",
+      "deployment",
+      "aws-cli",
+      "aws-sdk"
+    ],
+    "references": [
+      {
+        "title": "AWS Command Line Interface ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+      },
+      {
+        "title": "AWS SDKs and Tools Reference Guide",
+        "url": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-008",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "infrastructure",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "インフラストラクチャをコードとして定義し、再現性のあるプロビジョニングを行うための手段として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon CloudWatch のダッシュボードに構成図を描くと、その図からリソースが自動作成される。"
+      },
+      {
+        "id": "B",
+        "text": "AWS CloudFormation のテンプレートでリソース構成を宣言し、スタックとして作成・更新する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS CDK でプログラミング言語を用いてインフラを定義し、CloudFormation テンプレートへ合成してデプロイする。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Systems Manager Session Manager でシェルコマンドを実行し、毎回手作業で同じ構成を再現する。"
+      },
+      {
+        "id": "E",
+        "text": "AWS Elastic Beanstalk は、任意の AWS リソースをテンプレートで宣言的に定義する汎用 IaC サービスである。"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "正解は「AWS CloudFormation のテンプレートでリソース構成を宣言し、スタックとして作成・更新する」と「AWS CDK でプログラミング言語を用いてインフラを定義し、CloudFormation テンプレートへ合成してデプロイする」です。CloudFormation は JSON や YAML のテンプレートでリソースを宣言的に定義し、スタックとして一括作成・更新します。AWS CDK は TypeScript や Python などのプログラミング言語でインフラを定義し、CloudFormation テンプレートに変換してデプロイします。「Amazon CloudWatch のダッシュボードに構成図を描くと、その図からリソースが自動作成される」は監視、「AWS Systems Manager Session Manager でシェルコマンドを実行し、毎回手作業で同じ構成を再現する」はインスタンスへの接続や運用、「AWS Elastic Beanstalk は、任意の AWS リソースをテンプレートで宣言的に定義する汎用 IaC サービスである」はアプリの実行環境を自動構築する PaaS であり、任意のリソースをテンプレートで定義する汎用 IaC ツールではありません。",
+    "optionExplanations": {
+      "A": "不正解です。CloudWatch はメトリクスやログの監視サービスで、構成図からリソースを作成する機能はありません。",
+      "B": "正解です。CloudFormation はテンプレートによる宣言的な IaC を提供します。",
+      "C": "正解です。CDK はプログラミング言語でインフラを記述し、CloudFormation を通じてデプロイします。",
+      "D": "不正解です。Session Manager は踏み台なしでインスタンスへ接続する運用機能であり、IaC ではありません。",
+      "E": "不正解です。Elastic Beanstalk はアプリ実行環境を自動構築する PaaS で、任意の AWS リソースを宣言的に定義する汎用 IaC サービスではありません。"
+    },
+    "keyPoints": [
+      "CloudFormation はテンプレートでリソースを宣言し、スタック単位で作成・更新・削除する。",
+      "AWS CDK はプログラミング言語で定義し、CloudFormation テンプレートへ合成する。",
+      "Elastic Beanstalk や Systems Manager は IaC ではなく、それぞれアプリ実行環境と運用管理のためのサービスである。"
+    ],
+    "relatedServices": [
+      "aws-cloudformation",
+      "aws-cdk",
+      "aws-elastic-beanstalk"
+    ],
+    "tags": [
+      "infrastructure",
+      "deployment",
+      "cloudformation",
+      "cdk",
+      "iac"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudFormation ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "AWS CDK デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-009",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon EC2 のインスタンスファミリーの選び方として、最も適切なものはどれか。",
+    "scenario": "インメモリキャッシュや大規模なメモリデータベースを EC2 上で実行するため、メモリ容量を優先してインスタンスを選びたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "コンピューティング最適化ファミリーを検討する。"
+      },
+      {
+        "id": "B",
+        "text": "ストレージ最適化ファミリー（I 系など）を検討する。"
+      },
+      {
+        "id": "C",
+        "text": "アクセラレーテッドコンピューティングファミリー（P 系・G 系など）を検討する。"
+      },
+      {
+        "id": "D",
+        "text": "メモリ最適化ファミリー（R 系など）を検討する。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「メモリ最適化ファミリー（R 系など）を検討する」です。メモリ最適化ファミリーは、汎用ファミリーより多くのメモリを搭載し、インメモリキャッシュや大規模なメモリデータベースなどに適しています。コンピューティング最適化は CPU 性能、ストレージ最適化は高いローカルストレージ I/O、アクセラレーテッドコンピューティングは GPU や専用アクセラレータによる処理に向いています。アクセラレーテッドコンピューティングでは、P 系が GPU を使う機械学習や高性能計算、G 系が GPU を使うグラフィックス処理やリモートデスクトップ向けとして使い分けられます。",
+    "optionExplanations": {
+      "A": "不正解です。コンピューティング最適化ファミリーは CPU 性能を重視する計算処理向けです。",
+      "B": "不正解です。I 系は高いディスクスループットや IOPS が必要な処理向けです。",
+      "C": "不正解です。P 系は GPU による機械学習や高性能計算、G 系は GPU によるグラフィックス処理向けです。",
+      "D": "正解です。R 系などのメモリ最適化インスタンスは、メモリ容量を優先するワークロード向けです。"
+    },
+    "keyPoints": [
+      "EC2 のインスタンスファミリーは用途別にメモリ最適化、コンピューティング最適化、ストレージ最適化、アクセラレーテッドなどがある。",
+      "メモリを大量に使う処理では R 系などのメモリ最適化ファミリーを候補にする。",
+      "アクセラレーテッドでは P 系（機械学習・高性能計算）と G 系（グラフィックス）の違いも押さえる。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "compute",
+      "ec2",
+      "instance-family"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: インスタンスタイプ",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド: Amazon EC2 とは",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-010",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon EC2 Auto Scaling の主な役割として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "負荷やヘルスチェックに応じて EC2 インスタンスの台数を自動で増減し、異常なインスタンスを置き換える。"
+      },
+      {
+        "id": "B",
+        "text": "EC2 インスタンスのスペックを自動で上位のインスタンスタイプに変更する。"
+      },
+      {
+        "id": "C",
+        "text": "複数の EC2 インスタンス間で HTTPS リクエストを振り分ける。"
+      },
+      {
+        "id": "D",
+        "text": "EC2 インスタンスの OS パッチを自動で適用する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「負荷やヘルスチェックに応じて EC2 インスタンスの台数を自動で増減し、異常なインスタンスを置き換える」です。EC2 Auto Scaling は Auto Scaling グループ内のインスタンスの最小数・最大数・希望数を管理し、負荷やスケジュール、ヘルスチェックに基づいて台数を増減し、異常なインスタンスを置き換えます。「EC2 インスタンスのスペックを自動で上位のインスタンスタイプに変更する」はインスタンスタイプの適正化、「複数の EC2 インスタンス間で HTTPS リクエストを振り分ける」は Elastic Load Balancing、「EC2 インスタンスの OS パッチを自動で適用する」は AWS Systems Manager の Patch Manager などの役割です。",
+    "optionExplanations": {
+      "A": "正解です。Auto Scaling は台数の自動調整と異常インスタンスの置き換えを担います。",
+      "B": "不正解です。Auto Scaling は台数を変えるもので、インスタンスタイプの自動変更は行いません。",
+      "C": "不正解です。リクエストの振り分けは Elastic Load Balancing の役割です。",
+      "D": "不正解です。OS パッチの管理は Systems Manager などで行います。"
+    },
+    "keyPoints": [
+      "Auto Scaling は負荷に応じたスケールアウト・スケールインと異常インスタンスの自動置換を行う。",
+      "ロードバランシングは ELB、台数調整は Auto Scaling と役割を分けて理解する。",
+      "Auto Scaling 自体に追加料金はなく、起動した EC2 などに課金される。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "compute",
+      "auto-scaling",
+      "elasticity"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-011",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "次の要件に最も適した Elastic Load Balancing のロードバランサーはどれか。",
+    "scenario": "オンラインゲームのサーバーを複数の EC2 インスタンスで運用している。数百万の同時接続を想定した TCP ベースの通信を、超低レイテンシと高いスループットで処理し、静的な IP アドレスを 1 つのエンドポイントとして割り当てたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Network Load Balancer（NLB）"
+      },
+      {
+        "id": "B",
+        "text": "Application Load Balancer（ALB）"
+      },
+      {
+        "id": "C",
+        "text": "Gateway Load Balancer（GWLB）"
+      },
+      {
+        "id": "D",
+        "text": "Amazon CloudFront"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「Network Load Balancer（NLB）」です。NLB はトランスポート層（TCP/UDP など）で動作し、超低レイテンシ、高スループット、アベイラビリティーゾーンごとの静的 IP アドレスに対応するため、TCP ベースのゲームサーバーに適しています。ALB は HTTP/HTTPS の URL パスやホスト名による振り分けに向き、GWLB はファイアウォールなどのネットワークアプライアンスを透過的に挿入する用途、CloudFront はコンテンツ配信ネットワークです。",
+    "optionExplanations": {
+      "A": "正解です。NLB は TCP/UDP を扱い、高スループットと低レイテンシ、AZ ごとの静的 IP（Elastic IP の割り当てを含む）を要件とする通信に適しています。",
+      "B": "不正解です。ALB は HTTP/HTTPS のレイヤー 7 ルーティングに強みがありますが、TCP の超低レイテンシ要件では NLB が適します。",
+      "C": "不正解です。GWLB はセキュリティアプライアンスなどへのトラフィック転送に使うロードバランサーです。",
+      "D": "不正解です。CloudFront は HTTP/HTTPS のコンテンツ配信用 CDN であり、TCP ゲームサーバーのロードバランサーではありません。"
+    },
+    "keyPoints": [
+      "ALB は HTTP/HTTPS のレイヤー 7、NLB は TCP/UDP のレイヤー 4 で振り分ける。",
+      "NLB はアベイラビリティーゾーンごとに静的 IP を持ち、Elastic IP を割り当てられる。",
+      "GWLB はファイアウォールや侵入検知などのアプライアンス向けのロードバランサーである。"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "compute",
+      "elastic-load-balancing",
+      "nlb",
+      "network"
+    ],
+    "references": [
+      {
+        "title": "Elastic Load Balancing ユーザーガイド: What is Elastic Load Balancing?",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      },
+      {
+        "title": "Network Load Balancer ユーザーガイド: What is a Network Load Balancer?",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-012",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS のコンテナサービスに関する説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Fargate は、EC2 インスタンスのプロビジョニングや管理を行わずに ECS や EKS のコンテナを実行できる。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon ECS は Kubernetes のマネージドサービスであり、kubectl だけでタスクを管理する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Fargate はコンテナのオーケストレーション自体を行うサービスであり、ECS や EKS は不要である。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon EKS は、Kubernetes のコントロールプレーンを AWS が管理するマネージドサービスである。"
+      },
+      {
+        "id": "E",
+        "text": "Amazon EKS のコントロールプレーンは利用者が EC2 上に構築し、可用性もすべて利用者が管理する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "正解は「AWS Fargate は、EC2 インスタンスのプロビジョニングや管理を行わずに ECS や EKS のコンテナを実行できる」と「Amazon EKS は、Kubernetes のコントロールプレーンを AWS が管理するマネージドサービスである」です。Fargate は ECS や EKS のためのサーバーレスなコンピュート起動タイプで、EC2 の管理を不要にします。EKS は Kubernetes のコントロールプレーンを AWS が管理します。「Amazon ECS は Kubernetes のマネージドサービスであり、kubectl だけでタスクを管理する」は誤りで、ECS は AWS 独自のコンテナオーケストレーションであり Kubernetes ではありません。「AWS Fargate はコンテナのオーケストレーション自体を行うサービスであり、ECS や EKS は不要である」も誤りで、Fargate は実行基盤であり、オーケストレーションには ECS または EKS が必要です。「Amazon EKS のコントロールプレーンは利用者が EC2 上に構築し、可用性もすべて利用者が管理する」は誤りで、EKS のコントロールプレーンは AWS が管理します。",
+    "optionExplanations": {
+      "A": "正解です。Fargate は EC2 の管理なしで ECS/EKS のタスクを実行できるサーバーレスコンピュートです。",
+      "B": "不正解です。ECS は AWS 独自のオーケストレーターであり、Kubernetes や kubectl を前提としません。",
+      "C": "不正解です。Fargate は実行基盤であり、コンテナのオーケストレーションは ECS または EKS が行います。",
+      "D": "正解です。EKS は Kubernetes のコントロールプレーンをマネージドで提供します。",
+      "E": "不正解です。EKS のコントロールプレーンは AWS が管理し、利用者が EC2 上に構築する必要はありません。"
+    },
+    "keyPoints": [
+      "ECS は AWS 独自のコンテナオーケストレーション、EKS はマネージド Kubernetes である。",
+      "Fargate は ECS/EKS のためのサーバーレスなコンピュート起動タイプであり、オーケストレーターではない。",
+      "EKS ではコントロールプレーンは AWS 管理だが、ノードやアプリの運用は利用者の責任範囲が残る。"
+    ],
+    "relatedServices": [
+      "amazon-ecs",
+      "amazon-eks",
+      "aws-fargate"
+    ],
+    "tags": [
+      "compute",
+      "containers",
+      "ecs",
+      "eks",
+      "fargate"
+    ],
+    "references": [
+      {
+        "title": "Amazon ECS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      },
+      {
+        "title": "Amazon EKS ユーザーガイド: What is Amazon EKS?",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      },
+      {
+        "title": "AWS Fargate ユーザーガイド: What is AWS Fargate?",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-013",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Lambda の特徴として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "常に 1 台以上の仮想サーバーを起動し続け、OS のパッチ適用を利用者が行う。"
+      },
+      {
+        "id": "B",
+        "text": "サーバーをプロビジョニングせずにコードを実行でき、イベントを契機に自動でスケールし、実行時間とリクエスト数に応じて課金される。"
+      },
+      {
+        "id": "C",
+        "text": "コンテナのクラスタを常時管理し、Kubernetes のコントロールプレーンを提供する。"
+      },
+      {
+        "id": "D",
+        "text": "リレーショナルデータベースのバックアップとフェイルオーバーを自動化する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「サーバーをプロビジョニングせずにコードを実行でき、イベントを契機に自動でスケールし、実行時間とリクエスト数に応じて課金される」です。Lambda はサーバーレスの関数実行サービスで、S3 へのアップロードや API 呼び出しなどのイベントを契機にコードを実行し、リクエスト数と実行時間に応じて課金されます。「常に 1 台以上の仮想サーバーを起動し続け、OS のパッチ適用を利用者が行う」は EC2 の仮想サーバー、「コンテナのクラスタを常時管理し、Kubernetes のコントロールプレーンを提供する」は Amazon EKS、「リレーショナルデータベースのバックアップとフェイルオーバーを自動化する」は Amazon RDS の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。仮想サーバーを常時起動し OS を管理するのは EC2 の利用形態です。",
+      "B": "正解です。Lambda はサーバーレスでイベント駆動、自動スケール、従量課金の関数実行サービスです。",
+      "C": "不正解です。Kubernetes のマネージドコントロールプレーンを提供するのは EKS です。",
+      "D": "不正解です。リレーショナルデータベースのバックアップやフェイルオーバーは RDS などの機能です。"
+    },
+    "keyPoints": [
+      "Lambda はサーバー管理不要のイベント駆動型コンピュートで、実行時間とリクエスト数に応じて課金される。",
+      "常時稼働するサーバーや OS 管理が必要な処理には EC2 などが適する。",
+      "Lambda は API Gateway や S3 など他の AWS サービスと組み合わせて使う。"
+    ],
+    "relatedServices": [
+      "aws-lambda"
+    ],
+    "tags": [
+      "compute",
+      "lambda",
+      "serverless"
+    ],
+    "references": [
+      {
+        "title": "AWS Lambda デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-014",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "次の要件に最も適したコンピュートサービスはどれか。",
+    "scenario": "Web アプリは、ユーザーがアップロードした画像のサムネイルを Amazon S3 に保存する。アップロードは不定期で、1 回の処理は数秒で終わる。サーバーを常時起動せず、アップロードイベントに応じて自動実行し、使った分だけ支払いたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Lambda"
+      },
+      {
+        "id": "B",
+        "text": "常時起動の Amazon EC2 インスタンス"
+      },
+      {
+        "id": "C",
+        "text": "Amazon ECS の常時稼働サービス（EC2 起動タイプ）"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Lightsail の固定プランインスタンス"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「AWS Lambda」です。S3 へのアップロードをイベントとして Lambda 関数を起動すれば、短時間の画像処理を必要なときだけ実行でき、サーバーを常時起動する必要がなく、実行時間とリクエスト数に応じた課金になります。「常時起動の Amazon EC2 インスタンス」、「Amazon ECS の常時稼働サービス（EC2 起動タイプ）」、「Amazon Lightsail の固定プランインスタンス」はいずれも常時稼働するインスタンスやサービスを前提とし、不定期で短時間の処理には過剰な構成になります。",
+    "optionExplanations": {
+      "A": "正解です。S3 イベントで Lambda を起動する構成は、不定期・短時間の処理をサーバー管理なしで実行できます。",
+      "B": "不正解です。EC2 を常時起動すると使わない時間も課金され、OS の管理も必要になります。",
+      "C": "不正解です。常時稼働の ECS サービスは、不定期の短時間処理には過剰で管理負荷も高くなります。",
+      "D": "不正解です。Lightsail は固定プランの仮想サーバーで、イベント駆動の従量課金にはなりません。"
+    },
+    "keyPoints": [
+      "イベント駆動で短時間・不定期の処理には Lambda が適している。",
+      "S3 のイベント通知を契機に Lambda を実行する構成は定番である。",
+      "常時稼働が必要な処理や特殊なミドルウェアが必要な場合は EC2 や ECS などを検討する。"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-s3"
+    ],
+    "tags": [
+      "compute",
+      "lambda",
+      "serverless",
+      "event-driven"
+    ],
+    "references": [
+      {
+        "title": "AWS Lambda デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-015",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon Lightsail の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "仮想サーバーやストレージ、ロードバランサーなどを、予測しやすい月額プランとシンプルな操作で提供する。"
+      },
+      {
+        "id": "B",
+        "text": "大規模なバッチジョブをキューで管理し、コンピュート容量を自動でプロビジョニングする。"
+      },
+      {
+        "id": "C",
+        "text": "サーバーレスの関数をイベント駆動で実行する。"
+      },
+      {
+        "id": "D",
+        "text": "複数の AWS サービスのバックアップをポリシーで一元管理する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「仮想サーバーやストレージ、ロードバランサーなどを、予測しやすい月額プランとシンプルな操作で提供する」です。Lightsail は小規模な Web サイトや開発環境向けに、仮想サーバーやストレージなどをシンプルな管理画面と予測しやすい月額プランで提供します。「大規模なバッチジョブをキューで管理し、コンピュート容量を自動でプロビジョニングする」は AWS Batch、「サーバーレスの関数をイベント駆動で実行する」は AWS Lambda、「複数の AWS サービスのバックアップをポリシーで一元管理する」は AWS Backup の説明です。",
+    "optionExplanations": {
+      "A": "正解です。Lightsail は初心者でも扱いやすいシンプルな操作と固定額ベースのプランが特徴です。",
+      "B": "不正解です。大規模バッチ処理を管理するのは AWS Batch です。",
+      "C": "不正解です。イベント駆動の関数実行は AWS Lambda です。",
+      "D": "不正解です。複数サービスのバックアップを一元管理するのは AWS Backup です。"
+    },
+    "keyPoints": [
+      "Lightsail は小規模アプリや学習・開発環境向けのシンプルな仮想サーバーサービスである。",
+      "月額固定プランが基本だが、転送量超過などで追加料金が発生する場合がある。",
+      "大規模・高度な構成には EC2 などの AWS サービスを使う。"
+    ],
+    "relatedServices": [
+      "amazon-lightsail"
+    ],
+    "tags": [
+      "compute",
+      "lightsail"
+    ],
+    "references": [
+      {
+        "title": "Amazon Lightsail ユーザーガイド: What is Amazon Lightsail?",
+        "url": "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-016",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "AWS Batch の用途として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "HTTP リクエストに応じて同期実行される短時間の関数を処理する。"
+      },
+      {
+        "id": "B",
+        "text": "大規模なバッチコンピューティングジョブをジョブキューで管理し、要件に応じてコンピュート容量を自動でプロビジョニングして実行する。"
+      },
+      {
+        "id": "C",
+        "text": "リレーショナルデータベースの読み取りレプリカを自動で管理する。"
+      },
+      {
+        "id": "D",
+        "text": "複数のマイクロサービス間のワークフローを視覚的に設計し、状態遷移を管理する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「大規模なバッチコンピューティングジョブをジョブキューで管理し、要件に応じてコンピュート容量を自動でプロビジョニングして実行する」です。AWS Batch はバッチジョブをキューで管理し、ジョブの要件に合わせて EC2 や Fargate などのコンピュート容量を自動で用意して実行します。「HTTP リクエストに応じて同期実行される短時間の関数を処理する」は Lambda、「リレーショナルデータベースの読み取りレプリカを自動で管理する」は RDS のリードレプリカ、「複数のマイクロサービス間のワークフローを視覚的に設計し、状態遷移を管理する」は AWS Step Functions の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。HTTP リクエストで短時間の処理を同期実行するのは Lambda や API Gateway と Lambda の組み合わせです。",
+      "B": "正解です。Batch は大規模なバッチ処理のスケジューリングとコンピュート環境の自動プロビジョニングを担います。",
+      "C": "不正解です。RDS の読み取りレプリカはデータベースの負荷分散機能です。",
+      "D": "不正解です。ワークフローの状態遷移を管理するのは Step Functions です。"
+    },
+    "keyPoints": [
+      "Batch は大規模・長時間のバッチ処理向けで、ジョブキューとコンピュート環境を管理する。",
+      "短時間のイベント処理は Lambda、ワークフロー制御は Step Functions と使い分ける。",
+      "Batch 自体の追加料金はなく、実行するコンピュートリソースに課金される。"
+    ],
+    "relatedServices": [
+      "aws-batch"
+    ],
+    "tags": [
+      "compute",
+      "batch"
+    ],
+    "references": [
+      {
+        "title": "AWS Batch ユーザーガイド: What is AWS Batch?",
+        "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-017",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Elastic Beanstalk の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS の全リソースをテンプレートで宣言的に定義し、スタックとして管理する。"
+      },
+      {
+        "id": "B",
+        "text": "コンテナイメージを登録して、ECS や EKS から参照する。"
+      },
+      {
+        "id": "C",
+        "text": "アプリケーションコードをアップロードすると、ロードバランサーや Auto Scaling を含む実行環境を自動で構築・管理する。"
+      },
+      {
+        "id": "D",
+        "text": "オンプレミスのファイルサーバーを S3 に統合するゲートウェイを提供する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「アプリケーションコードをアップロードすると、ロードバランサーや Auto Scaling を含む実行環境を自動で構築・管理する」です。Elastic Beanstalk は PaaS 型のサービスで、コードをアップロードすると、対応する言語ランタイムやロードバランサー、Auto Scaling、EC2 などの環境を自動で構築・管理します。「AWS の全リソースをテンプレートで宣言的に定義し、スタックとして管理する」は CloudFormation、「コンテナイメージを登録して、ECS や EKS から参照する」は Amazon ECR、「オンプレミスのファイルサーバーを S3 に統合するゲートウェイを提供する」は AWS Storage Gateway の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。任意の AWS リソースをテンプレートで定義するのは CloudFormation です。",
+      "B": "不正解です。コンテナイメージのレジストリは Amazon ECR です。",
+      "C": "正解です。Elastic Beanstalk はアプリケーションのデプロイと実行環境の管理を簡素化します。",
+      "D": "不正解です。オンプレミスと S3 を連携するハイブリッドストレージは Storage Gateway です。"
+    },
+    "keyPoints": [
+      "Elastic Beanstalk はアプリ実行環境を自動構築する PaaS である。",
+      "裏側では EC2 や ELB、Auto Scaling などのリソースが作成される。",
+      "より自由度の高いインフラ定義には CloudFormation や CDK を使う。"
+    ],
+    "relatedServices": [
+      "aws-elastic-beanstalk"
+    ],
+    "tags": [
+      "compute",
+      "elastic-beanstalk",
+      "paas",
+      "deployment"
+    ],
+    "references": [
+      {
+        "title": "AWS Elastic Beanstalk デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-018",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "compute",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "AWS Systems Manager の利用例として、最も適切なものはどれか。",
+    "scenario": "運用担当は、多数の EC2 インスタンスにログインするために個別の SSH 鍵や踏み台サーバーを用意せず、OS パッチの適用状況の確認とコマンド実行を一括で行いたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "各インスタンスに個別の SSH 秘密鍵を配布し、手作業でログインする。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon CloudFront のディストリビューションをインスタンスごとに作成する。"
+      },
+      {
+        "id": "C",
+        "text": "Systems Manager の Session Manager、Run Command、Patch Manager を利用する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Route 53 のプライベートホストゾーンでパッチ適用を自動化する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「Systems Manager の Session Manager、Run Command、Patch Manager を利用する」です。Systems Manager の Session Manager は踏み台や SSH 鍵なしでインスタンスへ接続でき、Run Command はコマンドを一括実行し、Patch Manager は OS パッチの適用状況の確認と適用を支援します。「各インスタンスに個別の SSH 秘密鍵を配布し、手作業でログインする」は運用負荷と鍵管理の課題が残り、「Amazon CloudFront のディストリビューションをインスタンスごとに作成する」はコンテンツ配信、「Amazon Route 53 のプライベートホストゾーンでパッチ適用を自動化する」は DNS の機能でありパッチ管理はできません。",
+    "optionExplanations": {
+      "A": "不正解です。SSH 鍵の個別配布と手作業のログインは、要件の「踏み台不要・一括管理」に反します。",
+      "B": "不正解です。CloudFront は CDN であり、インスタンスの運用管理には使いません。",
+      "C": "正解です。Session Manager、Run Command、Patch Manager は Systems Manager の代表的な運用機能です。",
+      "D": "不正解です。Route 53 は DNS サービスで、パッチ適用の自動化機能はありません。"
+    },
+    "keyPoints": [
+      "Systems Manager は EC2 などの運用管理を一元化するサービス群である。",
+      "Session Manager は踏み台なしの接続、Run Command は一括コマンド実行、Patch Manager はパッチ管理を担う。",
+      "SSH 鍵の配布や踏み台サーバーの管理負荷を減らせる。"
+    ],
+    "relatedServices": [
+      "aws-systems-manager",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "compute",
+      "systems-manager",
+      "operations"
+    ],
+    "references": [
+      {
+        "title": "AWS Systems Manager ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-019",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon S3 の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 インスタンスに接続して OS の起動ボリュームとして使うブロックストレージである。"
+      },
+      {
+        "id": "B",
+        "text": "複数の Linux インスタンスから NFS でマウントする共有ファイルストレージである。"
+      },
+      {
+        "id": "C",
+        "text": "バケットにオブジェクトを保存するオブジェクトストレージで、静的 Web サイトの配信やバックアップ、データレイクに利用される。"
+      },
+      {
+        "id": "D",
+        "text": "リレーショナルデータベースのマネージドサービスである。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「バケットにオブジェクトを保存するオブジェクトストレージで、静的 Web サイトの配信やバックアップ、データレイクに利用される」です。Amazon S3 はバケットの中にオブジェクトとしてデータを保存するオブジェクトストレージで、静的 Web サイトの配信、バックアップ、データレイクなど幅広い用途に使われます。「EC2 インスタンスに接続して OS の起動ボリュームとして使うブロックストレージである」は Amazon EBS、「複数の Linux インスタンスから NFS でマウントする共有ファイルストレージである」は Amazon EFS、「リレーショナルデータベースのマネージドサービスである」は Amazon RDS の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。EC2 に接続するブロックストレージは Amazon EBS です。",
+      "B": "不正解です。複数の Linux インスタンスで共有する NFS ストレージは Amazon EFS です。",
+      "C": "正解です。S3 はバケットとオブジェクトを使うオブジェクトストレージです。",
+      "D": "不正解です。マネージドのリレーショナルデータベースは Amazon RDS です。"
+    },
+    "keyPoints": [
+      "S3 はオブジェクトストレージであり、バケットにオブジェクトを保存する。",
+      "静的 Web サイト、バックアップ、データレイク、ログ保存などに広く利用される。",
+      "EBS はブロック、EFS はファイル、S3 はオブジェクトと覚えて区別する。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "storage",
+      "s3",
+      "object-storage"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: What is Amazon S3?",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-020",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "次の要件に最も適した S3 ストレージクラスはどれか。",
+    "scenario": "監査用のログを 7 年間保存する必要がある。保存後はほとんど参照せず、必要になった場合の取り出しには 12 時間程度の待ち時間が許容される。保存コストを最も抑えたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 Standard"
+      },
+      {
+        "id": "B",
+        "text": "S3 Standard-IA"
+      },
+      {
+        "id": "C",
+        "text": "S3 Glacier Deep Archive"
+      },
+      {
+        "id": "D",
+        "text": "S3 Glacier Instant Retrieval"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「S3 Glacier Deep Archive」です。S3 Glacier Deep Archive は長期アーカイブ向けで最も低い保存コストのクラスであり、標準的な取り出しに 12 時間程度かかることを許容できるデータに適しています。「S3 Standard」は頻繁なアクセス向け、「S3 Standard-IA」は低頻度アクセスだが即時取り出し向け、「S3 Glacier Instant Retrieval」はアーカイブ向けでありながらミリ秒単位の即時取り出しに対応するため、今回の要件では 「S3 Glacier Deep Archive」が最もコストを抑えられます。",
+    "optionExplanations": {
+      "A": "不正解です。S3 Standard は頻繁なアクセス向けで、長期アーカイブではコストが高くなります。",
+      "B": "不正解です。Standard-IA は低頻度アクセス向けですが、即時取り出しを前提とするため長期アーカイブの最安にはなりません。",
+      "C": "正解です。Glacier Deep Archive は長期保存と低コストを優先し、取り出しに時間がかかることを許容する用途向けです。",
+      "D": "不正解です。Glacier Instant Retrieval は即時取り出しを重視するクラスで、12 時間の待ち時間が許容できるなら Deep Archive の方が低コストです。"
+    },
+    "keyPoints": [
+      "長期アーカイブで取り出し時間が許容できる場合、S3 Glacier Deep Archive が低コストの選択肢になる。",
+      "Glacier Instant Retrieval は即時アクセス、Standard-IA は低頻度だが即時アクセス向けと区別する。",
+      "ストレージクラスはアクセス頻度、取り出し時間、保持期間から選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-s3-glacier"
+    ],
+    "tags": [
+      "storage",
+      "s3",
+      "storage-class",
+      "glacier"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: ストレージクラスの概要",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-021",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon S3 のライフサイクルポリシーの説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "バケット内のオブジェクトを自動的に暗号化し、暗号化キーを定期的にローテーションする。"
+      },
+      {
+        "id": "B",
+        "text": "オブジェクトの変更履歴を保持し、以前のバージョンを復元できるようにする。"
+      },
+      {
+        "id": "C",
+        "text": "オブジェクトの経過日数などの条件に基づき、別のストレージクラスへの移行や削除を自動で行う。"
+      },
+      {
+        "id": "D",
+        "text": "リージョン間でオブジェクトを非同期に複製する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「オブジェクトの経過日数などの条件に基づき、別のストレージクラスへの移行や削除を自動で行う」です。ライフサイクルポリシーでは、オブジェクトの作成からの経過日数や最終更新日などを条件に、S3 Glacier などの別クラスへの移行やオブジェクトの削除を自動化できます。「バケット内のオブジェクトを自動的に暗号化し、暗号化キーを定期的にローテーションする」は暗号化とキー管理、「オブジェクトの変更履歴を保持し、以前のバージョンを復元できるようにする」はバージョニング、「リージョン間でオブジェクトを非同期に複製する」は S3 レプリケーションの説明です。",
+    "optionExplanations": {
+      "A": "不正解です。暗号化やキーのローテーションは S3 の暗号化機能や AWS KMS などが担います。",
+      "B": "不正解です。過去のバージョンを保持して復元できるようにするのはバージョニングです。",
+      "C": "正解です。ライフサイクルポリシーは経過日数に応じた移行や期限切れ削除のルールを定義します。",
+      "D": "不正解です。リージョン間の非同期複製は S3 レプリケーションの機能です。"
+    },
+    "keyPoints": [
+      "S3 ライフサイクルポリシーは経過日数などに基づいてストレージクラスの移行や削除を自動化する。",
+      "バージョニング、暗号化、レプリケーションはそれぞれ別の機能として区別する。",
+      "ライフサイクルを活用すると、アクセス頻度の低下したデータのコストを抑えられる。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "storage",
+      "s3",
+      "lifecycle"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: オブジェクトのライフサイクル管理",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-022",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon EBS の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 インスタンスにアタッチして使う永続的なブロックストレージで、同じアベイラビリティーゾーン内でレプリケートされる。"
+      },
+      {
+        "id": "B",
+        "text": "複数の EC2 インスタンスから NFS で同時にマウントする共有ファイルストレージである。"
+      },
+      {
+        "id": "C",
+        "text": "インターネット経由でオブジェクトを読み書きするオブジェクトストレージである。"
+      },
+      {
+        "id": "D",
+        "text": "オンプレミスのデータセンターに設置する AWS の専用ハードウェアである。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「EC2 インスタンスにアタッチして使う永続的なブロックストレージで、同じアベイラビリティーゾーン内でレプリケートされる」です。Amazon EBS は EC2 インスタンスにアタッチして使うブロックストレージで、ボリュームは単一のアベイラビリティーゾーン内でレプリケートされ、インスタンスの停止や終了後もデータを保持できます。「複数の EC2 インスタンスから NFS で同時にマウントする共有ファイルストレージである」は Amazon EFS、「インターネット経由でオブジェクトを読み書きするオブジェクトストレージである」は Amazon S3、「オンプレミスのデータセンターに設置する AWS の専用ハードウェアである」は AWS Outposts の説明です。",
+    "optionExplanations": {
+      "A": "正解です。EBS は EC2 用の永続ブロックストレージで、ボリュームは AZ 内に閉じています。",
+      "B": "不正解です。複数インスタンスから NFS で共有するのは Amazon EFS です。",
+      "C": "不正解です。オブジェクトを読み書きするストレージは Amazon S3 です。",
+      "D": "不正解です。オンプレミスに設置する AWS のハードウェアは AWS Outposts です。"
+    },
+    "keyPoints": [
+      "EBS は EC2 にアタッチするブロックストレージで、単一 AZ 内でレプリケートされる。",
+      "スナップショットを取得してバックアップや別 AZ での復元に利用できる。",
+      "EBS はオブジェクトストレージの S3、共有ファイルストレージの EFS と区別する。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "storage",
+      "ebs",
+      "block-storage"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: What is Amazon EBS?",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-023",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon EFS の特徴として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "単一の EC2 インスタンス専用のブロックストレージで、他のインスタンスから同時接続はできない。"
+      },
+      {
+        "id": "B",
+        "text": "Windows ファイルサーバー向けの SMB 共有を提供するサービスである。"
+      },
+      {
+        "id": "C",
+        "text": "複数のアベイラビリティーゾーンにまたがり、複数の Linux インスタンスやコンテナから NFS で共有マウントできるマネージドファイルストレージである。"
+      },
+      {
+        "id": "D",
+        "text": "既存利用者向けに提供される、ペタバイト規模のデータをオフラインで輸送する物理デバイスである。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「複数のアベイラビリティーゾーンにまたがり、複数の Linux インスタンスやコンテナから NFS で共有マウントできるマネージドファイルストレージである」です。Amazon EFS は Linux ワークロード向けのマネージド NFS ファイルストレージで、複数の AZ にまたがって複数の EC2 インスタンスやコンテナから同時にマウントできます。単一の EC2 に接続するブロックストレージは Amazon EBS、Windows 向けの SMB 共有は Amazon FSx for Windows File Server、オフラインでデータを輸送するのは AWS Snow Family（既存利用者向けの Snowball Edge）の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。単一の EC2 に接続するブロックストレージは EBS です。",
+      "B": "不正解です。Windows 向けの SMB 共有は FSx for Windows File Server が担います。",
+      "C": "正解です。EFS は複数 AZ 対応の共有 NFS ファイルストレージです。",
+      "D": "不正解です。オフラインでデータを輸送する物理デバイスは Snow Family（既存利用者向けの Snowball Edge）です。"
+    },
+    "keyPoints": [
+      "EFS は Linux 向けのフルマネージド NFS ファイルストレージである。",
+      "複数の AZ の EC2 やコンテナから同時に共有マウントできる。",
+      "Windows の SMB 共有には FSx for Windows File Server を使う。"
+    ],
+    "relatedServices": [
+      "amazon-efs"
+    ],
+    "tags": [
+      "storage",
+      "efs",
+      "file-storage"
+    ],
+    "references": [
+      {
+        "title": "Amazon EFS ユーザーガイド: What is Amazon EFS?",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-024",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "次の要件に最も適した AWS のストレージサービスはどれか。",
+    "scenario": "社内の Windows アプリケーションを AWS に移行する。既存の Active Directory と連携した SMB ファイル共有が必要で、管理された Windows ファイルサーバー環境を利用したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon EFS"
+      },
+      {
+        "id": "B",
+        "text": "Amazon FSx for Windows File Server"
+      },
+      {
+        "id": "C",
+        "text": "Amazon S3"
+      },
+      {
+        "id": "D",
+        "text": "Amazon EBS の Multi-Attach"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「Amazon FSx for Windows File Server」です。FSx for Windows File Server は SMB プロトコルと Active Directory 連携に対応したマネージド Windows ファイルサーバーで、Windows アプリケーションの移行に適しています。「Amazon EFS」は Linux 向けの NFS、「Amazon S3」はオブジェクトストレージ、「Amazon EBS の Multi-Attach」の EBS Multi-Attach は特定の EBS ボリュームを複数 EC2 にアタッチする機能であり、SMB 共有を提供するものではありません。",
+    "optionExplanations": {
+      "A": "不正解です。EFS は Linux 向けの NFS ファイルストレージであり、Windows の SMB 共有には適しません。",
+      "B": "正解です。FSx for Windows File Server は SMB と Active Directory 連携を備えたマネージドファイルサーバーです。",
+      "C": "不正解です。S3 はオブジェクトストレージであり、SMB ファイル共有を直接提供しません。",
+      "D": "不正解です。EBS Multi-Attach はブロックボリュームの接続機能で、Windows の SMB 共有環境ではありません。"
+    },
+    "keyPoints": [
+      "Windows の SMB ファイル共有と Active Directory 連携には FSx for Windows File Server を使う。",
+      "EFS は Linux の NFS、FSx for Lustre は HPC 向けなど、FSx は用途別のファイルシステム群である。",
+      "S3 はオブジェクトストレージで、ファイルサーバーの直接の代替ではない。"
+    ],
+    "relatedServices": [
+      "amazon-fsx"
+    ],
+    "tags": [
+      "storage",
+      "fsx",
+      "windows",
+      "smb"
+    ],
+    "references": [
+      {
+        "title": "Amazon FSx for Windows File Server ユーザーガイド: What is Amazon FSx?",
+        "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-025",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "次の要件に最も適した構成はどれか。",
+    "scenario": "オンプレミスのアプリケーションはローカルのファイル共有を参照し続ける必要があるが、データを段階的に Amazon S3 へ移行し、古いデータは Glacier へアーカイブしたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS DataSync を使って、定期的にデータベースのスキーマを変換する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Data Transfer Terminal を持ち込んで常時設置し、毎秒のファイル更新を直接同期する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon EBS をオンプレミスのサーバーに直接アタッチする。"
+      },
+      {
+        "id": "D",
+        "text": "S3 File Gateway をオンプレミスに配置し、ローカルキャッシュを介して S3 と連携する。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「S3 File Gateway をオンプレミスに配置し、ローカルキャッシュを介して S3 と連携する」です。AWS Storage Gateway の S3 File Gateway は、オンプレミスから NFS/SMB のファイル共有として S3 を利用できるハイブリッドストレージで、ローカルキャッシュにより低レイテンシのアクセスを保ちつつ、S3 のライフサイクルポリシーで Glacier へ移行できます。AWS DataSync はデータ移行・同期のサービスでデータベースのスキーマ変換はせず、AWS Data Transfer Terminal は持ち込んだデバイスから高速に転送するための拠点で常時のファイル共有向けではありません。Amazon EBS は AWS 内の EC2 用ブロックストレージであり、オンプレミスに直接アタッチできません。",
+    "optionExplanations": {
+      "A": "不正解です。DataSync はデータ移行・同期のサービスで、データベーススキーマの変換は行いません。",
+      "B": "不正解です。AWS Data Transfer Terminal は持ち込んだデバイスから高速転送するための拠点で、常時のファイル共有や毎秒の更新同期を行う装置ではありません。",
+      "C": "不正解です。EBS は AWS 内の EC2 用ブロックストレージであり、オンプレミスのサーバーへ直接アタッチできません。",
+      "D": "正解です。S3 File Gateway はオンプレミスのファイルアクセスを維持しながら S3 と連携します。"
+    },
+    "keyPoints": [
+      "Storage Gateway はオンプレミスと AWS ストレージを接続するハイブリッドサービスである。",
+      "S3 File Gateway は NFS/SMB のファイルインターフェースを提供し、ローカルキャッシュを使う。",
+      "DataSync は移行・同期、Data Transfer Terminal は拠点での高速転送、Snow Family は既存利用者向けのオフライン輸送と用途を分けて理解する。"
+    ],
+    "relatedServices": [
+      "aws-storage-gateway",
+      "amazon-s3"
+    ],
+    "tags": [
+      "storage",
+      "storage-gateway",
+      "hybrid"
+    ],
+    "references": [
+      {
+        "title": "AWS Storage Gateway ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-026",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Backup の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "複数の AWS サービスのバックアップをバックアッププランで一元管理し、クロスリージョンやクロスアカウントへのコピーも行える。"
+      },
+      {
+        "id": "B",
+        "text": "EC2 インスタンスの OS にセキュリティパッチを自動適用する。"
+      },
+      {
+        "id": "C",
+        "text": "データベースの読み取り負荷を分散するための読み取りレプリカを作成する。"
+      },
+      {
+        "id": "D",
+        "text": "S3 バケットの静的 Web サイトホスティングを設定する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「複数の AWS サービスのバックアップをバックアッププランで一元管理し、クロスリージョンやクロスアカウントへのコピーも行える」です。AWS Backup は EBS、RDS、DynamoDB、EFS、S3 など幅広いサービスのバックアップをバックアッププランで一元管理し、保持期間の設定や別リージョン・別アカウントへのコピーを行えます。「EC2 インスタンスの OS にセキュリティパッチを自動適用する」は Systems Manager の Patch Manager など、「データベースの読み取り負荷を分散するための読み取りレプリカを作成する」は RDS のリードレプリカ、「S3 バケットの静的 Web サイトホスティングを設定する」は S3 の静的 Web サイトホスティングの機能です。",
+    "optionExplanations": {
+      "A": "正解です。AWS Backup は複数サービスのバックアップを中央で管理するサービスです。",
+      "B": "不正解です。OS パッチの適用は Systems Manager の Patch Manager などが担います。",
+      "C": "不正解です。読み取りレプリカの作成は RDS などのデータベース機能です。",
+      "D": "不正解です。静的 Web サイトホスティングは S3 のバケット設定で行います。"
+    },
+    "keyPoints": [
+      "AWS Backup は複数サービスのバックアップをバックアッププランとボールトで一元管理する。",
+      "クロスリージョン・クロスアカウントのコピーや保持期間の管理に対応する。",
+      "個別サービスのスナップショット機能と組み合わせて中央管理できる。"
+    ],
+    "relatedServices": [
+      "aws-backup"
+    ],
+    "tags": [
+      "storage",
+      "backup"
+    ],
+    "references": [
+      {
+        "title": "AWS Backup デベロッパーガイド: What is AWS Backup?",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-027",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "次の要件に最も適したデータ移行方法はどれか。",
+    "scenario": "ある企業はすでに AWS Snowball Edge の利用者であり、データセンターから AWS へ数十テラバイトのデータを移行したい。利用可能なネットワーク帯域が細く、オンライン転送では数週間以上かかる見込みである。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Direct Connect で専用線を敷設し、オンラインで転送する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Storage Gateway のローカルキャッシュを使ってオンラインで転送する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS DataSync のエージェントをインストールしてオンラインで転送する。"
+      },
+      {
+        "id": "D",
+        "text": "既存利用者向けに提供される AWS Snowball Edge にデータをコピーして AWS へ輸送する。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「既存利用者向けに提供される AWS Snowball Edge にデータをコピーして AWS へ輸送する」です。Snowball Edge は大容量データを物理デバイスにコピーして AWS へ輸送するサービスで、ネットワーク帯域が限られオンライン転送に時間がかかる場合に適しています。ただし Snowball Edge は新規顧客の受け付けを終了しており、Snowcone は提供終了済みです。既存利用者以外が新たにオフライン移行を検討する場合は、AWS Data Transfer Terminal や AWS DataSync などの現行手段を確認します。AWS Direct Connect、AWS Storage Gateway、AWS DataSync はいずれもネットワーク経由の転送を前提とするため、帯域不足の要件を解決できません。",
+    "optionExplanations": {
+      "A": "不正解です。Direct Connect は専用線を用意する必要があり、帯域不足が解消されるまで時間がかかります。",
+      "B": "不正解です。Storage Gateway は継続的なハイブリッド利用向けで、細い帯域での初期移行を高速化するものではありません。",
+      "C": "不正解です。DataSync はオンライン転送サービスであり、ネットワーク帯域が細い環境では時間がかかります。",
+      "D": "正解です。既存利用者向けの Snowball Edge を使えば、オフラインで大容量データを安全に輸送できます（新規受付は終了しています）。"
+    },
+    "keyPoints": [
+      "ネットワーク帯域が限られ、大容量データのオンライン転送に時間がかかる場合は、既存利用者向けの Snowball Edge を使う。",
+      "Snowball Edge は新規顧客の受付を終了しており、Snowcone は提供終了済みである。",
+      "新規の移行では AWS Data Transfer Terminal や AWS DataSync などの現行手段も検討する。"
+    ],
+    "relatedServices": [
+      "aws-snow-family"
+    ],
+    "tags": [
+      "storage",
+      "snow-family",
+      "migration"
+    ],
+    "references": [
+      {
+        "title": "AWS Snowball デベロッパーガイド: What is AWS Snowball Edge?",
+        "url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-028",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "storage",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS のストレージサービスの説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon S3 はオブジェクトストレージであり、バケットにオブジェクトを保存する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon EFS は、複数の EC2 インスタンスから NFS で共有マウントできるファイルストレージである。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon EBS ボリュームは、異なるアベイラビリティーゾーンの EC2 インスタンスに直接アタッチできる。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon S3 バケットは、EC2 インスタンスの OS 起動ボリュームとして直接マウントできる。"
+      },
+      {
+        "id": "E",
+        "text": "Amazon EFS は、Windows 向けの SMB ファイル共有を提供する主要なサービスである。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は「Amazon S3 はオブジェクトストレージであり、バケットにオブジェクトを保存する」と「Amazon EFS は、複数の EC2 インスタンスから NFS で共有マウントできるファイルストレージである」です。S3 はバケットにオブジェクトを保存するオブジェクトストレージで、EFS は複数の EC2 から NFS で共有マウントできるマネージドファイルストレージです。「Amazon EBS ボリュームは、異なるアベイラビリティーゾーンの EC2 インスタンスに直接アタッチできる」は誤りで、EBS ボリュームは単一の AZ に存在し、別 AZ のインスタンスへ直接アタッチできません。「Amazon S3 バケットは、EC2 インスタンスの OS 起動ボリュームとして直接マウントできる」も誤りで、OS の起動ボリュームには通常 EBS を使い、S3 バケットは直接マウントできません。「Amazon EFS は、Windows 向けの SMB ファイル共有を提供する主要なサービスである」は誤りで、Windows の SMB 共有には FSx for Windows File Server を使います。",
+    "optionExplanations": {
+      "A": "正解です。S3 はバケットとオブジェクトによるオブジェクトストレージです。",
+      "B": "正解です。EFS は複数 AZ の複数 EC2 からマウントできる NFS ファイルストレージです。",
+      "C": "不正解です。EBS ボリュームは AZ をまたいで直接アタッチできず、スナップショットから別 AZ に復元します。",
+      "D": "不正解です。S3 はオブジェクトストレージであり、EC2 の起動ボリュームとして直接マウントするものではありません。",
+      "E": "不正解です。EFS は NFS ベースの Linux 向けサービスで、Windows の SMB 共有は FSx for Windows File Server が担います。"
+    },
+    "keyPoints": [
+      "S3 はオブジェクト、EBS はブロック、EFS は共有ファイルストレージである。",
+      "EBS は AZ をまたいで直接アタッチできず、スナップショットでバックアップ・復元する。",
+      "Windows の SMB 共有は FSx for Windows File Server を使う。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-efs",
+      "amazon-ebs"
+    ],
+    "tags": [
+      "storage",
+      "s3",
+      "efs",
+      "ebs"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: What is Amazon S3?",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "title": "Amazon EFS ユーザーガイド: What is Amazon EFS?",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: What is Amazon EBS?",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-029",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "database",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon RDS の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "MySQL、PostgreSQL、Oracle などのリレーショナルデータベースをマネージドで提供し、バックアップやソフトウェアのパッチ適用、Multi-AZ 配置を利用できる。"
+      },
+      {
+        "id": "B",
+        "text": "キーと値のデータを保存するサーバーレスの NoSQL データベースである。"
+      },
+      {
+        "id": "C",
+        "text": "インメモリのキャッシュを提供し、データベースの読み取り負荷を下げる。"
+      },
+      {
+        "id": "D",
+        "text": "ペタバイト規模の分析クエリ向けのデータウェアハウスである。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「MySQL、PostgreSQL、Oracle などのリレーショナルデータベースをマネージドで提供し、バックアップやソフトウェアのパッチ適用、Multi-AZ 配置を利用できる」です。Amazon RDS はマネージドのリレーショナルデータベースサービスで、複数のデータベースエンジンを選べ、自動バックアップやパッチ適用、Multi-AZ による高可用性構成を利用できます。「キーと値のデータを保存するサーバーレスの NoSQL データベースである」は DynamoDB、「インメモリのキャッシュを提供し、データベースの読み取り負荷を下げる」は ElastiCache、「ペタバイト規模の分析クエリ向けのデータウェアハウスである」は Redshift の説明です。",
+    "optionExplanations": {
+      "A": "正解です。RDS はリレーショナルデータベースの運用タスクを軽減するマネージドサービスです。",
+      "B": "不正解です。サーバーレスの NoSQL キー値データベースは DynamoDB です。",
+      "C": "不正解です。インメモリキャッシュは ElastiCache です。",
+      "D": "不正解です。大規模分析向けのデータウェアハウスは Redshift です。"
+    },
+    "keyPoints": [
+      "RDS はマネージドのリレーショナルデータベースで、バックアップやパッチ適用を自動化できる。",
+      "本番環境では Multi-AZ 配置によりフェイルオーバー用の待機インスタンスを持てる。",
+      "NoSQL の DynamoDB、キャッシュの ElastiCache、分析用の Redshift と用途を区別する。"
+    ],
+    "relatedServices": [
+      "amazon-rds"
+    ],
+    "tags": [
+      "database",
+      "rds",
+      "relational"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド: What is Amazon RDS?",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-030",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "database",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon Aurora の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "MongoDB と互換性のあるマネージドのドキュメントデータベースである。"
+      },
+      {
+        "id": "B",
+        "text": "グラフ構造のデータを扱う専用のマネージドデータベースである。"
+      },
+      {
+        "id": "C",
+        "text": "EC2 インスタンス上に利用者が構築して運用するオープンソースのデータベース管理システムである。"
+      },
+      {
+        "id": "D",
+        "text": "MySQL および PostgreSQL と互換性を持つ、AWS が設計したマネージドのリレーショナルデータベースで、高い性能と可用性を提供する。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「MySQL および PostgreSQL と互換性を持つ、AWS が設計したマネージドのリレーショナルデータベースで、高い性能と可用性を提供する」です。Aurora は MySQL および PostgreSQL と互換性を持つ AWS 独自のリレーショナルデータベースエンジンで、マネージドサービスとして高い性能、スケーラビリティ、可用性を提供します。「MongoDB と互換性のあるマネージドのドキュメントデータベースである」は DocumentDB、「グラフ構造のデータを扱う専用のマネージドデータベースである」は Neptune、「EC2 インスタンス上に利用者が構築して運用するオープンソースのデータベース管理システムである」は EC2 上に自前で構築する場合の説明であり、Aurora はマネージドサービスです。",
+    "optionExplanations": {
+      "A": "不正解です。MongoDB 互換のドキュメントデータベースは DocumentDB です。",
+      "B": "不正解です。グラフデータベースは Neptune です。",
+      "C": "不正解です。Aurora はマネージドサービスであり、利用者が EC2 上に構築する必要はありません。",
+      "D": "正解です。Aurora は MySQL/PostgreSQL 互換のマネージドリレーショナルデータベースです。"
+    },
+    "keyPoints": [
+      "Aurora は MySQL/PostgreSQL 互換の AWS 独自エンジンで、マネージドのリレーショナルデータベースである。",
+      "標準の MySQL/PostgreSQL より高い性能と可用性を狙える。",
+      "DocumentDB は MongoDB 互換、Neptune はグラフデータベースと区別する。"
+    ],
+    "relatedServices": [
+      "amazon-aurora",
+      "amazon-rds"
+    ],
+    "tags": [
+      "database",
+      "aurora",
+      "relational"
+    ],
+    "references": [
+      {
+        "title": "Amazon Aurora ユーザーガイド: What is Amazon Aurora?",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-031",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "database",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon DynamoDB の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "キーと値やドキュメントを扱うフルマネージドの NoSQL データベースで、サーバーを管理せずに任意の規模へスケールできる。"
+      },
+      {
+        "id": "B",
+        "text": "固定のスキーマと SQL を前提とするマネージドのリレーショナルデータベースである。"
+      },
+      {
+        "id": "C",
+        "text": "受信したメッセージを一定期間保持するキューサービスである。"
+      },
+      {
+        "id": "D",
+        "text": "S3 のデータに SQL を実行するサーバーレスのクエリサービスである。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「キーと値やドキュメントを扱うフルマネージドの NoSQL データベースで、サーバーを管理せずに任意の規模へスケールできる」です。DynamoDB はキーと値やドキュメント形式のデータを扱うフルマネージドの NoSQL データベースで、サーバーの管理やクラスタ構成を意識せずに低レイテンシでスケールできます。「固定のスキーマと SQL を前提とするマネージドのリレーショナルデータベースである」は Amazon RDS などのリレーショナルデータベース、「受信したメッセージを一定期間保持するキューサービスである」は Amazon SQS、「S3 のデータに SQL を実行するサーバーレスのクエリサービスである」は Amazon Athena の説明です。",
+    "optionExplanations": {
+      "A": "正解です。DynamoDB はサーバーレスで伸縮自在なマネージド NoSQL データベースです。",
+      "B": "不正解です。SQL とスキーマを持つリレーショナルデータベースは RDS や Aurora です。",
+      "C": "不正解です。メッセージキューは Amazon SQS です。",
+      "D": "不正解です。S3 のデータを SQL で分析するサービスは Amazon Athena です。"
+    },
+    "keyPoints": [
+      "DynamoDB はフルマネージドの NoSQL データベースで、キーと値やドキュメントを扱う。",
+      "サーバー管理やスケーリングを意識せず、低レイテンシで大規模アクセスに対応できる。",
+      "リレーショナルデータベースが必要なら RDS や Aurora を選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-dynamodb"
+    ],
+    "tags": [
+      "database",
+      "dynamodb",
+      "nosql"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド: What is Amazon DynamoDB?",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-032",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "database",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "次の要件に最も適した AWS サービスはどれか。",
+    "scenario": "オンラインサービスでは、同じ商品情報をリレーショナルデータベースから何度も読み出すため負荷が高まっている。頻繁に参照するデータをメモリ内に保持し、マイクロ秒単位の応答で返したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Redshift"
+      },
+      {
+        "id": "B",
+        "text": "Amazon ElastiCache"
+      },
+      {
+        "id": "C",
+        "text": "Amazon S3"
+      },
+      {
+        "id": "D",
+        "text": "AWS Glue"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「Amazon ElastiCache」です。Amazon ElastiCache は Valkey や Redis OSS、Memcached 互換のインメモリキャッシュをマネージドで提供し、頻繁に参照されるデータをメモリに保持してマイクロ秒単位の応答を実現し、データベースの読み取り負荷を軽減します。Amazon Redshift は分析用データウェアハウス、Amazon S3 はオブジェクトストレージ、AWS Glue は ETL サービスであり、いずれもインメモリキャッシュの代替ではありません。",
+    "optionExplanations": {
+      "A": "不正解です。Redshift は大規模な分析クエリ向けのデータウェアハウスであり、キャッシュ用途ではありません。",
+      "B": "正解です。ElastiCache は Valkey / Redis OSS / Memcached 互換のインメモリキャッシュを提供し、読み取り頻度の高いデータの応答を高速化します。",
+      "C": "不正解です。S3 はオブジェクトストレージで、マイクロ秒のインメモリアクセスを提供するものではありません。",
+      "D": "不正解です。Glue はデータの抽出・変換・ロードを行う ETL サービスです。"
+    },
+    "keyPoints": [
+      "ElastiCache は Valkey・Redis OSS・Memcached 互換のインメモリキャッシュで、データベースの読み取り負荷を下げる。",
+      "頻繁に参照されるデータをキャッシュし、アプリケーションの応答時間を短縮する。",
+      "分析用の Redshift、オブジェクト保存の S3、ETL の Glue と役割を区別する。"
+    ],
+    "relatedServices": [
+      "amazon-elasticache",
+      "amazon-rds"
+    ],
+    "tags": [
+      "database",
+      "elasticache",
+      "caching"
+    ],
+    "references": [
+      {
+        "title": "Amazon ElastiCache ユーザーガイド: What is Amazon ElastiCache?",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-033",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "database",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon Redshift の用途として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "モバイルアプリのセッションデータをキーと値で保存し、1 桁ミリ秒の読み書きを行う。"
+      },
+      {
+        "id": "B",
+        "text": "ペタバイト規模の構造化データを保存し、複雑な分析クエリを実行するデータウェアハウスとして利用する。"
+      },
+      {
+        "id": "C",
+        "text": "サーバーレスで S3 のデータに対してアドホックな SQL を実行する。"
+      },
+      {
+        "id": "D",
+        "text": "データベースの変更履歴をキャプチャし、別のデータベースへ継続的に複製する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「ペタバイト規模の構造化データを保存し、複雑な分析クエリを実行するデータウェアハウスとして利用する」です。Amazon Redshift は列指向ストレージと並列処理を特徴とするマネージドのデータウェアハウスで、大規模な構造化データに対する分析クエリに適しています。「モバイルアプリのセッションデータをキーと値で保存し、1 桁ミリ秒の読み書きを行う」は DynamoDB、「サーバーレスで S3 のデータに対してアドホックな SQL を実行する」は Athena、「データベースの変更履歴をキャプチャし、別のデータベースへ継続的に複製する」は AWS DMS の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。キーと値の高速な読み書きは DynamoDB が適します。",
+      "B": "正解です。Redshift は大規模分析向けのデータウェアハウスです。",
+      "C": "不正解です。S3 上のデータにサーバーレスで SQL を実行するのは Athena です。",
+      "D": "不正解です。データベース移行と継続的なレプリケーションは AWS DMS の役割です。"
+    },
+    "keyPoints": [
+      "Redshift は大規模な分析クエリ向けのデータウェアハウスである。",
+      "日常のトランザクション処理（OLTP）ではなく分析処理（OLAP）に適する。",
+      "S3 のデータを直接 SQL 分析する Athena と区別する。"
+    ],
+    "relatedServices": [
+      "amazon-redshift"
+    ],
+    "tags": [
+      "database",
+      "redshift",
+      "data-warehouse"
+    ],
+    "references": [
+      {
+        "title": "Amazon Redshift 管理ガイド: What is Amazon Redshift?",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-034",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "database",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS のデータベースサービスに関する説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Neptune は、MySQL と完全な互換性を持つリレーショナルデータベースである。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon DocumentDB は、キーと値だけを保存するインメモリキャッシュ専用サービスである。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon RDS は、グラフクエリ専用言語 Gremlin を実行するためだけに設計されたデータベースである。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon DocumentDB は MongoDB と互換性のあるマネージドのドキュメントデータベースである。"
+      },
+      {
+        "id": "E",
+        "text": "Amazon Neptune は、ソーシャルネットワークや推薦エンジンなどで使われるグラフデータを扱うマネージドデータベースである。"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "正解は「Amazon DocumentDB は MongoDB と互換性のあるマネージドのドキュメントデータベースである」と「Amazon Neptune は、ソーシャルネットワークや推薦エンジンなどで使われるグラフデータを扱うマネージドデータベースである」です。DocumentDB は MongoDB 互換のマネージドドキュメントデータベースで、Neptune はグラフデータを扱うマネージドデータベースです。「Amazon Neptune は、MySQL と完全な互換性を持つリレーショナルデータベースである」は誤りで Neptune はグラフデータベースであり MySQL 互換のリレーショナルデータベースではありません。「Amazon DocumentDB は、キーと値だけを保存するインメモリキャッシュ専用サービスである」も誤りで、DocumentDB はドキュメントデータベースでありインメモリキャッシュ専用ではありません。「Amazon RDS は、グラフクエリ専用言語 Gremlin を実行するためだけに設計されたデータベースである」は誤りで、RDS はリレーショナルデータベースのマネージドサービスです。",
+    "optionExplanations": {
+      "A": "不正解です。Neptune はグラフデータベースで、MySQL 互換のリレーショナルデータベースではありません。",
+      "B": "不正解です。DocumentDB はドキュメントデータベースであり、インメモリキャッシュ専用サービスは ElastiCache です。",
+      "C": "不正解です。RDS は MySQL や PostgreSQL などのリレーショナルデータベース向けのサービスです。",
+      "D": "正解です。DocumentDB は MongoDB 互換のドキュメントデータベースです。",
+      "E": "正解です。Neptune はグラフデータを扱うマネージドデータベースです。"
+    },
+    "keyPoints": [
+      "DocumentDB は MongoDB 互換のドキュメントデータベース、Neptune はグラフデータベースである。",
+      "RDS と Aurora はリレーショナル、DynamoDB はキー値・ドキュメント、ElastiCache はインメモリキャッシュである。",
+      "データモデルと互換性の要件からデータベースを選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-documentdb",
+      "amazon-neptune",
+      "amazon-rds",
+      "amazon-elasticache"
+    ],
+    "tags": [
+      "database",
+      "documentdb",
+      "neptune"
+    ],
+    "references": [
+      {
+        "title": "Amazon DocumentDB デベロッパーガイド: What is Amazon DocumentDB?",
+        "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+      },
+      {
+        "title": "Amazon Neptune ユーザーガイド: What is Amazon Neptune?",
+        "url": "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-035",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "database",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "AWS Database Migration Service（AWS DMS）の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "既存利用者向けの Snowball Edge に大規模なデータをコピーしてオフラインで AWS へ輸送する。"
+      },
+      {
+        "id": "B",
+        "text": "S3 バケットのデータを SQL で直接分析する。"
+      },
+      {
+        "id": "C",
+        "text": "オンプレミスや他のクラウドのデータベースから AWS のデータベースへ、継続的なレプリケーションを含む移行を支援する。"
+      },
+      {
+        "id": "D",
+        "text": "データベースのバックアップを別リージョンへコピーし、保持期間を管理する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「オンプレミスや他のクラウドのデータベースから AWS のデータベースへ、継続的なレプリケーションを含む移行を支援する」です。AWS DMS はリレーショナルデータベースやデータウェアハウスなどのデータを AWS へ移行するためのサービスで、異種データベース間の移行や継続的なレプリケーションに対応します。大規模データのオフライン輸送は既存利用者向けの Snowball Edge（AWS Snow Family）、S3 バケットのデータを SQL で分析するのは Amazon Athena、バックアップの別リージョンコピーと保持期間管理は AWS Backup の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。物理デバイスによるオフライン輸送は Snow Family（既存利用者向けの Snowball Edge）です。",
+      "B": "不正解です。S3 のデータに対する SQL 分析は Athena です。",
+      "C": "正解です。DMS はデータベース移行とレプリケーションを支援し、移行中のダウンタイムを抑えられます。",
+      "D": "不正解です。バックアップの集中管理とクロスリージョンコピーは AWS Backup です。"
+    },
+    "keyPoints": [
+      "DMS はデータベースの移行と継続的なレプリケーションを担う。",
+      "異種データベース間の移行ではスキーマ変換のために AWS Schema Conversion Tool を併用できる。",
+      "Snowball Edge（既存利用者向け）はオフライン輸送、DataSync はファイル・オブジェクトのオンライン移行と区別する。"
+    ],
+    "relatedServices": [
+      "aws-dms",
+      "amazon-rds"
+    ],
+    "tags": [
+      "database",
+      "dms",
+      "migration"
+    ],
+    "references": [
+      {
+        "title": "AWS Database Migration Service ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-036",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "analytics",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon Athena の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "リレーショナルデータベースの読み取りレプリカを複数のアベイラビリティーゾーンに自動配置する。"
+      },
+      {
+        "id": "B",
+        "text": "ETL ジョブを実行してデータを変換し、データカタログを管理する。"
+      },
+      {
+        "id": "C",
+        "text": "リアルタイムのストリームデータを継続的に取り込み、S3 や Redshift へ配信する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon S3 に保存されたデータに対して、サーバーを管理せずに標準 SQL でクエリを実行できる。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「Amazon S3 に保存されたデータに対して、サーバーを管理せずに標準 SQL でクエリを実行できる」です。Athena はサーバーレスのインタラクティブなクエリサービスで、S3 上のデータに対して標準 SQL を使って直接分析でき、実行したクエリとスキャンしたデータ量に応じて課金されます。「リレーショナルデータベースの読み取りレプリカを複数のアベイラビリティーゾーンに自動配置する」は RDS の読み取りレプリカ、「ETL ジョブを実行してデータを変換し、データカタログを管理する」は AWS Glue、「リアルタイムのストリームデータを継続的に取り込み、S3 や Redshift へ配信する」は Amazon Data Firehose の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。読み取りレプリカは RDS などのデータベース機能です。",
+      "B": "不正解です。ETL ジョブとデータカタログは主に AWS Glue が担います。",
+      "C": "不正解です。ストリームデータの配信は Amazon Data Firehose の役割です。",
+      "D": "正解です。Athena は S3 のデータをサーバーレスで SQL 分析できるサービスです。"
+    },
+    "keyPoints": [
+      "Athena は S3 のデータに対してサーバーレスで SQL クエリを実行できる。",
+      "クエリごとの従量課金で、常時起動するクラスタを管理する必要はない。",
+      "Glue は ETL とデータカタログ、Athena はクエリ分析と役割を分ける。"
+    ],
+    "relatedServices": [
+      "amazon-athena",
+      "amazon-s3"
+    ],
+    "tags": [
+      "analytics",
+      "athena",
+      "query"
+    ],
+    "references": [
+      {
+        "title": "Amazon Athena ユーザーガイド: What is Amazon Athena?",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-037",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "analytics",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS の分析・BI サービスに関する説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Athena は、専用のデータウェアハウスクラスタを常時起動して複雑なバッチ変換処理を行う。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Kinesis Data Streams は、S3 の静的データに対するアドホックな SQL 分析専用のサービスである。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Glue は、サーバーレスの ETL ジョブを実行し、データの場所やスキーマを管理するデータカタログを提供する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Glue は、グラフによる可視化だけに特化したビジネスインテリジェンスツールである。"
+      },
+      {
+        "id": "E",
+        "text": "Amazon Quick Sight は、データソースに接続してダッシュボードやグラフを作成するクラウド規模の BI サービスである。"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "正解は「AWS Glue は、サーバーレスの ETL ジョブを実行し、データの場所やスキーマを管理するデータカタログを提供する」と「Amazon Quick Sight は、データソースに接続してダッシュボードやグラフを作成するクラウド規模の BI サービスである」です。Glue はサーバーレスの ETL とデータカタログを提供し、Quick Sight はダッシュボードや可視化を行う BI サービスです。「Amazon Athena は、専用のデータウェアハウスクラスタを常時起動して複雑なバッチ変換処理を行う」は誤りで、Athena はサーバーレスです。「Amazon Kinesis Data Streams は、S3 の静的データに対するアドホックな SQL 分析専用のサービスである」も誤りで、Kinesis Data Streams はリアルタイムのストリーミングデータを扱います。「AWS Glue は、グラフによる可視化だけに特化したビジネスインテリジェンスツールである」は誤りで、可視化と BI は Quick Sight の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。Athena はサーバーレスで、常時起動する専用ウェアハウスクラスタは不要です。",
+      "B": "不正解です。Kinesis Data Streams はリアルタイムのストリームデータ処理向けです。",
+      "C": "正解です。Glue はサーバーレス ETL とデータカタログを提供します。",
+      "D": "不正解です。Glue は ETL とデータカタログのサービスで、BI 可視化ツールではありません。",
+      "E": "正解です。Quick Sight はダッシュボードやグラフを作成する BI サービスです。"
+    },
+    "keyPoints": [
+      "Glue はサーバーレス ETL とデータカタログ、Quick Sight は BI と可視化を担う。",
+      "Athena は S3 に対するサーバーレス SQL 分析、Kinesis はリアルタイムストリーム処理である。",
+      "データの取り込み、変換、分析、可視化のどの工程かを分けて選ぶ。"
+    ],
+    "relatedServices": [
+      "aws-glue",
+      "amazon-quicksight",
+      "amazon-athena",
+      "amazon-kinesis-data-streams"
+    ],
+    "tags": [
+      "analytics",
+      "glue",
+      "quicksight",
+      "etl",
+      "bi"
+    ],
+    "references": [
+      {
+        "title": "AWS Glue デベロッパーガイド: What is AWS Glue?",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+      },
+      {
+        "title": "Amazon Quick Sight ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-038",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "analytics",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon Kinesis Data Streams の用途として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "クリックストリームや IoT センサーデータなどの大量のストリーミングデータをリアルタイムに取り込み、複数のアプリケーションで処理する。"
+      },
+      {
+        "id": "B",
+        "text": "S3 のデータに対して数時間かかる ETL ジョブをバッチ実行する。"
+      },
+      {
+        "id": "C",
+        "text": "リレーショナルデータベースのトランザクションを ACID トランザクションで管理する。"
+      },
+      {
+        "id": "D",
+        "text": "生成 AI の基盤モデルを API から呼び出してテキストを生成する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「クリックストリームや IoT センサーデータなどの大量のストリーミングデータをリアルタイムに取り込み、複数のアプリケーションで処理する」です。Kinesis Data Streams は大量のデータレコードをリアルタイムに取り込み、複数のコンシューマーアプリケーションで処理できるストリーミングデータサービスです。「S3 のデータに対して数時間かかる ETL ジョブをバッチ実行する」は Glue の ETL、「リレーショナルデータベースのトランザクションを ACID トランザクションで管理する」は RDS などのリレーショナルデータベース、「生成 AI の基盤モデルを API から呼び出してテキストを生成する」は Amazon Bedrock の役割です。",
+    "optionExplanations": {
+      "A": "正解です。Kinesis Data Streams はリアルタイムのストリーミングデータ取り込みと処理に適しています。",
+      "B": "不正解です。バッチ ETL ジョブは AWS Glue などが担います。",
+      "C": "不正解です。ACID トランザクションを扱うのはリレーショナルデータベースです。",
+      "D": "不正解です。基盤モデルの API 利用は Amazon Bedrock が提供します。"
+    },
+    "keyPoints": [
+      "Kinesis Data Streams はリアルタイムのストリーミングデータを取り込み、複数の処理アプリケーションへ渡す。",
+      "Kinesis Data Firehose（Amazon Data Firehose）はデータを S3 や Redshift などへ配信する役割を持つ。",
+      "バッチ ETL の Glue やクエリの Athena と区別する。"
+    ],
+    "relatedServices": [
+      "amazon-kinesis-data-streams",
+      "amazon-data-firehose"
+    ],
+    "tags": [
+      "analytics",
+      "kinesis",
+      "streaming"
+    ],
+    "references": [
+      {
+        "title": "Amazon Kinesis Data Streams デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+      },
+      {
+        "title": "Amazon Data Firehose デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-039",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "ml",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS の機械学習・AI サービスの説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Polly は、音声をテキストに変換する音声認識サービスである。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Rekognition は、画像や動画の中から物体、シーン、顔などの情報を検出できる。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Comprehend は、テキストから感情やエンティティ、主要な言語などの情報を抽出できる。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Textract は、テキストから自然な音声を合成するサービスである。"
+      },
+      {
+        "id": "E",
+        "text": "Amazon Translate は、請求書や表形式のスキャン文書から項目を抽出するサービスである。"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "正解は「Amazon Rekognition は、画像や動画の中から物体、シーン、顔などの情報を検出できる」と「Amazon Comprehend は、テキストから感情やエンティティ、主要な言語などの情報を抽出できる」です。Rekognition は画像・動画の分析、Comprehend はテキストの自然言語処理を担います。「Amazon Polly は、音声をテキストに変換する音声認識サービスである」は誤りで、Polly はテキストを音声に変換するサービスであり、音声をテキストにするのは Amazon Transcribe です。「Amazon Textract は、テキストから自然な音声を合成するサービスである」は誤りで、Textract はスキャン文書からテキストや表、フォーム項目を抽出するサービスです。「Amazon Translate は、請求書や表形式のスキャン文書から項目を抽出するサービスである」は誤りで、Translate は言語間の翻訳を行うサービスです。",
+    "optionExplanations": {
+      "A": "不正解です。Polly はテキスト読み上げ（音声合成）であり、音声認識は Transcribe です。",
+      "B": "正解です。Rekognition は画像・動画の物体検出や顔分析などを行うサービスです。",
+      "C": "正解です。Comprehend はテキストの感情分析やエンティティ抽出を行う自然言語処理サービスです。",
+      "D": "不正解です。Textract は文書からテキストや表を抽出するサービスで、音声合成は行いません。",
+      "E": "不正解です。Translate は言語翻訳のサービスで、文書からの項目抽出は Textract が担います。"
+    },
+    "keyPoints": [
+      "Rekognition は画像・動画、Comprehend はテキスト、Textract は文書からの抽出を担う。",
+      "Polly はテキストから音声、Transcribe は音声からテキスト、Translate は言語翻訳と整理する。",
+      "AI サービスは入力データの種類（画像、音声、テキスト、文書）で選び分ける。"
+    ],
+    "relatedServices": [
+      "amazon-rekognition",
+      "amazon-comprehend",
+      "amazon-polly",
+      "amazon-textract"
+    ],
+    "tags": [
+      "ml",
+      "ai-services",
+      "rekognition",
+      "comprehend",
+      "polly",
+      "textract"
+    ],
+    "references": [
+      {
+        "title": "Amazon Rekognition デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      },
+      {
+        "title": "Amazon Comprehend デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      },
+      {
+        "title": "Amazon Polly デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+      },
+      {
+        "title": "Amazon Textract デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-040",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "ml",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon Bedrock の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "複数の基盤モデルを API から利用でき、インフラを管理せずに生成 AI アプリケーションを構築できるマネージドサービスである。"
+      },
+      {
+        "id": "B",
+        "text": "機械学習モデルの学習用データセットを手作業でラベル付けする専用の物理デバイスである。"
+      },
+      {
+        "id": "C",
+        "text": "テキストを自然な音声に変換する音声合成サービスである。"
+      },
+      {
+        "id": "D",
+        "text": "S3 のデータに対して標準 SQL クエリを実行する分析サービスである。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「複数の基盤モデルを API から利用でき、インフラを管理せずに生成 AI アプリケーションを構築できるマネージドサービスである」です。Amazon Bedrock は、複数のプロバイダーの基盤モデルを統一された API から利用できるマネージドサービスで、基盤モデルをホストするインフラを管理せずに生成 AI アプリケーションを構築できます。カスタムモデルの構築・トレーニング・デプロイには Amazon SageMaker AI が適しています。「機械学習モデルの学習用データセットを手作業でラベル付けする専用の物理デバイスである」は該当せず、「テキストを自然な音声に変換する音声合成サービスである」は Polly、「S3 のデータに対して標準 SQL クエリを実行する分析サービスである」は Athena です。",
+    "optionExplanations": {
+      "A": "正解です。Bedrock は基盤モデルを API で利用できる生成 AI 向けのマネージドサービスです。",
+      "B": "不正解です。データのラベル付けを専用の物理デバイスで行うサービスはありません。",
+      "C": "不正解です。テキスト読み上げは Amazon Polly です。",
+      "D": "不正解です。S3 データへの SQL 分析は Amazon Athena です。"
+    },
+    "keyPoints": [
+      "Bedrock は基盤モデルを API 経由で利用する生成 AI 向けのマネージドサービスである。",
+      "SageMaker AI は機械学習モデルの構築・トレーニング・デプロイを行うプラットフォームである。",
+      "Polly や Athena など他サービスとの役割の違いを確認する。"
+    ],
+    "relatedServices": [
+      "amazon-bedrock",
+      "amazon-sagemaker"
+    ],
+    "tags": [
+      "ml",
+      "bedrock",
+      "sagemaker",
+      "generative-ai"
+    ],
+    "references": [
+      {
+        "title": "Amazon Bedrock ユーザーガイド: What is Amazon Bedrock?",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+      },
+      {
+        "title": "Amazon SageMaker AI デベロッパーガイド: What is Amazon SageMaker AI?",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-041",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "integration",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "Amazon SQS と Amazon SNS の説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon SQS は、1 つのメッセージを複数の受信者へ同時にプッシュ配信する pub/sub サービスである。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon SNS は、メッセージを保持して受信側がポーリングするキューサービスである。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon SQS も Amazon SNS も、データベースのトランザクション整合性を保証するリレーショナルデータベースである。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon SQS は、メッセージをキューに蓄積し、コンシューマーがポーリングして処理する疎結合の仕組みを提供する。"
+      },
+      {
+        "id": "E",
+        "text": "Amazon SNS は、トピックに発行されたメッセージを複数のサブスクライバーへプッシュ配信する pub/sub サービスである。"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "正解は「Amazon SQS は、メッセージをキューに蓄積し、コンシューマーがポーリングして処理する疎結合の仕組みを提供する」と「Amazon SNS は、トピックに発行されたメッセージを複数のサブスクライバーへプッシュ配信する pub/sub サービスである」です。SQS はキューにメッセージを蓄積し、受信側がポーリングして処理するため、送信側と処理側を疎結合にできます。SNS はトピックへのメッセージを複数のサブスクライバーへプッシュ配信する pub/sub サービスです。「Amazon SQS は、1 つのメッセージを複数の受信者へ同時にプッシュ配信する pub/sub サービスである」と「Amazon SNS は、メッセージを保持して受信側がポーリングするキューサービスである」は SQS と SNS の特徴を逆にした説明で、「Amazon SQS も Amazon SNS も、データベースのトランザクション整合性を保証するリレーショナルデータベースである」は両者ともメッセージングサービスでありリレーショナルデータベースではありません。",
+    "optionExplanations": {
+      "A": "不正解です。複数受信者へのプッシュ配信は SNS の特徴です。",
+      "B": "不正解です。ポーリングでメッセージを取り出すキューは SQS です。",
+      "C": "不正解です。SQS と SNS はメッセージングサービスであり、リレーショナルデータベースではありません。",
+      "D": "正解です。SQS はキューによる非同期メッセージングと疎結合を提供します。",
+      "E": "正解です。SNS はトピックベースの pub/sub で、複数の購読者へメッセージを配信します。"
+    },
+    "keyPoints": [
+      "SQS はキューに蓄積してポーリングするメッセージキュー、SNS はトピックから複数購読者へ配信する pub/sub である。",
+      "どちらもサービス間を疎結合にし、非同期処理やファンアウト構成に使う。",
+      "SQS と SNS を組み合わせ、SNS から複数の SQS キューへ配信する構成もよく使われる。"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-sns"
+    ],
+    "tags": [
+      "integration",
+      "sqs",
+      "sns",
+      "messaging"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      },
+      {
+        "title": "Amazon SNS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-042",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "integration",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "次の要件に最も適したサービスはどれか。",
+    "scenario": "注文処理は、在庫確認、決済、配送手配の順に複数の Lambda 関数を呼び出す。各ステップの成功と失敗を管理し、失敗時は自動でリトライし、途中で承認待ちの状態も挟みたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon SQS"
+      },
+      {
+        "id": "B",
+        "text": "AWS Step Functions"
+      },
+      {
+        "id": "C",
+        "text": "Amazon EventBridge"
+      },
+      {
+        "id": "D",
+        "text": "Amazon SNS"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「AWS Step Functions」です。Step Functions はステートマシンで複数ステップの処理手順を定義し、各ステップの実行、分岐、リトライ、待機、人手による承認フローを管理できます。「Amazon SQS」はメッセージキュー、「Amazon EventBridge」はイベントバスによるイベントルーティング、「Amazon SNS」は pub/sub 通知のサービスであり、注文処理全体の状態遷移を管理する用途には Step Functions が適しています。",
+    "optionExplanations": {
+      "A": "不正解です。SQS はキューによる非同期メッセージングであり、ワークフロー全体の状態管理は行いません。",
+      "B": "正解です。Step Functions はワークフローの状態遷移、リトライ、待機や承認ステップを管理します。",
+      "C": "不正解です。EventBridge はイベントをルーティングするイベントバスで、順序立った処理手順の管理には向きません。",
+      "D": "不正解です。SNS はメッセージの配信・通知サービスであり、処理の状態遷移は管理しません。"
+    },
+    "keyPoints": [
+      "複数ステップの処理、分岐、リトライ、承認待ちを含むワークフローには Step Functions を使う。",
+      "SQS はキューによる疎結合、SNS は通知、EventBridge はイベントルーティングと役割を分ける。",
+      "Step Functions は Lambda や他の AWS サービスをステップとして連携できる。"
+    ],
+    "relatedServices": [
+      "aws-step-functions",
+      "aws-lambda",
+      "amazon-sqs",
+      "amazon-eventbridge",
+      "amazon-sns"
+    ],
+    "tags": [
+      "integration",
+      "step-functions",
+      "workflow"
+    ],
+    "references": [
+      {
+        "title": "AWS Step Functions デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      },
+      {
+        "title": "Amazon EventBridge ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-043",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "monitoring",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "Amazon CloudWatch と AWS X-Ray の説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon CloudWatch は、メトリクス、ログ、アラームを収集して AWS リソースとアプリケーションを監視する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon CloudWatch は、マイクロサービス間のリクエスト経路をトレースするための分散トレーシング専用サービスである。"
+      },
+      {
+        "id": "C",
+        "text": "AWS X-Ray は、分散アプリケーションを通過するリクエストをトレースし、遅延やエラーの原因を特定するのに役立つ。"
+      },
+      {
+        "id": "D",
+        "text": "AWS X-Ray は、EC2 インスタンスの OS パッチ適用状況を管理する専用サービスである。"
+      },
+      {
+        "id": "E",
+        "text": "Amazon CloudWatch は、S3 のデータに対して SQL クエリを実行するデータウェアハウスである。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "正解は「Amazon CloudWatch は、メトリクス、ログ、アラームを収集して AWS リソースとアプリケーションを監視する」と「AWS X-Ray は、分散アプリケーションを通過するリクエストをトレースし、遅延やエラーの原因を特定するのに役立つ」です。CloudWatch はメトリクス、ログ、アラームなどでリソースとアプリケーションを監視し、X-Ray はリクエストのトレースによって分散システムの遅延やエラーの原因を分析します。「Amazon CloudWatch は、マイクロサービス間のリクエスト経路をトレースするための分散トレーシング専用サービスである」は X-Ray の役割、「AWS X-Ray は、EC2 インスタンスの OS パッチ適用状況を管理する専用サービスである」は Systems Manager の役割、「Amazon CloudWatch は、S3 のデータに対して SQL クエリを実行するデータウェアハウスである」は Athena や Redshift の役割であり誤りです。",
+    "optionExplanations": {
+      "A": "正解です。CloudWatch はメトリクス・ログ・アラームによる監視サービスです。",
+      "B": "不正解です。分散トレーシングを担うのは X-Ray であり、CloudWatch の専用機能ではありません。",
+      "C": "正解です。X-Ray は分散トレーシングを提供し、リクエストの経路と遅延を可視化します。",
+      "D": "不正解です。OS パッチ管理は Systems Manager の Patch Manager などが担います。",
+      "E": "不正解です。S3 データへの SQL 分析は Athena などが担い、CloudWatch は監視サービスです。"
+    },
+    "keyPoints": [
+      "CloudWatch はメトリクス、ログ、アラームによる監視を担う。",
+      "X-Ray はリクエストをトレースして分散アプリケーションのボトルネックやエラーを分析する。",
+      "監視とトレーシングは補完関係にあり、両者を組み合わせて原因調査に使う。"
+    ],
+    "relatedServices": [
+      "amazon-cloudwatch",
+      "aws-x-ray"
+    ],
+    "tags": [
+      "monitoring",
+      "cloudwatch",
+      "x-ray"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudWatch ユーザーガイド: What is Amazon CloudWatch?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      },
+      {
+        "title": "AWS X-Ray デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-044",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "networking",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon VPC とサブネットの説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "VPC はグローバルに 1 つだけ作成できる共有ネットワークで、サブネットはリージョンをまたいで自動作成される。"
+      },
+      {
+        "id": "B",
+        "text": "VPC はリージョン内に作成する専用の仮想ネットワークで、サブネットは VPC の CIDR 範囲をアベイラビリティーゾーンごとに分割したものである。"
+      },
+      {
+        "id": "C",
+        "text": "サブネットはアカウントをまたぐグローバルな DNS ゾーンであり、VPC とは独立して作成する。"
+      },
+      {
+        "id": "D",
+        "text": "VPC はオンプレミスのデータセンターに設置する物理ルーターで、サブネットはそのポート番号を表す。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「VPC はリージョン内に作成する専用の仮想ネットワークで、サブネットは VPC の CIDR 範囲をアベイラビリティーゾーンごとに分割したものである」です。Amazon VPC はリージョン内に作成する論理的に分離された仮想ネットワークで、CIDR ブロックを指定します。サブネットはその CIDR 範囲を AZ ごとに分割したもので、ルートテーブルによってパブリックまたはプライベートに分類されます。「VPC はグローバルに 1 つだけ作成できる共有ネットワークで、サブネットはリージョンをまたいで自動作成される」と「サブネットはアカウントをまたぐグローバルな DNS ゾーンであり、VPC とは独立して作成する」は VPC やサブネットの範囲を誤っており、「VPC はオンプレミスのデータセンターに設置する物理ルーターで、サブネットはそのポート番号を表す」は物理機器と取り違えています。",
+    "optionExplanations": {
+      "A": "不正解です。VPC はリージョン内に作成し、サブネットは AZ ごとに配置します。",
+      "B": "正解です。VPC はリージョン単位の仮想ネットワークで、サブネットは AZ 単位に分割されます。",
+      "C": "不正解です。サブネットは VPC 内のネットワーク区画であり、DNS ゾーンではありません。",
+      "D": "不正解です。VPC はソフトウェア的に定義される仮想ネットワークで、物理ルーターではありません。"
+    },
+    "keyPoints": [
+      "VPC はリージョン内の分離された仮想ネットワークで、CIDR ブロックを持つ。",
+      "サブネットは 1 つの AZ に属し、ルートテーブルでパブリックかプライベートかが決まる。",
+      "VPC はグローバル共有ネットワークではない。"
+    ],
+    "relatedServices": [
+      "amazon-vpc"
+    ],
+    "tags": [
+      "networking",
+      "vpc",
+      "subnet"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: What is Amazon VPC?",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: サブネット",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-045",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "networking",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "次の要件に最も適した構成はどれか。",
+    "scenario": "プライベートサブネットの EC2 インスタンスから、ソフトウェア更新のためにインターネット上のサーバーへ HTTPS でアクセスする必要がある。外部のインターネットからインスタンスへの接続は許可しない。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "プライベートサブネットのルートテーブルで、デフォルトルートをインターネットゲートウェイ（IGW）へ直接向ける。"
+      },
+      {
+        "id": "B",
+        "text": "EC2 インスタンスに Elastic IP アドレスを関連付け、セキュリティグループですべてのインバウンド通信を許可する。"
+      },
+      {
+        "id": "C",
+        "text": "パブリックサブネットに NAT ゲートウェイを配置し、プライベートサブネットのルートテーブルのデフォルトルートを NAT ゲートウェイへ向ける。"
+      },
+      {
+        "id": "D",
+        "text": "プライベートサブネットにインターネットゲートウェイを作成し、そのサブネットをパブリックサブネットへ変更する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「パブリックサブネットに NAT ゲートウェイを配置し、プライベートサブネットのルートテーブルのデフォルトルートを NAT ゲートウェイへ向ける」です。プライベートサブネットのインスタンスにアウトバウンドのインターネット接続を提供しつつ外部からの接続を遮断するには、パブリックサブネットの NAT ゲートウェイを経由させます。インターネットゲートウェイ（IGW）へ直接ルーティングしても、プライベートサブネットのインスタンスにパブリック IP や Elastic IP がなければ通信できず、公開される恐れもあります。IGW はサブネットごとに作成するものではなく VPC にアタッチする仮想ルーターです。EC2 に Elastic IP を付けてインバウンド通信を全許可する構成や、サブネットをパブリックへ変更する構成は、外部からの接続を許可しないという要件に反します。",
+    "optionExplanations": {
+      "A": "不正解です。プライベートサブネットから IGW へ直接ルーティングしても、公開アドレスなしでは通信できず、要件を満たしません。",
+      "B": "不正解です。Elastic IP とインバウンド全許可は外部からの接続を許してしまい、要件に反します。",
+      "C": "正解です。NAT ゲートウェイはプライベートサブネットからのアウトバウンド通信を中継し、外部からの開始接続は通しません。",
+      "D": "不正解です。IGW はサブネット内に作成するものではなく VPC にアタッチします。またサブネットをパブリックへ変えると外部からの接続を許すことになり、要件に反します。"
+    },
+    "keyPoints": [
+      "プライベートサブネットからインターネットへ出る通信には、パブリックサブネットの NAT ゲートウェイとデフォルトルートを使う。",
+      "NAT ゲートウェイはアウトバウンド通信を中継し、外部から開始される接続は通さない。",
+      "インターネットゲートウェイ（IGW）は VPC にアタッチする仮想ルーターであり、パブリックサブネットのルートテーブルから利用する。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "networking",
+      "vpc",
+      "nat-gateway",
+      "subnet"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: NAT ゲートウェイ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: サブネット",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-046",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "networking",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon Route 53 の主な役割として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "世界中のエッジロケーションでコンテンツをキャッシュして配信する。"
+      },
+      {
+        "id": "B",
+        "text": "VPC 内にプライベートサブネットを作成し、ルートテーブルを管理する。"
+      },
+      {
+        "id": "C",
+        "text": "ドメイン名の登録と、DNS による名前解決・ルーティングを提供する。"
+      },
+      {
+        "id": "D",
+        "text": "オンプレミスのデータセンターと AWS を専用線で接続する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「ドメイン名の登録と、DNS による名前解決・ルーティングを提供する」です。Amazon Route 53 は高可用性の DNS サービスで、ドメイン名の登録と DNS レコードによる名前解決、レイテンシーや加重などのルーティングポリシーを提供します。「世界中のエッジロケーションでコンテンツをキャッシュして配信する」は Amazon CloudFront、「VPC 内にプライベートサブネットを作成し、ルートテーブルを管理する」は Amazon VPC、「オンプレミスのデータセンターと AWS を専用線で接続する」は AWS Direct Connect の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。エッジロケーションでのコンテンツ配信は CloudFront です。",
+      "B": "不正解です。VPC のサブネットやルートテーブルを管理するのは Amazon VPC です。",
+      "C": "正解です。Route 53 はドメイン登録と DNS ルーティングを提供します。",
+      "D": "不正解です。専用線によるオンプレミス接続は Direct Connect です。"
+    },
+    "keyPoints": [
+      "Route 53 は DNS による名前解決とドメイン登録を提供する。",
+      "ヘルスチェックや複数のルーティングポリシーによるトラフィック制御ができる。",
+      "CloudFront は CDN、Route 53 は DNS と役割を区別する。"
+    ],
+    "relatedServices": [
+      "amazon-route-53"
+    ],
+    "tags": [
+      "networking",
+      "route-53",
+      "dns"
+    ],
+    "references": [
+      {
+        "title": "Amazon Route 53 デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-047",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "networking",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon CloudFront の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "リージョン内の複数の EC2 インスタンスに HTTP リクエストを振り分けるロードバランサーである。"
+      },
+      {
+        "id": "B",
+        "text": "S3 バケットのオブジェクトを暗号化するための鍵管理サービスである。"
+      },
+      {
+        "id": "C",
+        "text": "オンプレミスのネットワークと AWS を IPsec VPN で接続するサービスである。"
+      },
+      {
+        "id": "D",
+        "text": "コンテンツ配信ネットワーク（CDN）であり、エッジロケーションからコンテンツを配信してレイテンシを下げる。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「コンテンツ配信ネットワーク（CDN）であり、エッジロケーションからコンテンツを配信してレイテンシを下げる」です。CloudFront は世界中のエッジロケーションを利用する CDN で、ユーザーに近い場所からコンテンツを配信してレイテンシを下げます。「リージョン内の複数の EC2 インスタンスに HTTP リクエストを振り分けるロードバランサーである」は Elastic Load Balancing、「S3 バケットのオブジェクトを暗号化するための鍵管理サービスである」は AWS KMS、「オンプレミスのネットワークと AWS を IPsec VPN で接続するサービスである」は AWS Site-to-Site VPN の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。HTTP リクエストの振り分けは Application Load Balancer などが担います。",
+      "B": "不正解です。暗号化キーの管理は AWS KMS の役割です。",
+      "C": "不正解です。IPsec VPN での接続は Site-to-Site VPN です。",
+      "D": "正解です。CloudFront はエッジロケーションを使ったコンテンツ配信サービスです。"
+    },
+    "keyPoints": [
+      "CloudFront は CDN であり、エッジロケーションからコンテンツを配信する。",
+      "S3 の静的コンテンツや ALB などのオリジンと組み合わせて使える。",
+      "Route 53 の DNS、ELB のロードバランシングと役割を区別する。"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront"
+    ],
+    "tags": [
+      "networking",
+      "cloudfront",
+      "cdn"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: What is Amazon CloudFront?",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-048",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "networking",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "オンプレミスと AWS のハイブリッド接続に関する説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Direct Connect は、オンプレミスと AWS の間を専用線で接続するサービスである。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Direct Connect は、インターネット上に暗号化トンネルを自動構築する VPN サービスである。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Site-to-Site VPN は、AWS の専用線を物理的に敷設するサービスである。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Direct Connect は、S3 のオブジェクトをエッジロケーションにキャッシュする CDN である。"
+      },
+      {
+        "id": "E",
+        "text": "AWS Site-to-Site VPN は、インターネット経由で暗号化された IPsec トンネルを構築し、オンプレミスと VPC を接続する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "正解は「AWS Direct Connect は、オンプレミスと AWS の間を専用線で接続するサービスである」と「AWS Site-to-Site VPN は、インターネット経由で暗号化された IPsec トンネルを構築し、オンプレミスと VPC を接続する」です。Direct Connect は専用線を使ってオンプレミスと AWS をプライベートに接続し、Site-to-Site VPN はインターネット上に暗号化された IPsec トンネルを構築して接続します。「AWS Direct Connect は、インターネット上に暗号化トンネルを自動構築する VPN サービスである」と「AWS Site-to-Site VPN は、AWS の専用線を物理的に敷設するサービスである」はそれぞれのサービスの特徴を入れ替えた説明で、「AWS Direct Connect は、S3 のオブジェクトをエッジロケーションにキャッシュする CDN である」は CloudFront の説明です。",
+    "optionExplanations": {
+      "A": "正解です。Direct Connect は専用線によるプライベートな接続を提供します。",
+      "B": "不正解です。インターネット経由の暗号化トンネルは Site-to-Site VPN の特徴です。",
+      "C": "不正解です。専用線を敷設するのは Direct Connect です。",
+      "D": "不正解です。エッジロケーションでコンテンツをキャッシュするのは CloudFront です。",
+      "E": "正解です。Site-to-Site VPN はインターネット経由の暗号化された VPN 接続を提供します。"
+    },
+    "keyPoints": [
+      "Direct Connect は専用線による専用接続、Site-to-Site VPN はインターネット経由の暗号化接続である。",
+      "Direct Connect は帯域が安定するが、敷設に時間がかかる場合がある。",
+      "両者を組み合わせてバックアップ回線を構成する場合もある。"
+    ],
+    "relatedServices": [
+      "aws-direct-connect",
+      "aws-site-to-site-vpn"
+    ],
+    "tags": [
+      "networking",
+      "direct-connect",
+      "vpn",
+      "hybrid"
+    ],
+    "references": [
+      {
+        "title": "AWS Direct Connect ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "AWS Site-to-Site VPN ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-049",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "networking",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "次の要件に最も適したネットワークサービスはどれか。",
+    "scenario": "企業は 20 個の VPC と複数のオンプレミス拠点を持つ。VPC 間やオンプレミスとの接続をメッシュ状の個別ピアリングで管理するのをやめ、中央のハブで一元的にルーティングしたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Transit Gateway"
+      },
+      {
+        "id": "B",
+        "text": "AWS Global Accelerator"
+      },
+      {
+        "id": "C",
+        "text": "AWS Client VPN"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Route 53 のレイテンシールーティング"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「AWS Transit Gateway」です。AWS Transit Gateway は VPC、VPN、Direct Connect などを中央のハブに集約するネットワークハブで、多数の VPC 間やオンプレミスとの接続を一元的にルーティングできます。「AWS Global Accelerator」はグローバルなアプリケーショントラフィックの性能と可用性を改善するサービス、「AWS Client VPN」はユーザー単位のリモート接続、「Amazon Route 53 のレイテンシールーティング」は DNS ルーティングであり、VPC 間のハブルーティングには適しません。",
+    "optionExplanations": {
+      "A": "正解です。Transit Gateway は VPC やオンプレミス接続をハブアンドスポークで集約します。",
+      "B": "不正解です。Global Accelerator はアプリケーションのグローバル配信を最適化するサービスで、VPC 間のルーティングハブではありません。",
+      "C": "不正解です。Client VPN は個々のユーザーが AWS にリモート接続するための VPN サービスです。",
+      "D": "不正解です。Route 53 は DNS であり、VPC 間のネットワークルーティングを集約する機能ではありません。"
+    },
+    "keyPoints": [
+      "Transit Gateway は VPC、VPN、Direct Connect をハブで接続し、大規模なネットワークをシンプルに管理する。",
+      "Global Accelerator はアプリケーションのグローバル性能と可用性を高めるサービスである。",
+      "VPC ピアリングは 1 対 1 の接続で、接続数が増えると管理が複雑になる。"
+    ],
+    "relatedServices": [
+      "aws-transit-gateway",
+      "aws-global-accelerator",
+      "amazon-vpc",
+      "aws-direct-connect"
+    ],
+    "tags": [
+      "networking",
+      "transit-gateway",
+      "global-accelerator"
+    ],
+    "references": [
+      {
+        "title": "AWS Transit Gateway ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      },
+      {
+        "title": "AWS Global Accelerator デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-050",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "networking",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon API Gateway の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "VPC 内のサブネット間のルーティングを制御するルートテーブルを提供する。"
+      },
+      {
+        "id": "B",
+        "text": "REST、HTTP、WebSocket などの API を作成・公開し、認証やスロットリング、Lambda などへのルーティングを提供する。"
+      },
+      {
+        "id": "C",
+        "text": "イベントソースからデータをリアルタイムに S3 へ配信するストリーミングサービスである。"
+      },
+      {
+        "id": "D",
+        "text": "コンテナイメージを保存し、脆弱性スキャンを行うレジストリである。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「REST、HTTP、WebSocket などの API を作成・公開し、認証やスロットリング、Lambda などへのルーティングを提供する」です。API Gateway は REST、HTTP、WebSocket などの API を作成・公開するマネージドサービスで、認証、スロットリング、モニタリング、Lambda や他の AWS サービスへのルーティングを提供します。「VPC 内のサブネット間のルーティングを制御するルートテーブルを提供する」は VPC のルートテーブル、「イベントソースからデータをリアルタイムに S3 へ配信するストリーミングサービスである」は Data Firehose などのストリーミング配信、「コンテナイメージを保存し、脆弱性スキャンを行うレジストリである」は Amazon ECR の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。サブネット間のルーティングは VPC のルートテーブルで管理します。",
+      "B": "正解です。API Gateway は API の公開と認証、流量制御、バックエンド連携を担います。",
+      "C": "不正解です。ストリームデータの配信は Amazon Data Firehose などが担います。",
+      "D": "不正解です。コンテナイメージのレジストリは Amazon ECR です。"
+    },
+    "keyPoints": [
+      "API Gateway は API の作成・公開・認証・スロットリング・ルーティングを提供する。",
+      "Lambda と組み合わせるとサーバーレスの API を構築できる。",
+      "VPC のルーティングやコンテナレジストリとは役割が異なる。"
+    ],
+    "relatedServices": [
+      "amazon-api-gateway",
+      "aws-lambda"
+    ],
+    "tags": [
+      "networking",
+      "api-gateway",
+      "serverless"
+    ],
+    "references": [
+      {
+        "title": "Amazon API Gateway デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d03-051",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d3",
+    "category": "migration",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "次の要件に最も適したデータ移行サービスはどれか。",
+    "scenario": "オンプレミスの NFS ファイルサーバーにある 100 TB のファイル群を、手作業のコピーではなく、スケジュールされたオンライン転送タスクで Amazon S3 と Amazon EFS へ移行したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Transfer Family で SFTP サーバーを構築し、データベースのスキーマを変換する。"
+      },
+      {
+        "id": "B",
+        "text": "既存利用者向けの AWS Snowball Edge にデータをコピーして郵送し、オンライン転送タスクを定期実行する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Database Migration Service で NFS ファイルを S3 に複製する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS DataSync のエージェントをオンプレミスにデプロイし、S3 や EFS への定期転送を設定する。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「AWS DataSync のエージェントをオンプレミスにデプロイし、S3 や EFS への定期転送を設定する」です。AWS DataSync はオンプレミスや他のクラウドと AWS ストレージ間のオンラインデータ転送を自動化するサービスで、エージェントをオンプレミスに配置し、NFS や SMB から S3、EFS などへスケジュール付きで転送できます。AWS Transfer Family は SFTP などのプロトコルで S3 や EFS とファイル転送するためのエンドポイントで、NFS からの移行やスキーマ変換は行いません。Snowball Edge は既存利用者向けのオフライン輸送であり、DMS はデータベース移行向けで、いずれも NFS の定期的なオンライン転送には適しません。",
+    "optionExplanations": {
+      "A": "不正解です。Transfer Family は SFTP などのファイル転送エンドポイントを提供しますが、NFS 移行やスキーマ変換のサービスではありません。",
+      "B": "不正解です。Snowball Edge は既存利用者向けのオフライン輸送であり、定期的なオンライン転送タスクには適しません。",
+      "C": "不正解です。DMS はデータベースの移行に使うサービスで、NFS ファイルの複製には使いません。",
+      "D": "正解です。DataSync はオンプレミスの NFS から S3 や EFS への定期的なオンライン転送を自動化します。"
+    },
+    "keyPoints": [
+      "DataSync はオンプレミスの NFS/SMB と S3、EFS などの間をオンラインで自動転送する。",
+      "Transfer Family は SFTP/FTP/FTPS などのプロトコルでファイルを送受信するためのサービスである。",
+      "Snowball Edge（既存利用者向け）はオフライン輸送、DMS はデータベース移行と用途を分ける。"
+    ],
+    "relatedServices": [
+      "aws-datasync",
+      "aws-transfer-family",
+      "amazon-s3",
+      "amazon-efs",
+      "aws-dms"
+    ],
+    "tags": [
+      "migration",
+      "datasync",
+      "transfer-family"
+    ],
+    "references": [
+      {
+        "title": "AWS DataSync ユーザーガイド: What is AWS DataSync?",
+        "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+      },
+      {
+        "title": "AWS Transfer Family ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  }
+]

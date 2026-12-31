@@ -1,0 +1,3231 @@
+[
+  {
+    "id": "saa-d03-001",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "インスタンスの配置戦略として最も適切なものはどれか。",
+    "scenario": "研究部門が、単一アベイラビリティーゾーン内で密結合な MPI シミュレーションを 20 台の EC2 インスタンスで実行する予定です。ノード間通信のレイテンシーを最小化し、高いネットワークスループットを確保する必要がありますが、AZ をまたいだ冗長化は要件に含まれていません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "クラスタープレースメントグループを作成し、同じ AZ 内の単一ラック近傍にインスタンスを密集配置する。"
+      },
+      {
+        "id": "B",
+        "text": "スプレッドプレースメントグループを作成し、各インスタンスを異なる AZ の別ハードウェアに分散する。"
+      },
+      {
+        "id": "C",
+        "text": "パーティションプレースメントグループを作成し、各インスタンスを独立したパーティションに 1 台ずつ配置する。"
+      },
+      {
+        "id": "D",
+        "text": "単一 AZ にインスタンスを配置し、インスタンスのネットワーク性能設定は既定のまま変更しない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、クラスタープレースメントグループで単一 AZ のインスタンスを密集配置する構成です。クラスタープレースメントグループではインスタンスが同じ AZ 内の近接したハードウェアに配置され、ノード間の低レイテンシーと高スループットを得やすいため、密結合な MPI 処理に適します。スプレッドプレースメントグループは各インスタンスを別のラックやハードウェアに分けて障害分離を重視するため、通信性能の要件には向きません。パーティションプレースメントグループは大規模な分散処理でパーティション単位に障害範囲を抑える設計であり、20 台の密結合通信を前提とした最適解ではありません。単一 AZ に置くだけでは、近接配置や拡張ネットワーキングによる通信性能は保証されません。SAA 5観点では、性能・拡張性を主軸にしつつ、可用性要件が単一 AZ で許容されることを確認します。",
+    "optionExplanations": {
+      "A": "正解です。同じ AZ 内の近接したハードウェアへ密集配置されるため、密結合なノード間通信の低レイテンシーと高スループットを実現しやすいです。",
+      "B": "不正解です。スプレッド配置は障害分離のためにインスタンスを分散する設計で、密結合な通信性能の最大化には向きません。",
+      "C": "不正解です。パーティション配置は大規模分散処理で障害範囲をパーティション単位に抑える用途であり、密結合 MPI の近接配置を目的としません。",
+      "D": "不正解です。単一 AZ に置くだけでは近接配置にならず、ネットワーク設定も既定のままでは高性能通信の要件を満たしにくいです。"
+    },
+    "keyPoints": [
+      "クラスタープレースメントグループは単一 AZ 内で低レイテンシーと高スループットを重視する密結合ワークロード向け。",
+      "スプレッドは障害分離、パーティションは大規模分散処理での障害範囲の局所化が目的。",
+      "配置戦略は可用性と性能のトレードオフで選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ec2",
+      "placement-group",
+      "cluster",
+      "hpc"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: プレイスメントグループ",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-002",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "要件を最も適合する配置グループはどれか。",
+    "scenario": "金融システムの監視サービスは、互いに独立した 6 台の EC2 インスタンスで構成されています。1 台のハードウェア障害が他のインスタンスへ同時に影響しないよう、各インスタンスを別々のラックのハードウェアに分けたい一方、インスタンス間の低レイテンシー通信は重視していません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "スプレッドプレースメントグループを使用し、各インスタンスを異なるハードウェアに配置する。"
+      },
+      {
+        "id": "B",
+        "text": "クラスタープレースメントグループを使用し、全インスタンスを同じ AZ の近接したハードウェアに配置する。"
+      },
+      {
+        "id": "C",
+        "text": "パーティションプレースメントグループを使用し、6 台すべてを 1 つのパーティションに集約する。"
+      },
+      {
+        "id": "D",
+        "text": "どのプレースメントグループも使わず、全インスタンスを 1 つのサブネットと 1 つの Auto Scaling グループにまとめる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、スプレッドプレースメントグループで各インスタンスを異なるハードウェアに配置する構成です。スプレッド配置はインスタンスを別々のラックのハードウェアへ分散し、単一ハードウェアの障害が複数インスタンスへ波及しにくくするため、独立した少数の重要インスタンスの障害分離に向いています。クラスタープレースメントグループは同じハードウェア近傍に集めるため、ハードウェア障害で複数台が同時に影響を受けるリスクが高まります。パーティション配置で 6 台を 1 パーティションにまとめると、同じパーティション内でハードウェアを共有する可能性があり、個別障害分離の要件を満たしません。単に同じサブネットや Auto Scaling グループに入れるだけでは、物理ハードウェアが分離されるとは限りません。SAA 5観点では、可用性・耐障害性のための障害分離を優先し、性能要件が低いことを確認します。",
+    "optionExplanations": {
+      "A": "正解です。スプレッド配置はインスタンスを異なるハードウェアへ分散するため、少数の独立した重要インスタンスの同時障害を避けやすいです。",
+      "B": "不正解です。クラスタ配置は近接配置により性能を高めますが、同じハードウェア障害の影響を複数台で受ける可能性があります。",
+      "C": "不正解です。1 パーティションに集約するとパーティション内でハードウェアを共有する可能性があり、各台の障害分離になりません。",
+      "D": "不正解です。サブネットや Auto Scaling グループは論理的なまとまりであり、インスタンスの物理ハードウェア分離を保証しません。"
+    },
+    "keyPoints": [
+      "スプレッドプレースメントグループは独立した少数の重要インスタンスを別ハードウェアに分散する。",
+      "スプレッド配置では同じグループ内のインスタンスが同時にハードウェア障害を受けにくい。",
+      "障害分離が目的なら、近接配置を優先するクラスタ配置とは逆の特性になる。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ec2",
+      "placement-group",
+      "spread",
+      "fault-isolation"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: プレイスメントグループ",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-003",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切なプレースメント戦略はどれか。",
+    "scenario": "データ基盤チームが、30 台の EC2 インスタンスで分散ストレージと分散データベースを運用します。ラック障害時の影響を複数のインスタンス群に限定し、パーティション間でハードウェアを分離しつつ、AZ をまたいでノードを増減できる構成にしたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "パーティションプレースメントグループを使用し、インスタンスを複数のパーティションへ分けて配置する。"
+      },
+      {
+        "id": "B",
+        "text": "スプレッドプレースメントグループを使用し、全 30 台を同じグループ内の別ハードウェアに 1 台ずつ配置する。"
+      },
+      {
+        "id": "C",
+        "text": "クラスタープレースメントグループを使用し、全 30 台を同じ AZ の近接したハードウェアへ集約する。"
+      },
+      {
+        "id": "D",
+        "text": "プレースメントグループを使用せず、30 台を 3 つの AZ に均等に配置し、拡張ネットワーキングを無効化する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、パーティションプレースメントグループでインスタンスを複数のパーティションへ分ける構成です。パーティション配置ではパーティションごとに異なるラックのハードウェアへインスタンスを分散でき、ラック障害の影響をパーティション単位に限定できます。スプレッド配置は 1 グループあたりのインスタンス数に制約があり、30 台規模の分散クラスタ全体を 1 グループで個別分離する用途には向きません。クラスタ配置は全台を近接させるため、ラック障害で多数のノードが同時に失われるリスクが高くなります。プレースメントグループなしで AZ に分散するだけでは、ラック単位のハードウェア障害分離を得られません。可用性（ハードウェア障害分離）と拡張性の観点でパーティション配置が適切です。",
+    "optionExplanations": {
+      "A": "正解です。パーティション配置はパーティションごとに別ラックへ分散でき、大規模分散処理の障害範囲をパーティション単位に限定できます。",
+      "B": "不正解です。スプレッド配置は少数の独立インスタンス向けで、1 グループに配置できる台数の制約から 30 台の分散クラスタには適しません。",
+      "C": "不正解です。クラスタ配置は近接性を高めますが、同じラック障害で多数のノードが同時に影響を受けるリスクがあります。",
+      "D": "不正解です。プレースメントグループなしで AZ 分散するだけでは、パーティション単位の障害分離の利点を得られません。"
+    },
+    "keyPoints": [
+      "パーティションプレースメントグループは大規模分散ワークロード向けで、ラック障害の影響をパーティション単位に抑える。",
+      "パーティション間でハードウェアを分離し、障害範囲を限定する。",
+      "スプレッド配置は台数上限の制約があるため、多数ノードのクラスタにはパーティション配置を検討する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ec2",
+      "placement-group",
+      "partition",
+      "distributed"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: プレイスメントグループ",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-004",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "インスタンスのネットワーク機能として最も適切なものはどれか。",
+    "scenario": "機械学習チームが、複数の EC2 インスタンス間で高速に通信する分散トレーニングを計画しています。ノード間で OS カーネルを経由しない低レイテンシーの通信を行い、クラスタ全体で高いスループットを出す必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Elastic Fabric Adapter（EFA）を有効化し、クラスタープレースメントグループ内にインスタンスを配置する。"
+      },
+      {
+        "id": "B",
+        "text": "標準のインターネットゲートウェイ経由で通信するよう設定し、各インスタンスにパブリック IP を割り当てる。"
+      },
+      {
+        "id": "C",
+        "text": "NAT ゲートウェイを 1 台だけ配置し、すべてのトレーニング通信を NAT 経由に集約する。"
+      },
+      {
+        "id": "D",
+        "text": "ENA の拡張ネットワーキングだけを有効化し、OS バイパス通信は使わずに TLS で全通信を暗号化する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、EFA を有効化してクラスタープレースメントグループ内に配置する構成です。EFA は EC2 向けの高性能ネットワークインターフェイスで、OS カーネルをバイパスする通信により密結合な HPC や分散機械学習のノード間通信を高速化します。クラスタープレースメントグループと組み合わせることで近接配置の利点も得られます。インターネットゲートウェイや NAT ゲートウェイは外部ネットワーク接続用であり、ノード間の低レイテンシー通信を目的とした経路ではありません。また、NAT ゲートウェイに通信を集約すると帯域がボトルネックになり、コストも増加します。ENA は拡張ネットワーキングにより高い帯域と低いレイテンシーを提供しますが、OS バイパスを必要とする密結合通信では EFA が適します。SAA 5観点では性能・拡張性が中心で、安全性とコストの影響も確認します。",
+    "optionExplanations": {
+      "A": "正解です。EFA は OS バイパスによる低レイテンシー通信を提供し、クラスタープレースメントグループとの組み合わせで密結合な分散処理に適します。",
+      "B": "不正解です。インターネットゲートウェイ経由の通信は外部公開用であり、ノード間の高性能通信や低レイテンシー要件に適しません。",
+      "C": "不正解です。NAT ゲートウェイはプライベートサブネットから外部への送信経路であり、クラスタ内通信の帯域ボトルネックになります。",
+      "D": "不正解です。ENA でも帯域は向上しますが、OS カーネルをバイパスする密結合通信の要件には EFA が必要です。"
+    },
+    "keyPoints": [
+      "EFA は OS バイパスにより HPC や分散機械学習のノード間通信を低レイテンシーかつ高スループットにする。",
+      "EFA はクラスタープレースメントグループや対応インスタンスと組み合わせて使う。",
+      "ENA は一般的な拡張ネットワーキング、EFA は密結合通信向けと区別する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ec2",
+      "efa",
+      "hpc",
+      "networking"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: Elastic Fabric Adapter",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド: プレイスメントグループ",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-005",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Nitro ベースのインスタンスで有効にするネットワーク機能として最も適切なものはどれか。",
+    "scenario": "取引システムのアプリケーションは、同じ VPC 内の EC2 インスタンス間で小さいメッセージを大量に送受信します。OS バイパスを使う特別な HPC ライブラリは使いませんが、パケット処理のオーバーヘッドを抑え、帯域とレイテンシーの性能を高めたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "ENA による拡張ネットワーキングを有効化する。"
+      },
+      {
+        "id": "B",
+        "text": "Elastic Fabric Adapter を全インスタンスに装着し、OS バイパスを必須にする。"
+      },
+      {
+        "id": "C",
+        "text": "各インスタンスに複数のパブリック IPv4 アドレスを割り当て、通信を分散する。"
+      },
+      {
+        "id": "D",
+        "text": "NAT インスタンスを経由するようルートを変更し、帯域を集中させる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、ENA による拡張ネットワーキングを有効化する構成です。Nitro ベースのインスタンスでは ENA による拡張ネットワーキングが標準で有効になっており、SR-IOV を利用して仮想化オーバーヘッドを減らし、高いネットワーク帯域と低いレイテンシーを提供します。特別な HPC ライブラリを使わず一般的な TCP 通信の性能を高めたい場合に適しています。EFA は OS バイパスを前提とした密結合 HPC や分散機械学習向けであり、この要件では過剰です。パブリック IP アドレスを増やしても内部通信の効率は上がらず、セキュリティ面の管理も複雑になります。NAT インスタンス経由の通信はボトルネックと単一障害点を生み、性能と可用性の両面で不利です。性能・拡張性を重視しつつ、運用負荷とセキュリティへの影響も確認します。",
+    "optionExplanations": {
+      "A": "正解です。ENA は SR-IOV による拡張ネットワーキングで、一般的なワークロードの帯域とレイテンシーを改善し、Nitro ベースのインスタンスでは標準で有効になっています。",
+      "B": "不正解です。EFA は OS バイパスを使う密結合 HPC 向けであり、通常のメッセージ通信だけが目的なら ENA で十分です。",
+      "C": "不正解です。パブリック IP を増やしても VPC 内通信の帯域やレイテンシーは改善せず、公開範囲が広がるだけです。",
+      "D": "不正解です。NAT インスタンス経由にすると帯域のボトルネックと単一障害点が生じ、性能も可用性も低下します。"
+    },
+    "keyPoints": [
+      "Nitro ベースのインスタンスでは ENA による拡張ネットワーキングが標準で有効になり、一般的なワークロードのネットワーク性能を高める。",
+      "EFA は OS バイパスを必要とする密結合 HPC や分散機械学習向け。",
+      "NAT やパブリック IP の追加は内部通信の性能改善にはつながらない。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ec2",
+      "ena",
+      "enhanced-networking",
+      "latency"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: 拡張ネットワーキング",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/enhanced-networking.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-006",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "最もコスト効率の良いインスタンス選択はどれか。",
+    "scenario": "中規模の SaaS 企業が、ARM64 に対応済みのコンテナアプリを数百台の EC2 で運用しています。性能要件を維持したままコンピュート費用を改善したい一方、x86 専用のバイナリや商用ソフトウェアへの依存は残っていません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Graviton ベースの EC2 インスタンスへ移行し、互換性を検証したうえで本番運用する。"
+      },
+      {
+        "id": "B",
+        "text": "すべてのワークロードをアクセラレーテッドコンピューティングインスタンスへ移行する。"
+      },
+      {
+        "id": "C",
+        "text": "すべてのワークロードをストレージ最適化インスタンスへ移行し、CPU 性能を高める。"
+      },
+      {
+        "id": "D",
+        "text": "専有ホストを購入して全インスタンスを固定し、ライセンスとハードウェアを自前管理する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Graviton ベースの EC2 インスタンスへ移行する選択です。Graviton は Arm アーキテクチャを採用し、対応するワークロードでは x86 ベースの同クラスと比較して価格性能比を改善しやすい選択肢です。ARM64 対応済みのコンテナを使っているため、移行時の互換性検証を経て本番適用できます。アクセラレーテッドコンピューティングは GPU や専用ハードウェアを必要とする機械学習・グラフィックス向けであり、一般アプリの費用最適化には不向きです。ストレージ最適化インスタンスは高いディスク I/O 向けで、CPU 性能を理由に全台置き換えると費用と適性の両面で不適切です。専有ホストはライセンスやコンプライアンス要件がない場合、柔軟性を下げ費用も増やします。SAA 5観点ではコスト最適化が主眼ですが、性能要件と運用力も併せて確認します。",
+    "optionExplanations": {
+      "A": "正解です。Graviton は Arm アーキテクチャで価格性能比に優れ、ARM64 対応済みのアプリなら互換性を確認して移行できます。",
+      "B": "不正解です。アクセラレーテッドインスタンスは GPU や専用アクセラレーターが必要な処理向けで、一般アプリの全台移行には適しません。",
+      "C": "不正解です。ストレージ最適化インスタンスは高いディスク I/O 向けで、CPU 性能目的で選ぶと費用対効果が悪化します。",
+      "D": "不正解です。専有ホストは物理サーバーの占有やライセンス要件がある場合の選択肢で、費用と運用の柔軟性の面で過剰です。"
+    },
+    "keyPoints": [
+      "Graviton ベースのインスタンスは Arm アーキテクチャで価格性能比の改善が見込める。",
+      "移行前にアプリと依存ライブラリの ARM64 互換性を確認する。",
+      "アクセラレーテッドやストレージ最適化は用途が特化しており、汎用アプリの費用削減目的では選ばない。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ec2",
+      "graviton",
+      "cost",
+      "arm64"
+    ],
+    "references": [
+      {
+        "title": "AWS Graviton プロセッサー",
+        "url": "https://aws.amazon.com/ec2/graviton/"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド: インスタンスタイプ",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-007",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "処理時間を短縮するために最初に見直すべき設定はどれか。",
+    "scenario": "画像変換を担う AWS Lambda 関数が、CPU 負荷の高い処理でたびたびタイムアウトに近づいています。現在のメモリ設定は 512 MB で、処理内容やコードの変更は避けたいと考えています。CloudWatch メトリクスと Lambda Insights では、関数の実行時間が長く CPU 使用率も高い状態です。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "関数のメモリ設定を増やし、割り当てられる CPU も増やす。"
+      },
+      {
+        "id": "B",
+        "text": "関数のタイムアウト時間だけを延長し、CPU 性能は変えない。"
+      },
+      {
+        "id": "C",
+        "text": "エフェメラルストレージのサイズだけを増やし、CPU 割り当ては変えない。"
+      },
+      {
+        "id": "D",
+        "text": "予約済み同時実行数を設定して、同時実行の上限だけを制限する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、関数のメモリ設定を増やすことです。Lambda では割り当てる CPU 性能がメモリ設定に比例して増えるため、CPU バウンドな処理ではメモリを増やすことで実行時間を短縮できる場合があります。単価は上がりますが、実行時間の短縮により合計費用が抑えられることもあります。タイムアウト時間の延長は処理を完了させやすくしますが、CPU 速度や実行時間そのものは改善しません。エフェメラルストレージの拡張は一時ファイル容量の要件に対応するもので、CPU 性能には影響しません。予約済み同時実行数は同時実行の上限確保やコスト制御のための設定で、1 リクエストの処理速度を上げるものではありません。SAA 5観点では性能・拡張性とコスト最適化のトレードオフを確認します。",
+    "optionExplanations": {
+      "A": "正解です。Lambda はメモリに比例して CPU が割り当てられるため、CPU バウンド処理ではメモリ増強で実行時間を短縮できます。",
+      "B": "不正解です。タイムアウト延長は打ち切りを遅らせるだけで、CPU 処理の速度や実行時間は改善しません。",
+      "C": "不正解です。エフェメラルストレージは一時ファイルの容量であり、CPU 割り当てや処理速度には影響しません。",
+      "D": "不正解です。予約済み同時実行は同時実行数の管理に使うもので、個々の呼び出しの処理性能を高める設定ではありません。"
+    },
+    "keyPoints": [
+      "Lambda の CPU 性能はメモリ設定に比例して増える。",
+      "CPU バウンド処理ではメモリ増強により実行時間と合計費用が改善する場合がある。",
+      "タイムアウト、エフェメラルストレージ、同時実行数の設定は CPU 処理速度を上げるものではない。"
+    ],
+    "relatedServices": [
+      "aws-lambda"
+    ],
+    "tags": [
+      "lambda",
+      "memory",
+      "cpu",
+      "performance"
+    ],
+    "references": [
+      {
+        "title": "AWS Lambda デベロッパーガイド: 関数メモリの設定",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-008",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "最も適切なコンピュートサービスはどれか。",
+    "scenario": "製薬会社が、夜間に数時間かかる分子シミュレーションを数百ジョブ規模で実行しています。ジョブ間の依存関係と再試行を管理し、負荷に応じてコンピュート容量を自動で用意しつつ、割引のある未使用容量も活用して費用を抑えたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Batch のジョブキューと管理型コンピュート環境を使い、Spot インスタンスを活用する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Lambda に各シミュレーションを 1 関数として登録し、すべてのジョブを同期実行する。"
+      },
+      {
+        "id": "C",
+        "text": "単一の EC2 インスタンスで cron によりジョブを順番に実行し、Auto Scaling は使わない。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Step Functions だけでシミュレーションの計算処理を実行し、コンピュート環境は用意しない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Batch のジョブキューと管理型コンピュート環境を使い、Spot インスタンスを活用する構成です。AWS Batch は長時間・大規模なバッチジョブ向けに、ジョブの依存関係、キュー、優先度、再試行を管理し、ジョブ要件に応じたコンピュート容量を自動でプロビジョニングします。Spot インスタンスを混在させることで未使用容量の割引を活用できます。Lambda には実行時間の上限があり、数時間かかるシミュレーションの実行基盤には適しません。単一 EC2 の逐次実行はスケールせず、障害時の再試行や依存関係管理も自前になります。Step Functions はワークフローのオーケストレーション向けであり、それ自体は大規模な計算処理を実行しません。SAA 5観点では性能・拡張性とコスト最適化、運用負荷の低減を評価します。",
+    "optionExplanations": {
+      "A": "正解です。AWS Batch は大規模バッチのキュー管理と自動プロビジョニングを提供し、Spot 活用で費用を抑えながら依存関係や再試行を扱えます。",
+      "B": "不正解です。Lambda は実行時間の上限があるため、数時間に及ぶシミュレーションの実行基盤には向きません。",
+      "C": "不正解です。単一 EC2 の順次実行では大量ジョブを処理できず、障害時の再試行や依存関係管理も自動化されません。",
+      "D": "不正解です。Step Functions は処理フローの制御を担いますが、計算処理そのものを実行するコンピュート基盤ではありません。"
+    },
+    "keyPoints": [
+      "AWS Batch は大規模・長時間のバッチジョブ向けにキュー、依存関係、再試行、自動プロビジョニングを提供する。",
+      "Spot インスタンスをバッチのコンピュート環境に混在させると費用を抑えやすい。",
+      "Step Functions はオーケストレーション、Lambda は短時間のイベント処理と役割を分ける。"
+    ],
+    "relatedServices": [
+      "aws-batch",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "batch",
+      "spot",
+      "jobs",
+      "scheduling"
+    ],
+    "references": [
+      {
+        "title": "AWS Batch ユーザーガイド: AWS Batch とは",
+        "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-009",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な ECS の起動タイプはどれか。",
+    "scenario": "少人数の開発チームが、コンテナ化した社内 API を Amazon ECS で公開する予定です。EC2 ホストのパッチ適用や容量管理は避けたい一方、アクセス量は日中の変動が大きく、タスク単位の課金を受け入れる方針です。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Fargate 起動タイプを使用し、タスク単位で vCPU とメモリを指定する。"
+      },
+      {
+        "id": "B",
+        "text": "EC2 起動タイプを使用し、クラスタ用の EC2 インスタンスを常時手動で管理する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon EKS に移行し、Kubernetes のコントロールプレーンとノードを自前で運用する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Batch のマネージドコンピュート環境に常駐サービスとしてデプロイする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Fargate 起動タイプを使用する構成です。Fargate は ECS タスクをサーバーレスに実行し、EC2 ホストのプロビジョニングやパッチ適用、容量管理を不要にします。タスクに割り当てた vCPU とメモリに応じて課金されるため、小規模チームの運用負荷を抑えつつ API を運用できます。EC2 起動タイプはホストの管理とスケーリング設計が必要で、運用負荷を避けたい要件に反します。Amazon EKS は Kubernetes の互換性やエコシステムが必要な場合に適し、この要件では管理対象が増えます。AWS Batch はバッチジョブのスケジューリング向けで、常時稼働する API サービスの実行基盤には適しません。SAA 5観点では運用力と性能・拡張性を重視し、コスト特性も確認します。",
+    "optionExplanations": {
+      "A": "正解です。Fargate は EC2 ホスト管理なしでコンテナを実行でき、タスク単位のリソース指定と課金により少人数チームの API 運用に適します。",
+      "B": "不正解です。EC2 起動タイプはホストのパッチ適用や容量管理が必要で、運用負荷を抑えたい要件に合いません。",
+      "C": "不正解です。EKS は Kubernetes が必要な場合の選択肢であり、コントロールプレーンやノードの運用知識がより多く求められます。",
+      "D": "不正解です。AWS Batch はバッチジョブ向けで、常時稼働する Web API のサービス基盤には適しません。"
+    },
+    "keyPoints": [
+      "Fargate は ECS タスク向けのサーバーレスコンピュートで、EC2 ホストの管理が不要。",
+      "タスク単位で vCPU とメモリを指定し、その割り当てに応じて課金される。",
+      "常時稼働の API には ECS/Fargate や EKS、バッチ処理には AWS Batch を使い分ける。"
+    ],
+    "relatedServices": [
+      "amazon-ecs",
+      "aws-fargate"
+    ],
+    "tags": [
+      "ecs",
+      "fargate",
+      "containers",
+      "serverless"
+    ],
+    "references": [
+      {
+        "title": "Amazon ECS デベロッパーガイド: AWS Fargate",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/userguide/what-is-fargate.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-010",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "コールドスタートの影響を抑えるために有効な設定を2つ選択してください。",
+    "scenario": "Java で実装した AWS Lambda 関数を API Gateway の背後に配置しています。トラフィックが少ない時間帯の後の初回リクエストで、初期化処理を含むコールドスタートにより P99 レイテンシーが大きく悪化します。言語と実行基盤は変えず、レイテンシーのばらつきを抑えるための設定を検討しています。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "プロビジョンド同時実行を設定し、必要な数の実行環境を事前に初期化しておく。"
+      },
+      {
+        "id": "B",
+        "text": "Java の関数で Lambda SnapStart を有効化し、初期化済みのスナップショットから復元する。"
+      },
+      {
+        "id": "C",
+        "text": "関数のタイムアウト値を最大まで延長し、初期化処理の完了を待つ。"
+      },
+      {
+        "id": "D",
+        "text": "関数を VPC 内に配置し、外部 API への通信をすべて NAT ゲートウェイ経由にする。"
+      },
+      {
+        "id": "E",
+        "text": "エフェメラルストレージのサイズを増やし、/tmp に初期化データを多く保存する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、プロビジョンド同時実行と Lambda SnapStart です。プロビジョンド同時実行は指定した数の実行環境を事前に初期化して待機させるため、対象の呼び出しではコールドスタートを避けられます。SnapStart は対応する Java ランタイムで、初期化完了後のスナップショットから迅速に関数を復元し、起動時間を短縮します。ただし SnapStart とプロビジョンド同時実行は同一バージョンの関数では併用できないため、どちらかを選択するか、エイリアスでバージョンを分けて使い分けます。タイムアウトの延長は起動時間そのものを短くせず遅延を許容するだけです。VPC 配置自体は Hyperplane ENI によりコールドスタートを大幅に悪化させませんが、NAT ゲートウェイ経由の通信は遅延と単一障害点・コスト増を招き、コールドスタート対策にはなりません。エフェメラルストレージの拡張は一時ファイル容量を増やしますが、起動時間や初期化処理の速度は短縮しません。性能・拡張性を主軸に、コストと運用の影響も踏まえて選択します。",
+    "optionExplanations": {
+      "A": "正解です。プロビジョンド同時実行は実行環境を事前に初期化して待機させるため、対象となる呼び出しのコールドスタートを防げます。SnapStart とは同一バージョンで併用できないため、どちらかを選択するかバージョンを分けて使います。",
+      "B": "正解です。SnapStart は初期化済みスナップショットから復元する機能で、Java 関数の起動時間を短縮できます。プロビジョンド同時実行とは同一バージョンで併用不可です。",
+      "C": "不正解です。タイムアウトの延長は処理を打ち切らないようにするだけで、初期化や起動に要する時間を短くしません。",
+      "D": "不正解です。VPC 配置は Hyperplane ENI によりコールドスタートを大幅に悪化させませんが、NAT ゲートウェイ経由の通信は遅延と単一障害点・コスト増を招き、起動時間の短縮にはつながりません。",
+      "E": "不正解です。エフェメラルストレージの拡張は一時ファイルの容量を増やすもので、起動時間や初期化処理の速度には影響しません。"
+    },
+    "keyPoints": [
+      "プロビジョンド同時実行は事前初期化した実行環境を確保し、コールドスタートを回避する。",
+      "SnapStart は対応ランタイムで初期化済みスナップショットからの復元により起動時間を短縮する。SnapStart とプロビジョンド同時実行は同一バージョンで併用できない。",
+      "Lambda の VPC 配置は Hyperplane ENI によりコールドスタートを大幅に悪化させないが、NAT 経由の通信は遅延とコストの面で起動時間の解決策にならない。"
+    ],
+    "relatedServices": [
+      "aws-lambda"
+    ],
+    "tags": [
+      "lambda",
+      "cold-start",
+      "provisioned-concurrency",
+      "snapstart"
+    ],
+    "references": [
+      {
+        "title": "AWS Lambda デベロッパーガイド: 同時実行の管理",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+      },
+      {
+        "title": "AWS Lambda デベロッパーガイド: Lambda SnapStart",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-011",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "それぞれに適した EC2 インスタンスファミリーの組み合わせはどれか。",
+    "scenario": "2 つの業務ワークロードを同じ AWS アカウントで運用しています。1 つは大容量のインメモリデータベースで、vCPU あたりのメモリ量が最重要です。もう 1 つは動画エンコード処理で、メモリ量より CPU の演算性能とコスト効率が重要です。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "インメモリデータベースにはメモリ最適化ファミリー、動画エンコードにはコンピュート最適化ファミリーを選ぶ。"
+      },
+      {
+        "id": "B",
+        "text": "インメモリデータベースにはコンピュート最適化ファミリー、動画エンコードにはメモリ最適化ファミリーを選ぶ。"
+      },
+      {
+        "id": "C",
+        "text": "両方ともストレージ最適化ファミリーを選び、ディスク I/O 性能だけで判断する。"
+      },
+      {
+        "id": "D",
+        "text": "両方とも汎用バースト可能な T 系インスタンスだけを使い、ベースライン性能は考慮しない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、インメモリデータベースにメモリ最適化ファミリー、動画エンコードにコンピュート最適化ファミリーを選ぶ組み合わせです。メモリ最適化ファミリーは vCPU に対するメモリ比率が高く、大容量のデータをメモリに保持するワークロードに適します。コンピュート最適化ファミリーは CPU 性能と価格性能比を重視し、エンコードやバッチ計算のような演算中心の処理に向いています。両者の割り当てを逆にすると、メモリ不足や不要なメモリコストが生じます。ストレージ最適化ファミリーはローカルストレージの I/O とスループットが重要な用途向けで、この 2 つの主目的とは合いません。T 系のバースト可能インスタンスは平均利用率が低いワークロード向けで、継続的な高負荷処理ではベースライン性能の制約を受けます。SAA 5観点では性能・拡張性とコスト最適化を両立させる選定が求められます。",
+    "optionExplanations": {
+      "A": "正解です。メモリ最適化は vCPU あたりのメモリ比率が高く、コンピュート最適化は CPU 演算性能とコスト効率に優れるため、それぞれの要件に合います。",
+      "B": "不正解です。割り当てを逆にすると、インメモリ処理ではメモリ不足、エンコード処理では不要なメモリ配分と CPU 性能不足が起きます。",
+      "C": "不正解です。ストレージ最適化はディスク I/O 中心の用途向けで、メモリ容量や CPU 演算性能を主目的とする両処理には適しません。",
+      "D": "不正解です。T 系は平均利用率が低いバースト処理向けで、連続的な高負荷にはベースライン性能の制約があります。"
+    },
+    "keyPoints": [
+      "メモリ最適化ファミリーは vCPU 当たりのメモリ量が大きく、インメモリ処理に適する。",
+      "コンピュート最適化ファミリーは CPU 性能と価格性能比を重視し、エンコードなどの演算処理に適する。",
+      "インスタンスファミリーはメモリ、CPU、ストレージ、アクセラレーターのどの資源がボトルネックかで選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ec2",
+      "instance-family",
+      "memory-optimized",
+      "compute-optimized"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: インスタンスタイプ",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-012",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "compute-performance",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "この要件を満たすために適切な構成を2つ選択してください。",
+    "scenario": "企業が既存の Kubernetes マニフェストをそのまま AWS で実行したいと考えています。コントロールプレーンの可用性管理やパッチ適用は AWS に任せたい一方、GPU を使う機械学習 Pod は EC2 ノード上で実行する必要があります。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon EKS のマネージドコントロールプレーンを利用し、コントロールプレーンの運用とパッチ適用を AWS に任せる。"
+      },
+      {
+        "id": "B",
+        "text": "GPU が必要な Pod は EC2 インスタンスのマネージドノードグループに配置し、GPU 対応インスタンスを選択する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon ECS の EC2 起動タイプを使えば、Kubernetes のマニフェストをそのまま実行できる。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon EKS のコントロールプレーンを自前の EC2 インスタンス上で運用し、パッチを手動適用する。"
+      },
+      {
+        "id": "E",
+        "text": "AWS Elastic Beanstalk を Kubernetes クラスタとして構成し、GPU ノードを自動管理する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、Amazon EKS のマネージドコントロールプレーンを利用することと、GPU が必要な Pod を EC2 のマネージドノードグループに配置することです。EKS は Kubernetes コントロールプレーンの可用性管理やパッチ適用を AWS が担い、既存のマニフェストとエコシステムを活用できます。GPU や特別なインスタンスタイプが必要な Pod は、GPU 対応 EC2 インスタンスを含むマネージドノードグループで実行できます。ECS は AWS 独自のコンテナオーケストレーションであり、Kubernetes マニフェストをそのまま実行するものではありません。EKS のコントロールプレーンは AWS が管理するため、自前 EC2 で運用する必要はありません。Elastic Beanstalk はアプリケーションのデプロイ環境を提供しますが、Kubernetes クラスタや GPU ノードのオーケストレーション基盤ではありません。SAA 5観点では運用力と性能・拡張性を中心に、移植性とコストも確認します。",
+    "optionExplanations": {
+      "A": "正解です。EKS のマネージドコントロールプレーンは Kubernetes 互換性を保ちながら、コントロールプレーンの可用性とパッチ適用を AWS に委ねられます。",
+      "B": "正解です。GPU が必要な Pod は GPU 対応 EC2 インスタンスのマネージドノードグループに配置することで、通常の Kubernetes スケジューリングで実行できます。",
+      "C": "不正解です。ECS は AWS 独自のオーケストレーターであり、Kubernetes のマニフェストや API をそのまま実行することはできません。",
+      "D": "不正解です。EKS のコントロールプレーンは AWS が管理するため、自前の EC2 で構築して手動パッチする構成は不要です。",
+      "E": "不正解です。Elastic Beanstalk はアプリケーション実行環境のマネージドサービスであり、Kubernetes クラスタを構成するものではありません。"
+    },
+    "keyPoints": [
+      "Amazon EKS はマネージドされた Kubernetes コントロールプレーンを提供する。",
+      "GPU や特殊なインスタンスが必要な Pod は、EC2 のマネージドノードグループで実行する。",
+      "ECS は Kubernetes 互換ではなく、Elastic Beanstalk は Kubernetes クラスタではない。"
+    ],
+    "relatedServices": [
+      "amazon-eks",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "eks",
+      "kubernetes",
+      "gpu",
+      "managed-node-group"
+    ],
+    "references": [
+      {
+        "title": "Amazon EKS ユーザーガイド: Amazon EKS とは",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-013",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "容量を増やさずに性能要件を満たす最も適切な EBS ボリュームはどれか。",
+    "scenario": "EC2 上の業務アプリは、現在 1 TB の gp2 EBS ボリュームを使っています。必要な性能は 4,000 IOPS と 500 MB/s のスループットですが、gp2 では容量を増やさないと性能を上げられず、ストレージ費用が膨らみます。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "gp3 ボリュームを選び、ベースラインを超える IOPS とスループットをプロビジョニングする。"
+      },
+      {
+        "id": "B",
+        "text": "gp2 ボリュームの容量を 4 TB に拡張し、追加された IOPS を利用する。"
+      },
+      {
+        "id": "C",
+        "text": "st1 ボリュームを使い、シーケンシャルアクセスの性能だけでランダム I/O を処理する。"
+      },
+      {
+        "id": "D",
+        "text": "io2 Block Express を選び、最低容量を最大にしてから性能を調整する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、gp3 ボリュームで IOPS とスループットを容量とは独立にプロビジョニングする構成です。gp3 はボリューム容量から性能が決まる従来の gp2 と異なり、容量を増やさずに必要な IOPS とスループットを設定できるため、容量と性能の両方を業務要件に合わせられます。gp2 のスループット上限は 250 MiB/s であり、容量を増やしても 500 MB/s の要件を満たせず、不要な容量に課金されてコスト効率も悪化します。st1 はシーケンシャルなアクセスに適した HDD ボリュームで、4,000 IOPS のようなランダム I/O 中心の業務アプリには適しません。io2 Block Express は高性能ですが、要件に対して過剰で費用も高くなります。性能・拡張性を満たしながらコスト最適化を図る判断が重要です。",
+    "optionExplanations": {
+      "A": "正解です。gp3 は容量とは別に IOPS とスループットを設定できるため、容量を増やさずに要件を満たせます。",
+      "B": "不正解です。gp2 は容量拡張で IOPS を上げられますが、スループット上限は 250 MiB/s のため 500 MB/s 要件を満たせず、不要なストレージ容量の費用も増えます。",
+      "C": "不正解です。st1 はスループット指向の HDD で、ランダム I/O が多い業務アプリの IOPS 要件には適しません。",
+      "D": "不正解です。io2 Block Express は高 IOPS と低レイテンシーが必要な重要データベース向けで、この要件には過剰です。"
+    },
+    "keyPoints": [
+      "gp3 は容量と独立に IOPS とスループットをプロビジョニングできる。",
+      "gp2 は容量に応じて性能が変わるが、スループット上限は 250 MiB/s で、容量を増やしても 500 MB/s 要件は満たせない。",
+      "SSD の gp3/io2 と HDD の st1/sc1 はランダム I/O とシーケンシャル I/O の特性で選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ebs",
+      "gp3",
+      "iops",
+      "throughput"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: 汎用 SSD ボリューム",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: EBS ボリュームタイプ",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-014",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切な EBS ボリュームタイプはどれか。",
+    "scenario": "金融機関が、Nitro ベースの EC2 インスタンス上で重要なリレーショナルデータベースを運用しています。サブミリ秒のレイテンシーと非常に高い IOPS、高い耐久性が必要で、停止時にデータが失われる一時ストレージは許容できません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "io2 Block Express ボリュームを選択し、必要な IOPS とスループットをプロビジョニングする。"
+      },
+      {
+        "id": "B",
+        "text": "gp3 ボリュームを選択し、ベースライン性能の範囲内で運用する。"
+      },
+      {
+        "id": "C",
+        "text": "st1 ボリュームを選択し、シーケンシャルアクセスを前提にスループットを最大化する。"
+      },
+      {
+        "id": "D",
+        "text": "インスタンスストアを選択し、ホスト上の NVMe ディスクにデータベースを保存する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、io2 Block Express ボリュームを選択する構成です。io2 Block Express は Nitro ベースの EC2 向けに高い IOPS とスループット、サブミリ秒のレイテンシーを提供し、重要なデータベースの性能要件に適します。EBS は AZ 内でレプリケーションされた永続ストレージであり、インスタンス停止後もデータを保持します。gp3 は汎用的な SSD ボリュームで、ベースライン性能は多くの用途に十分ですが、サブミリ秒・超高 IOPS の要件では io2 Block Express が適します。st1 はシーケンシャルアクセス向けの HDD で、ランダム I/O が多いデータベースには向きません。インスタンスストアは高速ですが、インスタンスの停止や終了、ハードウェア障害でデータが失われる一時ストレージであり、永続性の要件を満たしません。SAA 5観点では性能・拡張性と可用性・耐久性を優先し、コストとのバランスも確認します。",
+    "optionExplanations": {
+      "A": "正解です。io2 Block Express は Nitro インスタンス向けに高 IOPS、高スループット、サブミリ秒レイテンシーを提供し、永続性も確保できます。",
+      "B": "不正解です。gp3 は汎用 SSD でバランスに優れますが、この問題の超高 IOPS とサブミリ秒要件には io2 Block Express が適します。",
+      "C": "不正解です。st1 はシーケンシャルアクセス向けの HDD ボリュームで、データベースのランダム I/O には適しません。",
+      "D": "不正解です。インスタンスストアは一時ストレージであり、停止やハードウェア障害でデータが失われるため永続性要件を満たしません。"
+    },
+    "keyPoints": [
+      "io2 Block Express は Nitro ベース EC2 向けの高 IOPS・サブミリ秒レイテンシーの永続ブロックストレージ。",
+      "gp3 は汎用 SSD、st1/sc1 は HDD でシーケンシャル用途、インスタンスストアは一時ストレージ。",
+      "重要なデータベースでは永続性と性能要件の両面からボリュームタイプを選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ebs",
+      "io2",
+      "block-express",
+      "database"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: プロビジョンド IOPS ボリューム",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: EBS ボリュームタイプ",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-015",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な EBS ボリュームタイプはどれか。",
+    "scenario": "ログ集計基盤の EC2 サーバーが、大きなログファイルを順番に読み書きしています。ランダムアクセスは少なく、高いスループットを低い容量単価で得たい一方、まれにしか参照しない完全なアーカイブ用途ではありません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "スループット最適化 HDD（st1）ボリュームを使用する。"
+      },
+      {
+        "id": "B",
+        "text": "コールド HDD（sc1）ボリュームを使用し、低い容量単価だけを優先する。"
+      },
+      {
+        "id": "C",
+        "text": "プロビジョンド IOPS SSD（io2）ボリュームを使用し、高いランダム IOPS を確保する。"
+      },
+      {
+        "id": "D",
+        "text": "インスタンスストアだけを使用し、ログを永続化しない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、スループット最適化 HDD（st1）ボリュームを使用する構成です。st1 はシーケンシャルな読み書きと高いスループットを必要とするビッグデータ処理やログ処理向けで、頻繁にアクセスするデータに対して SSD よりも低い容量単価で性能を確保できます。sc1 はさらに低コストですが、アクセス頻度が低いコールドデータ向けで、日常的に処理するログ集計のスループット要件には性能が不足します。io2 はランダム I/O と低レイテンシーに優れますが、このワークロードでは過剰で費用が高くなります。インスタンスストアは高速ですが一時ストレージであり、ログの永続化要件を満たしません。SAA 5観点では性能・拡張性とコスト最適化のバランス、そしてデータ永続性を確認します。",
+    "optionExplanations": {
+      "A": "正解です。st1 はシーケンシャルアクセスが中心で高いスループットを必要とするログ処理やビッグデータ向けで、容量単価も抑えられます。",
+      "B": "不正解です。sc1 は低頻度アクセスのコールドデータ向けで、日常的なログ集計の性能要件には向きません。",
+      "C": "不正解です。io2 はランダム I/O と低レイテンシー向けの高性能 SSD で、シーケンシャル中心の用途には過剰です。",
+      "D": "不正解です。インスタンスストアは一時ストレージでインスタンス停止時にデータが失われるため、ログの永続化には適しません。"
+    },
+    "keyPoints": [
+      "st1 はシーケンシャルアクセスと高スループットが重要なビッグデータやログ処理向け。",
+      "sc1 はアクセス頻度の低いコールドデータ向けで、st1 より低コストだが性能は低い。",
+      "ランダム I/O が中心なら gp3 や io2 の SSD を検討する。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ebs",
+      "st1",
+      "hdd",
+      "throughput"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: EBS ボリュームタイプ",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-016",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切な EBS 設定はどれか。",
+    "scenario": "クラスタソフトウェアを実行する 3 台の Nitro ベース EC2 インスタンスが、同じ AZ 内で共有するブロックデバイスを必要としています。アプリはクラスタ対応ファイルシステムを利用し、3 台が同時に同じボリュームへ読み書きします。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "io2 ボリュームを Multi-Attach 対応で作成し、同じ AZ の 3 台にアタッチする。"
+      },
+      {
+        "id": "B",
+        "text": "gp3 ボリュームを通常の方法で作成し、同じ AZ の 3 台に同時にアタッチする。"
+      },
+      {
+        "id": "C",
+        "text": "io2 ボリュームを別々の AZ に配置した 3 台のインスタンスへアタッチする。"
+      },
+      {
+        "id": "D",
+        "text": "EBS ボリュームを 3 台で共有する代わりに、各インスタンスのインスタンスストアを使う。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、io2 ボリュームを Multi-Attach 対応で作成し、同じ AZ の 3 台にアタッチする構成です。EBS Multi-Attach は同じ AZ 内の複数の Nitro ベース EC2 インスタンスに対して 1 つの io2 ボリュームを同時アタッチできる機能で、クラスタ対応ファイルシステムと組み合わせた共有ブロックストレージの要件を満たします。gp3 は Multi-Attach に対応しておらず、通常の EBS ボリュームを複数インスタンスに同時アタッチすることもできません。EBS ボリュームは単一 AZ に閉じているため、複数 AZ にまたがるアタッチはできません。インスタンスストアは各インスタンスのホストに紐づく一時ストレージであり、複数インスタンス間で共有するブロックボリュームにはなりません。SAA 5観点では性能・拡張性と可用性、運用上の制約を確認します。",
+    "optionExplanations": {
+      "A": "正解です。EBS Multi-Attach は同じ AZ の複数 Nitro インスタンスから io2 ボリュームを同時利用でき、クラスタ対応ファイルシステムと組み合わせて使います。",
+      "B": "不正解です。gp3 は Multi-Attach に対応しておらず、通常の EBS ボリュームを複数インスタンスに同時アタッチできません。",
+      "C": "不正解です。EBS ボリュームは単一 AZ のリソースであり、AZ をまたいで複数インスタンスにアタッチすることはできません。",
+      "D": "不正解です。インスタンスストアはインスタンスごとの一時ストレージで、複数のインスタンス間で共有するブロックデバイスにはなりません。"
+    },
+    "keyPoints": [
+      "EBS Multi-Attach は同じ AZ の複数 Nitro インスタンスから io2 ボリュームを同時アタッチできる。",
+      "Multi-Attach はクラスタ対応ファイルシステムなどの協調動作が前提。",
+      "EBS は AZ をまたいでアタッチできない。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ebs",
+      "multi-attach",
+      "io2",
+      "clustered"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: Multi-Attach",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: プロビジョンド IOPS ボリューム",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/provisioned-iops.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-017",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なストレージはどれか。",
+    "scenario": "映像分析のバッチ処理で、一時的なシャッフルデータを超高速に読み書きする必要があります。入力データは Amazon S3 にあり、処理が失敗した場合は再取得できます。処理完了後の一時データを保持する必要はありません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "インスタンスストアを一時的なスクラッチ領域として使用する。"
+      },
+      {
+        "id": "B",
+        "text": "io2 Block Express ボリュームを永続データ保存用として使用し、AZ 障害時の複製も任せる。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon EFS を共有ファイルシステムとして使用し、処理ごとにファイルを書き込む。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon S3 をブロックデバイスとして EC2 インスタンスに直接マウントする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、インスタンスストアを一時的なスクラッチ領域として使用する構成です。インスタンスストアはインスタンスのホストに搭載された NVMe などのローカルディスクをブロックストレージとして提供し、高い IOPS と低いレイテンシーを比較的低コストで利用できます。データはインスタンスの停止・終了やハードウェア障害で失われますが、入力が S3 にあり一時データを保持しない要件では問題ありません。io2 Block Express は永続性と高 IOPS を両立しますが、一時的なスクラッチ用途には費用が過剰で、複製のため性能特性も異なります。EFS は複数インスタンスで共有できる NFS ファイルシステムですが、ローカル NVMe ほどの低レイテンシーのスクラッチ領域を目的としたものではありません。S3 はオブジェクトストレージであり、EC2 にブロックデバイスとして直接マウントするものではありません。SAA 5観点では性能・拡張性とコスト最適化を優先し、データの一時性を確認します。",
+    "optionExplanations": {
+      "A": "正解です。インスタンスストアはホスト上のローカルディスクによる高速な一時ブロックストレージで、再作成可能なスクラッチデータに適します。",
+      "B": "不正解です。io2 Block Express は高耐久・高性能な永続ストレージですが、一時スクラッチ用途にはコストと特性が過剰です。",
+      "C": "不正解です。EFS は共有ファイルストレージで、単一インスタンスの超低レイテンシーなスクラッチ処理を主目的としたものではありません。",
+      "D": "不正解です。Amazon S3 はオブジェクトストレージであり、EC2 のブロックデバイスとして直接マウントすることはできません。"
+    },
+    "keyPoints": [
+      "インスタンスストアはホスト上の一時ブロックストレージで、高い IOPS と低レイテンシーを提供する。",
+      "インスタンスの停止・終了やハードウェア障害でデータが失われるため、再作成可能なデータに使う。",
+      "永続化が必要なら EBS、複数インスタンスの共有ファイルなら EFS や FSx を選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "instance-store",
+      "ephemeral",
+      "scratch",
+      "ec2"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: インスタンスストア",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-018",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "安定した性能を得るための最も適切な設定はどれか。",
+    "scenario": "複数の Linux EC2 インスタンスが Amazon EFS Standard を共有しています。バーストクレジットを使い切るとスループットが安定せず、業務時間中は常に高い読み書き帯域が必要です。ストレージ容量はほぼ一定で、必要なスループットは予測可能です。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EFS のプロビジョンドスループットを設定し、必要な帯域を明示的に確保する。"
+      },
+      {
+        "id": "B",
+        "text": "EFS のバーストスループットのままにし、ファイルシステム容量を増やしてクレジットを補充する。"
+      },
+      {
+        "id": "C",
+        "text": "EFS One Zone に変更し、単一 AZ に閉じることでスループットを倍増させる。"
+      },
+      {
+        "id": "D",
+        "text": "各インスタンスに gp3 ボリュームをアタッチし、共有ファイルを個別に同期する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、EFS のプロビジョンドスループットを設定して必要な帯域を確保する構成です。プロビジョンドスループットはファイルシステムに対して明示的にスループット量を設定する方式で、容量やバーストクレジットに依存せず、予測可能で安定した性能が必要な定常ワークロードに向いています。バースト方式のまま容量を増やすと、不要なストレージ容量の費用が増え、クレジットの仕組みに性能が左右される点も変わりません。One Zone は単一 AZ に配置してコストを抑えるための選択肢であり、スループットを倍増させる機能ではありません。インスタンスごとの EBS ボリュームは共有ファイルシステムではないため、複数インスタンスで同じファイルを直接共有する要件を満たさず、同期の運用負荷も発生します。SAA 5観点では性能・拡張性とコスト最適化、可用性の要件を確認します。",
+    "optionExplanations": {
+      "A": "正解です。プロビジョンドスループットは容量やバーストクレジットに依存せず、予測可能な定常帯域を提供するため、安定した高スループット要件に適します。",
+      "B": "不正解です。容量を増やしても不要な費用が増えるだけで、バーストクレジット依存の性能変動は解消されません。",
+      "C": "不正解です。One Zone は単一 AZ に配置してコストを下げる選択肢であり、スループットを向上させる機能ではありません。",
+      "D": "不正解です。インスタンスごとの EBS は共有ファイルシステムではなく、複数 EC2 から同一ファイルを直接共有できません。"
+    },
+    "keyPoints": [
+      "EFS プロビジョンドスループットは予測可能で安定した帯域を明示的に確保する方式。",
+      "バースト方式はクレジットに依存し、定常的な高負荷では性能が安定しない場合がある。",
+      "共有ファイル要件があるため、EBS をインスタンスごとにアタッチする代替は適さない。"
+    ],
+    "relatedServices": [
+      "amazon-efs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "efs",
+      "provisioned-throughput",
+      "shared-storage",
+      "performance"
+    ],
+    "references": [
+      {
+        "title": "Amazon EFS ユーザーガイド: パフォーマンス",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-019",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な EFS スループット設定はどれか。",
+    "scenario": "Web サービスの共有コンテンツ領域を Amazon EFS で運用しています。アクセスはイベント時に急増し、通常時は低い状態です。ピーク時の帯域不足を避けつつ、通常時の過剰な固定費用を抑えたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "エラスティックスループットを選択し、負荷に応じて自動的に帯域を調整する。"
+      },
+      {
+        "id": "B",
+        "text": "プロビジョンドスループットをピーク時の最大値に固定し、通常時も同じ帯域を維持する。"
+      },
+      {
+        "id": "C",
+        "text": "バーストスループットだけに依存し、容量を増やさずに急増に備える。"
+      },
+      {
+        "id": "D",
+        "text": "EFS をやめて単一 EC2 の EBS ボリュームに集約し、全インスタンスから同時にマウントする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、エラスティックスループットを選択する構成です。エラスティックスループットはワークロードの負荷に応じてスループットを自動的に拡張・縮小し、使用量に応じた課金になるため、アクセスが急増するイベント型のワークロードで過剰な固定帯域を確保せずに性能を維持できます。プロビジョンドスループットを最大値で固定すると、通常時の使われない帯域にも費用が発生します。バースト方式はクレジットの範囲内でしか急増に対応できず、容量を増やさない限り継続的な高負荷には追いつきません。単一 EC2 の EBS ボリュームは Multi-Attach で同一 AZ の複数インスタンスに同時アタッチできる場合もありますが、クラスターファイルシステムが前提で、一般的な共有ファイルシステム用途には不向きです。性能・拡張性とコスト最適化のバランス、可用性を評価します。",
+    "optionExplanations": {
+      "A": "正解です。エラスティックスループットは急なアクセス増加に合わせて帯域を自動調整し、通常時の過剰な固定費用を抑えられます。",
+      "B": "不正解です。プロビジョンドスループットをピーク値で固定すると、通常時の使われない帯域にも費用が発生してしまいます。",
+      "C": "不正解です。バースト方式はクレジットの制約を受け、容量を増やさない限り急増や継続的な高負荷には対応しきれません。",
+      "D": "不正解です。EBS の Multi-Attach は同一 AZ の複数インスタンスで利用できる場合もありますが、クラスターファイルシステムが前提で一般的な共有ファイルシステム用途には不向きです。"
+    },
+    "keyPoints": [
+      "EFS エラスティックスループットは負荷に応じて帯域を自動調整し、使用量ベースで課金される。",
+      "急増が多く予測しにくいワークロードでは、固定のプロビジョンド帯域よりエラスティックが適する。",
+      "EBS の Multi-Attach は同一 AZ・クラスターファイルシステム前提で、一般的な共有ファイルシステム用途には不向き。"
+    ],
+    "relatedServices": [
+      "amazon-efs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "efs",
+      "elastic-throughput",
+      "shared-storage",
+      "burst"
+    ],
+    "references": [
+      {
+        "title": "Amazon EFS ユーザーガイド: パフォーマンス",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-020",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切なマネージドファイルシステムはどれか。",
+    "scenario": "機械学習チームが、数十台の EC2 インスタンスで数百万個の小さなファイルを扱う分散トレーニングを実行します。数百 GB/s に近い高いスループットと低いレイテンシーが必要で、学習データは Amazon S3 に保存されています。データを S3 から直接連携できるファイルシステムを求めています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon FSx for Lustre を作成し、S3 バケットをデータリポジトリとして連携する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon FSx for Windows File Server を作成し、SMB 共有でトレーニングデータを配布する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon EFS の Standard を作成し、全インスタンスからマウントして同じ帯域を共有する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Storage Gateway の S3 File Gateway をマウントし、学習データを直接利用する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon FSx for Lustre を作成し、S3 バケットをデータリポジトリとして連携する構成です。FSx for Lustre は HPC や機械学習向けに設計された高性能ファイルシステムで、数百 GB/s に近い高いスループットと低いレイテンシーを提供し、S3 とのデータ連携により学習データを効率的に利用できます。FSx for Windows File Server は SMB 共有と Active Directory 連携が特徴の Windows 向けファイルサーバーで、Linux ベースの HPC や高スループット並列処理には適しません。EFS は共有 NFS として使いやすいですが、この規模の HPC や機械学習で求められる最高水準のスループットとレイテンシーでは FSx for Lustre が適します。Storage Gateway の S3 File Gateway はオンプレミスやファイル共有向けに S3 をファイルとして見せるサービスで、数百 GB/s 級の HPC・分散トレーニング性能と S3 データリポジトリ連携には適しません。性能・拡張性が主軸で、運用力とコストも確認します。",
+    "optionExplanations": {
+      "A": "正解です。FSx for Lustre は HPC と機械学習向けの高スループット・低レイテンシーファイルシステムで、S3 をデータリポジトリとして連携できます。",
+      "B": "不正解です。FSx for Windows File Server は SMB と Active Directory 連携が中心の Windows 向けで、大規模並列処理の性能要件に適しません。",
+      "C": "不正解です。EFS は共有 NFS として広く使えますが、数百万ファイルの HPC 処理で求められる性能水準では Lustre が適します。",
+      "D": "不正解です。S3 File Gateway はオンプレミスやファイル共有向けに S3 をファイルとして見せるサービスで、数百 GB/s 級の HPC・分散トレーニング性能と S3 データリポジトリ連携の要件には適しません。"
+    },
+    "keyPoints": [
+      "FSx for Lustre は HPC や分散機械学習向けの高スループット・低レイテンシーファイルシステム。",
+      "FSx for Lustre は S3 バケットをデータリポジトリとして連携できる。",
+      "Windows 向け SMB は FSx for Windows File Server、Linux の汎用共有は EFS、S3 File Gateway はファイル共有向けで HPC 性能要件には不向き。"
+    ],
+    "relatedServices": [
+      "amazon-fsx",
+      "amazon-s3",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "fsx",
+      "lustre",
+      "hpc",
+      "machine-learning"
+    ],
+    "references": [
+      {
+        "title": "Amazon FSx for Lustre ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-021",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "それぞれの要件に最も適したファイルシステムを2つ選択してください。",
+    "scenario": "企業が 2 つのファイル共有ワークロードを AWS へ移行します。1 つは Windows アプリケーション向けで、SMB 共有と Active Directory による認証、Windows のアクセス制御リストが必要です。もう 1 つは Linux と Windows の両方から使うファイル共有で、NFS と SMB に加えて iSCSI のブロックアクセス、重複排除や圧縮、スナップショット機能が求められます。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "FSx for Windows File Server を選択し、SMB 共有と Active Directory 認証を利用する。"
+      },
+      {
+        "id": "B",
+        "text": "FSx for NetApp ONTAP を選択し、NFS・SMB・iSCSI のマルチプロトコルと重複排除機能を利用する。"
+      },
+      {
+        "id": "C",
+        "text": "FSx for Lustre を選択し、SMB 共有と Active Directory 認証を標準機能として利用する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon EFS を選択し、Windows の SMB 共有と Active Directory 認証の両方に対応させる。"
+      },
+      {
+        "id": "E",
+        "text": "FSx for OpenZFS を選択し、SMB 共有と Active Directory 認証をネイティブ機能として利用する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、FSx for Windows File Server と FSx for NetApp ONTAP の組み合わせです。FSx for Windows File Server は SMB プロトコル、Active Directory 連携、Windows のアクセス制御リストに対応し、Windows アプリケーション向けの共有ストレージに適します。FSx for NetApp ONTAP は NFS、SMB、iSCSI のマルチプロトコルアクセスを提供し、重複排除・圧縮・スナップショット・クローンといった NetApp ONTAP のデータ管理機能も利用できます。FSx for Lustre は HPC 向けの高性能並列ファイルシステムで、SMB 共有や Active Directory 認証を主目的としません。Amazon EFS は Linux 向けの NFS ファイルシステムであり、SMB 共有には対応しません。FSx for OpenZFS は NFS ベースのファイルシステムで、SMB 共有と Active Directory 認証を標準機能とするには適しません。SAA 5観点では性能・拡張性と運用力、既存アプリケーションとの互換性を確認します。",
+    "optionExplanations": {
+      "A": "正解です。FSx for Windows File Server は SMB、Active Directory、Windows ACL に対応し、Windows ファイルサーバー移行の要件に合います。",
+      "B": "正解です。FSx for NetApp ONTAP は NFS・SMB・iSCSI のマルチプロトコルと重複排除、圧縮、スナップショットなどを提供します。",
+      "C": "不正解です。FSx for Lustre は HPC や機械学習向けの高性能ファイルシステムで、SMB と Active Directory 認証の共有には向きません。",
+      "D": "不正解です。Amazon EFS は Linux 向けの NFS ファイルシステムであり、SMB 共有には対応しません。",
+      "E": "不正解です。FSx for OpenZFS は NFS ベースで、SMB 共有と Active Directory 認証をネイティブ機能として備えていません。"
+    },
+    "keyPoints": [
+      "Windows の SMB 共有と Active Directory 連携には FSx for Windows File Server を選ぶ。",
+      "NFS・SMB・iSCSI のマルチプロトコルと重複排除には FSx for NetApp ONTAP を選ぶ。",
+      "FSx for Lustre は HPC 向け、EFS は Linux 向け NFS、OpenZFS は NFS ベースと整理する。"
+    ],
+    "relatedServices": [
+      "amazon-fsx",
+      "amazon-efs"
+    ],
+    "tags": [
+      "fsx",
+      "windows-file-server",
+      "netapp-ontap",
+      "multiprotocol"
+    ],
+    "references": [
+      {
+        "title": "Amazon FSx for Windows File Server ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+      },
+      {
+        "title": "Amazon FSx for NetApp ONTAP ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-022",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "アップロード性能と信頼性を改善するために有効な方法を2つ選択してください。",
+    "scenario": "世界中のユーザーが数 GB の動画ファイルを米国東部の Amazon S3 バケットへアップロードします。距離による遅延と回線品質の変動で失敗が多く、アップロード時間を短縮したいと考えています。アプリケーションはアップロード処理を見直せます。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 Transfer Acceleration を有効化し、ユーザーに近いエッジロケーション経由でアップロードさせる。"
+      },
+      {
+        "id": "B",
+        "text": "大きなオブジェクトはマルチパートアップロードで分割し、パートを並列にアップロードする。"
+      },
+      {
+        "id": "C",
+        "text": "1 つの大きな PUT リクエストでファイル全体を一度に送り、失敗時も再試行しない。"
+      },
+      {
+        "id": "D",
+        "text": "バケットのストレージクラスを S3 Standard-IA に変更し、転送速度を上げる。"
+      },
+      {
+        "id": "E",
+        "text": "クロスリージョンレプリケーションを有効にして、アップロード帯域を 2 倍にする。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、S3 Transfer Acceleration とマルチパートアップロードです。Transfer Acceleration はユーザーに最も近い CloudFront のエッジロケーションを経由し、最適化された AWS のネットワークを使ってバケットへ転送するため、遠距離からのアップロード時間を短縮できます。マルチパートアップロードは大きなオブジェクトを複数のパートに分割して並列にアップロードでき、帯域を有効に使えるだけでなく、一部のパートだけを再試行できるため信頼性も向上します。単一の大きな PUT で再試行しない方式は、失敗時の再送コストが大きく信頼性も低いままです。S3 Standard-IA は低頻度アクセス向けのストレージクラスであり、転送速度を上げる機能ではありません。クロスリージョンレプリケーションはアップロード完了後に非同期で複製する機能で、最初のアップロード帯域を倍増させるものではありません。SAA 5観点では性能・拡張性を中心に、可用性とコストも確認します。",
+    "optionExplanations": {
+      "A": "正解です。Transfer Acceleration は最寄りのエッジロケーションから AWS バックボーン経由で転送し、遠距離ユーザーのアップロード時間を短縮します。",
+      "B": "正解です。マルチパートアップロードは大きなファイルを分割して並列送信でき、失敗したパートだけの再送により信頼性も向上します。",
+      "C": "不正解です。単一 PUT で再試行しない方式は、回線変動による失敗に対して弱く、再送時の負担も大きくなります。",
+      "D": "不正解です。Storage Class は保存コストとアクセス頻度に関する選択であり、アップロードのネットワーク速度を上げる機能ではありません。",
+      "E": "不正解です。クロスリージョンレプリケーションはアップロード後の非同期複製であり、クライアントからの初回アップロードを高速化しません。"
+    },
+    "keyPoints": [
+      "S3 Transfer Acceleration は最寄りのエッジロケーション経由で遠距離の転送を高速化する。",
+      "マルチパートアップロードは大きなオブジェクトを並列送信し、パート単位の再試行で信頼性を高める。",
+      "ストレージクラスやレプリケーションは転送そのものの速度を上げる機能ではない。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-cloudfront"
+    ],
+    "tags": [
+      "s3",
+      "transfer-acceleration",
+      "multipart-upload",
+      "global"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: S3 Transfer Acceleration",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: マルチパートアップロードの概要",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-023",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "ダウンロード性能を改善する最も適切な方法はどれか。",
+    "scenario": "分析アプリケーションが、Amazon S3 に保存された 10 GB のバイナリファイルから、決められた 64 MB 単位のチャンクを複数スレッドで並列に取得し、取得できた部分から順に処理したいと考えています。ファイル全体を 1 回でダウンロードする方式は時間がかかり、帯域を無駄にします。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "HTTP の Range ヘッダーを使ってバイト範囲を指定し、複数のチャンクを並列に取得する。"
+      },
+      {
+        "id": "B",
+        "text": "S3 Transfer Acceleration だけを有効化し、ファイル全体を 1 回のリクエストで取得する。"
+      },
+      {
+        "id": "C",
+        "text": "マルチパートアップロードを使って、ダウンロード対象のファイルを分割する。"
+      },
+      {
+        "id": "D",
+        "text": "S3 のクロスリージョンレプリケーションを有効化し、レプリカから 1 回で取得する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、HTTP の Range ヘッダーでバイト範囲を指定し、複数のチャンクを並列取得する方法です。Amazon S3 は GetObject リクエストで Range ヘッダーによる部分取得（バイト範囲フェッチ）に対応しており、オブジェクトの指定したバイト範囲だけを取得できます。ファイルをチャンクに分割して並列リクエストすることで、帯域を活用しつつ取得済みの部分から処理できます。Transfer Acceleration は遠距離転送を高速化する機能ですが、部分取得や並列処理の仕組みそのものを提供せず、要件では Range 取得が直接的です。マルチパートアップロードはアップロード側の機能であり、ダウンロードには使えません。クロスリージョンレプリケーションはデータの複製先を増やす機能で、部分取得の要件を満たしません。SAA 5観点では性能・拡張性とコスト最適化を確認します。",
+    "optionExplanations": {
+      "A": "正解です。S3 の GetObject は HTTP Range による部分取得をサポートし、チャンクを並列に取得することで帯域を有効活用できます。",
+      "B": "不正解です。Transfer Acceleration は転送経路の最適化であり、ファイルの部分取得や並列処理の仕組みは提供しません。",
+      "C": "不正解です。マルチパートアップロードはオブジェクトを分割してアップロードする機能で、ダウンロードには利用できません。",
+      "D": "不正解です。クロスリージョンレプリケーションは別リージョンへデータを複製する機能で、部分取得や並列ダウンロードを実現しません。"
+    },
+    "keyPoints": [
+      "S3 の GetObject で HTTP Range ヘッダーを指定すると、オブジェクトのバイト範囲のみを取得できる。",
+      "バイト範囲フェッチを並列実行すると、大きなファイルのダウンロードと部分処理を効率化できる。",
+      "マルチパートアップロードはアップロード専用の仕組み。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "s3",
+      "range-get",
+      "byte-range",
+      "parallel-download"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 API リファレンス: GetObject",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-024",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "storage-performance",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "最も適切な S3 ストレージの選択肢はどれか。",
+    "scenario": "機械学習のトレーニング基盤が、同一 AZ 内のコンピュートノードから大量の小規模オブジェクトを一桁ミリ秒のレイテンシーで読み書きする必要があります。データは一時的で、AZ 障害時の冗長化は不要です。既存の S3 API とツールを活用したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 Express One Zone のディレクトリバケットを使用し、コンピュートと同じ AZ に配置する。"
+      },
+      {
+        "id": "B",
+        "text": "S3 Standard バケットを使用し、複数 AZ に複製されたオブジェクトを読み書きする。"
+      },
+      {
+        "id": "C",
+        "text": "S3 Glacier Instant Retrieval を使用し、最小の保存コストで低レイテンシーを得る。"
+      },
+      {
+        "id": "D",
+        "text": "S3 Transfer Acceleration を有効化した Standard バケットを使用し、一桁ミリ秒のレイテンシーを得る。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、S3 Express One Zone のディレクトリバケットを使用する構成です。S3 Express One Zone は単一 AZ にデータを配置し、計算処理と同じ AZ 内のコンピュートから一桁ミリ秒のレイテンシーと高いリクエスト性能でアクセスできるよう設計された S3 ストレージクラスです。S3 API と互換性のある操作を利用でき、一時的で AZ 冗長化が不要な高性能ワークロードに適します。S3 Standard は複数 AZ にデータを複製する高い耐久性のストレージで、一桁ミリ秒のアクセス性能を主目的としていません。Glacier Instant Retrieval は低頻度アクセス向けのアーカイブクラスで、ミリ秒単位の高頻度アクセスには適しません。Transfer Acceleration は転送経路を最適化する機能で、バケットの読み書きレイテンシーを一桁ミリ秒に下げるものではありません。SAA 5観点では性能・拡張性を主軸に、可用性要件が単一 AZ で許容されることとコストを確認します。",
+    "optionExplanations": {
+      "A": "正解です。S3 Express One Zone は単一 AZ 配置で一桁ミリ秒のレイテンシーと高いリクエスト性能を提供し、一時的な高性能ワークロードに適します。",
+      "B": "不正解です。S3 Standard は複数 AZ の耐久性に優れますが、単一 AZ で一桁ミリ秒のアクセスを目的とした性能特性ではありません。",
+      "C": "不正解です。Glacier Instant Retrieval は低頻度アクセス向けのアーカイブクラスで、高頻度の小規模オブジェクトアクセスには適しません。",
+      "D": "不正解です。Transfer Acceleration は転送経路を高速化する機能であり、バケットの読み書きレイテンシーを下げるものではありません。"
+    },
+    "keyPoints": [
+      "S3 Express One Zone は単一 AZ で一桁ミリ秒のアクセス性能を提供する S3 ストレージクラス。",
+      "コンピュートと同じ AZ に配置して低レイテンシーのトレーニングや分析処理に使う。",
+      "AZ 障害時の冗長性が必要なデータには通常の S3 Standard などを選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "s3",
+      "express-one-zone",
+      "single-az",
+      "low-latency"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: S3 Express One Zone",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-025",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "読み取り性能を拡張する最も適切な方法はどれか。",
+    "scenario": "e コマース企業の Web アプリは、単一の Amazon RDS for MySQL インスタンスで商品閲覧の読み取りが急増し、書き込み処理も遅延し始めています。アプリケーションの変更は最小限に抑え、複数のリードレプリカへ読み取りを分散させたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "RDS のリードレプリカを作成し、アプリケーションの読み取り接続先をレプリカのエンドポイントへ向ける。"
+      },
+      {
+        "id": "B",
+        "text": "RDS の Multi-AZ インスタンス配置を有効化し、スタンバイへ読み取りクエリを送る。"
+      },
+      {
+        "id": "C",
+        "text": "プライマリインスタンスのストレージ容量だけを拡張し、書き込みと読み取りを同じインスタンスで処理する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon DynamoDB へテーブル構造をそのまま移行し、SQL 結合クエリを実行する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、RDS のリードレプリカを作成し、読み取り接続先をレプリカへ向ける方法です。RDS のリードレプリカはプライマリから非同期に複製され、読み取り専用クエリを処理できるため、読み取り中心の負荷をプライマリから分散できます。アプリケーション側は読み取り用の接続先を切り替える比較的小さな変更で対応できます。Multi-AZ インスタンス配置は AZ 障害時の自動フェイルオーバーによる可用性のための構成であり、待機系のスタンバイは通常の読み取りクエリを受け付けません。ストレージ容量の拡張は読み取り性能のボトルネックを解消せず、プライマリの負荷も変わりません。DynamoDB はキーバリュー型 NoSQL であり、既存のリレーショナルスキーマや SQL 結合をそのまま移行する用途には適しません。SAA 5観点では性能・拡張性を主軸に、可用性と運用力、コストを確認します。",
+    "optionExplanations": {
+      "A": "正解です。リードレプリカはプライマリの複製から読み取りを処理できるため、読み取り中心の負荷分散とプライマリ負荷の軽減に適します。",
+      "B": "不正解です。Multi-AZ インスタンス配置のスタンバイは可用性のための待機系で、通常の読み取りクエリを受ける用途には使えません。",
+      "C": "不正解です。ストレージ容量の拡張は読み取りクエリの処理能力を増やさず、プライマリの負荷も下がりません。",
+      "D": "不正解です。DynamoDB は NoSQL であり、RDS for MySQL のリレーショナルスキーマと SQL 結合クエリをそのまま移行する用途に適しません。"
+    },
+    "keyPoints": [
+      "RDS のリードレプリカは非同期複製で読み取り専用クエリを処理し、読み取り性能を拡張する。",
+      "Multi-AZ のスタンバイは自動フェイルオーバー用で読み取りは受け付けない。",
+      "読み取り先を増やす場合は、アプリケーションの接続先管理とレプリケーション遅延を考慮する。"
+    ],
+    "relatedServices": [
+      "amazon-rds"
+    ],
+    "tags": [
+      "rds",
+      "read-replica",
+      "read-scaling",
+      "mysql"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド: リードレプリカ",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-026",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "接続管理とフェイルオーバーを改善する最も適切なサービスはどれか。",
+    "scenario": "サーバーレス API の多数の AWS Lambda 関数が Amazon RDS for PostgreSQL に直接接続しています。アクセス集中時にコネクション数が上限に達して接続エラーが多発し、データベースのフェイルオーバーにも時間がかかっています。アプリケーションの SQL やビジネスロジックは変えたくありません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon RDS Proxy をデータベースの前段に配置し、Lambda からプロキシエンドポイント経由で接続する。"
+      },
+      {
+        "id": "B",
+        "text": "RDS のパラメータグループで max_connections を大幅に増やし、すべての Lambda から直接接続する。"
+      },
+      {
+        "id": "C",
+        "text": "リードレプリカを追加し、すべての接続をリードレプリカへ向けて書き込みも処理する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon ElastiCache for Valkey を追加し、データベース接続そのものをキャッシュする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon RDS Proxy をデータベースの前段に配置し、Lambda からプロキシ経由で接続する構成です。RDS Proxy は接続プーリングにより多数のクライアント接続を効率的にデータベース接続へ多重化し、Lambda の急増時でもデータベースの接続数を抑えられます。また、フェイルオーバー時に接続の維持や切り替えを支援し、アプリケーション側の変更を抑えつつ可用性を高めます。max_connections を増やすだけではデータベースのメモリや CPU を圧迫し、接続確立のコストも残ります。リードレプリカは読み取り専用であり、書き込みを処理する用途には使えません。ElastiCache はクエリ結果やデータのキャッシュに使うもので、データベースへのコネクション自体をプールして管理するサービスではありません。SAA 5観点では性能・拡張性と可用性を中心に、運用力とコストも確認します。",
+    "optionExplanations": {
+      "A": "正解です。RDS Proxy は接続プーリングで Lambda からの多数接続を効率化し、データベースの接続枯渇を防ぎつつフェイルオーバーを支援します。",
+      "B": "不正解です。max_connections の増加はデータベース資源を圧迫し、接続確立のオーバーヘッドや接続数の急増問題を根本から解決しません。",
+      "C": "不正解です。リードレプリカは読み取り専用であり、書き込み処理を含むすべての接続先にはできません。",
+      "D": "不正解です。ElastiCache はデータやクエリ結果のキャッシュ向けで、RDS への接続プールを提供するものではありません。"
+    },
+    "keyPoints": [
+      "RDS Proxy は接続プーリングでデータベース接続を効率化し、Lambda やサーバーレスアプリの接続枯渇を防ぐ。",
+      "RDS Proxy はデータベースのフェイルオーバー時の接続切り替えも支援する。",
+      "ElastiCache はキャッシュ、RDS Proxy は接続管理と役割が異なる。"
+    ],
+    "relatedServices": [
+      "amazon-rds-proxy",
+      "amazon-rds",
+      "aws-lambda"
+    ],
+    "tags": [
+      "rds-proxy",
+      "lambda",
+      "connection-pooling",
+      "serverless"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド: Amazon RDS Proxy",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-027",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "読み取りキャパシティを自動調整する最も適切な方法はどれか。",
+    "scenario": "Amazon Aurora MySQL のリーダーインスタンス 1 台でレポート用の読み取りクエリを処理しています。業務時間帯に読み取り負荷が変動し、手動でリーダーを追加・削除する運用は負担になっています。読み取りエンドポイントはそのまま使いたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Aurora のリードレプリカの自動スケーリングを設定し、リーダーエンドポイントで読み取りを分散する。"
+      },
+      {
+        "id": "B",
+        "text": "ライターインスタンスのサイズを最大に変更し、すべての読み取りをライターで処理する。"
+      },
+      {
+        "id": "C",
+        "text": "Aurora の Multi-AZ 構成を有効にして、スタンバイインスタンスにレポートクエリを実行する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon DynamoDB のオンデマンドキャパシティへ移行し、SQL の集計クエリをそのまま実行する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Aurora のリードレプリカの自動スケーリングを設定し、リーダーエンドポイントで読み取りを分散する方法です。Aurora Auto Scaling は Application Auto Scaling と連携し、CPU 使用率や接続数などの目標値を基に読み取り専用の Aurora レプリカを自動的に追加・削除します。リーダーエンドポイントは接続中のレプリカへ読み取りを分散するため、アプリケーションはエンドポイントを固定したまま運用できます。ライターのサイズを最大にすると費用が増え、読み取りをスケールアウトする要件にも合いません。Aurora のリードレプリカは読み取りを処理しながらフェイルオーバー先にもなりますが、Multi-AZ 構成を有効にするだけではレプリカ数の自動調整にはなりません。DynamoDB は NoSQL で、Aurora MySQL の SQL 集計クエリをそのまま移行する用途に適しません。性能・拡張性と運用力を優先し、コストの変動も確認します。",
+    "optionExplanations": {
+      "A": "正解です。Aurora Auto Scaling は負荷指標に応じてリードレプリカを自動増減し、リーダーエンドポイント経由で読み取りを分散できます。",
+      "B": "不正解です。ライターを最大サイズにすると費用が大きくなり、読み取り負荷の変動に応じた水平スケーリングの要件を満たしません。",
+      "C": "不正解です。Aurora のリードレプリカは読み取りを処理しながらフェイルオーバー先にもなりますが、Multi-AZ 構成を有効にするだけではレプリカ数の自動調整にはならず、レポート読み取りの自動スケール要件を満たしません。",
+      "D": "不正解です。DynamoDB は NoSQL であり、Aurora MySQL の集計 SQL やスキーマをそのまま実行する用途には向きません。"
+    },
+    "keyPoints": [
+      "Aurora Auto Scaling は負荷指標に応じて Aurora リードレプリカを自動的に追加・削除する。",
+      "リーダーエンドポイントが読み取り接続をレプリカへ分散する。",
+      "Aurora のリードレプリカは読み取りを処理しながらフェイルオーバー先にもなるが、Multi-AZ 構成がレプリカ数の自動調整になるわけではない。"
+    ],
+    "relatedServices": [
+      "amazon-aurora"
+    ],
+    "tags": [
+      "aurora",
+      "auto-scaling",
+      "read-replica",
+      "reader-endpoint"
+    ],
+    "references": [
+      {
+        "title": "Amazon Aurora ユーザーガイド: Aurora Auto Scaling",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Integrating.AutoScaling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-028",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "短時間かつ低コストで環境を用意する最も適切な方法はどれか。",
+    "scenario": "QA チームが、本番並みの 2 TB の Amazon Aurora MySQL データベースを使ってテスト環境を 5 つ用意する必要があります。フルスナップショットからの復元では時間とストレージ費用がかかりすぎ、テストデータは数日だけ使えれば十分です。各環境は独立して書き込みをテストします。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Aurora の高速クローン機能を使って本番クラスターのクローンを 5 つ作成し、各テスト環境で利用する。"
+      },
+      {
+        "id": "B",
+        "text": "本番クラスターのスナップショットを 5 回取得し、それぞれから新しい Aurora クラスターを復元する。"
+      },
+      {
+        "id": "C",
+        "text": "本番クラスターにリードレプリカを 5 台追加し、各レプリカに対して書き込みテストを実行する。"
+      },
+      {
+        "id": "D",
+        "text": "データベース全体を SQL ダンプして EC2 に手動でインポートし、各テスト環境を構築する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Aurora の高速クローン機能を使って本番クラスターのクローンを 5 つ作成し、各テスト環境で利用する方法です。Aurora の高速クローンはコピーオンライト方式で、元のクラスターとの間でストレージの大部分を共有しつつ、書き込まれたページだけを分離して独立したクラスターとして動作させます。短時間で 5 つの環境を作成でき、初期の追加ストレージも抑えられるため、短命なテスト環境を複数用意する用途に適しています。スナップショットから 5 回取得・復元するとデータコピーと時間がかかり、ストレージ費用も大きくなります。リードレプリカは読み取り専用で独立した書き込みテストには使えず、SQL ダンプと手動インポートは時間と運用負荷が高くなります。性能・拡張性とコスト最適化、運用力を評価します。",
+    "optionExplanations": {
+      "A": "正解です。Aurora の高速クローンはコピーオンライトで短時間に独立した 5 つのクラスターを作成でき、ストレージ共有により費用も抑えられます。",
+      "B": "不正解です。スナップショットからの復元を 5 回行うとデータコピーに時間がかかり、ストレージ費用も大きくなります。",
+      "C": "不正解です。リードレプリカは読み取り専用であり、各環境で独立した書き込みテストを実行できません。",
+      "D": "不正解です。SQL ダンプと手動インポートは手間と時間がかかり、短時間で低コストに環境を用意する要件に合いません。"
+    },
+    "keyPoints": [
+      "Aurora の高速クローンはコピーオンライトで短時間に独立したクラスターを 5 つ作成できる。",
+      "初期は元クラスターとストレージを共有し、変更したデータだけを分離するため費用を抑えやすい。",
+      "短命なテスト環境や検証環境の複製に適する。"
+    ],
+    "relatedServices": [
+      "amazon-aurora",
+      "amazon-rds"
+    ],
+    "tags": [
+      "aurora",
+      "fast-clone",
+      "test-environment",
+      "copy-on-write"
+    ],
+    "references": [
+      {
+        "title": "Amazon Aurora ユーザーガイド: Aurora DB クラスターのクローン",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Clone.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-029",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な性能改善サービスはどれか。",
+    "scenario": "EC2 上のアプリケーションが、読み取りが非常に多い Amazon DynamoDB の商品テーブルを参照しています。同じ人気商品へのアクセスが集中し、ミリ秒を下回る読み取りレイテンシーと、DynamoDB の読み取りキャパシティ消費の削減が必要です。アプリケーションは DynamoDB API を使い続けたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon DynamoDB Accelerator（DAX）をテーブルの前段に配置し、読み取りをキャッシュする。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon ElastiCache for Memcached を追加し、アプリケーションのコードを全面的に書き換えて利用する。"
+      },
+      {
+        "id": "C",
+        "text": "DynamoDB のリードレプリカを作成し、読み取りクエリをレプリカへ分散する。"
+      },
+      {
+        "id": "D",
+        "text": "DynamoDB のキャパシティモードをプロビジョンドに変更し、テーブルの読み取り遅延を下げる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、DynamoDB Accelerator（DAX）をテーブルの前段に配置する構成です。DAX は DynamoDB と互換性のあるインメモリキャッシュクラスタで、繰り返し行われる読み取りをマイクロ秒台のレイテンシーで返し、DynamoDB の読み取りキャパシティ消費を抑えます。アプリケーションは DAX エンドポイントを利用する形に変更しますが、DynamoDB API と親和性の高い形で導入できます。ElastiCache for Memcached を追加するとキャッシュロジックをアプリケーション側に実装する必要があり、この要件では変更が大きくなります。DynamoDB には RDS のようなリードレプリカという概念はありません。キャパシティモードの変更は料金とスケーリングの特性を変えますが、人気商品への繰り返し読み取りをマイクロ秒台で返すキャッシュ機能は提供しません。SAA 5観点では性能・拡張性とコスト最適化を主軸に、運用力も確認します。",
+    "optionExplanations": {
+      "A": "正解です。DAX は DynamoDB API と互換性のあるインメモリキャッシュで、繰り返し読み取りをマイクロ秒台に高速化し読み取り容量を節約します。",
+      "B": "不正解です。ElastiCache for Memcached ではアプリケーション側のキャッシュ実装が大規模になり、DynamoDB と統合されたキャッシュの利点を得にくいです。",
+      "C": "不正解です。DynamoDB に RDS のリードレプリカのような読み取り専用レプリカは存在しません。",
+      "D": "不正解です。キャパシティモードの変更は容量の課金とスケーリング方法を変えるもので、マイクロ秒台の読み取りキャッシュを提供しません。"
+    },
+    "keyPoints": [
+      "DAX は DynamoDB 用のインメモリキャッシュで、読み取りレイテンシーをマイクロ秒台に下げる。",
+      "DAX は DynamoDB API との互換性が高く、繰り返し読み取りの多いワークロードに適する。",
+      "DynamoDB にはリードレプリカの概念がない。"
+    ],
+    "relatedServices": [
+      "amazon-dynamodb"
+    ],
+    "tags": [
+      "dynamodb",
+      "dax",
+      "cache",
+      "microsecond"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド: DynamoDB Accelerator (DAX)",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-030",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なキャパシティモードはどれか。",
+    "scenario": "新規サービスの Amazon DynamoDB テーブルは、キャンペーン時にアクセスが数十倍に急増し、閑散時間帯はほとんど使われません。事前の負荷予測が難しく、容量の計画やスケーリング設定に時間をかけたくない一方、急増時にスロットリングを避けたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "オンデマンドキャパシティモードを選択し、リクエスト数に応じて課金する。"
+      },
+      {
+        "id": "B",
+        "text": "プロビジョンドキャパシティモードを最小容量で固定し、急増時はスロットリングを受け入れる。"
+      },
+      {
+        "id": "C",
+        "text": "プロビジョンドキャパシティモードで Auto Scaling だけを設定し、ベースラインは固定する。"
+      },
+      {
+        "id": "D",
+        "text": "DynamoDB をやめて単一の Amazon RDS インスタンスに移行し、Auto Scaling で対処する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、オンデマンドキャパシティモードを選択する構成です。オンデマンドモードでは事前のキャパシティ計画なしでリクエスト量に応じて自動的にスケールし、実際の読み取り・書き込みリクエストに基づいて課金されるため、予測が難しい急増と長い閑散時間が混在する新規ワークロードに適しています。ただし直前のピークの 2 倍を超える急増が 30 分以内に発生するとスロットリングされる可能性があるため、急増が読める場合はウォームアップや上限設定を検討します。プロビジョンドモードを最小容量で固定すると急増時にスロットリングが発生し、Auto Scaling を設定しても急激で予測不能なスパイクへの追従には限界があります。DynamoDB を単一 RDS インスタンスへ移行すると、キーバリューアクセスと弾力的なスケールという特性を失い、可用性とスケールの両面で不適切です。性能・拡張性とコスト最適化、運用力のバランスを確認します。",
+    "optionExplanations": {
+      "A": "正解です。オンデマンドモードはキャパシティ計画なしでリクエストに応じて自動スケールし、使用した分だけ課金するため、予測しにくい急増に適します。",
+      "B": "不正解です。最小容量に固定すると急増時にプロビジョンド容量を超えてスロットリングが発生します。",
+      "C": "不正解です。Auto Scaling は予測可能な変動には有効ですが、急激で予測不能なスパイクへの対応と運用負荷の面ではオンデマンドが適します。オンデマンドでも直前ピークの 2 倍超の急増が 30 分以内に起きるとスロットリングされ得る点は留意します。",
+      "D": "不正解です。単一 RDS インスタンスへの移行は DynamoDB のキーバリュー性能と自動スケール特性を失い、急増への対応も難しくなります。"
+    },
+    "keyPoints": [
+      "DynamoDB オンデマンドモードはキャパシティ計画なしでリクエストに応じて自動スケールし、従量課金で使える。",
+      "予測不能な急増と長いアイドル時間が混在する新規ワークロードに適する。ただし直前ピークの 2 倍超急増が 30 分以内に起きるとスロットリングされ得るため、必要に応じてウォームアップを検討する。",
+      "プロビジョンドモードと Auto Scaling は予測可能な負荷や安定したベースラインがある場合に検討する。"
+    ],
+    "relatedServices": [
+      "amazon-dynamodb"
+    ],
+    "tags": [
+      "dynamodb",
+      "on-demand",
+      "capacity-mode",
+      "scaling"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド: キャパシティモード",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-031",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なインメモリデータストアはどれか。",
+    "scenario": "オンラインゲームのバックエンドで、ユーザーセッションとリアルタイムランキングを保持します。ランキングには順位付き集合の操作が必要で、AZ 障害に備えたレプリケーションとデータの永続化も求められます。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon ElastiCache for Valkey（または Redis OSS）を使用し、レプリケーションとデータ構造を活用する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon ElastiCache for Memcached を使用し、シンプルなキーバリューキャッシュだけを構成する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon DynamoDB の単一テーブルを使用し、インメモリデータ構造の操作を自分で実装する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon RDS for MySQL の単一インスタンスを使用し、ランキングを SQL で集計する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon ElastiCache for Valkey（または Redis OSS）を使用する構成です。Valkey や Redis OSS 互換の ElastiCache は、ソート済みセットなどのリッチなデータ構造、パブリッシュ・サブスクライブ、レプリケーションによるマルチ AZ 構成、スナップショットによる永続化を提供します。セッション管理とリーダーボードのように、データ構造を活かしながら高可用性と永続性を求める用途に適します。ElastiCache for Memcached はシンプルなキーバリューキャッシュに特化し、データ型やレプリケーション、永続化の機能を持たないため、ランキングと可用性の要件を満たしません。DynamoDB で順位付き集合を自前実装すると複雑なロジックと追加の読み書きが発生します。単一の RDS インスタンスはインメモリ用途には向かず、AZ 障害時の可用性も不足します。SAA 5観点では性能・拡張性と可用性を主軸に、運用力とコストを確認します。",
+    "optionExplanations": {
+      "A": "正解です。ElastiCache for Valkey や Redis OSS はソート済みセットなどのデータ構造、レプリケーション、永続化を備え、セッションとランキングの両要件に適します。",
+      "B": "不正解です。Memcached はシンプルなキャッシュ向けで、ランキング用のデータ構造やレプリケーション、永続化を提供しません。",
+      "C": "不正解です。DynamoDB で順位付き集合を実装すると設計と処理が複雑になり、インメモリデータストアの利点を得られません。",
+      "D": "不正解です。単一の RDS インスタンスはインメモリの低レイテンシー処理と AZ 障害時の可用性要件を満たしません。"
+    },
+    "keyPoints": [
+      "ElastiCache for Valkey や Redis OSS はリッチなデータ構造、レプリケーション、永続化を提供する。",
+      "Memcached はシンプルなキーバリューキャッシュ向けで、レプリケーションや永続化を持たない。",
+      "セッションストアやランキングなどデータ構造を活かす用途では Valkey/Redis OSS 系を選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-elasticache",
+      "amazon-dynamodb",
+      "amazon-rds"
+    ],
+    "tags": [
+      "elasticache",
+      "valkey",
+      "redis",
+      "memcached"
+    ],
+    "references": [
+      {
+        "title": "Amazon ElastiCache ユーザーガイド: エンジンの選択",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-032",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切なキャッシュ戦略はどれか。",
+    "scenario": "ユーザープロフィールを扱うサービスが、読み取り頻度の高いプロフィールデータを Amazon ElastiCache にキャッシュしています。プロフィール更新時はデータベースとキャッシュの内容を一致させ、更新直後の表示でも古いデータを返さないことが重要です。書き込みレイテンシーの多少の増加は許容できます。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "ライトスルー方式を採用し、更新時にキャッシュとデータベースの両方を同期的に更新する。"
+      },
+      {
+        "id": "B",
+        "text": "レイジーローディング方式だけを採用し、キャッシュミス時のみデータベースから読み込む。"
+      },
+      {
+        "id": "C",
+        "text": "ライトビハインド方式を採用し、データベースへの書き込みをすべて非同期に委ねる。"
+      },
+      {
+        "id": "D",
+        "text": "キャッシュを無効化し、すべての読み取りをデータベースへ直接実行する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、ライトスルー方式を採用する構成です。ライトスルーではアプリケーションがデータを書き込む際にキャッシュとデータベースを同期して更新するため、更新直後もキャッシュに最新の値が反映され、古いデータを返すリスクを抑えられます。書き込み処理にキャッシュ更新が加わるためレイテンシーはやや増えますが、要件で許容しています。レイジーローディングはキャッシュミス時にデータベースから読み込む方式で、読み取りは効率化できますが、更新後に TTL が切れるまで古いデータが残る可能性があります。ライトビハインドはキャッシュを先に更新しデータベースへの書き込みを非同期化する方式で、キャッシュとデータベースの不整合やデータ損失のリスクがあり、更新直後の一貫性を重視する要件に適しません。キャッシュを無効化するとデータベース負荷が増し、性能要件を満たせません。SAA 5観点では性能・拡張性と可用性、データ整合性のトレードオフを確認します。",
+    "optionExplanations": {
+      "A": "正解です。ライトスルーはキャッシュとデータベースを同期的に更新するため、更新直後も最新データをキャッシュから返せます。",
+      "B": "不正解です。レイジーローディングはミス時に読み込む方式で、更新後のキャッシュが TTL まで古いまま残る可能性があります。",
+      "C": "不正解です。ライトビハインドは書き込みを非同期化するため、障害時に更新が失われるリスクと一時的な不整合があります。",
+      "D": "不正解です。キャッシュを無効化するとデータベースへの読み取り負荷が増大し、性能要件を満たせません。"
+    },
+    "keyPoints": [
+      "ライトスルーはキャッシュとデータベースを同時に更新し、更新直後のキャッシュ鮮度を保つ。",
+      "レイジーローディングはミス時読み込みで読み取りに強いが、更新後の古いデータに注意する。",
+      "ライトビハインドは非同期書き込みで高速だが、不整合とデータ損失のリスクがある。"
+    ],
+    "relatedServices": [
+      "amazon-elasticache",
+      "amazon-rds"
+    ],
+    "tags": [
+      "elasticache",
+      "caching",
+      "write-through",
+      "lazy-loading"
+    ],
+    "references": [
+      {
+        "title": "Amazon ElastiCache ユーザーガイド: キャッシュ戦略",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-033",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なマネージドサービスはどれか。",
+    "scenario": "アプリケーションの検索機能に、商品名や説明文に対するフルテキスト検索、カテゴリ別のファセット集計、ログのリアルタイム検索とダッシュボードが必要です。データは現在 Amazon S3 に保存されており、夜間バッチの SQL 集計では検索の応答時間が要件を満たしません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon OpenSearch Service を使用し、全文検索インデックスと OpenSearch Dashboards を構成する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Athena を使用し、S3 のデータに対してアドホックな SQL 集計だけを実行する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon DynamoDB を使用し、商品テーブルのパーティションキーで全文検索を実行する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Redshift を使用し、列指向ストレージでダッシュボードの集計だけを高速化する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon OpenSearch Service を使用する構成です。OpenSearch Service はフルテキスト検索、ファセット集計、分析、可視化を提供するマネージド検索サービスで、OpenSearch Dashboards によるダッシュボード構築と、検索・ログ分析向けのスケーラブルなクラスタ運用ができます。全文検索と集計を低レイテンシーで返す検索要件に適しています。Athena は S3 上のデータに対するサーバーレス SQL 分析サービスで、アドホック分析には適しますが、低レイテンシーの全文検索やファセット集計を主目的としたものではありません。DynamoDB はキーバリュー型の NoSQL データベースで、パーティションキーによる全文検索は提供しません。Redshift は大規模な構造化データのデータウェアハウスで、列指向ストレージによる集計分析に適しますが、アプリケーション向けの全文検索エンジンではありません。SAA 5観点では性能・拡張性を主軸に、運用力とコストを確認します。",
+    "optionExplanations": {
+      "A": "正解です。OpenSearch Service は全文検索、ファセット集計、可視化ダッシュボードを提供し、検索とログ分析の要件に適します。",
+      "B": "不正解です。Athena は S3 上のデータに対する SQL 分析向けで、アプリケーションの全文検索とファセット集計を低レイテンシーで提供するものではありません。",
+      "C": "不正解です。DynamoDB はパーティションキーやセカンダリインデックスによるアクセスが中心で、全文検索エンジンではありません。",
+      "D": "不正解です。Redshift はデータウェアハウスで集計分析に強いですが、フルテキスト検索や検索ダッシュボードを主目的としません。"
+    },
+    "keyPoints": [
+      "Amazon OpenSearch Service は全文検索、ファセット集計、ログ分析、可視化ダッシュボードを提供する。",
+      "Athena は S3 上の SQL 分析、Redshift はデータウェアハウスと分析用途に分ける。",
+      "検索アプリケーションでは検索エンジンを選び、バッチ集計用途と混同しない。"
+    ],
+    "relatedServices": [
+      "amazon-opensearch-service",
+      "amazon-athena",
+      "amazon-redshift"
+    ],
+    "tags": [
+      "opensearch",
+      "full-text-search",
+      "dashboards",
+      "analytics"
+    ],
+    "references": [
+      {
+        "title": "Amazon OpenSearch Service デベロッパーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-034",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なサービスはどれか。",
+    "scenario": "データエンジニアリングチームが、Amazon S3 に蓄積した数 TB のログを Spark で毎晩変換しています。ジョブは数時間かかり、ジョブごとに一時的な大規模クラスタを起動して終了後に破棄したいと考えています。タスクノードには Spot インスタンスを活用し、クラスタ管理の負荷を抑えたい一方、柔軟な Spark 設定を維持する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon EMR を使用し、S3 をデータソースとする一時クラスタで Spot タスクノードを活用する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Glue のサーバーレス ETL だけを使用し、Spark のクラスタ設定をすべて自動に任せる。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Data Firehose を使用し、S3 のログを直接 Spark ジョブとして変換する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Athena を使用し、毎晩のログ変換をすべて SELECT クエリだけで実行する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon EMR を使用し、S3 をデータソースとする一時クラスタで Spot タスクノードを活用する構成です。EMR はマネージドな Hadoop や Spark 環境を提供し、ジョブごとにクラスタを起動・終了する一時クラスタ構成や、Spot インスタンスをタスクノードに使うコスト最適化、Spark の詳細なチューニングが可能です。数 TB 規模のバッチ変換と柔軟な構成要件に適しています。AWS Glue のサーバーレス ETL は小規模から中規模の変換やスケジュール実行に便利ですが、この問題では大規模 Spark ジョブのクラスタ構成と Spot 活用を細かく制御したい要件に対して EMR が適します。Data Firehose はストリーミングデータを配信先へロードするサービスで、S3 上のバッチデータを Spark で変換する機能はありません。Athena は SQL によるアドホック分析向けで、複雑な Spark 変換処理の実行基盤ではありません。SAA 5観点では性能・拡張性とコスト最適化、運用力を評価します。",
+    "optionExplanations": {
+      "A": "正解です。Amazon EMR は Spark を含むマネージドなビッグデータ基盤で、一時クラスタや Spot タスクノード、詳細な設定調整により大規模バッチ変換を効率化できます。",
+      "B": "不正解です。Glue のサーバーレス ETL は手軽ですが、クラスタ構成や Spot 活用を含む大規模 Spark ジョブの細かな制御を求める要件では EMR が適します。",
+      "C": "不正解です。Data Firehose はストリーミングデータの配信とロード向けで、S3 上のデータを Spark でバッチ変換するサービスではありません。",
+      "D": "不正解です。Athena は S3 上のデータを SQL で分析するサービスで、複雑な Spark バッチ変換の実行基盤ではありません。"
+    },
+    "keyPoints": [
+      "Amazon EMR は Spark や Hadoop のマネージドクラスタを提供し、一時クラスタや Spot タスクノードで大規模バッチ処理を効率化できる。",
+      "AWS Glue はサーバーレス ETL、Data Firehose はストリーミング配信、Athena は SQL 分析と用途が異なる。",
+      "大規模バッチの変換ではコストと性能要件に応じて EMR と Glue を使い分ける。"
+    ],
+    "relatedServices": [
+      "amazon-emr",
+      "aws-glue",
+      "amazon-s3",
+      "amazon-athena"
+    ],
+    "tags": [
+      "emr",
+      "spark",
+      "etl",
+      "spot"
+    ],
+    "references": [
+      {
+        "title": "Amazon EMR マネジメントガイド: Amazon EMR とは",
+        "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-035",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "パフォーマンス改善に有効な対策を2つ選択してください。",
+    "scenario": "Amazon Redshift の大規模イベントテーブルを、日付範囲で絞り込み、customer_id でディメンションテーブルと結合する分析クエリが中心です。さらに月末には BI ツールからの同時実行クエリが急増し、クエリがキューで待たされることがあります。恒久的な大規模増強は避け、性能と応答性を改善したいと考えています。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "よく結合する customer_id を分散キーにしてデータ再配置を抑え、日付フィルタに使うイベント日をソートキーに指定する。"
+      },
+      {
+        "id": "B",
+        "text": "同時実行スケーリングを有効化し、急増した BI クエリを一時的な追加コンピュートで処理する。"
+      },
+      {
+        "id": "C",
+        "text": "イベントテーブルの全列をソートキーに指定し、すべての列でソート順を維持する。"
+      },
+      {
+        "id": "D",
+        "text": "すべてのテーブルの分散スタイルを EVEN に統一し、結合キーを意識せずに配置する。"
+      },
+      {
+        "id": "E",
+        "text": "クラスタを常に最大サイズへ事前にスケールし、月末以外の期間も同じ容量を維持する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、分散キーとソートキーの設計と、同時実行スケーリングの 2 つです。Redshift は列指向の MPP データウェアハウスであり、頻繁に結合する列を分散キーにすると関連データを同じノードへコロケーションでき、結合時のデータ移動を抑えられます。日付範囲の絞り込みにはソートキーを使うと、不要なブロックを読み飛ばしてスキャン量を削減できます。同時実行スケーリングは、クエリが待機しているときに一時的な追加クラスタを自動で追加して急増する同時実行を処理する機能で、恒久的な容量増強を避けられます。全列をソートキーにするとソートキーの有効性が損なわれ、メンテナンス負荷も増えます。EVEN 分散は結合キーを意識しないため、結合時にデータ再配置が発生しやすくなります。クラスタを常に最大サイズにすると月末以外の期間も費用が高くなり、コスト最適化の要件に反します。SAA 5観点では性能・拡張性とコスト最適化、運用力をバランスさせます。",
+    "optionExplanations": {
+      "A": "正解です。結合キーを分散キーにするとデータのコロケーションが実現し、日付フィルタ用の列をソートキーにするとブロックの読み飛ばしでスキャン量を減らせます。",
+      "B": "正解です。同時実行スケーリングは急増する同時クエリに一時的な追加コンピュートを割り当て、待ち時間を抑えます。",
+      "C": "不正解です。ソートキーは列数に制限があり、全列を指定すると設計上の利点が薄れ、ソートとメンテナンスの負荷が増します。",
+      "D": "不正解です。EVEN 分散は表全体を均等に配置しますが、結合キーとの関連を考慮しないため、結合時にデータの再配置が発生しやすくなります。",
+      "E": "不正解です。常に最大容量へ増強すると通常時の費用が膨らみ、一時的なスパイクには同時実行スケーリングの方が適します。"
+    },
+    "keyPoints": [
+      "Redshift では結合頻度の高い列を分散キーにしてデータ再配置を抑え、フィルタ条件に使う列をソートキーにしてスキャン量を削減する。",
+      "同時実行スケーリングは急増する同時クエリを一時的な追加クラスタで処理する。",
+      "恒久的な最大容量への増強は費用対効果が悪く、一時的なスパイクには適さない。"
+    ],
+    "relatedServices": [
+      "amazon-redshift"
+    ],
+    "tags": [
+      "redshift",
+      "distribution-key",
+      "sort-key",
+      "concurrency-scaling"
+    ],
+    "references": [
+      {
+        "title": "Amazon Redshift デベロッパーガイド: テーブル設計のベストプラクティス",
+        "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_designing-tables-best-practices.html"
+      },
+      {
+        "title": "Amazon Redshift デベロッパーガイド: 同時実行スケーリング",
+        "url": "https://docs.aws.amazon.com/redshift/latest/dg/concurrency-scaling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-036",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "アクセス性能を改善するテーブル設計を2つ選択してください。",
+    "scenario": "注文管理システムの Amazon DynamoDB テーブルは、現在 order_date をパーティションキーにしており、同じ日の注文が集中してホットパーティションが発生しています。アクセスパターンは、注文 ID による単一注文の取得と、顧客 ID ごとの注文一覧を注文日時の順で取得する 2 つです。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "注文 ID のようなカーディナリティが高く均等分散しやすい属性をパーティションキーに選択する。"
+      },
+      {
+        "id": "B",
+        "text": "customer_id をパーティションキー、order_date をソートキーとするグローバルセカンダリインデックス（GSI）を作成する。"
+      },
+      {
+        "id": "C",
+        "text": "customer_id をパーティションキーとするローカルセカンダリインデックス（LSI）を作成し、テーブルのパーティションキーとは別にする。"
+      },
+      {
+        "id": "D",
+        "text": "読み取りキャパシティユニットを増やすだけで、ホットパーティションと Scan のコストを解消できる。"
+      },
+      {
+        "id": "E",
+        "text": "すべての注文を固定値 1 つのパーティションキーにまとめ、ソートキーの注文日時だけで検索する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、高カーディナリティの属性をパーティションキーにすることと、customer_id をパーティションキー、order_date をソートキーとする GSI の作成です。DynamoDB ではパーティションキーが偏ると特定のパーティションに負荷が集中するため、注文 ID のように多くの値へ均等分散する属性を選ぶことでホットパーティションを防ぎます。顧客別の注文一覧は、customer_id をパーティションキーにして order_date をソートキーとする GSI を作成すると、効率的に範囲取得できます。LSI はテーブルと同じパーティションキーを共有する必要があり、別のパーティションキーで作成できません。読み取りキャパシティを増やしても、特定パーティションへの集中や全件スキャンの非効率は解消されません。固定のパーティションキーに全注文をまとめると、1 パーティションにすべての書き込みが集中し、逆にホットパーティションを悪化させます。SAA 5観点では性能・拡張性を主軸に、コストと運用力も確認します。",
+    "optionExplanations": {
+      "A": "正解です。注文 ID のように値が広く分散する属性をパーティションキーにすると、書き込みと読み取りの負荷を複数パーティションへ均等に分散できます。",
+      "B": "正解です。customer_id をパーティションキー、order_date をソートキーとする GSI により、顧客ごとの注文日時順一覧を効率的に取得できます。",
+      "C": "不正解です。LSI はテーブルのパーティションキーを共有する必要があり、customer_id を別のパーティションキーとする LSI は作成できません。",
+      "D": "不正解です。キャパシティの増加だけでは、特定パーティションへの負荷集中や Scan の非効率は解消されません。",
+      "E": "不正解です。固定のパーティションキーに全データを集めると単一パーティションに負荷が集中し、ホットパーティションが悪化します。"
+    },
+    "keyPoints": [
+      "DynamoDB のパーティションキーはカーディナリティが高く均等分散する属性を選ぶ。",
+      "別のパーティションキーでの検索には GSI を作成し、LSI はテーブルと同じパーティションキーを共有する。",
+      "キャパシティの増加や固定キーへの集約はホットパーティションの根本対策にならない。"
+    ],
+    "relatedServices": [
+      "amazon-dynamodb"
+    ],
+    "tags": [
+      "dynamodb",
+      "partition-key",
+      "gsi",
+      "lsi"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド: パーティションキー設計のベストプラクティス",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html"
+      },
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド: グローバルセカンダリインデックス",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-037",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "Athena のクエリ性能を改善しスキャン量を減らす方法を2つ選択してください。",
+    "scenario": "Amazon S3 に保存した 50 TB の JSON 形式ログを Amazon Athena で日次分析しています。クエリはほぼ常に日付と時間帯で絞り込み、出力では一部の列だけを使いますが、現在は全件スキャンに近い状態で実行時間とスキャン量が大きくなっています。データは S3 にそのまま保管し、変換処理を追加できます。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "日付や時間帯などクエリの絞り込みに使う列でデータをパーティション分割する。"
+      },
+      {
+        "id": "B",
+        "text": "データを Parquet や ORC などの列指向形式に変換して圧縮し、必要な列だけを読み取る。"
+      },
+      {
+        "id": "C",
+        "text": "すべてのログを 1 つの大きな無圧縮 JSON ファイルにまとめ、オブジェクト数を減らす。"
+      },
+      {
+        "id": "D",
+        "text": "Athena のクエリ結果の出力先を S3 Glacier Deep Archive に設定し、スキャン対象のデータ量を減らす。"
+      },
+      {
+        "id": "E",
+        "text": "Athena 用の VPC エンドポイントを追加し、クエリがスキャンする列数を減らす。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、パーティション分割と列指向形式への変換です。Athena は S3 のデータをクエリし、スキャンしたデータ量に基づいて費用が決まります。日付や時間帯など頻繁に絞り込む列でパーティション分割すると、クエリ条件に一致するパーティションだけを読み取るパーティションプルーニングが働き、スキャン量を大幅に削減できます。また、Parquet や ORC のような列指向形式に変換して圧縮すると、必要な列だけを読み取れる列射影と圧縮の効果でスキャン量と実行時間を減らせます。無圧縮の単一 JSON ファイルにまとめると、パーティションによる絞り込みができず、かえってスキャン量が増えます。クエリ結果の出力先を Glacier にしても、クエリが読み取る元データのスキャン量は変わりません。VPC エンドポイントはネットワーク経路に関する設定であり、スキャンする列数を減らす機能ではありません。SAA 5観点では性能・拡張性とコスト最適化を主軸に、運用力を確認します。",
+    "optionExplanations": {
+      "A": "正解です。日付や時間帯でパーティション分割すると、条件に合うパーティションだけを読み取るため、Athena のスキャン量が減ります。",
+      "B": "正解です。Parquet や ORC の列指向・圧縮形式に変換すると、必要な列だけを読み取れてスキャン量と処理時間を削減できます。",
+      "C": "不正解です。無圧縮の単一ファイルにまとめるとパーティションによる絞り込みが効かなくなり、スキャン量が増える可能性があります。",
+      "D": "不正解です。クエリ結果の出力先を変えても、クエリが読み取る元データのスキャン量は減少しません。",
+      "E": "不正解です。VPC エンドポイントはネットワーク接続のための設定であり、クエリがスキャンするデータ量には影響しません。"
+    },
+    "keyPoints": [
+      "Athena のスキャン量はパーティション分割と列指向・圧縮形式への変換で削減する。",
+      "Parquet や ORC は必要な列だけを読み取る列射影と圧縮が効く。",
+      "無圧縮の単一ファイル化や結果出力先の変更はスキャン量の削減にならない。"
+    ],
+    "relatedServices": [
+      "amazon-athena",
+      "amazon-s3"
+    ],
+    "tags": [
+      "athena",
+      "partitioning",
+      "parquet",
+      "orc"
+    ],
+    "references": [
+      {
+        "title": "Amazon Athena ユーザーガイド: パフォーマンスのチューニング",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-038",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "database-performance",
+    "difficulty": "practical",
+    "type": "multiple",
+    "question": "このボトルネックを改善する方法を2つ選択してください。",
+    "scenario": "クリックストリームを Amazon Kinesis Data Streams に送信しています。パーティションキーに国コードを使っているため、一部のシャードに負荷が集中して書き込みがスロットリングされます。また、同じストリームを複数の独自コンシューマーが読み取る際に、標準の読み取り帯域を共有して処理が追いつかなくなっています。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "シャード数を増やし、書き込み側のパーティションキーをユーザー ID などの高カーディナリティの値へ分散する。"
+      },
+      {
+        "id": "B",
+        "text": "拡張ファンアウトを有効化し、コンシューマーごとに専用の読み取りスループットを割り当てる。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Data Firehose に置き換えれば、カスタムアプリの複数コンシューマーとホットシャードの問題が自動的に解消する。"
+      },
+      {
+        "id": "D",
+        "text": "パーティションキーを固定の 1 値にして全レコードを 1 つのシャードへ集約する。"
+      },
+      {
+        "id": "E",
+        "text": "コンシューマーのポーリング間隔を短くするだけで、シャードの偏りと共有スループットの制約が解消する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、シャード数と書き込みキーの見直し、および拡張ファンアウトの有効化です。Kinesis Data Streams ではパーティションキーを基にレコードがシャードへ振り分けられるため、国コードのような少ない値では一部のシャードに負荷が集中します。シャード数を増やし、ユーザー ID など値が多い属性へ分散することで書き込みの偏りを緩和できます。複数のコンシューマーが同じシャードの標準読み取り帯域を共有する構成では、拡張ファンアウトを有効にしてコンシューマーごとに専用の読み取り帯域を割り当てると、読み取りのスロットリングを解消しやすくなります。Amazon Data Firehose はストリーミングデータを配信先へ自動ロードするサービスであり、カスタムアプリで複数コンシューマーが同じストリームを読む要件やホットキーの問題を自動で解決するものではありません。パーティションキーを固定値にすると 1 シャードに集中し、状況が悪化します。ポーリング間隔を短くしても、シャード容量と共有読み取り帯域の制約は解消されません。SAA 5観点では性能・拡張性と運用力、コストを確認します。",
+    "optionExplanations": {
+      "A": "正解です。シャード数を増やし、パーティションキーを高カーディナリティの値に分散すると、特定シャードへの書き込み集中を緩和できます。",
+      "B": "正解です。拡張ファンアウトはコンシューマーごとに専用の読み取り帯域を提供し、複数コンシューマーの読み取り競合を減らします。",
+      "C": "不正解です。Data Firehose は配信先への自動ロード向けで、カスタムアプリの複数コンシューマー読み取りやホットキー問題を自動解決しません。",
+      "D": "不正解です。固定のパーティションキーにすると全レコードが 1 つのシャードへ集中し、ボトルネックが悪化します。",
+      "E": "不正解です。ポーリング間隔を短くしても、シャードの偏りや共有読み取り帯域の上限は取り除けません。"
+    },
+    "keyPoints": [
+      "Kinesis Data Streams ではパーティションキーの分布がシャード負荷を決め、高カーディナリティのキーと十分なシャード数で偏りを防ぐ。",
+      "拡張ファンアウトはコンシューマーごとに専用の読み取り帯域を提供する。",
+      "Data Firehose は配信・ロード向けで、ストリームのシャード設計やコンシューマー帯域の問題を自動解決しない。"
+    ],
+    "relatedServices": [
+      "amazon-kinesis-data-streams",
+      "amazon-data-firehose"
+    ],
+    "tags": [
+      "kinesis",
+      "shards",
+      "enhanced-fan-out",
+      "firehose"
+    ],
+    "references": [
+      {
+        "title": "Amazon Kinesis Data Streams デベロッパーガイド: 主要概念",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html"
+      },
+      {
+        "title": "Amazon Kinesis Data Streams デベロッパーガイド: 拡張ファンアウト",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-039",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "キャッシュヒット率を改善する最も適切な設定はどれか。",
+    "scenario": "Amazon CloudFront で静的コンテンツを配信しています。現在はすべてのヘッダー、Cookie、クエリ文字列をキャッシュキーに含めているため、キャッシュヒット率が低く、オリジンの負荷と配信遅延が増えています。コンテンツのバージョン指定に使う一部のクエリ文字列だけをキャッシュの判断に含めたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "カスタムのキャッシュポリシーを作成し、キャッシュキーに必要なクエリ文字列だけを含めて配信に適用する。"
+      },
+      {
+        "id": "B",
+        "text": "デフォルトのキャッシュ動作のまま、ヘッダーと Cookie をすべてオリジンへ転送し続ける。"
+      },
+      {
+        "id": "C",
+        "text": "CloudFront のキャッシュを無効化し、すべてのリクエストをオリジンへ直接転送する。"
+      },
+      {
+        "id": "D",
+        "text": "Lambda@Edge でレスポンスをキャッシュし、CloudFront のキャッシュポリシーは使わない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、カスタムのキャッシュポリシーを作成し、必要なクエリ文字列だけをキャッシュキーに含める設定です。CloudFront のキャッシュキーは、ヘッダー、Cookie、クエリ文字列のうちポリシーで指定した値によって決まります。不要な要素をキャッシュキーから外すと、同じコンテンツのバリエーションが減り、キャッシュヒット率が向上します。オリジンへ転送する必要があるヘッダーなどは、キャッシュキーとは別にオリジンリクエストポリシーで制御できます。すべてのヘッダーや Cookie をキャッシュキーに含め続けるとキャッシュのバリエーションが過剰になり、ヒット率が低いままです。キャッシュを無効化するとすべてのリクエストがオリジンへ到達し、遅延とオリジン負荷が悪化します。Lambda@Edge はエッジでの処理用であり、CloudFront のキャッシュポリシーを置き換えて効率的なキャッシュを実現するものではありません。SAA 5観点では性能・拡張性とコスト最適化、運用力を確認します。",
+    "optionExplanations": {
+      "A": "正解です。キャッシュポリシーで必要なクエリ文字列だけをキャッシュキーに含めると、キャッシュのバリエーションを抑えてヒット率を高められます。",
+      "B": "不正解です。すべてのヘッダーと Cookie をキャッシュキーに含めるとバリエーションが増え、ヒット率が低下したままになります。",
+      "C": "不正解です。キャッシュを無効化するとオリジンへの負荷とユーザーのレイテンシーが大きく増加します。",
+      "D": "不正解です。Lambda@Edge はエッジ処理の機能であり、キャッシュポリシーによるキャッシュキー最適化の代替にはなりません。"
+    },
+    "keyPoints": [
+      "CloudFront のキャッシュキーはキャッシュポリシーで制御し、必要なヘッダー・Cookie・クエリ文字列だけを含める。",
+      "キャッシュキーを増やすとバリエーションが増えてヒット率が下がる。",
+      "オリジンへ転送する情報はオリジンリクエストポリシーで別に制御できる。"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront"
+    ],
+    "tags": [
+      "cloudfront",
+      "cache-policy",
+      "cache-key",
+      "hit-ratio"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: キャッシュキーの制御",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/controlling-the-cache-key.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-040",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なエッジ処理の選択肢はどれか。",
+    "scenario": "CloudFront のビューアーリクエスト時に、URL パスの書き換えと特定のヘッダーの正規化を超低レイテンシーで実行したいと考えています。処理は軽量な JavaScript で完結し、外部サービスへのネットワーク呼び出しは不要です。すべてのリクエストに高いスケールで適用する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "CloudFront Functions を使用し、ビューアーリクエストで URL 書き換えとヘッダー処理を実行する。"
+      },
+      {
+        "id": "B",
+        "text": "Lambda@Edge を使用し、オリジンリクエストで重い処理と外部 API 呼び出しを行う。"
+      },
+      {
+        "id": "C",
+        "text": "オリジンサーバーのアプリケーションでリバースプロキシを追加し、すべてのリクエストを書き換える。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon API Gateway を CloudFront の前段に置き、エッジで URL を書き換える。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、CloudFront Functions を使用してビューアーリクエストで URL 書き換えとヘッダー処理を行う構成です。CloudFront Functions は CloudFront のエッジで実行される軽量な JavaScript 関数で、ビューアーリクエストとビューアーレスポンスの処理に対応し、サブミリ秒の低レイテンシーと高いスケールを提供します。外部ネットワーク呼び出しを必要としない軽量な処理に適しています。Lambda@Edge は外部 API 呼び出しや複雑な処理、オリジンリクエスト・レスポンスの処理に対応しますが、この軽量な要件ではオーバーヘッドと管理が大きくなります。オリジン側のリバースプロキシはリクエストがオリジンへ到達してから処理されるため、エッジでの低レイテンシーな処理にはなりません。API Gateway はリージョン単位の API 管理サービスであり、CloudFront のエッジで全リクエストを処理する仕組みではありません。SAA 5観点では性能・拡張性を主軸に、運用力とコストを確認します。",
+    "optionExplanations": {
+      "A": "正解です。CloudFront Functions はビューアーリクエストとレスポンスで軽量な JavaScript をサブミリ秒・高スケールで実行でき、URL 書き換えに適します。",
+      "B": "不正解です。Lambda@Edge は外部 API 連携や複雑な処理向けで、軽量なパス書き換えだけなら CloudFront Functions が適します。",
+      "C": "不正解です。オリジン側のプロキシでは処理がオリジンまで到達した後になり、エッジでの低レイテンシー処理にはなりません。",
+      "D": "不正解です。API Gateway はリージョン単位の API サービスであり、CloudFront のエッジでリクエストを書き換える機能ではありません。"
+    },
+    "keyPoints": [
+      "CloudFront Functions はビューアーリクエストとレスポンスで軽量な JavaScript をサブミリ秒・高スケールで実行する。",
+      "外部ネットワーク呼び出しや複雑な処理が不要なら CloudFront Functions を選ぶ。",
+      "Lambda@Edge は複雑な処理、外部連携、オリジンリクエスト・レスポンスの処理に使う。"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "aws-lambda"
+    ],
+    "tags": [
+      "cloudfront",
+      "cloudfront-functions",
+      "edge",
+      "url-rewrite"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: CloudFront Functions",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-functions.html"
+      },
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: Lambda@Edge",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/lambda-at-the-edge.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-041",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切なサービスはどれか。",
+    "scenario": "ある B2B SaaS 企業は、複数リージョンの EC2 上で TLS 終端しない TCP ベースの社内 API を運用している。顧客企業のファイアウォールが接続先 IP アドレスを許可リストに登録するため、固定のグローバル IP アドレスが必要で、リージョン障害時は正常なリージョンへ迅速にフェイルオーバーし、長距離クライアントの通信経路も最適化したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Global Accelerator を使用し、エニーキャスト IP とヘルスチェックで複数リージョンのエンドポイントへルーティングする。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon CloudFront を使用し、HTTP キャッシュとエッジ関数でTCP API の通信を処理する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Route 53 のレイテンシールーティングだけを使用し、DNS の TTL を長く設定する。"
+      },
+      {
+        "id": "D",
+        "text": "リージョンごとに Application Load Balancer を 1 台ずつ配置し、顧客にその DNS 名を直接配布する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Global Accelerator を使用する構成です。Global Accelerator は AWS のグローバルネットワークのエッジで固定のエニーキャスト IP アドレスを提供し、TCP と UDP を含むトラフィックを複数リージョンのエンドポイントへ最適化された経路でルーティングします。固定 IP を顧客の許可リストに登録でき、ヘルスチェックに基づく迅速なフェイルオーバーと長距離通信の経路最適化を両立できます。CloudFront は HTTP/HTTPS のキャッシュ配信用途で、TLS 終端しない TCP API 向けではありません。Route 53 のレイテンシールーティングは DNS ベースで固定 IP を提供せず、リージョンごとの NLB/ALB の DNS 名を配布すると顧客の許可リスト管理とフェイルオーバーが複雑になります。性能・拡張性と可用性を主軸に、運用力を確認します。",
+    "optionExplanations": {
+      "A": "正解です。Global Accelerator は固定のエニーキャスト IP を提供し、TCP/UDP トラフィックをヘルスチェックに基づき最適なリージョンへルーティングし、長距離通信の経路も最適化します。",
+      "B": "不正解です。CloudFront は HTTP/HTTPS のキャッシュ配信向けで、TLS 終端しない TCP API の固定 IP グローバル配信には適しません。",
+      "C": "不正解です。Route 53 は DNS ベースの制御であり、固定 IP を提供せず TTL や DNS キャッシュの影響を受けるため、固定 IP と迅速なフェイルオーバーの要件に合いません。",
+      "D": "不正解です。リージョンごとのロードバランサーの DNS 名を顧客に配布すると、固定 IP の許可リスト管理と複数リージョンのフェイルオーバーが複雑になります。"
+    },
+    "keyPoints": [
+      "Global Accelerator は固定のエニーキャスト IP を提供し、TCP/UDP を複数リージョンのエンドポイントへルーティングする。",
+      "固定 IP を顧客の許可リストに登録でき、ヘルスチェックによる迅速なフェイルオーバーと長距離通信の経路最適化を両立する。",
+      "CloudFront は HTTP/HTTPS のキャッシュ配信向け。Route 53 は DNS ベースで固定 IP を提供しない。"
+    ],
+    "relatedServices": [
+      "aws-global-accelerator",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "global-accelerator",
+      "anycast",
+      "tcp",
+      "udp",
+      "failover"
+    ],
+    "references": [
+      {
+        "title": "AWS Global Accelerator デベロッパーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 3,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-042",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon Route 53 で最も適切なルーティングポリシーはどれか。",
+    "scenario": "Web アプリケーションを米国東部と欧州西部の 2 つのリージョンで稼働させています。営業時間帯は両リージョンとも正常で、物理的に近い方のリージョンへ誘導するのではなく、実際のネットワーク応答が速い方へ接続させたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "レイテンシールーティングポリシーを使用し、各リージョンのレイテンシーレコードを設定する。"
+      },
+      {
+        "id": "B",
+        "text": "加重ルーティングポリシーを使用し、両リージョンに同じ重みを設定する。"
+      },
+      {
+        "id": "C",
+        "text": "フェイルオーバールーティングポリシーを使用し、米国東部をプライマリ、欧州西部をセカンダリに設定する。"
+      },
+      {
+        "id": "D",
+        "text": "シンプルルーティングポリシーを使用し、両リージョンの IP アドレスを 1 つのレコードセットに設定する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、レイテンシールーティングポリシーを使用する構成です。Route 53 のレイテンシールーティングは、一定期間に測定されたユーザーと各リージョンのエンドポイント間のレイテンシーデータに基づき、最も低いレイテンシーになるリージョンへクエリを振り分けます。地理的な近さではなく実際の測定結果を基準にするため、この要件に適しています。加重ルーティングは指定した重みの比率でトラフィックを分配するポリシーで、ネットワークレイテンシーに応じた振り分けは行いません。フェイルオーバールーティングはプライマリの正常・異常に基づくアクティブ・パッシブ構成向けで、通常時に両リージョンを有効活用する用途には適しません。シンプルルーティングは 1 つのレコードに複数の値を設定できますが、レイテンシーやヘルス状態に基づく振り分けは提供しません。性能・拡張性と可用性を主軸に、運用力を確認します。",
+    "optionExplanations": {
+      "A": "正解です。レイテンシールーティングは一定期間に測定されたユーザーと各リージョン間のレイテンシーデータに基づき、最も応答が速いリージョンへルーティングします。",
+      "B": "不正解です。加重ルーティングは指定した比率でトラフィックを分ける方式で、レイテンシーを基準にしません。",
+      "C": "不正解です。フェイルオーバールーティングはプライマリとセカンダリの障害時切り替え向けで、通常時にレイテンシーで振り分ける用途ではありません。",
+      "D": "不正解です。シンプルルーティングは 1 レコードに複数の値を設定できますが、レイテンシーに応じた振り分けやヘルスチェック連動を提供しません。"
+    },
+    "keyPoints": [
+      "Route 53 のレイテンシールーティングは一定期間の測定データに基づき、ネットワークレイテンシーが最も低いエンドポイントへルーティングする。",
+      "加重ルーティングは比率、フェイルオーバーはアクティブ・パッシブの切り替えが目的。",
+      "シンプルルーティングは 1 レコードに複数値を設定できるが、レイテンシーに基づく振り分けは提供しない。"
+    ],
+    "relatedServices": [
+      "amazon-route-53"
+    ],
+    "tags": [
+      "route53",
+      "latency-routing",
+      "multi-region",
+      "dns"
+    ],
+    "references": [
+      {
+        "title": "Amazon Route 53 デベロッパーガイド: ルーティングポリシー",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-043",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon Route 53 で最も適切なルーティングポリシーはどれか。",
+    "scenario": "映像配信サービスが、ライセンス契約の関係で国ごとに異なるコンテンツと言語ページを表示する必要があります。たとえば日本からのアクセスには日本語版、ドイツからのアクセスにはドイツ語版を返し、契約対象外の国からのアクセスにはデフォルトの案内ページを返す必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "位置情報ルーティングポリシーを使用し、アクセス元の国・地域に応じてレコードを返す。"
+      },
+      {
+        "id": "B",
+        "text": "レイテンシールーティングポリシーを使用し、ネットワーク応答が速いリージョンのレコードを返す。"
+      },
+      {
+        "id": "C",
+        "text": "加重ルーティングポリシーを使用し、国ごとの比率を重みで調整する。"
+      },
+      {
+        "id": "D",
+        "text": "フェイルオーバールーティングポリシーを使用し、プライマリの障害時だけ別のページを返す。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、位置情報ルーティングポリシーを使用する構成です。Route 53 の位置情報ルーティングは、DNS クエリの送信元の国や地域に基づいてレコードを返すため、国ごとに異なるコンテンツやライセンス条件に合わせたページへ誘導できます。デフォルトのレコードを設定しておけば、対象外の国からのアクセスに案内ページを返せます。レイテンシールーティングはネットワーク応答が最も速いリージョンへ振り分けるもので、国やライセンスの条件を保証しません。加重ルーティングは指定した比率で振り分けるポリシーで、アクセス元の国を判別する機能ではありません。フェイルオーバールーティングは正常・異常に基づく切り替え向けで、国別のコンテンツ制御には使えません。SAA 5観点では性能・拡張性よりも、要件に応じたルーティング制御と運用力、法規制・契約遵守の観点が重要です。",
+    "optionExplanations": {
+      "A": "正解です。位置情報ルーティングはアクセス元の国・地域に応じてレコードを返し、デフォルトのレコードで対象外の国にも対応できます。",
+      "B": "不正解です。レイテンシールーティングはネットワーク応答の速さで振り分けるため、国ごとのコンテンツやライセンス条件を満たしません。",
+      "C": "不正解です。加重ルーティングは比率を指定して分散する方式で、アクセス元の国を判定する機能はありません。",
+      "D": "不正解です。フェイルオーバールーティングはプライマリの正常・異常に応じた切り替え向けで、国別のコンテンツ制御には適しません。"
+    },
+    "keyPoints": [
+      "Route 53 の位置情報ルーティングはアクセス元の国・地域を基準にレコードを返す。",
+      "デフォルトのレコードを設定して、対象外の地域向けの応答を定義できる。",
+      "レイテンシーは速度、位置情報は地理的条件、加重は比率、フェイルオーバーは正常性で選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-route-53"
+    ],
+    "tags": [
+      "route53",
+      "geolocation-routing",
+      "localization",
+      "compliance"
+    ],
+    "references": [
+      {
+        "title": "Amazon Route 53 デベロッパーガイド: ルーティングポリシー",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-044",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な接続方式はどれか。",
+    "scenario": "製造業の企業が、オンプレミスのデータセンターから 1 日あたり数十 TB の設計データを AWS の VPC 内のリソースへ転送します。インターネット回線は時間帯によって帯域が変動するため、専用線のような安定した性能を求めています。プライベート接続でデータセンターと VPC を接続する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Direct Connect の専用接続を開通し、プライベート仮想インターフェイスで VPC に接続する。"
+      },
+      {
+        "id": "B",
+        "text": "インターネット経由の AWS Site-to-Site VPN だけを利用し、帯域は保証しないまま運用する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon S3 Transfer Acceleration だけを有効化し、オンプレミスのデータを専用線なしで転送する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Global Accelerator だけを設定し、オンプレミスのルーターと VPC を直接接続する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Direct Connect の専用接続を開通し、プライベート仮想インターフェイスで VPC に接続する構成です。Direct Connect はオンプレミスと AWS の間を専用の物理接続とプライベートネットワークで結び、インターネットの変動に左右されにくい安定した帯域とレイテンシーを提供します。Direct Connect は既定では通信を暗号化しないため、転送時の暗号化が必要な場合は Site-to-Site VPN や MACsec を併用します。大容量データの定常的な転送とプライベート接続の要件に適しています。Site-to-Site VPN はインターネット上に暗号化トンネルを張る方式で、手軽ですが帯域はインターネット回線の影響を受け、専用接続ほどの一貫した性能は得られません。S3 Transfer Acceleration はインターネット経由の S3 転送を高速化する機能であり、オンプレミスと VPC をプライベート接続するサービスではありません。Global Accelerator はグローバルなアプリケーショントラフィックの経路最適化サービスで、オンプレミスと VPC 間の専用接続を提供するものではありません。性能・拡張性と可用性を主軸に、セキュリティとコストを確認します。",
+    "optionExplanations": {
+      "A": "正解です。Direct Connect の専用接続とプライベート仮想インターフェイスにより、オンプレミスと VPC をプライベートかつ安定した帯域で接続できます。",
+      "B": "不正解です。Site-to-Site VPN はインターネット経由のため、帯域が回線状況に左右され、安定した専用接続の要件を満たしません。",
+      "C": "不正解です。Transfer Acceleration はインターネット経由の S3 転送高速化機能であり、オンプレミスと VPC の専用接続を提供しません。",
+      "D": "不正解です。Global Accelerator はトラフィックの経路最適化とフェイルオーバーを担うサービスで、オンプレミスとの専用線接続は提供しません。"
+    },
+    "keyPoints": [
+      "AWS Direct Connect はオンプレミスと AWS を専用接続とプライベートネットワークで結ぶ。",
+      "プライベート仮想インターフェイスを使うと VPC 内のリソースへプライベート接続できる。",
+      "Direct Connect は既定で非暗号化のため、暗号化が必要なら Site-to-Site VPN や MACsec を併用する。Site-to-Site VPN はインターネット経由、Transfer Acceleration は S3 転送高速化、Global Accelerator は経路最適化と役割が異なる。"
+    ],
+    "relatedServices": [
+      "aws-direct-connect",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "direct-connect",
+      "private-vif",
+      "hybrid",
+      "bandwidth"
+    ],
+    "references": [
+      {
+        "title": "AWS Direct Connect ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-045",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切な接続方式はどれか。",
+    "scenario": "プライベートサブネット内の EC2 インスタンスから、AWS Secrets Manager と AWS PrivateLink に対応した外部 SaaS の API エンドポイントへ、インターネットや NAT ゲートウェイを経由せずにプライベート IP アドレスでアクセスしたいと考えています。接続は VPC 内に作成し、セキュリティグループで制御する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "インターフェイス VPC エンドポイントを AWS PrivateLink で作成し、サブネットのプライベート IP 経由でアクセスする。"
+      },
+      {
+        "id": "B",
+        "text": "S3 と DynamoDB 用のゲートウェイ VPC エンドポイントを作成し、Secrets Manager と SaaS の通信を集約する。"
+      },
+      {
+        "id": "C",
+        "text": "NAT ゲートウェイを追加し、インターネットゲートウェイ経由で各サービスのパブリックエンドポイントへ接続する。"
+      },
+      {
+        "id": "D",
+        "text": "VPC ピアリングを各 SaaS ベンダーの VPC と直接設定し、AWS サービスのエンドポイントは使わない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS PrivateLink のインターフェイス VPC エンドポイントを作成する構成です。インターフェイスエンドポイントは、サブネット内にプライベート IP アドレスを持つエラスティックネットワークインターフェイスを作成し、Secrets Manager などの AWS サービスや PrivateLink に対応した外部 SaaS へプライベートに接続します。セキュリティグループによる制御が可能で、インターネットや NAT ゲートウェイを経由しない要件を満たします。ゲートウェイ VPC エンドポイントは S3 と DynamoDB 向けであり、Secrets Manager や SaaS への接続には使えません。NAT ゲートウェイはインターネット経由の送信接続であり、プライベート接続の要件に反します。VPC ピアリングは VPC 間の接続方式で、各 SaaS ベンダーの VPC と直接ピアリングする運用は現実的でなく、AWS サービスへのプライベート接続にも適しません。性能・拡張性に加え、セキュリティと運用力、コストを確認します。",
+    "optionExplanations": {
+      "A": "正解です。PrivateLink のインターフェイス VPC エンドポイントはサブネット内のプライベート IP を使用し、AWS サービスや対応 SaaS へプライベートに接続できます。",
+      "B": "不正解です。ゲートウェイエンドポイントは S3 と DynamoDB 向けで、Secrets Manager や SaaS への接続には利用できません。",
+      "C": "不正解です。NAT ゲートウェイはインターネット経由の送信接続であり、インターネットを経由しないプライベート接続要件を満たしません。",
+      "D": "不正解です。VPC ピアリングは VPC 間接続の仕組みで、SaaS ベンダーごとのピアリングや AWS サービスへの接続には適しません。"
+    },
+    "keyPoints": [
+      "AWS PrivateLink のインターフェイス VPC エンドポイントはサブネットにプライベート IP の ENI を作成する。",
+      "Secrets Manager や PrivateLink に対応した外部 SaaS へのプライベート接続に使え、セキュリティグループで制御できる。",
+      "ゲートウェイエンドポイントは S3 と DynamoDB 向けで用途が異なる。"
+    ],
+    "relatedServices": [
+      "aws-privatelink",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "privatelink",
+      "interface-endpoint",
+      "private-subnet",
+      "saas"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド: VPC エンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints.html"
+      },
+      {
+        "title": "AWS PrivateLink ユーザーガイド: AWS PrivateLink とは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-046",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "スループット改善のために最も適切な設定はどれか。",
+    "scenario": "同じ VPC 内の 2 つの EC2 インスタンスがクラスタープレースメントグループに配置され、1 回あたり数 GB の大容量データを TCP で転送しています。ネットワーク帯域は確保されていますが、パケットあたりのヘッダー処理のオーバーヘッドが大きく、スループットをさらに引き上げたいと考えています。オペレーティングシステムと仮想ネットワークインターフェイスの設定を変更できます。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "両インスタンスの OS のネットワークインターフェイスで MTU を 9001 に設定し、ジャンボフレームを有効化する。"
+      },
+      {
+        "id": "B",
+        "text": "MTU を 1500 から 576 に下げ、パケットを細かく分割して再送の影響を減らす。"
+      },
+      {
+        "id": "C",
+        "text": "通信経路をインターネットゲートウェイ経由に変更し、パブリック IP アドレスで通信する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Direct Connect のゲートウェイを使用して VPC 内の 2 インスタンス間通信を中継する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、両インスタンスの OS のネットワークインターフェイスで MTU を 9001 に設定し、ジャンボフレームを有効化する設定です。VPC 内の ENI は最大 9001 バイトの MTU に対応しており、パス全体が対応していれば OS のネットワークインターフェイスの MTU を 9001 に設定してジャンボフレームを利用できます。大きな MTU によりパケットの個数とヘッダー処理のオーバーヘッドが減り、大容量の TCP 通信のスループットが向上しやすくなります。MTU を 576 に下げるとパケット数が増えてヘッダー処理の負荷が大きくなり、性能は低下します。インターネットゲートウェイ経由の通信にはインターネットの MTU と経路の制約があり、VPC 内通信より安定した高性能は期待できません。Direct Connect はオンプレミスと AWS を接続するためのサービスであり、同じ VPC 内のインスタンス間通信を中継する用途ではありません。性能・拡張性を主軸に、経路上の対応状況を確認する運用力が重要です。",
+    "optionExplanations": {
+      "A": "正解です。VPC 内の ENI は 9001 バイトの MTU に対応し、パスが対応している場合、OS のネットワークインターフェイスで MTU 9001 を設定するとジャンボフレームにより大容量 TCP 通信のスループットを高められます。",
+      "B": "不正解です。MTU を小さくするとパケット数とヘッダー処理が増え、スループットは低下します。",
+      "C": "不正解です。インターネットゲートウェイ経由の通信は経路の制約と変動を受け、VPC 内のジャンボフレーム通信より高性能ではありません。",
+      "D": "不正解です。Direct Connect はオンプレミスと AWS を接続するサービスで、同一 VPC 内のインスタンス間通信の中継には使いません。"
+    },
+    "keyPoints": [
+      "VPC 内の対応する経路では、OS のネットワークインターフェイスで MTU 9001 のジャンボフレームを設定できる。",
+      "ジャンボフレームはパケット数とヘッダー処理のオーバーヘッドを減らし、大容量 TCP 通信のスループットを高める。",
+      "インターネットや VPN などパス全体が対応しているかを確認してから設定する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "jumbo-frames",
+      "mtu",
+      "vpc",
+      "throughput"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: ネットワークの最大伝送単位 (MTU)",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/network_mtu.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-047",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "この要件を最もコスト効率よく満たすために選択すべき VPC エンドポイントを2つ選択してください。",
+    "scenario": "プライベートサブネット内の EC2 インスタンスが、Amazon S3 に保存したデータと Amazon DynamoDB のテーブルへアクセスします。インターネットや NAT ゲートウェイを経由せず、追加の時間課金をできるだけ抑えたいと考えています。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 用のゲートウェイ VPC エンドポイントを作成し、ルートテーブルに関連付ける。"
+      },
+      {
+        "id": "B",
+        "text": "DynamoDB 用のゲートウェイ VPC エンドポイントを作成し、ルートテーブルに関連付ける。"
+      },
+      {
+        "id": "C",
+        "text": "S3 だけをインターフェイス VPC エンドポイント経由にし、DynamoDB はインターネット経由でアクセスする。"
+      },
+      {
+        "id": "D",
+        "text": "NAT ゲートウェイをプライベートサブネットに配置し、インターネットゲートウェイ経由で両サービスへ接続する。"
+      },
+      {
+        "id": "E",
+        "text": "VPC ピアリングを S3 と DynamoDB のサービス VPC へ直接設定する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、S3 用と DynamoDB 用のゲートウェイ VPC エンドポイントを作成し、ルートテーブルに関連付ける 2 つです。ゲートウェイエンドポイントは S3 と DynamoDB に対して利用できる VPC エンドポイントで、追加の時間課金なしでプライベートにアクセスできます。ルートテーブルに関連付けることで、プライベートサブネットのインスタンスが NAT ゲートウェイを経由せずにサービスへ接続できます。S3 にインターフェイスエンドポイントを使うことも可能ですが、時間課金とデータ処理料金がかかるため、コストを抑える要件ではゲートウェイエンドポイントが適します。また、DynamoDB へのインターネット経由のアクセスはプライベート接続の要件を満たしません。NAT ゲートウェイは時間課金とデータ処理料金がかかり、インターネット経由になるため要件に反します。VPC ピアリングは VPC 間を接続する仕組みで、AWS のサービスに対して VPC ピアリングを設定するものではありません。SAA 5観点では性能・拡張性とコスト最適化を主軸に、セキュリティと運用力を確認します。",
+    "optionExplanations": {
+      "A": "正解です。S3 のゲートウェイ VPC エンドポイントは時間課金なしでプライベート接続を提供し、ルートテーブルに関連付けて使います。",
+      "B": "正解です。DynamoDB のゲートウェイ VPC エンドポイントも時間課金なしでプライベート接続を提供し、ルートテーブルに関連付けて使います。",
+      "C": "不正解です。S3 のインターフェイスエンドポイントは利用可能ですが時間課金とデータ処理料金がかかり、コスト最小の要件ではゲートウェイが適します。また DynamoDB のインターネット経由アクセスはプライベート要件を満たしません。",
+      "D": "不正解です。NAT ゲートウェイは時間課金とデータ処理料金が発生し、インターネット経由になるため要件を満たしません。",
+      "E": "不正解です。VPC ピアリングは VPC 間の接続方式であり、S3 や DynamoDB のサービスに対して設定するものではありません。"
+    },
+    "keyPoints": [
+      "S3 と DynamoDB にはゲートウェイ VPC エンドポイントが利用でき、追加の時間課金なしでプライベート接続できる。",
+      "ゲートウェイエンドポイントはルートテーブルに関連付けて経路を制御する。",
+      "NAT ゲートウェイはインターネット経由で課金も発生するため、コスト最小のプライベート接続には向かない。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-dynamodb",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "vpc-endpoint",
+      "gateway-endpoint",
+      "s3",
+      "dynamodb"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド: Amazon S3 用ゲートウェイエンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+      },
+      {
+        "title": "AWS PrivateLink ユーザーガイド: VPC エンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d03-048",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d3",
+    "category": "delivery-performance",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "ネットワーク構成として選択すべき要素を2つ選択してください。",
+    "scenario": "企業が 1 つのリージョンに 40 個の VPC を運用し、オンプレミスのデータセンターとプライベートに接続する必要があります。VPC 同士とオンプレミスとの通信をセグメント分けし、ルートを集約して管理したい一方、VPC ごとにフルメッシュのピアリングを設定するのは避けたいと考えています。オンプレミスから AWS へは専用接続を用意する方針です。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Direct Connect の専用接続を開通し、オンプレミスと AWS を専用ネットワークで接続する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Transit Gateway をハブとして VPC と Direct Connect ゲートウェイを接続し、ルートとセグメントを集約する。"
+      },
+      {
+        "id": "C",
+        "text": "40 個の VPC すべてをフルメッシュの VPC ピアリングで相互接続する。"
+      },
+      {
+        "id": "D",
+        "text": "オンプレミスから各 VPC へ個別の Site-to-Site VPN を 40 本張り、ルートは各 VPC で個別管理する。"
+      },
+      {
+        "id": "E",
+        "text": "AWS Global Accelerator をハブにして VPC 間のルーティングと Direct Connect の終端を行う。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、AWS Direct Connect の専用接続と、AWS Transit Gateway のハブ構成の 2 つです。Direct Connect の専用接続により、オンプレミスと AWS をインターネットに依存しない専用ネットワークで接続できます。Transit Gateway は VPC やオンプレミス接続をハブに集約するルーター型のサービスで、40 個の VPC と Direct Connect ゲートウェイを接続し、ルートとセグメントを一元的に管理できます。フルメッシュの VPC ピアリングは VPC 数が増えると接続数とルート管理が急増し、運用負荷が大きくなります。各 VPC へ個別の Site-to-Site VPN を張る構成は接続数と管理が煩雑になり、専用接続の方針にも反します。Global Accelerator はグローバルなアプリケーショントラフィックの経路最適化とフェイルオーバーを担うサービスであり、VPC 間のルーティングハブや Direct Connect の終端には使いません。SAA 5観点では性能・拡張性と可用性を主軸に、運用力とコストを確認します。",
+    "optionExplanations": {
+      "A": "正解です。Direct Connect の専用接続により、オンプレミスと AWS を安定したプライベートな専用ネットワークで接続できます。",
+      "B": "正解です。Transit Gateway をハブにすると多数の VPC と Direct Connect ゲートウェイを集約し、ルートとセグメントを一元管理できます。",
+      "C": "不正解です。40 個の VPC をフルメッシュでピアリングすると接続とルート管理が急増し、運用負荷が高くなります。",
+      "D": "不正解です。VPC ごとに個別の VPN を 40 本張る構成は管理が煩雑で、専用接続の方針と集約要件に反します。",
+      "E": "不正解です。Global Accelerator はアプリケーショントラフィックの最適化とフェイルオーバー向けで、VPC 間ルーティングのハブや Direct Connect の終端には使えません。"
+    },
+    "keyPoints": [
+      "Direct Connect の専用接続はオンプレミスと AWS をプライベートかつ安定したネットワークで結ぶ。",
+      "Transit Gateway は多数の VPC とオンプレミス接続をハブに集約し、ルートとセグメントを一元管理する。",
+      "多数 VPC のフルメッシュピアリングや個別 VPN の乱立は運用負荷と複雑性を増やす。"
+    ],
+    "relatedServices": [
+      "aws-direct-connect",
+      "aws-transit-gateway",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "direct-connect",
+      "transit-gateway",
+      "hub-and-spoke",
+      "hybrid"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: AWS Transit Gateway",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      },
+      {
+        "title": "AWS Direct Connect ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  }
+]

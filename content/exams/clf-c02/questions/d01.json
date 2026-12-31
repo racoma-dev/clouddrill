@@ -1,0 +1,2361 @@
+[
+  {
+    "id": "clf-d01-001",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS クラウドの6つの利点のうち、「俊敏性の向上（Increase speed and agility）」の説明として最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "新しい IT リソースを数分で利用開始でき、実験や開発を素早く繰り返せる。"
+      },
+      {
+        "id": "B",
+        "text": "世界中の複数のリージョンへ数分で展開できる。"
+      },
+      {
+        "id": "C",
+        "text": "使用した分だけ支払うため、固定費を変動費に置き換えられる。"
+      },
+      {
+        "id": "D",
+        "text": "ピーク容量を事前に推測する必要がなくなる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「新しい IT リソースを数分で利用開始でき、実験や開発を素早く繰り返せる」です。俊敏性の向上は、クラウドではインフラの調達や構築に数週間かかる代わりに、数分でリソースを用意できるため、小さな実験を素早く繰り返し、市場へ早く届けられることを指します。「世界中の複数のリージョンへ数分で展開できる」はグローバル展開、「使用した分だけ支払うため、固定費を変動費に置き換えられる」は固定費から変動費への置き換え、「ピーク容量を事前に推測する必要がなくなる」は容量の推測が不要になる利点の説明であり、俊敏性とは区別して覚えます。",
+    "optionExplanations": {
+      "A": "正解です。数分でリソースを確保して試行錯誤できる点が「俊敏性の向上」の中心的な意味です。",
+      "B": "不正解です。これは「世界中に数分で展開できる（Go global in minutes）」というグローバルリーチの利点を説明しています。",
+      "C": "不正解です。これは固定費を変動費へ置き換える経済的な利点の説明です。",
+      "D": "不正解です。これは「容量の推測が不要になる（Stop guessing capacity）」という利点の説明です。"
+    },
+    "keyPoints": [
+      "俊敏性は、素早くリソースを用意して実験と改善を繰り返せる速度を高める利点である。",
+      "グローバル展開、従量課金、容量予測の不要化は、それぞれ別の利点として区別する。",
+      "CLF-C02 では6つの利点の名称と説明の対応が基本的な出題ポイントになる。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "agility",
+      "six-advantages"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      },
+      {
+        "title": "AWS ホワイトペーパー: What is cloud computing?",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-002",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "クラウドへ移行して容量の事前予測をやめることで得られる利点として、最も適切なものはどれか。",
+    "scenario": "ある企業は、オンプレミス環境で年末商戦のピークに合わせてサーバーを事前に増設していたが、平常時は多くのサーバーが遊休状態になっていた。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "固定費を変動費に置き換える。"
+      },
+      {
+        "id": "B",
+        "text": "大規模な経済規模の利益を受ける。"
+      },
+      {
+        "id": "C",
+        "text": "容量の推測が不要になり、需要の変化に合わせてリソースを増減できる。"
+      },
+      {
+        "id": "D",
+        "text": "世界中のリージョンへ数分で展開できる。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「容量の推測が不要になり、需要の変化に合わせてリソースを増減できる」です。オンプレミスではピーク容量を事前に見積もって機材を購入する必要があり、使われない余剰設備が生まれます。クラウドでは必要に応じてリソースを増減できるため、容量を推測する負担がなくなります。「固定費を変動費に置き換える」は料金の支払い方が変わる経済的利点、「大規模な経済規模の利益を受ける」は多くの顧客の規模が集約されることで料金が抑えられる利点、「世界中のリージョンへ数分で展開できる」はグローバル展開の利点であり、この問題の焦点である容量予測とは異なります。",
+    "optionExplanations": {
+      "A": "不正解です。固定費から変動費への置き換えは課金モデルに関する利点であり、容量予測そのものをなくす説明ではありません。",
+      "B": "不正解です。大規模な経済規模の利益は、AWS が多数の顧客の利用を集約して料金を抑える仕組みを指します。",
+      "C": "正解です。需要に合わせて容量を調整できるため、ピークを当てにいく必要がなくなります。",
+      "D": "不正解です。複数リージョンへの展開はグローバルリーチの利点であり、容量予測の不要化とは別の利点です。"
+    },
+    "keyPoints": [
+      "オンプレミスではピーク容量を事前に予測して機材を確保する必要がある。",
+      "クラウドでは容量の推測をせず、需要に応じてリソースを調整できる。",
+      "6つの利点は似た言葉で説明されるため、問題文の課題がどの利点に対応するかを読み取る。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling"
+    ],
+    "tags": [
+      "cloud-value",
+      "capacity",
+      "six-advantages"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-003",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "AWS クラウドの6つの利点として正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "固定費を変動費に置き換える。"
+      },
+      {
+        "id": "B",
+        "text": "将来のピーク容量を事前に購入しておく。"
+      },
+      {
+        "id": "C",
+        "text": "障害が一切発生しないことを保証する。"
+      },
+      {
+        "id": "D",
+        "text": "グローバルに迅速に展開する（Go global in minutes）。"
+      },
+      {
+        "id": "E",
+        "text": "オンプレミス環境よりも常に低コストになることを保証する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "正解は「固定費を変動費に置き換える」と「グローバルに迅速に展開する（Go global in minutes）」です。AWS が挙げる6つの利点には、固定費を変動費に置き換えること、大規模な経済規模の利益を受けること、容量の推測が不要になること、俊敏性の向上、データセンターの運用と維持への支出をやめること、グローバルに迅速に展開することが含まれます。「将来のピーク容量を事前に購入しておく」はオンプレミスの考え方であり、クラウドの利点と逆です。「障害が一切発生しないことを保証する」と「オンプレミス環境よりも常に低コストになることを保証する」は AWS が保証する内容ではなく、障害ゼロや常に最安であることを保証するサービスはありません。",
+    "optionExplanations": {
+      "A": "正解です。使用量に応じた支払いは固定費を変動費へ置き換える代表的な利点です。",
+      "B": "不正解です。クラウドの利点は容量の推測が不要になることであり、ピーク容量を事前購入する考え方ではありません。",
+      "C": "不正解です。AWS は高い可用性を提供しますが、障害が一切発生しないことを保証しているわけではありません。",
+      "D": "正解です。グローバルに迅速に展開できることは6つの利点の1つです。",
+      "E": "不正解です。クラウドはコスト最適化に役立ちますが、すべてのケースでオンプレミスより常に安くなることを保証するものではありません。"
+    },
+    "keyPoints": [
+      "6つの利点には、固定費から変動費への置き換え、経済規模の利益、容量予測の不要化、俊敏性、データセンター運用費の削減、グローバル展開が含まれる。",
+      "「障害ゼロ」や「常に最安」といった保証はクラウドの利点として誤りである。",
+      "複数選択では、明確に利点として挙げられる記述だけを選ぶ。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "six-advantages"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Introduction to cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-004",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "この要件を実現するクラウドの特性として、最も適切なものはどれか。",
+    "scenario": "EC サイトを運営する企業は、セール期間中にアクセスが急増し、平常時はアクセスが少ない。負荷に応じてサーバー台数を自動で増減させたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "弾力性（Elasticity）"
+      },
+      {
+        "id": "B",
+        "text": "スケールアップ（垂直スケーリング）"
+      },
+      {
+        "id": "C",
+        "text": "固定費から変動費への置き換え"
+      },
+      {
+        "id": "D",
+        "text": "データセンターの統合"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「弾力性（Elasticity）」です。弾力性は、需要の変化に合わせてリソースの量を自動的に増やしたり減らしたりできる性質です。アクセスが急増したときにサーバー台数を増やし、落ち着いたら減らすという要件に合致します。「スケールアップ（垂直スケーリング）」は台数ではなく1台あたりの性能を上げる考え方です。「固定費から変動費への置き換え」は料金モデル上の利点、「データセンターの統合」は設備の集約に関する考え方であり、負荷変動への自動対応を表すものではありません。",
+    "optionExplanations": {
+      "A": "正解です。負荷の増減に応じてリソースを伸縮させる性質が弾力性です。",
+      "B": "不正解です。スケールアップは既存インスタンスをより大きなサイズへ変更する垂直スケーリングであり、台数の自動増減ではありません。",
+      "C": "不正解です。固定費から変動費への置き換えは経済的な利点であり、リソースの自動伸縮そのものではありません。",
+      "D": "不正解です。データセンターの統合は設備集約の考え方で、需要変動への自動対応とは関係がありません。"
+    },
+    "keyPoints": [
+      "弾力性は需要に応じてリソースを自動的に増減させる性質である。",
+      "スケールアップは1台の性能を上げ、スケールアウトは台数を増やす。",
+      "問題文の「負荷に応じて増減」という表現は弾力性のキーワードになる。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "cloud-value",
+      "elasticity"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-005",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "このように既存のインスタンスをより高性能なサイズへ変更することを何と呼ぶか。",
+    "scenario": "ある企業のデータベースは、データ量の増加に伴い、同じアプリケーションをより大きなインスタンスサイズへ移行して処理能力を高める必要がある。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "スケールアウト（水平スケーリング）"
+      },
+      {
+        "id": "B",
+        "text": "スケールイン"
+      },
+      {
+        "id": "C",
+        "text": "スケールアップ（垂直スケーリング）"
+      },
+      {
+        "id": "D",
+        "text": "リージョン展開"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「スケールアップ（垂直スケーリング）」です。スケールアップ（垂直スケーリング）は、既存のサーバーやインスタンスのスペックを上げて1台あたりの処理能力を高める方法です。「スケールアウト（水平スケーリング）」はインスタンスの台数を増やして性能を高める水平スケーリングです。「スケールイン」は需要減少時に台数を減らすこと、「リージョン展開」は地理的に異なる場所へ配置することであり、インスタンスサイズの変更とは異なります。",
+    "optionExplanations": {
+      "A": "不正解です。スケールアウトは台数を増やす方法であり、1台のサイズを上げる方法ではありません。",
+      "B": "不正解です。スケールインは負荷が下がったときに台数を減らす操作です。",
+      "C": "正解です。インスタンスをより大きなサイズへ変える操作はスケールアップ（垂直スケーリング）です。",
+      "D": "不正解です。リージョン展開は複数の地理的リージョンへ配置する考え方です。"
+    },
+    "keyPoints": [
+      "スケールアップ／ダウンは垂直方向のサイズ変更である。",
+      "スケールアウト／インは水平方向の台数変更である。",
+      "用語の方向（アップ・ダウンはサイズ、アウト・インは台数）を整理して覚える。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "cloud-value",
+      "scalability"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: What is cloud computing?",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/what-is-cloud-computing.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-006",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "クラウドの利点のうち、この要件に最も直接的に応えるものはどれか。",
+    "scenario": "日本のゲーム企業が、北米と欧州の利用者へ応答時間の短いサービスを提供したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "大規模な経済規模の利益"
+      },
+      {
+        "id": "B",
+        "text": "容量の推測が不要になること"
+      },
+      {
+        "id": "C",
+        "text": "固定費を変動費に置き換えること"
+      },
+      {
+        "id": "D",
+        "text": "グローバル展開（Go global in minutes）"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「グローバル展開（Go global in minutes）」です。AWS は世界各地にリージョンとインフラを持っており、利用者は短期間で複数の地域へサービスを展開できます。北米や欧州の利用者に近い場所へ配置することで応答時間を短縮できるため、グローバル展開の利点が最も直接的に当てはまります。「大規模な経済規模の利益」は規模による料金面の利点、「容量の推測が不要になること」は容量計画に関する利点、「固定費を変動費に置き換えること」は課金モデルに関する利点であり、地理的な分散による遅延の短縮を説明するものではありません。",
+    "optionExplanations": {
+      "A": "不正解です。大規模な経済規模の利益は調達コストや料金に関する利点で、地理的な応答時間の要件とは異なります。",
+      "B": "不正解です。容量の推測が不要になることはリソース計画に関する利点です。",
+      "C": "不正解です。固定費を変動費に置き換えることは会計・料金面の利点です。",
+      "D": "正解です。世界各地へ短期間で展開できることは、グローバルな利用者への低遅延な提供に直結します。"
+    },
+    "keyPoints": [
+      "グローバル展開の利点は、世界各地のリージョンへ迅速にサービスを配置できることである。",
+      "利用者に近いリージョンへ配置するとネットワーク遅延を抑えやすい。",
+      "料金モデルや容量計画の利点と混同しないようにする。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "global-reach"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      },
+      {
+        "title": "AWS グローバルインフラストラクチャ",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-007",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "AWS のグローバルインフラにおける、1 つ以上の独立したデータセンターで構成される障害分離の単位はどれか。",
+    "scenario": "オンラインサービスが、単一のデータセンター障害で停止しないように、同一リージョン内の複数の独立したデータセンターへアプリケーションを分散配置したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "エッジロケーション"
+      },
+      {
+        "id": "B",
+        "text": "リージョン"
+      },
+      {
+        "id": "C",
+        "text": "AWS アカウント"
+      },
+      {
+        "id": "D",
+        "text": "アベイラビリティーゾーン（Availability Zone）"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「アベイラビリティーゾーン（Availability Zone）」です。アベイラビリティーゾーン（AZ）は、リージョン内にあり 1 つ以上の独立したデータセンターで構成される障害分離の単位です。複数の AZ にアプリケーションを分散することで、1 つの AZ に障害が起きてもサービスを継続しやすくなります。エッジロケーションは利用者に近い場所でコンテンツを配信・キャッシュする拠点、リージョンは複数の AZ を含む地理的なまとまり、AWS アカウントは請求やアクセス管理の境界であり、いずれも AZ の代替ではありません。",
+    "optionExplanations": {
+      "A": "不正解です。エッジロケーションは CloudFront などのコンテンツ配信で利用者に近い拠点を指し、AZ の障害分離の単位ではありません。",
+      "B": "不正解です。リージョンは複数の AZ を含む地理的な単位であり、問題文の求める単位より広い概念です。",
+      "C": "不正解です。アカウントは料金や権限を分ける管理上の境界で、データセンターの物理単位ではありません。",
+      "D": "正解です。AZ はリージョン内の独立したデータセンターのまとまり（1 つ以上のデータセンター）で、障害分離の設計に使われます。"
+    },
+    "keyPoints": [
+      "リージョンは複数のアベイラビリティーゾーン（AZ）で構成される。",
+      "AZ は 1 つ以上の独立したデータセンターで構成され、複数 AZ 配置は単一障害点を減らす。",
+      "エッジロケーションはコンテンツ配信のための拠点であり、AZ とは役割が異なる。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "global-infrastructure",
+      "availability-zone"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Global infrastructure",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      },
+      {
+        "title": "AWS Global Infrastructure",
+        "url": "https://aws.amazon.com/about-aws/global-infrastructure/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-008",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "データの保管場所を地理的に選択するための単位として、最も適切なものはどれか。",
+    "scenario": "欧州の顧客データを欧州内に保管することを法令で求められている企業が、AWS 上でデータを保存する場所を選定する。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "エッジロケーション"
+      },
+      {
+        "id": "B",
+        "text": "リージョン（Region）"
+      },
+      {
+        "id": "C",
+        "text": "アベイラビリティーゾーン"
+      },
+      {
+        "id": "D",
+        "text": "プレイスメントグループ"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「リージョン（Region）」です。リージョンは地理的に離れた場所に設けられた AWS のインフラのまとまりで、データを保存する国や地域を選択する際の基本単位になります。欧州のリージョンを選べば、データの所在地に関する要件を満たしやすくなります。エッジロケーションはコンテンツ配信のためのキャッシュ拠点です。アベイラビリティーゾーンはリージョン内の独立した障害分離単位で、1 つ以上のデータセンターから構成され、国や地域を選ぶ単位ではありません。プレイスメントグループは EC2 インスタンスの配置戦略であり、地理的な保存場所の選択とは関係ありません。",
+    "optionExplanations": {
+      "A": "不正解です。エッジロケーションは利用者に近い拠点でキャッシュや配信を行う場所であり、データの主たる保存先を決める単位ではありません。",
+      "B": "正解です。リージョンはデータの所在国・地域を選ぶ際の地理的な単位です。",
+      "C": "不正解です。AZ はリージョン内の独立した障害分離単位（1 つ以上のデータセンターで構成）であり、国や地域を選ぶ粒度ではありません。",
+      "D": "不正解です。プレイスメントグループは EC2 のインスタンス配置を制御する機能で、地理的な法規制への対応を目的とした単位ではありません。"
+    },
+    "keyPoints": [
+      "リージョンは地理的な単位で、データ所在地やレイテンシ、料金の検討に使う。",
+      "1 つのリージョンは複数の AZ で構成され、AZ は 1 つ以上のデータセンターで構成される。",
+      "エッジロケーションとプレイスメントグループをリージョンと混同しない。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "global-infrastructure",
+      "region"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Global infrastructure",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      },
+      {
+        "title": "AWS Global Infrastructure",
+        "url": "https://aws.amazon.com/about-aws/global-infrastructure/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-009",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "このように、差別化に直結しない IT 運用をクラウド事業者に任せる考え方を表すものはどれか。",
+    "scenario": "ある開発チームは、サーバーのラック設置やネットワーク機器の保守に時間を取られていた。AWS を利用して、これらを AWS に任せ、アプリケーションの改善に集中したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "オンプレミスへの回帰"
+      },
+      {
+        "id": "B",
+        "text": "事前容量の固定調達"
+      },
+      {
+        "id": "C",
+        "text": "ベンダーロックインの強化"
+      },
+      {
+        "id": "D",
+        "text": "非差別化された重労働（Undifferentiated heavy lifting）の排除"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「非差別化された重労働（Undifferentiated heavy lifting）の排除」です。サーバーの設置、電源や冷却の管理、機器の保守といった作業は、どの企業でも必要ですが、競争力の源泉になりにくい「非差別化された重労働」です。AWS にこれらを任せることで、チームは自社サービスの機能改善や顧客価値の創出に集中できます。「オンプレミスへの回帰」はクラウドの利点と逆行する考え方、「事前容量の固定調達」はクラウドの弾力性を活かさない考え方、「ベンダーロックインの強化」は特定ベンダーへの依存を強めるものであり、運用負荷を減らす説明ではありません。",
+    "optionExplanations": {
+      "A": "不正解です。オンプレミスへ戻すとサーバーやネットワークの運用負荷が再び発生するため、問題文の目的と逆です。",
+      "B": "不正解です。事前に容量を固定購入すると、需要変動に合わせた柔軟な利用というクラウドの利点を失います。",
+      "C": "不正解です。ベンダーロックインの強化はクラウド活用の目的ではなく、運用負荷の軽減を説明する概念でもありません。",
+      "D": "正解です。競争力に直結しない運用作業を AWS に任せ、本来の業務へ集中できることがクラウドの価値の1つです。"
+    },
+    "keyPoints": [
+      "非差別化された重労働とは、どの企業にも必要だが競争優位につながりにくい IT 運用のことである。",
+      "クラウドはインフラ運用を引き受けることで、利用者がビジネス価値の創出に集中できるようにする。",
+      "CLF ではクラウドの価値を「運用負荷の軽減」という観点からも理解しておく。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "undifferentiated-heavy-lifting"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Introduction to cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-010",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-value",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "弾力性（Elasticity）とスケーラビリティ（Scalability）の関係について、正しい説明はどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "弾力性は需要の変化に応じてリソースを自動的に増減させる性質で、スケールアウトはリソースの台数を増やすことである。"
+      },
+      {
+        "id": "B",
+        "text": "弾力性はインスタンスのサイズを大きくすることであり、スケールアウトはサイズを小さくすることである。"
+      },
+      {
+        "id": "C",
+        "text": "スケーラビリティは需要が減少したときにリソースを自動で返却する機能に限定される。"
+      },
+      {
+        "id": "D",
+        "text": "弾力性とスケーラビリティは同じ意味であり、台数を増やす行為だけを指す。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「弾力性は需要の変化に応じてリソースを自動的に増減させる性質で、スケールアウトはリソースの台数を増やすことである」です。弾力性は、負荷の増減に応じてリソースを自動的に増やしたり減らしたりできる性質です。スケーラビリティは、負荷の増加に合わせてシステムの規模を拡大できる能力を指し、スケールアウトはインスタンスの台数を増やして水平に拡張することです。「弾力性はインスタンスのサイズを大きくすることであり、スケールアウトはサイズを小さくすることである」はサイズ変更と台数変更の用語を取り違えています。「スケーラビリティは需要が減少したときにリソースを自動で返却する機能に限定される」は弾力性の説明であり、スケーラビリティを需要減少時の返却だけに限定するのは誤りです。「弾力性とスケーラビリティは同じ意味であり、台数を増やす行為だけを指す」も両者を同じ意味としていますが、弾力性は伸縮する性質、スケーラビリティは拡張できる能力として区別されます。",
+    "optionExplanations": {
+      "A": "正解です。弾力性は自動的な伸縮、スケールアウトは台数の増加を表します。",
+      "B": "不正解です。インスタンスのサイズを大きくするのはスケールアップであり、スケールアウトは台数を増やすことです。",
+      "C": "不正解です。需要減少時のリソース返却は弾力性の特徴であり、スケーラビリティの定義をそれだけに限定するのは不適切です。",
+      "D": "不正解です。弾力性とスケーラビリティは関連しますが、同じ意味ではなく、拡張の方向や自動伸縮の概念を含みます。"
+    },
+    "keyPoints": [
+      "弾力性は需要に応じた自動的な増減（伸縮性）を表す。",
+      "スケーラビリティは負荷に応じて規模を拡大できる能力を表す。",
+      "スケールアップ／ダウンはサイズ、スケールアウト／インは台数の変更である。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling"
+    ],
+    "tags": [
+      "cloud-value",
+      "elasticity",
+      "scalability"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-011",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "クラウド移行によって、従来の「設備投資（CapEx）」が「運用費（OpEx）」へ変わる説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "クラウド利用料は必ず年単位の前払いが必要である。"
+      },
+      {
+        "id": "B",
+        "text": "クラウド事業者が利用者の設備購入費用を全額補助する。"
+      },
+      {
+        "id": "C",
+        "text": "クラウド利用では会計上の費用が発生しなくなる。"
+      },
+      {
+        "id": "D",
+        "text": "高額なサーバーやデータセンター設備を事前購入する代わりに、利用したリソースの料金を月々支払う。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「高額なサーバーやデータセンター設備を事前購入する代わりに、利用したリソースの料金を月々支払う」です。オンプレミスではサーバーやネットワーク機器、データセンター設備を事前に購入する設備投資（CapEx）が必要です。クラウドでは設備を所有せず、利用したリソースの料金を継続的に支払う運用費（OpEx）へ切り替えられます。「クラウド利用料は必ず年単位の前払いが必要である」はクラウドの従量課金と矛盾し、前払いが必須ではありません。「クラウド事業者が利用者の設備購入費用を全額補助する」はそのような補助制度ではなく、「クラウド利用では会計上の費用が発生しなくなる」もクラウド利用料として費用は発生します。",
+    "optionExplanations": {
+      "A": "不正解です。AWS はオンデマンドなど前払い不要の料金モデルを提供しており、年単位の前払いが必須ではありません。",
+      "B": "不正解です。AWS が利用者の設備購入費を補助する仕組みではなく、設備を購入しないで済むようにするサービスモデルです。",
+      "C": "不正解です。クラウド利用でも利用料という費用は発生します。会計上の分類が設備投資から運用費へ変わるだけです。",
+      "D": "正解です。設備の事前購入を避け、利用量に応じた支払いへ切り替えることが CapEx から OpEx への変化です。"
+    },
+    "keyPoints": [
+      "CapEx は設備や機材の事前購入、OpEx は継続的に発生する運用費である。",
+      "クラウドは事前の設備投資を抑え、利用量に応じた支払いへ切り替えられる。",
+      "「費用がゼロになる」わけではなく、費用の支払い方と会計上の分類が変わる。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-economics",
+      "capex-opex"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Cloud computing economics",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/aws-cost-management.html"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Introduction to cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-012",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS の従量課金（Pay-as-you-go）の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "契約した容量に関係なく、毎月同じ金額を支払う定額制である。"
+      },
+      {
+        "id": "B",
+        "text": "サーバーを購入して所有する必要があり、減価償却として処理する。"
+      },
+      {
+        "id": "C",
+        "text": "使用したリソースの量や時間に応じて料金が発生し、事前の多額の前払いは不要である。"
+      },
+      {
+        "id": "D",
+        "text": "利用料金はすべて無料で、追加料金は発生しない。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「使用したリソースの量や時間に応じて料金が発生し、事前の多額の前払いは不要である」です。AWS の従量課金では、コンピュートの利用時間、ストレージ容量、データ転送量など、実際に使用したリソースに応じて料金が決まります。事前に大きな設備投資や前払いをする必要がなく、使い始めた分から支払います。「契約した容量に関係なく、毎月同じ金額を支払う定額制である」は従量課金の説明ではありません。「サーバーを購入して所有する必要があり、減価償却として処理する」はオンプレミスでサーバーを購入する場合の説明です。「利用料金はすべて無料で、追加料金は発生しない」は誤りで、無料利用枠の範囲を超えれば料金が発生します。",
+    "optionExplanations": {
+      "A": "不正解です。AWS の基本は使用量に応じた課金であり、契約容量だけに応じた一律定額制ではありません。",
+      "B": "不正解です。サーバーを所有して減価償却するのはオンプレミスの設備投資の考え方です。",
+      "C": "正解です。使用量や利用時間に応じた支払いが従量課金の基本です。",
+      "D": "不正解です。無料利用枠はありますが、すべての利用が無料になるわけではなく、利用量に応じて料金が発生します。"
+    },
+    "keyPoints": [
+      "従量課金では使用した量や時間に応じて料金が発生する。",
+      "事前の多額の設備投資や前払いが不要で、使い始めやすい。",
+      "無料利用枠の範囲を超えた利用には料金が発生する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-economics",
+      "pay-as-you-go"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Cloud computing economics",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/aws-cost-management.html"
+      },
+      {
+        "title": "Amazon EC2 の料金",
+        "url": "https://aws.amazon.com/ec2/pricing/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-013",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "オンプレミス側の総所有コスト（TCO）に含めるべき費用として、最も適切なものはどれか。",
+    "scenario": "ある企業がオンプレミスのデータセンターを維持する場合と AWS を利用する場合の総所有コスト（TCO）を比較している。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "サーバー購入費だけでなく、電力、冷却、設置スペース、保守要員、ハードウェア更新の費用も含める。"
+      },
+      {
+        "id": "B",
+        "text": "サーバー購入費のみを含め、電気代や人件費は含めない。"
+      },
+      {
+        "id": "C",
+        "text": "ソフトウェアのライセンス料のみを含める。"
+      },
+      {
+        "id": "D",
+        "text": "クラウド側の料金だけを含め、オンプレミス側の費用は含めない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「サーバー購入費だけでなく、電力、冷却、設置スペース、保守要員、ハードウェア更新の費用も含める」です。総所有コスト（TCO）は、導入費用だけでなく運用期間全体でかかる費用を比較する考え方です。オンプレミスではサーバーやストレージの購入費に加え、施設の電力、冷却、設置スペース、管理要員、保守契約、数年ごとの機器更新などの費用が発生します。これらを除外するとオンプレミスの費用を過小評価します。「サーバー購入費のみを含め、電気代や人件費は含めない」は電気代や人件費を無視しており、「ソフトウェアのライセンス料のみを含める」は購入費や運用費を無視しており、「クラウド側の料金だけを含め、オンプレミス側の費用は含めない」は比較対象であるオンプレミス側の費用を含めていないため誤りです。",
+    "optionExplanations": {
+      "A": "正解です。TCO 比較では直接費だけでなく、施設・電力・冷却・人件費・更新費などの間接費も含めます。",
+      "B": "不正解です。電気代や人件費はオンプレミス運用の主要な費用であり、除外すると正しい比較になりません。",
+      "C": "不正解です。ライセンス料だけでなく、ハードウェアや施設、運用に必要な費用も含める必要があります。",
+      "D": "不正解です。オンプレミスとクラウドを比較するには、両方の費用を同じ範囲で算出する必要があります。"
+    },
+    "keyPoints": [
+      "TCO は導入費だけでなく、運用・施設・人件費・更新費を含めた総費用で比較する。",
+      "オンプレミスには電力、冷却、設置スペース、保守要員などの隠れたコストがある。",
+      "クラウド移行の費用対効果は、両環境の TCO を同じ条件で比較して判断する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-economics",
+      "tco"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Cloud computing economics",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/aws-cost-management.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-014",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "AWS クラウドの「大規模な経済規模の利益（Benefit from massive economies of scale）」の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "多数の顧客の利用が集約されることで調達や運用の効率が高まり、従量課金の料金が低く抑えられる。"
+      },
+      {
+        "id": "B",
+        "text": "利用者が多ければ多いほど、1 社ごとに専用のデータセンターを無償で用意してもらえる。"
+      },
+      {
+        "id": "C",
+        "text": "小規模な企業ほど料金が高くなる仕組みである。"
+      },
+      {
+        "id": "D",
+        "text": "一度購入したハードウェアを長期間使い続けることで単価が下がる仕組みである。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「多数の顧客の利用が集約されることで調達や運用の効率が高まり、従量課金の料金が低く抑えられる」です。AWS は膨大な数の顧客の利用を同じ基盤上で集約して運用しているため、ハードウェアや電力の調達、運用の効率を高められます。その規模の利益が利用者へ還元され、従量課金の料金が低く抑えられます。「利用者が多ければ多いほど、1 社ごとに専用のデータセンターを無償で用意してもらえる」は専用データセンターが無償提供されるわけではないため誤りです。「小規模な企業ほど料金が高くなる仕組みである」は規模の利益の説明と逆で、個別の企業規模だけを基準にした仕組みではありません。「一度購入したハードウェアを長期間使い続けることで単価が下がる仕組みである」はオンプレミスで機器を長く使う考え方であり、クラウドの経済規模の利益とは異なります。",
+    "optionExplanations": {
+      "A": "正解です。多数の顧客の利用を集約することで得られる調達・運用効率の向上が、低い料金につながります。",
+      "B": "不正解です。利用者へ専用データセンターを無償で提供するサービスではありません。",
+      "C": "不正解です。大規模な経済規模の利益は、小規模な企業ほど不利になる仕組みではなく、多くの利用者に共通する基盤の効率化を指します。",
+      "D": "不正解です。購入した機器を長く使うのはオンプレミスの考え方であり、クラウドの規模の経済とは異なります。"
+    },
+    "keyPoints": [
+      "大規模な経済規模の利益は、多数の顧客の利用集約による効率化で料金を抑える仕組みである。",
+      "固定費を変動費へ置き換える利点とは、理由と効果が異なる。",
+      "「専用データセンターが無料」などの誤った表現に注意する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-economics",
+      "economies-of-scale"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Cloud computing economics",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/aws-cost-management.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-015",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "クラウド環境における運用費（OpEx）に分類されるものとして正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "稼働中の Amazon EC2 インスタンスに対する月々の利用料金"
+      },
+      {
+        "id": "B",
+        "text": "自社データセンター用地の購入費"
+      },
+      {
+        "id": "C",
+        "text": "サーバーラックと UPS の初期設備投資"
+      },
+      {
+        "id": "D",
+        "text": "利用量に応じた Amazon S3 のストレージ料金"
+      },
+      {
+        "id": "E",
+        "text": "5 年分のネットワーク機器の一括前払い購入費"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "D"
+    ],
+    "explanation": "正解は「稼働中の Amazon EC2 インスタンスに対する月々の利用料金」と「利用量に応じた Amazon S3 のストレージ料金」です。運用費（OpEx）は、事業を継続するために定期的に発生する費用です。AWS の EC2 利用料や S3 ストレージ料金は、利用量や利用時間に応じて継続的に支払うため OpEx に分類されます。「自社データセンター用地の購入費」の用地購入費、「サーバーラックと UPS の初期設備投資」のラックや UPS の初期投資、「5 年分のネットワーク機器の一括前払い購入費」のネットワーク機器の一括購入費は、将来の利用のために事前に資産を取得する設備投資（CapEx）に当たります。",
+    "optionExplanations": {
+      "A": "正解です。EC2 の月々の利用料は継続的に発生する運用費（OpEx）です。",
+      "B": "不正解です。データセンター用地の購入費は事前に資産を取得する設備投資（CapEx）です。",
+      "C": "不正解です。サーバーラックや UPS の初期設備投資は設備投資（CapEx）に分類されます。",
+      "D": "正解です。S3 の利用量に応じたストレージ料金も継続的に発生する運用費（OpEx）です。",
+      "E": "不正解です。機器の一括前払い購入費は資産取得のための設備投資（CapEx）です。"
+    },
+    "keyPoints": [
+      "クラウドの利用料は継続的に発生する OpEx に分類される。",
+      "設備や用地の事前購入は CapEx に分類される。",
+      "同じ IT 費用でも、所有して購入するか利用分を支払うかで会計上の分類が変わる。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-s3"
+    ],
+    "tags": [
+      "cloud-economics",
+      "opex"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Cloud computing economics",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/aws-cost-management.html"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Introduction to cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-016",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "クラウドの経済性を活かした費用の考え方として、最も適切なものはどれか。",
+    "scenario": "ある企業は、毎年 12 月のキャンペーン期間中にだけ大量のバッチ処理を実行する。それ以外の時期は処理がほとんど発生しない。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "1 年分のピーク処理能力を事前に購入し、年間を通じて同じ費用を支払う。"
+      },
+      {
+        "id": "B",
+        "text": "12 月以外も常に最大容量のインスタンスを起動しておく。"
+      },
+      {
+        "id": "C",
+        "text": "バッチ処理用の物理サーバーを購入して自社で管理する。"
+      },
+      {
+        "id": "D",
+        "text": "キャンペーン期間中に使用したコンピュートの分だけ支払い、使用しない時期は不要なリソースを停止して費用を抑える。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「キャンペーン期間中に使用したコンピュートの分だけ支払い、使用しない時期は不要なリソースを停止して費用を抑える」です。クラウドでは使用したコンピュートの時間や量に応じて料金が発生するため、必要な期間だけリソースを起動し、不要な時期は停止することで無駄な費用を抑えられます。年間の大半が閑散期であるこの企業にとって、変動費型の支払いはオンプレミスでピーク容量を所有するより合理的です。「1 年分のピーク処理能力を事前に購入し、年間を通じて同じ費用を支払う」と「12 月以外も常に最大容量のインスタンスを起動しておく」は使わない期間にも費用が発生し、「バッチ処理用の物理サーバーを購入して自社で管理する」は物理サーバーの購入と維持に固定費がかかるため、クラウドの経済性を活かせていません。",
+    "optionExplanations": {
+      "A": "不正解です。年間のピーク容量を所有する考え方で、使わない期間の費用も発生します。",
+      "B": "不正解です。常時最大容量を起動すると、利用がない期間にも料金が発生してしまいます。",
+      "C": "不正解です。物理サーバーの購入は初期投資が大きく、閑散期も維持費がかかります。",
+      "D": "正解です。使用期間だけリソースを稼働させて利用分を支払うことで、閑散期の無駄な費用を削減できます。"
+    },
+    "keyPoints": [
+      "変動費型の料金は、利用が特定の期間に集中するワークロードのコスト削減に有効である。",
+      "使わない期間に不要なリソースを停止することで、利用分だけの支払いに近づけられる。",
+      "オンプレミスのピーク容量購入は、閑散期にも固定費が発生する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "cloud-economics",
+      "variable-expense"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Cloud computing economics",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/aws-cost-management.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-017",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "AWS の料金モデルを踏まえたコスト削減策として、最も適切なものはどれか。",
+    "scenario": "開発チームが夜間や週末に使用しない検証用環境の Amazon EC2 インスタンスを、常時起動したままにしている。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "インスタンスを大型化して処理を速くする。"
+      },
+      {
+        "id": "B",
+        "text": "不要な時間帯はインスタンスを停止し、使用時間分のみ課金されるようにする。"
+      },
+      {
+        "id": "C",
+        "text": "インスタンスを常時起動したままにして、使用量割引を待つ。"
+      },
+      {
+        "id": "D",
+        "text": "すべてのインスタンスを専有ホストへ移行する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「不要な時間帯はインスタンスを停止し、使用時間分のみ課金されるようにする」です。Amazon EC2 のオンデマンド料金はインスタンスの利用時間に応じて課金されるため、使わない夜間や週末は停止することで利用時間を減らし、費用を抑えられます。「インスタンスを大型化して処理を速くする」は料金単価が上がる可能性があり、「インスタンスを常時起動したままにして、使用量割引を待つ」は課金時間を減らしません。「すべてのインスタンスを専有ホストへ移行する」は物理サーバーを専用利用するオプションで、一般的な検証環境では通常より高コストになるため、この状況の削減策としては不適切です。",
+    "optionExplanations": {
+      "A": "不正解です。大型インスタンスは処理能力が上がりますが、一般的に時間単価も上がるため、今回の課題には適しません。",
+      "B": "正解です。使わない時間は停止し、必要な時間だけ起動することで利用時間に応じた費用を削減できます。",
+      "C": "不正解です。常時起動のままだと利用時間は減らず、割引を待つだけでは不要な費用が発生し続けます。",
+      "D": "不正解です。専有ホストはライセンスやコンプライアンス要件向けの選択肢であり、通常の検証環境のコスト削減には適しません。"
+    },
+    "keyPoints": [
+      "EC2 のオンデマンドは利用時間に応じた課金であるため、不要時の停止が有効な削減策になる。",
+      "コスト最適化は、リソースを停止する・サイズを見直す・適切な料金モデルを選ぶことを組み合わせる。",
+      "専有ホストは要件に応じた選択肢であり、一般的なコスト削減策ではない。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "cloud-economics",
+      "cost-optimization"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 の料金",
+        "url": "https://aws.amazon.com/ec2/pricing/"
+      },
+      {
+        "title": "AWS コスト最適化の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-018",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "クラウドのコスト最適化に関する考え方として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "コストは AWS 側が自動的に完全最適化するため、利用者は何も確認しなくてよい。"
+      },
+      {
+        "id": "B",
+        "text": "コストを下げるには常に最も高性能なインスタンスを選ぶのがよい。"
+      },
+      {
+        "id": "C",
+        "text": "料金は設計に関係なく、利用したアカウント数だけで決まる。"
+      },
+      {
+        "id": "D",
+        "text": "ワークロードに必要な性能と使用量に合わせてリソースの種類やサイズを選び、使っていないリソースを整理する。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「ワークロードに必要な性能と使用量に合わせてリソースの種類やサイズを選び、使っていないリソースを整理する」です。クラウドのコスト最適化では、ワークロードの性能要件を満たす最小限のリソースを選ぶこと（適正化）、使っていないリソースを特定して削除・停止すること、使用パターンに合った料金モデルを選ぶことが重要です。「コストは AWS 側が自動的に完全最適化するため、利用者は何も確認しなくてよい」は誤りで、利用者自身が使用状況を確認し、設計やリソースサイズを見直す必要があります。「コストを下げるには常に最も高性能なインスタンスを選ぶのがよい」は過剰スペックとなり費用を増やしかねません。「料金は設計に関係なく、利用したアカウント数だけで決まる」も誤りで、料金はリソースの種類、使用量、使用期間、契約モデルなど設計と利用に大きく左右されます。",
+    "optionExplanations": {
+      "A": "不正解です。AWS は可視化ツールを提供しますが、利用者のワークロードに合わせた最適化は利用者が継続的に行う必要があります。",
+      "B": "不正解です。高性能なリソースは一般的に高コストであり、要件に対して過剰なスペックは費用を増やします。",
+      "C": "不正解です。料金はアカウント数だけでなく、リソースの種類、使用量、期間、データ転送など多くの要素で決まります。",
+      "D": "正解です。適切なサイズ選びと未使用リソースの整理は、コスト最適化の基本的な実践です。"
+    },
+    "keyPoints": [
+      "コスト最適化は、リソースの適正化、未使用リソースの削減、料金モデルの選択を組み合わせる。",
+      "クラウドの料金は設計と使用量に大きく左右されるため、利用者側の継続的な見直しが必要である。",
+      "高性能なリソースを常に選ぶことが最適化ではない。"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer",
+      "aws-compute-optimizer"
+    ],
+    "tags": [
+      "cloud-economics",
+      "cost-optimization"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Cloud computing economics",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/aws-cost-management.html"
+      },
+      {
+        "title": "AWS コスト最適化の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-019",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "クラウドの利用料金の特徴として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "利用しているかどうかに関係なく、契約したすべてのサービスに毎月同じ金額が課金される。"
+      },
+      {
+        "id": "B",
+        "text": "サーバーを購入するための初期費用が必ず必要である。"
+      },
+      {
+        "id": "C",
+        "text": "利用量が増えるほど必ず単価が高くなる段階課金である。"
+      },
+      {
+        "id": "D",
+        "text": "使用したリソースの種類・量・期間に応じて料金が決まり、利用時間や利用量に応じた従量課金が基本である。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「使用したリソースの種類・量・期間に応じて料金が決まり、利用時間や利用量に応じた従量課金が基本である」です。AWS の料金は、コンピュートの利用時間、ストレージの容量、データ転送量など、使用したリソースの種類・量・期間に応じて決まります。基本は従量課金であり、使った分だけ支払います。「利用しているかどうかに関係なく、契約したすべてのサービスに毎月同じ金額が課金される」は定額制の説明で、AWS の基本モデルとは異なります。「サーバーを購入するための初期費用が必ず必要である」はオンプレミスの設備投資の説明です。「利用量が増えるほど必ず単価が高くなる段階課金である」も誤りで、AWS では使用量が増えると段階的に単価が下がる料金体系が一般的に適用されます。",
+    "optionExplanations": {
+      "A": "不正解です。AWS の基本は使った分だけ支払う従量課金であり、全サービスが一律の月額定額制ではありません。",
+      "B": "不正解です。AWS の利用開始にサーバー購入の初期費用は不要です。",
+      "C": "不正解です。AWS では大量使用時に段階的な割引が適用される料金体系があり、利用量が増えるほど単価が必ず高くなるわけではありません。",
+      "D": "正解です。使用したリソースの種類・量・時間に応じて料金が発生するのが AWS の従量課金の基本です。"
+    },
+    "keyPoints": [
+      "AWS の料金は使用したリソースの種類・量・期間に応じて決まる。",
+      "基本は従量課金で、初期の設備購入費は不要である。",
+      "大量使用時には段階的な割引が適用されることがある。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-economics",
+      "metered-billing"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Cloud computing economics",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/aws-cost-management.html"
+      },
+      {
+        "title": "Amazon EC2 の料金",
+        "url": "https://aws.amazon.com/ec2/pricing/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-020",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-economics",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "クラウドのコスト最適化に役立つ考え方として正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "すべてのリソースを常に最大スペックで固定する。"
+      },
+      {
+        "id": "B",
+        "text": "使用量の監視やコストの確認を一切行わない。"
+      },
+      {
+        "id": "C",
+        "text": "使われていないリソースを特定して停止または削除する。"
+      },
+      {
+        "id": "D",
+        "text": "需要予測に関係なく、将来 5 年分の容量を一括購入する。"
+      },
+      {
+        "id": "E",
+        "text": "ワークロードの使用パターンに合った料金モデルを選ぶ。"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "正解は「使われていないリソースを特定して停止または削除する」と「ワークロードの使用パターンに合った料金モデルを選ぶ」です。コスト最適化では、利用されていないリソースを把握して停止・削除し、無駄な支出をなくすことが基本です。また、常時稼働するワークロードにはリザーブドインスタンスや Savings Plans を、中断可能な処理には Spot Instances を使うなど、使用パターンに合った料金モデルを選ぶことで費用を抑えられます。「すべてのリソースを常に最大スペックで固定する」は過剰スペックによるコスト増、「使用量の監視やコストの確認を一切行わない」は支出の把握不足、「需要予測に関係なく、将来 5 年分の容量を一括購入する」はクラウドの柔軟性を損なう事前購入であり、いずれも最適化に反します。",
+    "optionExplanations": {
+      "A": "不正解です。最大スペックで固定すると、必要以上の費用が発生し、コスト最適化とは逆になります。",
+      "B": "不正解です。使用量とコストを監視しないと、無駄な支出を発見できません。",
+      "C": "正解です。未使用リソースの停止・削除は、無駄な課金を減らす基本的なコスト最適化策です。",
+      "D": "不正解です。将来の需要を無視した一括購入は、使わない容量への支払いにつながります。",
+      "E": "正解です。ワークロードの特性に応じてオンデマンド、Savings Plans、Spot などを選ぶことで費用対効果を高められます。"
+    },
+    "keyPoints": [
+      "未使用リソースの削減と、ワークロードに合った料金モデルの選択がコスト最適化の中心である。",
+      "コストの可視化と監視を行わなければ、無駄な支出を特定できない。",
+      "過剰スペックや無計画な事前購入はコスト増の原因になる。"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer",
+      "aws-compute-optimizer"
+    ],
+    "tags": [
+      "cloud-economics",
+      "cost-optimization"
+    ],
+    "references": [
+      {
+        "title": "AWS コスト最適化の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+      },
+      {
+        "title": "AWS コスト管理",
+        "url": "https://aws.amazon.com/aws-cost-management/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-021",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "well-architected",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Well-Architected Framework の 6 つの柱に含まれないものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "運用上の優秀性（Operational Excellence）"
+      },
+      {
+        "id": "B",
+        "text": "拡張性（Scalability）"
+      },
+      {
+        "id": "C",
+        "text": "セキュリティ（Security）"
+      },
+      {
+        "id": "D",
+        "text": "持続可能性（Sustainability）"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「拡張性（Scalability）」です。AWS Well-Architected Framework の 6 つの柱は、運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性です。拡張性（Scalability）はシステム設計上の重要な観点ですが、6 つの柱の名称としては含まれません。「運用上の優秀性（Operational Excellence）」、「セキュリティ（Security）」、「持続可能性（Sustainability）」はいずれも正式な柱です。",
+    "optionExplanations": {
+      "A": "不正解（柱に含まれる）です。運用上の優秀性は 6 つの柱の1つです。",
+      "B": "正解です。拡張性は重要な設計観点ですが、Well-Architected Framework の柱の名称には含まれません。",
+      "C": "不正解（柱に含まれる）です。セキュリティは 6 つの柱の1つです。",
+      "D": "不正解（柱に含まれる）です。持続可能性は 6 つの柱の1つです。"
+    },
+    "keyPoints": [
+      "6 つの柱は、運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性である。",
+      "拡張性や可用性は重要な設計観点だが、柱の正式名称ではない。",
+      "柱の名前と、柱の中で扱う設計原則を混同しない。"
+    ],
+    "relatedServices": [
+      "aws-well-architected-tool"
+    ],
+    "tags": [
+      "well-architected",
+      "pillars"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework へようこそ",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-022",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "well-architected",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "AWS Well-Architected Framework の 6 つの柱として正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "拡張性（Scalability）"
+      },
+      {
+        "id": "B",
+        "text": "信頼性（Reliability）"
+      },
+      {
+        "id": "C",
+        "text": "ガバナンス（Governance）"
+      },
+      {
+        "id": "D",
+        "text": "可用性（Availability）"
+      },
+      {
+        "id": "E",
+        "text": "パフォーマンス効率（Performance Efficiency）"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "explanation": "正解は「信頼性（Reliability）」と「パフォーマンス効率（Performance Efficiency）」です。Well-Architected Framework の 6 つの柱には、運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性が含まれます。「拡張性（Scalability）」は重要な設計上の性質ですが柱の正式名称ではありません。「ガバナンス（Governance）」は AWS CAF のパースペクティブの1つであり、Well-Architected の柱ではありません。「可用性（Availability）」も信頼性の柱の中で扱う概念であり、柱の名称そのものではありません。",
+    "optionExplanations": {
+      "A": "不正解です。拡張性は設計上の重要な観点ですが、柱の正式名称には含まれません。",
+      "B": "正解です。信頼性は Well-Architected Framework の 6 つの柱の1つです。",
+      "C": "不正解です。ガバナンスは AWS CAF のパースペクティブの1つであり、Well-Architected の柱ではありません。",
+      "D": "不正解です。可用性は信頼性の柱の中で扱われる概念であり、柱の正式名称ではありません。",
+      "E": "正解です。パフォーマンス効率は 6 つの柱の1つです。"
+    },
+    "keyPoints": [
+      "Well-Architected の柱は、運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性である。",
+      "ガバナンスは CAF のパースペクティブであり、Well-Architected の柱ではない。",
+      "可用性や拡張性は柱の中で扱う概念であり、柱の名称と区別する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "well-architected",
+      "pillars"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework へようこそ",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-023",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "well-architected",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Well-Architected Framework の「運用上の優秀性（Operational Excellence）」の柱が重視するものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "データを暗号化し、最小権限のアクセス制御を徹底すること"
+      },
+      {
+        "id": "B",
+        "text": "障害から復旧できる能力を高め、需要に応じてコンピュートを動的に獲得すること"
+      },
+      {
+        "id": "C",
+        "text": "IT リソースとエネルギーを効率的に使い、環境への影響を最小化すること"
+      },
+      {
+        "id": "D",
+        "text": "システムを効果的に運用し、ビジネス価値を届けるために運用プロセスと手順を継続的に改善すること"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「システムを効果的に運用し、ビジネス価値を届けるために運用プロセスと手順を継続的に改善すること」です。運用上の優秀性の柱は、システムの運用を効果的に行い、変更やイベントを管理し、運用プロセスを継続的に改善してビジネス価値を届けることに焦点を当てます。自動化や小さな変更の頻繁な実施もこの柱の考え方です。「データを暗号化し、最小権限のアクセス制御を徹底すること」はセキュリティの柱、「障害から復旧できる能力を高め、需要に応じてコンピュートを動的に獲得すること」は信頼性の柱、「IT リソースとエネルギーを効率的に使い、環境への影響を最小化すること」は持続可能性の柱の説明であり、それぞれ異なる柱に対応します。",
+    "optionExplanations": {
+      "A": "不正解です。暗号化や最小権限はセキュリティの柱の説明です。",
+      "B": "不正解です。障害復旧と需要に応じたコンピュート獲得は信頼性の柱の説明です。",
+      "C": "不正解です。エネルギー効率と環境影響の最小化は持続可能性の柱の説明です。",
+      "D": "正解です。運用プロセスの改善と効果的なシステム運用が運用上の優秀性の柱の中心です。"
+    },
+    "keyPoints": [
+      "運用上の優秀性は、運用プロセスの継続的改善と自動化に焦点を当てる。",
+      "セキュリティ、信頼性、持続可能性の柱との役割の違いを整理する。",
+      "問題文のキーワード（運用改善、暗号化、復旧、環境影響）から柱を判別できるようにする。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "well-architected",
+      "operational-excellence"
+    ],
+    "references": [
+      {
+        "title": "運用上の優秀性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/operational-excellence.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework へようこそ",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-024",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "well-architected",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Well-Architected Framework の「セキュリティ（Security）」の柱の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "情報とシステムを保護するため、リスク評価と緩和策を実施し、データ保護や権限管理、監査を行えるようにすること"
+      },
+      {
+        "id": "B",
+        "text": "障害発生時に迅速に復旧できる設計を行い、バックアップと復旧手順を整備すること"
+      },
+      {
+        "id": "C",
+        "text": "ワークロードを最適化し、必要な性能を最もコスト効率よく達成すること"
+      },
+      {
+        "id": "D",
+        "text": "クラウド移行のための組織的な変革計画を策定すること"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「情報とシステムを保護するため、リスク評価と緩和策を実施し、データ保護や権限管理、監査を行えるようにすること」です。セキュリティの柱は、情報とシステムを保護するために、リスク評価と緩和策を実施し、データ保護、権限管理、監査、インシデント対応などを通じて機密性・完全性・可用性を守ることを重視します。「障害発生時に迅速に復旧できる設計を行い、バックアップと復旧手順を整備すること」は信頼性の柱、「ワークロードを最適化し、必要な性能を最もコスト効率よく達成すること」はパフォーマンス効率の柱、「クラウド移行のための組織的な変革計画を策定すること」は AWS CAF の組織変革に関する内容であり、セキュリティの柱の説明ではありません。",
+    "optionExplanations": {
+      "A": "正解です。リスク評価、データ保護、権限管理、監査はセキュリティの柱の中心的な要素です。",
+      "B": "不正解です。障害復旧とバックアップは信頼性の柱の説明です。",
+      "C": "不正解です。性能とコスト効率の最適化はパフォーマンス効率の柱やコスト最適化の柱に関係します。",
+      "D": "不正解です。組織的な変革計画は AWS CAF の役割であり、Well-Architected のセキュリティの柱の説明ではありません。"
+    },
+    "keyPoints": [
+      "セキュリティの柱は、リスク評価、データ保護、権限管理、監査、インシデント対応を扱う。",
+      "可用性や障害復旧は信頼性の柱に含まれる。",
+      "Well-Architected の柱と CAF のパースペクティブを混同しない。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "well-architected",
+      "security"
+    ],
+    "references": [
+      {
+        "title": "セキュリティの柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework へようこそ",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-025",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "well-architected",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Well-Architected Framework の「信頼性（Reliability）」の柱の説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "必要なリソースを適切な種類とサイズで選び、効率的に性能を引き出すこと"
+      },
+      {
+        "id": "B",
+        "text": "未使用のリソースを削減し、支出を抑えること"
+      },
+      {
+        "id": "C",
+        "text": "運用の自動化と継続的な改善を行うこと"
+      },
+      {
+        "id": "D",
+        "text": "分散システムアーキテクチャの設計、復旧計画、変更管理を通じて、障害からの復旧と需要への対応ができるようにすること"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「分散システムアーキテクチャの設計、復旧計画、変更管理を通じて、障害からの復旧と需要への対応ができるようにすること」です。信頼性の柱は、ワークロードが期待どおりに動作し続け、障害から迅速に復旧できる能力を高めることを目的とします。分散システムの設計、復旧計画、変更管理、需要に応じたリソースの獲得などが含まれます。「必要なリソースを適切な種類とサイズで選び、効率的に性能を引き出すこと」はパフォーマンス効率の柱、「未使用のリソースを削減し、支出を抑えること」はコスト最適化の柱、「運用の自動化と継続的な改善を行うこと」は運用上の優秀性の柱の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。リソースの種類やサイズを最適化して性能を引き出すのはパフォーマンス効率の柱です。",
+      "B": "不正解です。未使用リソースの削減や支出の抑制はコスト最適化の柱です。",
+      "C": "不正解です。運用の自動化と継続的改善は運用上の優秀性の柱です。",
+      "D": "正解です。障害復旧と需要への対応を通じてワークロードの継続性を確保するのが信頼性の柱です。"
+    },
+    "keyPoints": [
+      "信頼性の柱は、障害からの復旧と需要変動への対応を重視する。",
+      "バックアップ、復旧計画、分散設計、変更管理がこの柱に含まれる。",
+      "パフォーマンス効率やコスト最適化の柱との違いを整理する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "well-architected",
+      "reliability"
+    ],
+    "references": [
+      {
+        "title": "信頼性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework へようこそ",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-026",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "well-architected",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Well-Architected Framework の「パフォーマンス効率（Performance Efficiency）」の柱が対象とするものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "セキュリティ上の脅威からデータを保護し、アクセスを制御すること"
+      },
+      {
+        "id": "B",
+        "text": "ワークロード要件に合わせてコンピュート・ストレージ・データベース・ネットワークなどのリソースを効率的に選定し、性能を最適化すること"
+      },
+      {
+        "id": "C",
+        "text": "障害を想定したバックアップと復旧手順を整備すること"
+      },
+      {
+        "id": "D",
+        "text": "環境負荷を下げるため、エネルギー消費を抑えること"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「ワークロード要件に合わせてコンピュート・ストレージ・データベース・ネットワークなどのリソースを効率的に選定し、性能を最適化すること」です。パフォーマンス効率の柱は、ワークロードの要件を満たすために、コンピュート、ストレージ、データベース、ネットワークなどのリソースを効率的に選択し、性能を最適化することを扱います。適切なリソースタイプの選定や、性能の監視、需要に応じたスケーリングなどが含まれます。「セキュリティ上の脅威からデータを保護し、アクセスを制御すること」はセキュリティ、「障害を想定したバックアップと復旧手順を整備すること」は信頼性、「環境負荷を下げるため、エネルギー消費を抑えること」は持続可能性の柱の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。脅威からのデータ保護とアクセス制御はセキュリティの柱の説明です。",
+      "B": "正解です。適切なリソースの選定と性能最適化がパフォーマンス効率の柱の中心です。",
+      "C": "不正解です。バックアップと復旧手順は信頼性の柱の説明です。",
+      "D": "不正解です。エネルギー消費の抑制は持続可能性の柱の説明です。"
+    },
+    "keyPoints": [
+      "パフォーマンス効率の柱は、リソースの適切な選択と性能最適化を扱う。",
+      "コンピュート、ストレージ、データベース、ネットワークの選定が対象になる。",
+      "セキュリティや信頼性の柱との役割の違いを押さえる。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "well-architected",
+      "performance-efficiency"
+    ],
+    "references": [
+      {
+        "title": "パフォーマンス効率の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/performance-efficiency.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework へようこそ",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-027",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "well-architected",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "Well-Architected Framework の 6 つの柱のうち、この状況の改善に最も直接対応する柱はどれか。",
+    "scenario": "ある企業の開発チームは、本番環境と同じ規模の検証環境を常時稼働させており、利用されていないリソースが多数ある。また、クラウドの利用料が予算を超過している。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "運用上の優秀性（Operational Excellence）"
+      },
+      {
+        "id": "B",
+        "text": "信頼性（Reliability）"
+      },
+      {
+        "id": "C",
+        "text": "コスト最適化（Cost Optimization）"
+      },
+      {
+        "id": "D",
+        "text": "持続可能性（Sustainability）"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「コスト最適化（Cost Optimization）」です。利用されていないリソースが多数あり、検証環境を常時本番と同じ規模で稼働させている状況は、不要な支出が発生して予算を超過している状態です。コスト最適化の柱は、リソースの使用状況を把握し、適切なサイズへの変更や未使用リソースの停止・削除などによって支出を抑えることを重視します。運用上の優秀性は運用プロセスの改善、信頼性は障害復旧や可用性、持続可能性は環境負荷の低減に関する柱であり、費用の無駄の解消という課題に最も直接対応するのはコスト最適化です。",
+    "optionExplanations": {
+      "A": "不正解です。運用上の優秀性は、運用手順や自動化、変更管理の改善に関する柱です。",
+      "B": "不正解です。信頼性は、障害からの復旧や需要への対応に関する柱です。",
+      "C": "正解です。未使用リソースの削減と適切なリソース規模の見直しは、コスト最適化の柱の中心的な取り組みです。",
+      "D": "不正解です。持続可能性は環境への影響を減らす柱であり、予算超過や支出の無駄の解消を直接の目的とするものではありません。"
+    },
+    "keyPoints": [
+      "未使用リソースや過剰スペックによる無駄な支出は、コスト最適化の柱で扱う。",
+      "運用上の優秀性は運用手順、信頼性は障害対応、持続可能性は環境影響に注目する。",
+      "シナリオ問題では、問題文の課題（費用、可用性、運用、環境）から柱を判断する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "well-architected",
+      "cost-optimization"
+    ],
+    "references": [
+      {
+        "title": "コスト最適化の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework へようこそ",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-028",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "well-architected",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Well-Architected Framework の「持続可能性（Sustainability）」の柱の目的として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "クラウドワークロードのエネルギー消費と環境への影響を最小限に抑える。"
+      },
+      {
+        "id": "B",
+        "text": "すべてのシステムを常に最大性能で稼働させる。"
+      },
+      {
+        "id": "C",
+        "text": "障害発生時のダウンタイムをゼロにすることを保証する。"
+      },
+      {
+        "id": "D",
+        "text": "セキュリティ監査ログを無期限に保存する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「クラウドワークロードのエネルギー消費と環境への影響を最小限に抑える」です。持続可能性の柱は、クラウドワークロードのエネルギー効率を高め、資源の無駄を減らし、環境への影響を最小限に抑えることを目的とします。適切なリソースサイズの選択や需要に応じたスケーリング、効率的なリージョン選択などが含まれます。「すべてのシステムを常に最大性能で稼働させる」は最大性能で稼働させるとエネルギー消費が増えかねず、「障害発生時のダウンタイムをゼロにすることを保証する」はダウンタイムゼロの保証ではないため誤りです。「セキュリティ監査ログを無期限に保存する」の監査ログの保存はセキュリティやコンプライアンスの観点であり、持続可能性の目的ではありません。",
+    "optionExplanations": {
+      "A": "正解です。エネルギー消費と環境負荷を下げることが持続可能性の柱の目的です。",
+      "B": "不正解です。常に最大性能で稼働させると、エネルギー消費とコストが増える可能性があります。",
+      "C": "不正解です。ダウンタイムをゼロにすることを保証する柱ではなく、障害対応は信頼性の柱の領域です。",
+      "D": "不正解です。監査ログの保存はセキュリティやコンプライアンスの要件であり、持続可能性の柱の目的ではありません。"
+    },
+    "keyPoints": [
+      "持続可能性の柱は、エネルギー効率と環境への影響の最小化を目的とする。",
+      "リソースの適正化や需要に応じたスケーリングが環境負荷の低減にもつながる。",
+      "セキュリティや信頼性の柱と混同しない。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "well-architected",
+      "sustainability"
+    ],
+    "references": [
+      {
+        "title": "持続可能性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/sustainability.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-029",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "well-architected",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "AWS Well-Architected Tool の主な用途として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "ワークロードを Well-Architected Framework の柱に照らして評価し、改善すべきリスクとベストプラクティスを確認する。"
+      },
+      {
+        "id": "B",
+        "text": "実際の AWS 利用料金の請求書を自動で分割して各部署に送付する。"
+      },
+      {
+        "id": "C",
+        "text": "複数アカウントの IAM ユーザーとパスワードを一括で管理する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS のインフラ障害情報をリアルタイムで監視する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「ワークロードを Well-Architected Framework の柱に照らして評価し、改善すべきリスクとベストプラクティスを確認する」です。AWS Well-Architected Tool は、ワークロードに関する質問に回答することで、Well-Architected Framework の柱に照らして設計を評価し、リスクや改善点を特定するためのサービスです。「実際の AWS 利用料金の請求書を自動で分割して各部署に送付する」の請求書分割は AWS Organizations の一括請求やコスト管理機能の領域、「複数アカウントの IAM ユーザーとパスワードを一括で管理する」のユーザー管理は IAM や IAM Identity Center の領域、「AWS のインフラ障害情報をリアルタイムで監視する」の障害情報の確認は AWS Health Dashboard の領域です。",
+    "optionExplanations": {
+      "A": "正解です。Well-Architected Tool はワークロードを柱に照らして評価し、改善のヒントを提供します。",
+      "B": "不正解です。請求書の分割や配布はコスト管理や一括請求の機能であり、Well-Architected Tool の用途ではありません。",
+      "C": "不正解です。IAM ユーザーや認証情報の管理は IAM または IAM Identity Center の役割です。",
+      "D": "不正解です。AWS の障害情報の確認は AWS Health Dashboard の役割です。"
+    },
+    "keyPoints": [
+      "Well-Architected Tool はワークロードの設計を柱に照らして評価し、リスクを特定する。",
+      "コスト管理、IAM、Health Dashboard とは役割が異なる。",
+      "CLF では「どのサービスが何をするか」を用途から選べるようにする。"
+    ],
+    "relatedServices": [
+      "aws-well-architected-tool"
+    ],
+    "tags": [
+      "well-architected",
+      "well-architected-tool"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Tool",
+        "url": "https://aws.amazon.com/well-architected-tool/"
+      },
+      {
+        "title": "AWS Well-Architected Tool ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-030",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "cloud-adoption-framework",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "AWS Cloud Adoption Framework（AWS CAF）の「パースペクティブ」として正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "ネットワーク（Networking）"
+      },
+      {
+        "id": "B",
+        "text": "ビジネス（Business）"
+      },
+      {
+        "id": "C",
+        "text": "課金（Billing）"
+      },
+      {
+        "id": "D",
+        "text": "人材（People）"
+      },
+      {
+        "id": "E",
+        "text": "ハードウェア（Hardware）"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "正解は「ビジネス（Business）」と「人材（People）」です。AWS Cloud Adoption Framework（AWS CAF）は、組織がクラウド導入を進めるための人材・プロセス・技術の変革を支援する枠組みで、6 つのパースペクティブ（ビジネス、人材、ガバナンス、プラットフォーム、セキュリティ、運用）で構成されます。「ネットワーク（Networking）」、「課金（Billing）」、「ハードウェア（Hardware）」は CAF のパースペクティブとして定義されていません。CAF はクラウド移行の組織的な計画や役割分担を整理するために使われます。",
+    "optionExplanations": {
+      "A": "不正解です。ネットワークは技術領域の用語ですが、CAF の 6 つのパースペクティブには含まれません。",
+      "B": "正解です。ビジネスは CAF のパースペクティブの1つで、クラウドによるビジネス価値の実現を扱います。",
+      "C": "不正解です。課金はコスト管理の用語であり、CAF のパースペクティブ名ではありません。",
+      "D": "正解です。人材は CAF のパースペクティブの1つで、組織のスキルや変革管理を扱います。",
+      "E": "不正解です。ハードウェアは CAF のパースペクティブとして定義されていません。"
+    },
+    "keyPoints": [
+      "AWS CAF の 6 つのパースペクティブは、ビジネス、人材、ガバナンス、プラットフォーム、セキュリティ、運用である。",
+      "CAF はクラウド導入に伴う組織的な変革を支援する枠組みである。",
+      "Well-Architected の柱と CAF のパースペクティブを混同しない。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "cloud-adoption-framework"
+    ],
+    "references": [
+      {
+        "title": "AWS Cloud Adoption Framework（AWS CAF）概要",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/welcome.html"
+      },
+      {
+        "title": "AWS Cloud Adoption Framework（AWS CAF）",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/overview-aws-cloud-adoption-framework/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-031",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "migration-strategies",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "クラウド移行戦略「7R」の説明として正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Repurchase は、既存のアプリケーションをそのままオンプレミスに残す戦略である。"
+      },
+      {
+        "id": "B",
+        "text": "Rehost は、アプリケーションをほぼ変更せずにクラウドへ移動する（Lift and Shift）。"
+      },
+      {
+        "id": "C",
+        "text": "Retire は、既存アプリケーションをクラウドネイティブに作り直す戦略である。"
+      },
+      {
+        "id": "D",
+        "text": "Relocate は、アプリケーションを SaaS 製品に置き換える戦略である。"
+      },
+      {
+        "id": "E",
+        "text": "Replatform は、アプリケーションの核となるアーキテクチャを変更せず、一部をマネージドサービスへ最適化する。"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "explanation": "正解は「Rehost は、アプリケーションをほぼ変更せずにクラウドへ移動する（Lift and Shift）」と「Replatform は、アプリケーションの核となるアーキテクチャを変更せず、一部をマネージドサービスへ最適化する」です。Rehost はリフト＆シフトとも呼ばれ、アプリケーションをほとんど変更せずにクラウドへ移す戦略です。Replatform はリフト、ティンカー、アンド・シフトとも呼ばれ、中心的なアーキテクチャは変えずに、データベースをマネージドサービスへ移すなど一部をクラウド向けに最適化します。「Repurchase は、既存のアプリケーションをそのままオンプレミスに残す戦略である」は Retain（オンプレミスに残す）、「Retire は、既存アプリケーションをクラウドネイティブに作り直す戦略である」は Refactor／Re-architect（クラウドネイティブに作り直す）、「Relocate は、アプリケーションを SaaS 製品に置き換える戦略である」は Repurchase（SaaS へ置き換える）の説明であり、それぞれ戦略名と内容が入れ替わっています。",
+    "optionExplanations": {
+      "A": "不正解です。既存アプリをオンプレミスに残すのは Retain です。Repurchase は SaaS などへの置き換えです。",
+      "B": "正解です。Rehost はアプリケーションをほぼそのままクラウドへ移す Lift and Shift の戦略です。",
+      "C": "不正解です。クラウドネイティブに作り直すのは Refactor／Re-architect です。Retire はアプリケーションの廃止です。",
+      "D": "不正解です。SaaS 製品へ置き換えるのは Repurchase です。Relocate は VMware 仮想マシンなどを大きな改修なしに移す戦略です。",
+      "E": "正解です。Replatform は核となる設計を変えずに一部をマネージドサービスへ最適化する戦略です。"
+    },
+    "keyPoints": [
+      "7R は Rehost、Replatform、Repurchase、Refactor、Retire、Retain、Relocate の7つである。",
+      "Rehost はほぼ無変更、Replatform は一部最適化、Refactor は再設計という違いを押さえる。",
+      "Retire は廃止、Retain は残す、Repurchase は置き換え、Relocate は移設として区別する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "migration",
+      "seven-rs"
+    ],
+    "references": [
+      {
+        "title": "AWS Prescriptive Guidance: Migration strategies",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      },
+      {
+        "title": "AWS クラウド移行",
+        "url": "https://aws.amazon.com/migration-and-modernization/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-032",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "migration-strategies",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "7R の移行戦略のうち、この取り組みに当たるものはどれか。",
+    "scenario": "ある企業は、自社サーバーで運用している社内 CRM を廃止し、クラウド型の SaaS の CRM に乗り換えることにした。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Rehost"
+      },
+      {
+        "id": "B",
+        "text": "Repurchase（Drop and Shop）"
+      },
+      {
+        "id": "C",
+        "text": "Replatform"
+      },
+      {
+        "id": "D",
+        "text": "Retain"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「Repurchase（Drop and Shop）」です。Repurchase は「ドロップ・アンド・ショップ」とも呼ばれ、既存のアプリケーションをクラウド版や SaaS に置き換える戦略です。自社運用の CRM を SaaS の CRM へ乗り換えるこのケースは Repurchase に該当します。「Rehost」は既存アプリをほぼ変更せずクラウドへ移す戦略、「Replatform」は一部をマネージドサービスへ最適化する戦略、「Retain」はアプリケーションをオンプレミスに残す戦略であり、SaaS への置き換えとは異なります。",
+    "optionExplanations": {
+      "A": "不正解です。Rehost は既存アプリをクラウド上へほぼそのまま移す戦略です。",
+      "B": "正解です。既存のアプリケーションを SaaS に置き換えるのは Repurchase です。",
+      "C": "不正解です。Replatform は設計の中心を変えずに一部をマネージドサービスへ移す戦略です。",
+      "D": "不正解です。Retain は当面アプリケーションをオンプレミスに残す戦略です。"
+    },
+    "keyPoints": [
+      "Repurchase は既存アプリを SaaS やクラウド版へ置き換える戦略である。",
+      "Rehost・Replatform は既存アプリをクラウドへ移すが、SaaS へ置き換えるわけではない。",
+      "問題文の「SaaS に乗り換える」という表現が Repurchase の合図になる。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "migration",
+      "repurchase"
+    ],
+    "references": [
+      {
+        "title": "AWS Prescriptive Guidance: Migration strategies",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-033",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "migration-strategies",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "7R の移行戦略のうち、この取り組みに当たるものはどれか。",
+    "scenario": "モノリシックな Web アプリケーションを、サーバーレス関数とマネージドサービスを組み合わせた構成へ作り直し、拡張性と開発速度を高めたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Refactor（Re-architect）"
+      },
+      {
+        "id": "B",
+        "text": "Rehost"
+      },
+      {
+        "id": "C",
+        "text": "Repurchase"
+      },
+      {
+        "id": "D",
+        "text": "Retain"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「Refactor（Re-architect）」です。Refactor（Re-architect）は、ビジネス要件やスケーラビリティの向上のために、既存アプリケーションをクラウドネイティブなサービスやアーキテクチャへ再設計する戦略です。モノリシック構成からサーバーレス関数とマネージドサービスへ作り直す取り組みは Refactor に該当します。「Rehost」はほぼ変更なしの移行、「Repurchase」は SaaS 等への置き換え、「Retain」はオンプレミスに残す戦略であり、再設計を伴うこのケースとは異なります。",
+    "optionExplanations": {
+      "A": "正解です。クラウドネイティブにアーキテクチャを再設計するのは Refactor（Re-architect）です。",
+      "B": "不正解です。Rehost はアプリケーションをほぼ変更せずにクラウドへ移す戦略です。",
+      "C": "不正解です。Repurchase は既存アプリを SaaS へ置き換える戦略です。",
+      "D": "不正解です。Retain は既存アプリをそのままオンプレミスに残す戦略です。"
+    },
+    "keyPoints": [
+      "Refactor／Re-architect はクラウドネイティブな構成へ再設計する戦略である。",
+      "モノリスをサーバーレスやマイクロサービスへ変更する取り組みは Refactor にあたる。",
+      "Rehost や Replatform との「変更の大きさ」の違いを意識する。"
+    ],
+    "relatedServices": [
+      "aws-lambda"
+    ],
+    "tags": [
+      "cloud-value",
+      "migration",
+      "refactor"
+    ],
+    "references": [
+      {
+        "title": "AWS Prescriptive Guidance: Migration strategies",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      },
+      {
+        "title": "AWS クラウド移行",
+        "url": "https://aws.amazon.com/migration-and-modernization/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-034",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "migration-strategies",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "この旧システムに対して取るべき 7R の戦略として、最も適切なものはどれか。",
+    "scenario": "移行調査の結果、ある部署が利用している旧システムが 1 年以上誰からもアクセスされておらず、代替機能も別システムに統合済みであることが分かった。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Retire（廃止）"
+      },
+      {
+        "id": "B",
+        "text": "Rehost"
+      },
+      {
+        "id": "C",
+        "text": "Replatform"
+      },
+      {
+        "id": "D",
+        "text": "Relocate"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「Retire（廃止）」です。Retire は、利用されなくなったアプリケーションや重複する機能を廃止し、運用コストと管理負荷を削減する戦略です。1 年以上アクセスがなく、代替機能も別システムへ統合済みであれば、移行する必要性はなく廃止が最も適切です。「Rehost」、「Replatform」、「Relocate」はいずれもアプリケーションを何らかの形でクラウドへ移す戦略であり、不要なシステムに移行コストをかけることになります。",
+    "optionExplanations": {
+      "A": "正解です。使われていないシステムを廃止することで、不要な移行費用と運用負荷を回避できます。",
+      "B": "不正解です。Rehost は既存アプリをほぼ変更せずクラウドへ移す戦略であり、不要なシステムを移行する合理性はありません。",
+      "C": "不正解です。Replatform は一部をマネージドサービスへ最適化する戦略ですが、廃止対象のシステムに適用する必要はありません。",
+      "D": "不正解です。Relocate は既存の仮想マシン環境を移す戦略であり、利用されていないシステムを移すことは適切ではありません。"
+    },
+    "keyPoints": [
+      "Retire は使われていない、または重複しているアプリケーションを廃止する戦略である。",
+      "移行調査では、移行対象だけでなく廃止候補を特定することもコスト削減につながる。",
+      "利用実績と代替機能の有無が Retire を判断する材料になる。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "migration",
+      "retire"
+    ],
+    "references": [
+      {
+        "title": "AWS Prescriptive Guidance: Migration strategies",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-035",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "migration-strategies",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "この 2 つの要件に対応する移行戦略の組み合わせとして正しいものを 2 つ選択してください。",
+    "scenario": "ある企業は、規制要件により当面はオンプレミスに残す必要がある基幹システムと、VMware 仮想マシンを大きな改修なしに AWS へ移す予定がある。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Repurchase は、既存アプリケーションを EC2 へそのままコピーする戦略である。"
+      },
+      {
+        "id": "B",
+        "text": "Retire は、使われていないアプリケーションをクラウドネイティブに作り直す戦略である。"
+      },
+      {
+        "id": "C",
+        "text": "Retain は、規制や依存関係などの理由により、当面は既存システムをオンプレミス環境に残す戦略である。"
+      },
+      {
+        "id": "D",
+        "text": "Relocate は、VMware 仮想マシンなどを大きな改修なしに AWS の環境へ移す戦略である。"
+      },
+      {
+        "id": "E",
+        "text": "Rehost は、既存アプリケーションを SaaS に置き換える戦略である。"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "正解は「Retain は、規制や依存関係などの理由により、当面は既存システムをオンプレミス環境に残す戦略である」と「Relocate は、VMware 仮想マシンなどを大きな改修なしに AWS の環境へ移す戦略である」です。Retain は、規制要件やアプリケーションの依存関係などにより、現時点では移行せず既存システムをオンプレミスに残す戦略です。Relocate は、VMware 仮想マシンなどの既存環境を大きな変更なしに AWS へ移す戦略です。「既存アプリケーションを EC2 へそのままコピーする」は Rehost に近く、Repurchase は SaaS などへの置き換えです。「使われていないアプリケーションをクラウドネイティブに作り直す」は Refactor に近く、Retire はアプリケーションの廃止です。「既存アプリケーションを SaaS に置き換える」は Repurchase であり、Rehost はほぼ変更なしでクラウドへ移す戦略です。",
+    "optionExplanations": {
+      "A": "不正解です。既存アプリを EC2 へそのまま移すのは Rehost に近い説明で、Repurchase は SaaS などへの置き換えです。",
+      "B": "不正解です。クラウドネイティブに作り直すのは Refactor／Re-architect で、Retire はアプリケーションの廃止です。",
+      "C": "正解です。Retain は理由がある場合に既存システムをオンプレミスに残す戦略です。",
+      "D": "正解です。Relocate は VMware 仮想マシンなどを大きな改修なしに移す戦略です。",
+      "E": "不正解です。SaaS に置き換えるのは Repurchase で、Rehost はアプリをほぼ変更せずクラウドへ移す戦略です。"
+    },
+    "keyPoints": [
+      "Retain は「残す」、Relocate は「移設する」戦略である。",
+      "Repurchase は SaaS への置き換え、Retire は廃止、Refactor は再設計として区別する。",
+      "7R の名称と内容の組み合わせを正しく覚える。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "cloud-value",
+      "migration",
+      "retain-relocate"
+    ],
+    "references": [
+      {
+        "title": "AWS Prescriptive Guidance: Migration strategies",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      },
+      {
+        "title": "AWS クラウド移行",
+        "url": "https://aws.amazon.com/migration-and-modernization/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d01-036",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "migration-strategies",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "AWS への移行計画を立てる際の最初のステップとして、最も適切なものはどれか。",
+    "scenario": "ある企業は、社内の複数のアプリケーションを AWS へ移行する方針を決めたが、まだ対象の洗い出しや移行方針は定めていない。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "すべてのアプリケーションを検討せずに同じ方法で一括移行する。"
+      },
+      {
+        "id": "B",
+        "text": "アプリケーションのビジネス価値、依存関係、移行の難易度を評価し、対象ごとに適した移行戦略を検討する。"
+      },
+      {
+        "id": "C",
+        "text": "評価を行わずに 5 年分のリザーブドインスタンスを購入する。"
+      },
+      {
+        "id": "D",
+        "text": "まずオンプレミスの全システムを停止してから移行計画を立てる。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「アプリケーションのビジネス価値、依存関係、移行の難易度を評価し、対象ごとに適した移行戦略を検討する」です。移行計画では、まず対象アプリケーションを洗い出し、ビジネス価値や技術的な依存関係、移行難易度を評価することが重要です。その結果に基づいて、Rehost や Replatform、Retire などアプリケーションごとに適した 7R の戦略を選択します。「すべてのアプリケーションを検討せずに同じ方法で一括移行する」はアプリごとの特性を無視しており、「評価を行わずに 5 年分のリザーブドインスタンスを購入する」は評価前に長期コミットメントを購入するもので費用面のリスクがあります。「まずオンプレミスの全システムを停止してから移行計画を立てる」はビジネスを停止させる危険な手順であり、移行計画の最初のステップとして適切ではありません。",
+    "optionExplanations": {
+      "A": "不正解です。アプリケーションごとに依存関係や移行難易度が異なるため、一律の方法で移行するのは適切ではありません。",
+      "B": "正解です。対象の評価を行ってから、アプリケーションごとに最適な移行戦略を選ぶことが計画の基本です。",
+      "C": "不正解です。移行対象や使用量を評価する前に長期契約を購入すると、不要なコストが発生する可能性があります。",
+      "D": "不正解です。全システムを停止すると事業に大きな影響が出るため、移行計画の最初のステップとしては不適切です。"
+    },
+    "keyPoints": [
+      "移行計画では、まず対象アプリケーションのビジネス価値・依存関係・移行難易度を評価する。",
+      "評価結果に基づいて、アプリごとに 7R の中から適切な戦略を選ぶ。",
+      "評価前の長期契約や一斉停止はリスクが大きい。"
+    ],
+    "relatedServices": [
+      "aws-application-migration-service"
+    ],
+    "tags": [
+      "cloud-value",
+      "migration",
+      "seven-rs"
+    ],
+    "references": [
+      {
+        "title": "AWS Prescriptive Guidance: Migration strategies",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+      },
+      {
+        "title": "AWS クラウド移行",
+        "url": "https://aws.amazon.com/migration-and-modernization/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  }
+]

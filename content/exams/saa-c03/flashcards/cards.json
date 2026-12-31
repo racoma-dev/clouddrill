@@ -1,0 +1,1872 @@
+[
+  {
+    "id": "fc-saa-001",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-iam",
+    "abbreviation": "STS",
+    "front": "AWS Security Token Service (STS)",
+    "questionPrompt": "IAMロールなどを引き受けて、期限付きの一時的な認証情報を発行するサービスは？",
+    "back": "AWS Security Token Service（STS）。AssumeRole等のAPIで短期間だけ有効なアクセスキー・セッショントークンを発行する。",
+    "primaryUseCase": "クロスアカウントアクセス、EC2/Lambdaへのロール付与、フェデレーション",
+    "keyPoints": [
+      "一時認証情報は自動的に期限切れになる",
+      "AssumeRoleでロールの権限を引き受ける",
+      "長期アクセスキーの配布を減らせる"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "aws-organizations"
+    ],
+    "confusableTerms": [
+      "IAMユーザーの長期アクセスキー（定期的なローテーションが必要）",
+      "AWS IAM Identity Center（人的アクセスの集中管理）"
+    ],
+    "tags": [
+      "security",
+      "sts"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド - 一時的な認証情報",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-002",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "front": "IAM ポリシー評価ロジック",
+    "questionPrompt": "明示的な拒否・SCP・Permissions Boundary・IDベース/リソースベースポリシーをどの順で評価するか？",
+    "back": "IAM評価。最初に明示的なDenyを確認し、なければSCPやPermissions Boundary等の上限評価を行う。同一アカウントではIDベースポリシーまたはリソースベースポリシーのいずれかのAllowがあれば許可され、いずれもなければ暗黙の拒否となる。",
+    "primaryUseCase": "複数のポリシーが重なる権限設計のトラブルシューティング",
+    "keyPoints": [
+      "明示的なDenyは常にAllowより優先される",
+      "SCPやPermissions Boundaryは権限の上限を決める",
+      "同一アカウントではIDベースまたはリソースベースのいずれかのAllowが必要（なければ暗黙の拒否）"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "aws-organizations"
+    ],
+    "confusableTerms": [
+      "Permission Boundary（アイデンティティの権限上限）",
+      "リソースベースポリシー（リソース側の許可）"
+    ],
+    "tags": [
+      "security",
+      "iam"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド - ポリシー",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-003",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "front": "IAM Permission Boundary（アクセス許可の境界）",
+    "questionPrompt": "IAMユーザーやロールが持てる権限の上限を設定し、委任した管理者が過剰な権限を付与するのを防ぐ仕組みは？",
+    "back": "IAMアクセス許可の境界（Permissions Boundary）。アイデンティティベースポリシーと境界の両方で許可された操作だけを実行できる。",
+    "primaryUseCase": "権限管理を委任する組織での権限昇格防止",
+    "keyPoints": [
+      "アイデンティティの最大権限を制限する",
+      "境界だけでは権限を付与しない",
+      "SCPはアカウント全体、境界は特定のIAM主体に適用する"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "aws-organizations"
+    ],
+    "confusableTerms": [
+      "サービスコントロールポリシー（アカウント単位の上限）",
+      "IAMポリシー（実際の権限付与）"
+    ],
+    "tags": [
+      "security",
+      "iam"
+    ],
+    "references": [
+      {
+        "title": "IAM アクセス許可の境界",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-004",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-iam-identity-center",
+    "front": "AWS IAM Identity Center",
+    "questionPrompt": "複数AWSアカウントのシングルサインオンと、組織全体のユーザー・グループへのアクセス割り当てを一元管理するサービスは？",
+    "back": "AWS IAM Identity Center。IAM Identity Centerディレクトリや外部IdPと連携し、SSOで各アカウントの権限セットへアクセスさせる。",
+    "primaryUseCase": "AWS Organizations環境での人的アクセス管理",
+    "keyPoints": [
+      "SSOで複数アカウントへのログインを統合できる",
+      "権限セットをアカウントへ割り当てる",
+      "個別アカウントのIAMユーザーを増やさずに済む"
+    ],
+    "relatedServices": [
+      "aws-organizations",
+      "aws-iam-identity-center"
+    ],
+    "confusableTerms": [
+      "IAMユーザー（単一アカウント内の認証情報）",
+      "Amazon Cognito（アプリケーション利用者の認証）"
+    ],
+    "tags": [
+      "security",
+      "sso"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM Identity Center ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-005",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-organizations",
+    "abbreviation": "SCP",
+    "front": "サービスコントロールポリシー (SCP)",
+    "questionPrompt": "AWS OrganizationsでアカウントやOUに適用し、利用できるサービスと操作の上限を制限するポリシーは？",
+    "back": "サービスコントロールポリシー（SCP）。アカウントの最大権限を制限する。許可リスト方式または拒否リスト方式で使う。",
+    "primaryUseCase": "組織全体のガバナンスと禁止操作の強制",
+    "keyPoints": [
+      "SCPはアカウントの権限上限で、単独では権限を付与しない",
+      "管理アカウントには適用されない",
+      "OU単位で継承される"
+    ],
+    "relatedServices": [
+      "aws-organizations",
+      "aws-iam"
+    ],
+    "confusableTerms": [
+      "IAM Permission Boundary（IAM主体単位の上限）",
+      "リソースコントロールポリシー（リソース単位の制御）"
+    ],
+    "tags": [
+      "security",
+      "scp"
+    ],
+    "references": [
+      {
+        "title": "AWS Organizations ユーザーガイド - サービスコントロールポリシー",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-006",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-kms",
+    "abbreviation": "KMS",
+    "front": "AWS KMS キーポリシー",
+    "questionPrompt": "KMSキーへのアクセスを制御する、キーに直接アタッチするリソースベースのポリシーは？",
+    "back": "KMSキーポリシー。キーの管理者・利用者を定義し、IAMポリシーと組み合わせて暗号化操作の権限を制御する。",
+    "primaryUseCase": "マルチアカウントやサービスロールからのKMSキー利用許可",
+    "keyPoints": [
+      "キーポリシーはリソースベースポリシーである",
+      "キー管理者が自分自身の権限を失わないよう注意する",
+      "キーの使用はCloudTrailに記録される"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "IAMポリシー（アイデンティティ側の許可）",
+      "Secrets Manager（秘密情報の保管）"
+    ],
+    "tags": [
+      "security",
+      "kms"
+    ],
+    "references": [
+      {
+        "title": "AWS KMS デベロッパーガイド - キーポリシー",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-007",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-secrets-manager",
+    "front": "AWS Secrets Manager",
+    "questionPrompt": "データベースの認証情報やAPIキーを安全に保管し、自動ローテーションを提供するサービスは？",
+    "back": "AWS Secrets Manager。シークレットを暗号化して保存し、アプリケーションからAPIで取得できる。RDS等のローテーション組み込み対応がある。",
+    "primaryUseCase": "DB認証情報の保管と定期ローテーション",
+    "keyPoints": [
+      "シークレットはKMSで暗号化される",
+      "自動ローテーション用のLambdaを設定できる",
+      "Parameter Storeより高度なローテーション機能を持つ"
+    ],
+    "relatedServices": [
+      "aws-kms",
+      "amazon-rds"
+    ],
+    "confusableTerms": [
+      "Systems Manager Parameter Store（設定値・機密値の保管）",
+      "IAMアクセスキー（長期的な認証情報）"
+    ],
+    "tags": [
+      "security",
+      "secrets"
+    ],
+    "references": [
+      {
+        "title": "AWS Secrets Manager ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-008",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-systems-manager",
+    "abbreviation": "SSM",
+    "front": "Systems Manager Parameter Store",
+    "questionPrompt": "設定値や機密値を階層化して保存し、IAMでアクセス制御できるキーバリューストアは？",
+    "back": "Parameter Store。通常文字列とSecureStringを保存でき、Systems Managerの一機能として設定管理や参照に使う。",
+    "primaryUseCase": "アプリ設定・機密パラメータの一元管理",
+    "keyPoints": [
+      "SecureStringはKMSで暗号化される",
+      "パラメータ階層で名前空間を整理できる",
+      "Secrets Managerのような自動ローテーションは標準では持たない"
+    ],
+    "relatedServices": [
+      "aws-kms",
+      "aws-lambda"
+    ],
+    "confusableTerms": [
+      "AWS Secrets Manager（シークレット特化・ローテーション機能）",
+      "AWS Config（設定変更の追跡）"
+    ],
+    "tags": [
+      "security",
+      "parameter-store"
+    ],
+    "references": [
+      {
+        "title": "AWS Systems Manager ユーザーガイド - Parameter Store",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-009",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "amazon-cognito",
+    "front": "Amazon Cognito",
+    "questionPrompt": "Web・モバイルアプリのユーザー登録、サインイン、トークン発行を提供するIDサービスは？",
+    "back": "Amazon Cognito。ユーザープールで認証を、IDプールでAWSリソースへの一時的な認可を提供する。",
+    "primaryUseCase": "アプリ利用者の認証とAWSリソースへの一時的なアクセス付与",
+    "keyPoints": [
+      "ユーザープールはサインアップ・サインインを扱う",
+      "IDプールはIAMロールの一時認証情報を発行する",
+      "ソーシャルログインやSAML/OIDCと連携できる"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "aws-iam-identity-center"
+    ],
+    "confusableTerms": [
+      "IAM Identity Center（社内ユーザーのAWSアクセス管理）",
+      "IAMユーザー（AWSアカウントの主体）"
+    ],
+    "tags": [
+      "security",
+      "cognito"
+    ],
+    "references": [
+      {
+        "title": "Amazon Cognito デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-010",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "amazon-vpc",
+    "abbreviation": "SG",
+    "front": "セキュリティグループ (SG)",
+    "questionPrompt": "EC2やRDSなどのインスタンスに適用する、ステートフルな仮想ファイアウォールは？",
+    "back": "セキュリティグループ。許可ルールのみを記述し、戻りトラフィックは自動的に許可される。インスタンスのENIに割り当てる。",
+    "primaryUseCase": "EC2・ALB・RDSなどリソース単位の通信制御",
+    "keyPoints": [
+      "ステートフル（戻り通信は自動許可）",
+      "許可ルールのみで拒否ルールは書けない",
+      "セキュリティグループを参照するルールを書ける"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-rds"
+    ],
+    "confusableTerms": [
+      "ネットワークACL（サブネット単位・ステートレス）",
+      "AWS WAF（L7のWeb防御）"
+    ],
+    "tags": [
+      "security",
+      "security-group"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド - セキュリティグループ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-011",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "amazon-vpc",
+    "abbreviation": "NACL",
+    "front": "ネットワークACL (NACL)",
+    "questionPrompt": "サブネット単位で通信を制御する、ステートレスな仮想ファイアウォールは？",
+    "back": "ネットワークACL（NACL）。許可ルールと拒否ルールを番号順に評価し、戻りトラフィックも別途ルールで許可する必要がある。",
+    "primaryUseCase": "サブネット単位の多層防御",
+    "keyPoints": [
+      "ステートレスで戻り通信も明示的に許可する",
+      "ルール番号が小さいものから順に評価する",
+      "デフォルトNACLはすべて許可、カスタムNACLはすべて拒否で始まる"
+    ],
+    "relatedServices": [
+      "amazon-vpc"
+    ],
+    "confusableTerms": [
+      "セキュリティグループ（リソース単位・ステートフル）",
+      "AWS WAF（Webアプリケーション層の防御）"
+    ],
+    "tags": [
+      "security",
+      "nacl"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド - ネットワーク ACL",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-012",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-privatelink",
+    "abbreviation": "PrivateLink",
+    "front": "VPC エンドポイント / AWS PrivateLink",
+    "questionPrompt": "VPCからS3やDynamoDB、他社サービスへ、インターネットを経由せずプライベートに接続する仕組みは？",
+    "back": "VPCエンドポイント。Gateway型（S3/DynamoDB向け）とInterface型（PrivateLink）があり、VPC内からプライベートにAWSサービスへ接続する。",
+    "primaryUseCase": "プライベートサブネットからS3へのセキュアなアクセス",
+    "keyPoints": [
+      "GatewayエンドポイントはS3とDynamoDBに対応する",
+      "InterfaceエンドポイントはENIを作成し多くのサービスに対応する",
+      "パブリックIPやNATゲートウェイを不要にできる"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "NATゲートウェイ（インターネット経由の送信通信）",
+      "AWS Transit Gateway（VPC間接続）"
+    ],
+    "tags": [
+      "security",
+      "networking"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-013",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-direct-connect",
+    "abbreviation": "DX",
+    "front": "AWS Direct Connect (DX)",
+    "questionPrompt": "オンプレミスからAWSへ、インターネットを経由せず専用のプライベート接続を提供するサービスは？",
+    "back": "AWS Direct Connect。専用線またはパートナー経由でVPCへ接続し、帯域が安定しデータ転送コストを抑えられる。",
+    "primaryUseCase": "大容量・安定帯域が必要なハイブリッド接続",
+    "keyPoints": [
+      "専用接続で帯域とレイテンシが安定する",
+      "仮想インターフェイス（VIF）でVPCやパブリックリソースへ接続する",
+      "冗長化には複数ロケーションやVPNバックアップを検討する"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "aws-site-to-site-vpn"
+    ],
+    "confusableTerms": [
+      "AWS Site-to-Site VPN（インターネット経由の暗号化トンネル）",
+      "AWS Client VPN（リモートアクセスVPN）"
+    ],
+    "tags": [
+      "security",
+      "networking"
+    ],
+    "references": [
+      {
+        "title": "AWS Direct Connect ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-014",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-site-to-site-vpn",
+    "abbreviation": "VPN",
+    "front": "AWS Site-to-Site VPN",
+    "questionPrompt": "オンプレミスネットワークとVPCを、インターネット経由のIPsec暗号化トンネルで接続するサービスは？",
+    "back": "AWS Site-to-Site VPN。仮想プライベートゲートウェイまたはTransit Gatewayとオンプレミスの装置間に暗号化トンネルを張る。",
+    "primaryUseCase": "Direct Connectのバックアップ経路や迅速なハイブリッド接続",
+    "keyPoints": [
+      "インターネットを経由するため遅延や帯域が変動する",
+      "2本のトンネルで可用性を高めるのが基本",
+      "専用線より短期間で構築しやすい"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "aws-direct-connect"
+    ],
+    "confusableTerms": [
+      "AWS Direct Connect（専用線接続）",
+      "AWS Client VPN（ユーザー単位のリモートアクセス）"
+    ],
+    "tags": [
+      "security",
+      "networking"
+    ],
+    "references": [
+      {
+        "title": "AWS Site-to-Site VPN ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-015",
+    "examId": "saa-c03",
+    "domain": "D1",
+    "category": "security",
+    "serviceId": "aws-config",
+    "front": "AWS Config",
+    "questionPrompt": "AWSリソースの設定を記録し、ルールに違反する変更を検出・評価するサービスは？",
+    "back": "AWS Config。設定履歴を記録し、コンプライアンスルールへの準拠状況を評価する。設定変更の自動修復も連携できる。",
+    "primaryUseCase": "構成管理、コンプライアンス監査、意図しない設定変更の検出",
+    "keyPoints": [
+      "リソースの設定変更履歴を記録する",
+      "マネージドルールで準拠を評価できる",
+      "CloudTrailが記録するAPI操作と役割が異なる"
+    ],
+    "relatedServices": [
+      "aws-cloudtrail",
+      "amazon-guardduty"
+    ],
+    "confusableTerms": [
+      "AWS CloudTrail（API操作の監査ログ）",
+      "Amazon GuardDuty（脅威検知）"
+    ],
+    "tags": [
+      "security",
+      "compliance"
+    ],
+    "references": [
+      {
+        "title": "AWS Config デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-016",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "resilience",
+    "front": "マルチAZ配置",
+    "questionPrompt": "単一のデータセンター障害に備え、リソースを複数のアベイラビリティーゾーンへ分散する設計は？",
+    "back": "マルチAZ配置。AZをまたいでインスタンスやDBを冗長化し、1つのAZ障害でもサービスを継続できるようにする。",
+    "primaryUseCase": "高可用性が求められるWebアプリ・DB",
+    "keyPoints": [
+      "AZ障害の影響を限定する",
+      "ALBとAuto Scalingで複数AZへ分散する",
+      "RDSはマルチAZ構成で自動フェイルオーバーできる"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-rds",
+      "elastic-load-balancing"
+    ],
+    "confusableTerms": [
+      "マルチリージョン（リージョン全体の災害に備える）",
+      "シングルAZ（コストは低いが障害耐性が低い）"
+    ],
+    "tags": [
+      "resilience",
+      "multi-az"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework - 信頼性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-017",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "resilience",
+    "serviceId": "amazon-route-53",
+    "abbreviation": "Route 53",
+    "front": "Route 53 フェイルオーバールーティング",
+    "questionPrompt": "プライマリのヘルスチェックが異常になった場合に、セカンダリのリソースへDNSを切り替える機能は？",
+    "back": "Route 53フェイルオーバールーティング。ヘルスチェックの状態に応じてアクティブ／パッシブ構成を切り替える。",
+    "primaryUseCase": "DRサイトへのDNSフェイルオーバー",
+    "keyPoints": [
+      "プライマリとセカンダリのレコードセットを設定する",
+      "ヘルスチェックでエンドポイントの健在性を監視する",
+      "DNSのTTLやキャッシュの影響を考慮する"
+    ],
+    "relatedServices": [
+      "amazon-route-53",
+      "amazon-cloudwatch"
+    ],
+    "confusableTerms": [
+      "Route 53のレイテンシルーティング（遅延最小のリージョンへ振り分け）",
+      "AWS Global Accelerator（IPレベルのフェイルオーバー）"
+    ],
+    "tags": [
+      "resilience",
+      "dns-failover"
+    ],
+    "references": [
+      {
+        "title": "Amazon Route 53 デベロッパーガイド - フェイルオーバールーティング",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-failover.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-018",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "integration",
+    "serviceId": "amazon-sqs",
+    "abbreviation": "SQS",
+    "front": "Amazon SQS",
+    "questionPrompt": "プロデューサーとコンシューマーを非同期に疎結合し、処理の急増をバッファリングするメッセージキューは？",
+    "back": "Amazon SQS。標準キューは高スループット、FIFOキューは順序保証と重複排除を提供する。可視性タイムアウトで再処理を制御する。",
+    "primaryUseCase": "非同期処理、負荷平準化、サービス間の疎結合",
+    "keyPoints": [
+      "標準キューは少なくとも1回配信で順序は保証しない",
+      "FIFOキューは順序と重複排除を保証する",
+      "可視性タイムアウト後に再配信される"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-sns"
+    ],
+    "confusableTerms": [
+      "Amazon SNS（プッシュ型pub/sub）",
+      "Amazon Kinesis Data Streams（リアルタイムストリーム処理）"
+    ],
+    "tags": [
+      "integration",
+      "sqs"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-019",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "integration",
+    "serviceId": "amazon-sns",
+    "abbreviation": "SNS",
+    "front": "Amazon Simple Notification Service (SNS)",
+    "questionPrompt": "1つのメッセージを多数のサブスクライバーへプッシュ配信するpub/subサービスは？",
+    "back": "Amazon Simple Notification Service（SNS）。トピックに発行したメッセージをSQS・Lambda・HTTP・メールなどへファンアウトする。",
+    "primaryUseCase": "イベント通知のファンアウト、アラート配信",
+    "keyPoints": [
+      "トピックベースのpub/sub",
+      "SQS・Lambda・メール・HTTPなど多様なサブスクライバー",
+      "フィルターポリシーで受け取るメッセージを絞れる"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "aws-lambda"
+    ],
+    "confusableTerms": [
+      "Amazon SQS（キューによる非同期処理）",
+      "Amazon EventBridge（イベントバスとルーティング）"
+    ],
+    "tags": [
+      "integration",
+      "sns"
+    ],
+    "references": [
+      {
+        "title": "Amazon SNS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-020",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "integration",
+    "serviceId": "amazon-eventbridge",
+    "abbreviation": "EventBridge",
+    "front": "Amazon EventBridge",
+    "questionPrompt": "AWSサービスやSaaSのイベントをルールでルーティングし、ターゲットへ配信するサーバーレスイベントバスは？",
+    "back": "Amazon EventBridge。イベントパターンでフィルタし、Lambda・SQS・Step Functionsなどへ配信する。スケジュール実行も可能。",
+    "primaryUseCase": "イベント駆動アーキテクチャ、SaaS連携、定期実行",
+    "keyPoints": [
+      "イベントバスで受信・フィルタ・配信する",
+      "スケジュールルールでcron的に実行できる",
+      "アーカイブとリプレイでイベントを再処理できる"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "aws-lambda"
+    ],
+    "confusableTerms": [
+      "Amazon SNS（トピックのpub/sub通知）",
+      "Amazon SQS（メッセージキュー）"
+    ],
+    "tags": [
+      "integration",
+      "event-driven"
+    ],
+    "references": [
+      {
+        "title": "Amazon EventBridge ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-021",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "integration",
+    "serviceId": "aws-step-functions",
+    "front": "AWS Step Functions",
+    "questionPrompt": "複数のAWSサービスを状態遷移のワークフローとして可視化・実行するサーバーレスオーケストレーションサービスは？",
+    "back": "AWS Step Functions。ステートマシンで処理の順序・分岐・並列・リトライ・待機を定義する。",
+    "primaryUseCase": "複数ステップの業務処理、リトライ付きワークフロー、承認フロー",
+    "keyPoints": [
+      "ステートマシンでワークフローを定義する",
+      "リトライやエラーハンドリングを標準機能で記述できる",
+      "最大実行時間などサービスごとの制限を確認する"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-eventbridge"
+    ],
+    "confusableTerms": [
+      "Amazon SQS（メッセージキュー）",
+      "AWS Glue（サーバーレスのETLジョブとデータカタログ）"
+    ],
+    "tags": [
+      "integration",
+      "orchestration"
+    ],
+    "references": [
+      {
+        "title": "AWS Step Functions デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-022",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "integration",
+    "serviceId": "amazon-sqs",
+    "abbreviation": "DLQ",
+    "front": "デッドレターキュー (DLQ)",
+    "questionPrompt": "処理に繰り返し失敗したメッセージを隔離して、後から調査できるようにするキューは？",
+    "back": "デッドレターキュー（DLQ）。SQSでは maxReceiveCount を超えて受信されたメッセージが DLQ へ移動する。SNS では配信に失敗したメッセージが DLQ へ送られ、SQS の maxReceiveCount とは仕組みが異なる。",
+    "primaryUseCase": "失敗メッセージの隔離と原因調査",
+    "keyPoints": [
+      "SQSはmaxReceiveCountを超えたメッセージをDLQへ移動する",
+      "SNSは配信失敗時のDLQを設定でき、SQSのmaxReceiveCountとは別の仕組み",
+      "DLQにも保持期間と暗号化を設定し、失敗を監視してアラートを出す"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-sns"
+    ],
+    "confusableTerms": [
+      "Amazon SQSの可視性タイムアウト（処理中のメッセージを一時的に隠す）",
+      "Lambdaの非同期呼び出しリトライ"
+    ],
+    "tags": [
+      "resilience",
+      "dlq"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS デベロッパーガイド - デッドレターキュー",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-023",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "resilience",
+    "serviceId": "aws-auto-scaling",
+    "abbreviation": "Auto Scaling",
+    "front": "Amazon EC2 Auto Scaling",
+    "questionPrompt": "需要やヘルスチェックに応じてEC2インスタンス数を自動で増減し、異常なインスタンスを置き換える機能は？",
+    "back": "Amazon EC2 Auto Scaling。起動テンプレートとスケーリングポリシーでインスタンス数を制御し、ELBと組み合わせて可用性を高める。",
+    "primaryUseCase": "負荷変動に応じたEC2の自動スケーリングと自己修復",
+    "keyPoints": [
+      "最小・最大・希望キャパシティを設定する",
+      "ターゲット追跡・ステップ・スケジュールの各ポリシーがある",
+      "異常なインスタンスを自動的に終了・再作成できる"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "elastic-load-balancing",
+      "amazon-cloudwatch"
+    ],
+    "confusableTerms": [
+      "AWS Auto Scaling（複数サービスのスケーリング計画）",
+      "ELBのヘルスチェック（ターゲットの健在性確認）"
+    ],
+    "tags": [
+      "resilience",
+      "autoscaling"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-024",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "resilience",
+    "serviceId": "aws-elastic-disaster-recovery",
+    "abbreviation": "DRS",
+    "front": "AWS Elastic Disaster Recovery (DRS)",
+    "questionPrompt": "オンプレミスや他のクラウドのサーバーをAWSへ低コストで継続レプリケーションし、障害時に復旧できるサービスは？",
+    "back": "AWS Elastic Disaster Recovery（DRS）。ブロックレベルでレプリケーションしたサーバーをAWS上で起動し、RPO/RTOを短縮する。",
+    "primaryUseCase": "オンプレミスサーバーのDR（災害復旧）",
+    "keyPoints": [
+      "継続的なブロックレベルのレプリケーション",
+      "障害時にEC2として起動する",
+      "テスト起動で復旧手順を定期的に検証できる"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-backup"
+    ],
+    "confusableTerms": [
+      "AWS Backup（バックアップとリストア）",
+      "Amazon Route 53（DNSフェイルオーバー）"
+    ],
+    "tags": [
+      "resilience",
+      "dr"
+    ],
+    "references": [
+      {
+        "title": "AWS Elastic Disaster Recovery ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-025",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "resilience",
+    "serviceId": "aws-backup",
+    "front": "AWS Backup",
+    "questionPrompt": "複数AWSサービスのバックアップをバックアッププランで一元的に管理するサービスは？",
+    "back": "AWS Backup。EBS・RDS・DynamoDB・EFS・S3などのバックアップをポリシーで自動化し、保持期間やクロスリージョンコピーを設定する。",
+    "primaryUseCase": "規制対応を含むバックアップの一元管理と自動化",
+    "keyPoints": [
+      "バックアッププランで取得頻度と保持期間を定義する",
+      "リソースタグでバックアップ対象を指定できる",
+      "Vault Lockでバックアップの改ざんを防止できる"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-rds"
+    ],
+    "confusableTerms": [
+      "AWS Elastic Disaster Recovery（継続レプリケーションによるDR）",
+      "サービス個別のスナップショット（手動管理）"
+    ],
+    "tags": [
+      "resilience",
+      "backup"
+    ],
+    "references": [
+      {
+        "title": "AWS Backup デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-026",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "resilience",
+    "serviceId": "amazon-rds",
+    "abbreviation": "RDS",
+    "front": "RDS マルチAZ",
+    "questionPrompt": "RDSのプライマリDBインスタンスを別AZに同期的に複製し、障害時に自動フェイルオーバーする構成は？",
+    "back": "RDSマルチAZ配置。別AZのスタンバイへ同期的にレプリケーションし、AZ障害やインスタンス障害時に自動で切り替える。",
+    "primaryUseCase": "本番DBの高可用性確保",
+    "keyPoints": [
+      "同期レプリケーションでデータを保護する",
+      "通常はスタンバイを読み取りには使わない",
+      "Auroraはさらに高速なフェイルオーバーとリードレプリカに対応する"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "amazon-aurora"
+    ],
+    "confusableTerms": [
+      "リードレプリカ（読み取り性能の拡張用・非同期複製）",
+      "マルチリージョン（リージョン災害向けのDR）"
+    ],
+    "tags": [
+      "resilience",
+      "rds"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド - マルチ AZ",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-027",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "resilience",
+    "serviceId": "amazon-s3",
+    "abbreviation": "CRR",
+    "front": "S3 クロスリージョンレプリケーション (CRR)",
+    "questionPrompt": "S3バケットのオブジェクトを別リージョンのバケットへ自動的に非同期複製する機能は？",
+    "back": "S3クロスリージョンレプリケーション（CRR）。バージョニングを有効にしたソースと宛先バケット間でオブジェクトを複製する。",
+    "primaryUseCase": "リージョン障害への備えと読み取りレイテンシの低減",
+    "keyPoints": [
+      "ソースと宛先の両バケットでバージョニングが必要",
+      "レプリケーションは非同期である",
+      "Replication Time ControlでSLA付きの複製も選べる"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "S3 Same-Region Replication（同一リージョン内の複製）",
+      "AWS Backup（ポイントインタイムのバックアップ）"
+    ],
+    "tags": [
+      "resilience",
+      "replication"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド - レプリケーション",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-028",
+    "examId": "saa-c03",
+    "domain": "D2",
+    "category": "resilience",
+    "abbreviation": "RPO/RTO",
+    "front": "RPO と RTO",
+    "questionPrompt": "災害復旧設計で、データ損失の許容時間とサービス復旧までの目標時間を表す指標は？",
+    "back": "RPO（目標復旧時点）は失ってよいデータ量・時間、RTO（目標復旧時間）は復旧に許される時間。要件に応じてDR戦略を選ぶ。",
+    "primaryUseCase": "DR戦略（バックアップ＆リストア、パイロットライト、ウォームスタンバイ、マルチサイト）の選択",
+    "keyPoints": [
+      "RPOが小さいほどバックアップ頻度や複製が必要になる",
+      "RTOが短いほど待機リソースのコストが増える",
+      "コストと復旧目標のトレードオフで戦略を決める"
+    ],
+    "relatedServices": [
+      "aws-backup",
+      "aws-elastic-disaster-recovery",
+      "amazon-rds"
+    ],
+    "confusableTerms": [
+      "可用性（通常運用でのサービス継続能力）",
+      "MTTR（平均復旧時間）"
+    ],
+    "tags": [
+      "resilience",
+      "dr"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework - 信頼性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-029",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "amazon-elasticache",
+    "front": "Amazon ElastiCache",
+    "questionPrompt": "Redis/ValkeyやMemcached互換のインメモリキャッシュをマネージドで提供するサービスは？",
+    "back": "Amazon ElastiCache。サブミリ秒のレイテンシでデータをキャッシュし、DBの読み取り負荷を軽減する。",
+    "primaryUseCase": "読み取り中心のWebアプリのキャッシュ、セッションストア",
+    "keyPoints": [
+      "インメモリのキーバリューストア",
+      "Redis/Valkeyではレプリケーションやクラスターモードを使える",
+      "DBの代わりではなくキャッシュとして設計する"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "amazon-dynamodb"
+    ],
+    "confusableTerms": [
+      "Amazon DynamoDB Accelerator（DAX・DynamoDB専用のキャッシュ）",
+      "Amazon RDS リードレプリカ（読み取りスケール）"
+    ],
+    "tags": [
+      "performance",
+      "cache"
+    ],
+    "references": [
+      {
+        "title": "Amazon ElastiCache ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-030",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "amazon-cloudfront",
+    "front": "Amazon CloudFront",
+    "questionPrompt": "エッジロケーションでコンテンツをキャッシュし、オリジンへの負荷とユーザーへのレイテンシを下げるCDNは？",
+    "back": "Amazon CloudFront。静的・動的コンテンツをエッジから配信し、オリジンシールドやLambda@Edge／CloudFront Functionsで処理を分散する。",
+    "primaryUseCase": "グローバルユーザーへの低レイテンシ配信とオリジン負荷軽減",
+    "keyPoints": [
+      "エッジキャッシュでレイテンシを下げる",
+      "OACでS3への直接パブリックアクセスを防げる",
+      "キャッシュポリシーとTTLでキャッシュ動作を制御する"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "elastic-load-balancing"
+    ],
+    "confusableTerms": [
+      "AWS Global Accelerator（TCP/UDPのネットワーク層高速化）",
+      "Amazon Route 53（DNSルーティング）"
+    ],
+    "tags": [
+      "performance",
+      "cdn"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-031",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "aws-global-accelerator",
+    "front": "AWS Global Accelerator",
+    "questionPrompt": "AWSのグローバルネットワークを経由して、TCP/UDPトラフィックを最寄りのエンドポイントへ高速にルーティングするサービスは？",
+    "back": "AWS Global Accelerator。Anycast IPを提供し、ALB・NLB・EC2などへ低レイテンシかつ高可用にトラフィックを分散する。",
+    "primaryUseCase": "グローバルなTCP/UDPアプリ、ゲーム、VoIPの性能と可用性向上",
+    "keyPoints": [
+      "静的Anycast IPでクライアント設定を安定させる",
+      "ヘルスチェックでエンドポイントのフェイルオーバーを行う",
+      "CloudFrontはHTTP/HTTPSのキャッシュ配信に強みを持つ"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing",
+      "amazon-cloudfront"
+    ],
+    "confusableTerms": [
+      "Amazon CloudFront（HTTP/HTTPS向けCDN）",
+      "Amazon Route 53（DNSベースのトラフィック制御）"
+    ],
+    "tags": [
+      "performance",
+      "networking"
+    ],
+    "references": [
+      {
+        "title": "AWS Global Accelerator",
+        "url": "https://aws.amazon.com/global-accelerator/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-032",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "elastic-load-balancing",
+    "abbreviation": "NLB",
+    "front": "Network Load Balancer (NLB)",
+    "questionPrompt": "TCP・UDP・TLSのレイヤー4で、超低レイテンシかつ静的IPを提供するロードバランサーは？",
+    "back": "Network Load Balancer（NLB）。レイヤー4で動作し、固定IPアドレスを持ち、数百万リクエスト/秒の性能を提供する。",
+    "primaryUseCase": "TCP/UDPの高スループット処理、静的IPが必要なシステム",
+    "keyPoints": [
+      "レイヤー4（TCP/UDP/TLS）で動作する",
+      "AZごとに静的IPアドレスを割り当てられる",
+      "TLS終端やIPアドレスベースのターゲット指定ができる"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing",
+      "amazon-ec2"
+    ],
+    "confusableTerms": [
+      "Application Load Balancer（L7のHTTP/HTTPSルーティング）",
+      "AWS Global Accelerator（グローバルなAnycast IP）"
+    ],
+    "tags": [
+      "performance",
+      "load-balancing"
+    ],
+    "references": [
+      {
+        "title": "Network Load Balancer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-033",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "elastic-load-balancing",
+    "abbreviation": "ALB",
+    "front": "Application Load Balancer (ALB)",
+    "questionPrompt": "HTTP/HTTPSのレイヤー7で、パス・ホスト・ヘッダーに基づくルーティングを行うロードバランサーは？",
+    "back": "Application Load Balancer（ALB）。WebSocketとHTTP/2に対応し、コンテナやLambdaへのルーティングもできる。",
+    "primaryUseCase": "マイクロサービスやWebアプリのHTTPルーティング",
+    "keyPoints": [
+      "レイヤー7でパス・ホストベースのルーティングができる",
+      "ターゲットグループ単位でヘルスチェックを行う",
+      "AWS WAFやACMを関連付けられる"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing",
+      "amazon-ec2"
+    ],
+    "confusableTerms": [
+      "Network Load Balancer（L4のTCP/UDP負荷分散）",
+      "Amazon API Gateway（APIの管理・認証・スロットリング）"
+    ],
+    "tags": [
+      "performance",
+      "load-balancing"
+    ],
+    "references": [
+      {
+        "title": "Application Load Balancer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-034",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "amazon-ebs",
+    "abbreviation": "EBS",
+    "front": "EBS ボリュームタイプ",
+    "questionPrompt": "IOPSとスループットを用途別に選べるgp3・io2・st1・sc1の使い分けは？",
+    "back": "EBSボリュームタイプ。gp3は汎用SSD、io2は高IOPSのプロビジョンドSSD、st1はスループット最適化HDD、sc1はコールドHDD。",
+    "primaryUseCase": "EC2のワークロードに合わせたストレージ性能とコストの最適化",
+    "keyPoints": [
+      "gp3はベースライン性能からIOPS・スループットを個別に追加できる",
+      "io2は高耐久性・高IOPSが求められるDB向け",
+      "st1/sc1はHDDで大容量・低コスト向け"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-rds"
+    ],
+    "confusableTerms": [
+      "インスタンスストア（EC2に直接アタッチされ、停止でデータが失われる一時ストレージ）",
+      "Amazon EFS（共有ファイルストレージ）"
+    ],
+    "tags": [
+      "performance",
+      "storage"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド - ボリュームタイプ",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-035",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "amazon-s3",
+    "front": "S3 Transfer Acceleration",
+    "questionPrompt": "CloudFrontのエッジロケーションを経由し、遠隔地からS3へのアップロードを高速化する機能は？",
+    "back": "S3 Transfer Acceleration。最寄りのエッジロケーションでデータを受け取り、AWSの最適化ネットワークでバケットへ転送する。",
+    "primaryUseCase": "世界各地から大容量ファイルをS3へ高速にアップロードする",
+    "keyPoints": [
+      "エッジロケーションを利用する",
+      "通常のS3転送より追加料金がかかる",
+      "転送速度の比較ツールで有効性を確認できる"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-cloudfront"
+    ],
+    "confusableTerms": [
+      "Amazon CloudFront（ダウンロード配信のキャッシュ）",
+      "AWS Direct Connect（専用線接続）"
+    ],
+    "tags": [
+      "performance",
+      "s3-transfer"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド - Transfer Acceleration",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-036",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "amazon-ec2",
+    "abbreviation": "EC2",
+    "front": "EC2 インスタンスタイプ",
+    "questionPrompt": "汎用・コンピュート最適化・メモリ最適化・ストレージ最適化・高速コンピューティングの使い分けは？",
+    "back": "EC2インスタンスタイプ。M/Tは汎用、CはCPU集中、R/Xはメモリ集中、I/Dはストレージ、P/GはGPU・アクセラレータ向け。",
+    "primaryUseCase": "ワークロード特性に合わせたEC2の性能とコスト最適化",
+    "keyPoints": [
+      "コンピュート最適化（C）はCPU負荷の高い処理向け",
+      "メモリ最適化（R/X）は大規模キャッシュやDB向け",
+      "インスタンスファミリーとサイズを組み合わせて選ぶ"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-compute-optimizer"
+    ],
+    "confusableTerms": [
+      "Amazon EBSボリュームタイプ（ストレージ性能の選択）",
+      "AWS Lambda（サーバーレス実行基盤）"
+    ],
+    "tags": [
+      "performance",
+      "compute"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド - インスタンスタイプ",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-037",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "amazon-fsx",
+    "abbreviation": "FSx",
+    "front": "Amazon FSx",
+    "questionPrompt": "Windows File Server（SMB）やLustre（HPC）など、用途別の高性能ファイルシステムをマネージドで提供するサービスは？",
+    "back": "Amazon FSx。FSx for Windows File Server、Lustre、NetApp ONTAP、OpenZFSの4種類を用途に応じて選ぶ。",
+    "primaryUseCase": "Windows共有、HPC・機械学習、NetApp/OpenZFS移行",
+    "keyPoints": [
+      "FSx for WindowsはSMBとActive Directoryに対応する",
+      "FSx for LustreはHPCや機械学習の高スループット向け",
+      "Amazon EFSはLinux向けNFSの共有ストレージ"
+    ],
+    "relatedServices": [
+      "amazon-efs",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "Amazon EFS（Linux向けの共有ファイルストレージ）",
+      "Amazon EBS（EC2向けブロックストレージ）"
+    ],
+    "tags": [
+      "performance",
+      "storage"
+    ],
+    "references": [
+      {
+        "title": "Amazon FSx for Windows File Server ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-038",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "aws-lambda",
+    "abbreviation": "Lambda",
+    "front": "Lambda プロビジョニング済み同時実行",
+    "questionPrompt": "Lambda関数のコールドスタートを抑え、あらかじめ初期化済みの実行環境を確保する設定は？",
+    "back": "プロビジョニング済み同時実行。指定した同時実行数を常時初期化済みに保ち、レイテンシを安定させる。",
+    "primaryUseCase": "レイテンシに敏感なAPIやリアルタイム処理",
+    "keyPoints": [
+      "コールドスタートの影響を減らせる",
+      "確保した分の料金が発生する",
+      "Application Auto Scalingで需要に応じて調整できる"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-api-gateway"
+    ],
+    "confusableTerms": [
+      "Lambdaの予約済み同時実行（同時実行数の上限を制御）",
+      "AWS Fargate（コンテナの常時実行）"
+    ],
+    "tags": [
+      "performance",
+      "lambda"
+    ],
+    "references": [
+      {
+        "title": "AWS Lambda デベロッパーガイド - プロビジョニング済み同時実行",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-039",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "amazon-rds",
+    "abbreviation": "RDS",
+    "front": "RDS リードレプリカ",
+    "questionPrompt": "RDSの読み取りクエリを分散するため、プライマリから非同期に複製した読み取り専用のDBインスタンスは？",
+    "back": "リードレプリカ。プライマリDBから非同期に複製され、読み取りトラフィックをオフロードする。フェイルオーバーは自動ではない。",
+    "primaryUseCase": "読み取り中心のワークロードのスケーリング",
+    "keyPoints": [
+      "非同期レプリケーションのため遅延が発生しうる",
+      "リードレプリカは複数作成して読み取りを分散できる",
+      "自動フェイルオーバーが必要な高可用性はマルチAZを使う"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "amazon-aurora"
+    ],
+    "confusableTerms": [
+      "RDSマルチAZ（同期複製・自動フェイルオーバー）",
+      "Amazon ElastiCache（インメモリキャッシュ）"
+    ],
+    "tags": [
+      "performance",
+      "database"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド - リードレプリカ",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-040",
+    "examId": "saa-c03",
+    "domain": "D3",
+    "category": "performance",
+    "serviceId": "amazon-kinesis-data-streams",
+    "abbreviation": "Kinesis",
+    "front": "Amazon Kinesis Data Streams",
+    "questionPrompt": "大量のデータをリアルタイムに収集し、複数のコンシューマーがストリームとして処理するサービスは？",
+    "back": "Amazon Kinesis Data Streams。シャードに分割されたリアルタイムデータストリームを提供し、保持期間内は複数コンシューマーが再生できる。",
+    "primaryUseCase": "クリックストリーム、IoTテレメトリ、ログのリアルタイム分析",
+    "keyPoints": [
+      "シャード単位でスループットを管理する",
+      "データは保持期間内なら複数回読み取れる",
+      "SQSのようなメッセージ削除型キューとは用途が異なる"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-sqs"
+    ],
+    "confusableTerms": [
+      "Amazon SQS（コンシューマーごとに削除するキュー）",
+      "Amazon EventBridge（イベントバス）"
+    ],
+    "tags": [
+      "performance",
+      "streaming"
+    ],
+    "references": [
+      {
+        "title": "Amazon Kinesis Data Streams デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-041",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "front": "Savings Plans",
+    "questionPrompt": "EC2・Lambda・Fargateなどの一定使用量を1年または3年コミットして割引を受ける料金モデルは？",
+    "back": "Savings Plans。$/時間で使用量をコミットし、期間は1年または3年。Compute Savings Plansはリージョンやインスタンスファミリーをまたぐ柔軟性があり、EC2 Instance Savings Plansは特定ファミリー・リージョンに限定されるが割引率が高い。SageMaker AI Savings Plansもある。",
+    "primaryUseCase": "安定したコンピュート利用のコスト削減",
+    "keyPoints": [
+      "使用量を$/時間でコミットし、期間は1年または3年",
+      "Compute / EC2 Instance / SageMaker AIの種類がある",
+      "柔軟性と割引率のトレードオフを理解する"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-lambda"
+    ],
+    "confusableTerms": [
+      "リザーブドインスタンス（特定インスタンスに紐づく割引）",
+      "Spotインスタンス（中断を許容する低コスト利用）"
+    ],
+    "tags": [
+      "cost",
+      "savings-plans"
+    ],
+    "references": [
+      {
+        "title": "Savings Plans ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-042",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "abbreviation": "RI",
+    "front": "EC2 リザーブドインスタンス (RI)",
+    "questionPrompt": "EC2インスタンスの利用を1年または3年コミットして割引を得る料金モデルは？",
+    "back": "Amazon EC2 リザーブドインスタンス（RI）。特定のインスタンスファミリーやリージョンに紐づき、StandardとConvertibleがある。",
+    "primaryUseCase": "長期間安定稼働するEC2インスタンスのコスト削減",
+    "keyPoints": [
+      "1年または3年、全額前払い・一部前払い・後払いを選ぶ",
+      "Convertibleはファミリー変更が可能だがリージョンは変更不可で割引率は低い",
+      "マーケットプレイスで未使用分を売買できる場合がある"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-rds"
+    ],
+    "confusableTerms": [
+      "Savings Plans（使用量ベースで柔軟な割引）",
+      "Spotインスタンス（中断可能な低コスト方式）"
+    ],
+    "tags": [
+      "cost",
+      "ri"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド - リザーブドインスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-043",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "front": "Spot インスタンス",
+    "questionPrompt": "余剰容量を低料金で利用できるが、2分前の中断通知で終了する可能性があるEC2の料金方式は？",
+    "back": "Spotインスタンス。オンデマンド比で大幅な割引が得られるが、中断に強い設計が必要。スポットフリートやAuto Scalingと併用する。",
+    "primaryUseCase": "バッチ処理、CI/CD、ステートレスな分散処理のコスト最小化",
+    "keyPoints": [
+      "中断通知を受けてチェックポイントを保存する",
+      "複数AZ・複数インスタンスタイプに分散すると中断リスクを下げられる",
+      "永続的なデータベースや単一障害点には向かない"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-auto-scaling"
+    ],
+    "confusableTerms": [
+      "リザーブドインスタンス（安定稼働向け）",
+      "Savings Plans（一定使用量のコミット）"
+    ],
+    "tags": [
+      "cost",
+      "spot"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド - Spot インスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-044",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "serviceId": "amazon-ec2",
+    "front": "Dedicated Hosts（専有ホスト）",
+    "questionPrompt": "物理サーバーを顧客専用として割り当て、ソケットやコア単位の可視性とライセンス持ち込みを可能にするEC2の購入オプションは？",
+    "back": "Dedicated Hosts。物理ホストを専有し、既存のソフトウェアライセンスやコンプライアンス要件に対応する。",
+    "primaryUseCase": "ライセンス持ち込みや規制要件があるワークロード",
+    "keyPoints": [
+      "物理ホスト単位で専有される",
+      "ソケット・コア単位でライセンスを持ち込める",
+      "Dedicated Instancesより隔離性と可視性が高い"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "confusableTerms": [
+      "Dedicated Instances（専有インスタンスだが物理ホストの可視性はない）",
+      "Spotインスタンス（低コストだが中断リスクがある）"
+    ],
+    "tags": [
+      "cost",
+      "licensing"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド - Dedicated Hosts",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-045",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "serviceId": "amazon-s3",
+    "abbreviation": "S3",
+    "front": "S3 Intelligent-Tiering",
+    "questionPrompt": "オブジェクトのアクセス頻度を自動で監視し、最適なストレージクラスへ自動移動するS3の機能は？",
+    "back": "S3 Intelligent-Tiering。アクセスパターンが不明・変動するデータを、監視・移動の手間なくコスト最適化する。",
+    "primaryUseCase": "アクセス頻度が予測しにくいデータの自動階層化",
+    "keyPoints": [
+      "アクセスパターンに応じて自動的に階層を移動する",
+      "監視・自動化の手数料が発生する",
+      "アクセス頻度が事前に分かる場合はライフサイクルルールで十分"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "S3 ライフサイクルルール（事前定義したルールで別クラスへ移行）",
+      "S3 Standard-IA（低頻度アクセス向けの低コストクラス）"
+    ],
+    "tags": [
+      "cost",
+      "storage"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド - Intelligent-Tiering",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-046",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "serviceId": "amazon-s3",
+    "front": "S3 ライフサイクルルール",
+    "questionPrompt": "オブジェクトを一定期間後に別のストレージクラスへ移行したり、削除したりする自動化機能は？",
+    "back": "S3ライフサイクルルール。プレフィックスやタグで対象を指定し、移行・期限切れ削除・不完全なマルチパートアップロードの削除を設定する。",
+    "primaryUseCase": "長期保存データのストレージコスト最適化",
+    "keyPoints": [
+      "Standard-IA・Glacier・Deep Archiveなどへ移行できる",
+      "バージョニング有効時は旧バージョンも対象にできる",
+      "移行の最小日数など各クラスの制約を確認する"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "S3 Intelligent-Tiering（アクセスパターンに応じた自動階層化）",
+      "S3 バージョニング（旧バージョンの保持）"
+    ],
+    "tags": [
+      "cost",
+      "lifecycle"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド - ライフサイクル",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-047",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "serviceId": "aws-cost-explorer",
+    "front": "AWS Cost Explorer",
+    "questionPrompt": "コストと使用量を可視化し、タグやサービス別の内訳や将来予測を確認するサービスは？",
+    "back": "AWS Cost Explorer。リソース・タグ・アカウント別にコストを分析し、Savings Plansの推奨事項も確認できる。",
+    "primaryUseCase": "コスト配分の分析と削減施策の優先順位付け",
+    "keyPoints": [
+      "日次・月次でコストをグラフ表示できる",
+      "グループ化とフィルタで内訳を分析できる",
+      "予測に基づいてBudgetsのアラートを設定できる"
+    ],
+    "relatedServices": [
+      "aws-budgets",
+      "aws-cost-explorer"
+    ],
+    "confusableTerms": [
+      "AWS Budgets（予算に対するアラートと自動アクション）",
+      "AWS Cost and Usage Report（詳細な明細データ）"
+    ],
+    "tags": [
+      "cost",
+      "cost-explorer"
+    ],
+    "references": [
+      {
+        "title": "AWS Cost Explorer",
+        "url": "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-048",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "serviceId": "aws-budgets",
+    "front": "AWS Budgets",
+    "questionPrompt": "コスト・使用量・ Savings Plansの利用率などに予算を設定し、しきい値で通知や自動処理を行うサービスは？",
+    "back": "AWS Budgets。予算を設定してしきい値超過を通知でき、通知はメールやSNSトピックへ送信できる。SNS経由でLambdaなどの自動処理と連携でき、Systems Manager Automationなどの予算アクションも利用できる。",
+    "primaryUseCase": "コスト超過の防止とガバナンス",
+    "keyPoints": [
+      "固定予算と予測ベースのアラートを設定できる",
+      "しきい値でメール通知でき、SNS経由でLambdaなどの自動処理と連携できる",
+      "Organizationsと連携してアカウント横断で管理できる"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer"
+    ],
+    "confusableTerms": [
+      "AWS Cost Explorer（過去コストの分析）",
+      "AWS Cost Anomaly Detection（異常なコスト増加の検出）"
+    ],
+    "tags": [
+      "cost",
+      "budgets"
+    ],
+    "references": [
+      {
+        "title": "AWS Budgets",
+        "url": "https://aws.amazon.com/aws-cost-management/aws-budgets/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-049",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "abbreviation": "CUR",
+    "front": "AWS Data Exports / Cost and Usage Report (CUR)",
+    "questionPrompt": "AWSの請求と使用状況を詳細な粒度でS3へ出力し、AthenaやQuick Sightで分析できるデータは？",
+    "back": "AWS Data Exports の Cost and Usage Report（CUR）。リソースIDやタグ、料金明細などの詳細データをParquet/CSVで出力し、S3へ保存する。AthenaやQuick Sightで分析できる。",
+    "primaryUseCase": "詳細なコスト配分、チャージバック、BI分析",
+    "keyPoints": [
+      "CURは現在AWS Data Exportsのエクスポートとして提供される",
+      "リソースレベルの詳細な使用量とコストを含む",
+      "S3に配信しAthenaやQuick Sightで分析できる"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "AWS Cost Explorer（集計・可視化ツール）",
+      "AWS Budgets（予算アラート）"
+    ],
+    "tags": [
+      "cost",
+      "cur"
+    ],
+    "references": [
+      {
+        "title": "AWS コストと使用状況レポート",
+        "url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-saa-050",
+    "examId": "saa-c03",
+    "domain": "D4",
+    "category": "cost",
+    "serviceId": "aws-compute-optimizer",
+    "front": "AWS Compute Optimizer",
+    "questionPrompt": "CloudWatchの利用状況を分析し、EC2・EBS・Lambdaなどの適正サイズとコスト削減案を推奨するサービスは？",
+    "back": "AWS Compute Optimizer。実際のメトリクスから過剰・過少プロビジョニングを検出し、ライトサイジングを提案する。",
+    "primaryUseCase": "リソースのライトサイジングによるコスト最適化",
+    "keyPoints": [
+      "EC2・Auto Scaling・EBS・Lambda・RDSなどを対象とする",
+      "推奨内容は実際の利用率の履歴に基づく",
+      "EBSやLambdaのメモリ設定の最適化にも使える"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-ebs",
+      "aws-lambda"
+    ],
+    "confusableTerms": [
+      "AWS Trusted Advisor（ベストプラクティス診断）",
+      "AWS Cost Explorer（コスト分析）"
+    ],
+    "tags": [
+      "cost",
+      "rightsizing"
+    ],
+    "references": [
+      {
+        "title": "AWS Compute Optimizer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  }
+]

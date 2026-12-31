@@ -1,0 +1,197 @@
+{
+  "id": "clf-c02",
+  "code": "CLF-C02",
+  "name": "AWS Certified Cloud Practitioner",
+  "shortName": "Cloud Practitioner",
+  "level": "Foundational",
+  "version": 1,
+  "durationMinutes": 90,
+  "questionCount": 65,
+  "scoredCount": 50,
+  "unscoredCount": 15,
+  "domains": [
+    {
+      "id": "clf-d1",
+      "code": "D1",
+      "name": "クラウドのコンセプト",
+      "shortName": "クラウド概念",
+      "weightPercent": 24,
+      "description": "クラウドの価値、移行、経済性と設計の基本を整理します。"
+    },
+    {
+      "id": "clf-d2",
+      "code": "D2",
+      "name": "セキュリティとコンプライアンス",
+      "shortName": "セキュリティ",
+      "weightPercent": 30,
+      "description": "責任共有、アクセス管理、データ保護、監査を学びます。"
+    },
+    {
+      "id": "clf-d3",
+      "code": "D3",
+      "name": "クラウドテクノロジーとサービス",
+      "shortName": "技術とサービス",
+      "weightPercent": 34,
+      "description": "グローバル基盤と用途ごとの主要サービスを学びます。"
+    },
+    {
+      "id": "clf-d4",
+      "code": "D4",
+      "name": "請求・料金・サポート",
+      "shortName": "料金とサポート",
+      "weightPercent": 12,
+      "description": "課金モデル、支出の可視化とサポートの選び方を学びます。"
+    }
+  ],
+  "scoring": {
+    "scaledMin": 100,
+    "scaledMax": 1000,
+    "passingScore": 700,
+    "disclaimer": "CloudDrill の正答率はアプリ独自の参考値です。AWS 公式の換算スコアや合否を判定するものではありません。"
+  },
+  "roadmap": [
+    {
+      "id": "clf-cloud-value",
+      "order": 1,
+      "title": "クラウドの価値",
+      "description": "俊敏性と弾力性をクラウド移行の課題に結びつけます。",
+      "domainIds": ["clf-d1"],
+      "tags": ["cloud-value"],
+      "lessonIds": ["lesson-clf-01"],
+      "targetQuestions": 12
+    },
+    {
+      "id": "clf-cloud-economics",
+      "order": 2,
+      "title": "クラウドの経済性と移行",
+      "description": "従量課金、固定費と変動費、移行の利点を整理します。",
+      "domainIds": ["clf-d1"],
+      "tags": ["cloud-economics"],
+      "lessonIds": [],
+      "targetQuestions": 12
+    },
+    {
+      "id": "clf-well-architected",
+      "order": 3,
+      "title": "設計の基本",
+      "description": "Well-Architected Framework の柱を用途に結びつけます。",
+      "domainIds": ["clf-d1"],
+      "tags": ["well-architected"],
+      "lessonIds": [],
+      "targetQuestions": 12
+    },
+    {
+      "id": "clf-shared-responsibility",
+      "order": 4,
+      "title": "責任共有モデル",
+      "description": "サービスの種類に応じた AWS と利用者の責任を見分けます。",
+      "domainIds": ["clf-d2"],
+      "tags": ["shared-responsibility"],
+      "lessonIds": ["lesson-clf-02"],
+      "targetQuestions": 10
+    },
+    {
+      "id": "clf-identity",
+      "order": 5,
+      "title": "ID とアクセス管理",
+      "description": "IAM、MFA と最小権限の役割を整理します。",
+      "domainIds": ["clf-d2"],
+      "tags": ["identity"],
+      "lessonIds": ["lesson-clf-04"],
+      "targetQuestions": 12
+    },
+    {
+      "id": "clf-data-protection",
+      "order": 6,
+      "title": "データ保護と境界防御",
+      "description": "暗号化とネットワーク境界を守るサービスを比較します。",
+      "domainIds": ["clf-d2"],
+      "tags": ["data-protection"],
+      "lessonIds": [],
+      "targetQuestions": 12
+    },
+    {
+      "id": "clf-audit",
+      "order": 7,
+      "title": "監査とコンプライアンス",
+      "description": "監査ログ、設定履歴、脅威検知の目的を見分けます。",
+      "domainIds": ["clf-d2"],
+      "tags": ["audit"],
+      "lessonIds": ["lesson-clf-09"],
+      "targetQuestions": 11
+    },
+    {
+      "id": "clf-infrastructure",
+      "order": 8,
+      "title": "グローバルインフラ",
+      "description": "リージョン、アベイラビリティーゾーンとエッジの違いを整理します。",
+      "domainIds": ["clf-d3"],
+      "tags": ["infrastructure"],
+      "lessonIds": ["lesson-clf-03"],
+      "targetQuestions": 9
+    },
+    {
+      "id": "clf-compute",
+      "order": 9,
+      "title": "コンピューティング",
+      "description": "仮想サーバー、コンテナ、サーバーレスの用途を比較します。",
+      "domainIds": ["clf-d3"],
+      "tags": ["compute"],
+      "lessonIds": ["lesson-clf-05"],
+      "targetQuestions": 11
+    },
+    {
+      "id": "clf-storage",
+      "order": 10,
+      "title": "ストレージ",
+      "description": "オブジェクト、ブロック、ファイルの使い分けを学びます。",
+      "domainIds": ["clf-d3"],
+      "tags": ["storage"],
+      "lessonIds": ["lesson-clf-06"],
+      "targetQuestions": 10
+    },
+    {
+      "id": "clf-database",
+      "order": 11,
+      "title": "データベースと分析",
+      "description": "データモデルと分析の要求からサービスを見分けます。",
+      "domainIds": ["clf-d3"],
+      "tags": ["database"],
+      "lessonIds": ["lesson-clf-08"],
+      "targetQuestions": 10
+    },
+    {
+      "id": "clf-network-integration",
+      "order": 12,
+      "title": "ネットワークとシステム統合",
+      "description": "接続、配信、メッセージ連携の基礎を整理します。",
+      "domainIds": ["clf-d3"],
+      "tags": ["network-integration"],
+      "lessonIds": ["lesson-clf-07"],
+      "targetQuestions": 11
+    },
+    {
+      "id": "clf-pricing",
+      "order": 13,
+      "title": "料金モデルとコスト管理",
+      "description": "料金オプションとクラウド支出の管理手段を整理します。",
+      "domainIds": ["clf-d4"],
+      "tags": ["pricing"],
+      "lessonIds": ["lesson-clf-10"],
+      "targetQuestions": 10
+    },
+    {
+      "id": "clf-support",
+      "order": 14,
+      "title": "サポートと運用支援",
+      "description": "サポート情報の参照先と運用改善に役立つサービスを区別します。",
+      "domainIds": ["clf-d4"],
+      "tags": ["support"],
+      "lessonIds": [],
+      "targetQuestions": 8
+    }
+  ],
+  "officialUrl": "https://aws.amazon.com/certification/certified-cloud-practitioner/",
+  "examGuideUrl": "https://d1.awsstatic.com/training-and-certification/docs-cloud-practitioner/AWS-Certified-Cloud-Practitioner_Exam-Guide.pdf",
+  "lastCheckedAt": "2026-12-29"
+}

@@ -1,0 +1,2810 @@
+[
+  {
+    "id": "saa-d04-001",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "90 日経過後のログ保管コストを最も抑えるライフサイクル設定はどれか。",
+    "scenario": "ある企業は、Web サーバーのアクセスログを Amazon S3 バケットに保存し、監査目的で 7 年間保持しています。最初の 90 日間はトラブル調査で随時参照しますが、それ以降の参照は年に 1 回の監査のみで、取り出しに最大 12 時間の待ち時間が許容されています。ログの取得頻度は今後も変わらない見込みです。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "90 日後に S3 Glacier Deep Archive へ移行し、7 年後に削除するライフサイクルルールを設定する。"
+      },
+      {
+        "id": "B",
+        "text": "90 日後に S3 Intelligent-Tiering へ移行し、7 年間そのまま保持するライフサイクルルールを設定する。"
+      },
+      {
+        "id": "C",
+        "text": "90 日後に S3 Standard-IA へ移行し、7 年後に削除するライフサイクルルールを設定する。"
+      },
+      {
+        "id": "D",
+        "text": "90 日後に S3 Glacier Instant Retrieval へ移行し、7 年後に削除するライフサイクルルールを設定する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、S3 Glacier Deep Archive へのライフサイクル移行です。アクセスが年 1 回に限られ、取り出しに最大 12 時間の待ち時間を許容できるため、長期保管向けで最も低コストな Glacier Deep Archive が要件に合います。90 日間は S3 Standard で即時参照し、その後ライフサイクルルールで移行することで、参照頻度に応じた費用最適化と 7 年保持を両立できます。S3 Standard-IA は低頻度アクセス向けですが、年 1 回の取り出しには割高になりやすく、取得料金も発生します。Glacier Instant Retrieval はミリ秒単位の取得を必要とする低頻度データ向けで、今回の待ち時間許容条件では過剰な性能になります。S3 Intelligent-Tiering はアクセスパターンが不明な場合に有効ですが、監視料金が発生し、アクセス頻度が既知の長期保管では Deep Archive への直接移行よりコスト効率が劣りやすいです。SAA 5 観点では、コスト最適化を主目的にしつつ、監査要件を満たす耐久性と運用の自動化も確保しています。",
+    "optionExplanations": {
+      "A": "正解です。年 1 回の参照と数時間の取得待ちを許容できる長期保管データには、S3 Glacier Deep Archive が最も低コストな選択です。ライフサイクルで自動移行すれば運用負荷も抑えられます。",
+      "B": "不正解です。S3 Intelligent-Tiering はアクセスパターンが予測できないデータ向けで、監視・自動化の料金が発生します。頻度が分かっているデータには最適ではありません。",
+      "C": "不正解です。S3 Standard-IA はミリ秒取得と 30 日以上の保管には向きますが、年 1 回の参照では取得料金と保管単価の面で Glacier Deep Archive より割高になります。",
+      "D": "不正解です。S3 Glacier Instant Retrieval は即時取得が不要なデータには過剰な性能で、Glacier Deep Archive より保管コストが高くなります。"
+    },
+    "keyPoints": [
+      "年 1 回程度の参照で数時間の待ち時間を許容できる長期データは S3 Glacier Deep Archive が最低コスト。",
+      "ライフサイクルルールで S3 Standard から段階的に移行し、保持期間後に削除する。",
+      "Glacier Instant Retrieval は即時取得が必要な低頻度データ向け、Intelligent-Tiering はアクセス不明データ向け。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-s3-glacier"
+    ],
+    "tags": [
+      "storage-cost",
+      "s3",
+      "lifecycle",
+      "glacier-deep-archive"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: S3 ストレージクラス",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: オブジェクトのライフサイクル管理",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d04-002",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "それぞれのデータに適したコスト効率の良い S3 ストレージクラスを 2 つ選択してください。",
+    "scenario": "あるメディア企業は 2 種類のデータを Amazon S3 に保存しています。1 つはユーザーがアップロードした写真（平均 1 MB 程度）で、アクセス頻度が時間帯やキャンペーンによって大きく変動し、事前に予測できません。もう 1 つは元データから再生成できる動画サムネイル（1 件あたり数百 KB、128 KB 超）で、月に 1 回ほどバッチ処理から参照され、消失しても再作成できる状態です。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "予測できないアクセス頻度の写真には、S3 Intelligent-Tiering を使用する。"
+      },
+      {
+        "id": "B",
+        "text": "再生成可能で月 1 回参照するサムネイルには、S3 One Zone-IA を使用する。"
+      },
+      {
+        "id": "C",
+        "text": "予測できないアクセス頻度の写真には、S3 Glacier Flexible Retrieval を使用する。"
+      },
+      {
+        "id": "D",
+        "text": "再生成可能で月 1 回参照するサムネイルには、S3 Glacier Deep Archive を使用する。"
+      },
+      {
+        "id": "E",
+        "text": "どちらのデータも S3 Standard に置き、ライフサイクルルールを設定しない。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正しい組み合わせは、写真に S3 Intelligent-Tiering、サムネイルに S3 One Zone-IA を選ぶ構成です。アクセスパターンが予測できない写真は、S3 Intelligent-Tiering がアクセス状況に応じて自動的に低コストのアクセス階層へ移動し、取得料金なしでストレージ費用を最適化します。Intelligent-Tiering は 128 KB 未満の小さなオブジェクトが自動階層化の対象外となるため、平均 1 MB 程度の写真は条件を満たします。月 1 回程度の参照で、元データから再生成可能なサムネイルは、単一 AZ に保存する代わりに低コストな S3 One Zone-IA が適しています。One Zone-IA には 128 KB の最小課金オブジェクトサイズがあり、128 KB 未満のオブジェクトは 128 KB として課金されますが、サムネイルは 1 件あたり数百 KB（128 KB 超）のため条件を満たします。S3 Glacier Flexible Retrieval は取り出しに分単位から時間単位かかり、変動の大きい写真アクセスには不向きです。S3 Glacier Deep Archive は月次参照には取得時間と取得料金の面で不適切です。両方を S3 Standard のままにすると、ライフサイクルによる最適化ができずコストが高止まりします。コスト最適化を重視しつつ、データの再生成可否と可用性要件のトレードオフを判断することが重要です。",
+    "optionExplanations": {
+      "A": "正解です。S3 Intelligent-Tiering はアクセスパターンが不明または変動するデータを自動で適切な頻度階層へ移し、取得料金を発生させずにコストを最適化できます。128 KB 未満のオブジェクトは対象外となるため、128 KB を超えるデータが対象です。",
+      "B": "正解です。S3 One Zone-IA は単一 AZ にデータを保存する分安価で、消失しても再生成できる月 1 回程度の参照データに向いています。30 日以上の保管が前提で、128 KB の最小課金オブジェクトサイズがあります（128 KB 未満のオブジェクトは 128 KB として課金されます）。本シナリオのサムネイルは 1 件あたり数百 KB（128 KB 超）のため条件を満たします。",
+      "C": "不正解です。S3 Glacier Flexible Retrieval は取得に時間がかかり、アクセスが随時発生しうる写真の保存先としては不適切です。",
+      "D": "不正解です。S3 Glacier Deep Archive は年単位の長期保管向けで、月 1 回の参照には取得時間と取得料金が過大になります。",
+      "E": "不正解です。両方を S3 Standard のままにすると、アクセス頻度に応じたストレージクラスの最適化が行われず、不要なコストが発生し続けます。"
+    },
+    "keyPoints": [
+      "アクセスパターンが不明・変動するデータは S3 Intelligent-Tiering で自動最適化する。ただし 128 KB 未満のオブジェクトは自動階層化の対象外となる。",
+      "再生成可能で AZ 障害を許容できる低頻度データは S3 One Zone-IA が低コスト。",
+      "Glacier 系は取得時間と取得料金があるため、参照頻度と待ち時間要件で使い分ける。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "storage-cost",
+      "s3",
+      "storage-class",
+      "intelligent-tiering",
+      "one-zone-ia"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: S3 Intelligent-Tiering",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: S3 ストレージクラス",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 3,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d04-003",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "中断されたマルチパートアップロードを自動的に削除してコストを削減する設定はどれか。",
+    "scenario": "開発チームのアプリケーションは、数百 MB のファイルを Amazon S3 にマルチパートアップロードしています。ネットワーク障害やキャンセルで中断されたアップロードの断片が多数残り、ストレージ料金を圧迫しています。正常に完了したオブジェクトは削除できません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 オブジェクトロックを有効化し、不完全なパートを上書きする。"
+      },
+      {
+        "id": "B",
+        "text": "バケットのライフサイクルルールで AbortIncompleteMultipartUpload を設定し、開始から一定日数後に未完了のアップロードを中止する。"
+      },
+      {
+        "id": "C",
+        "text": "バケットのバージョニングを無効化し、全オブジェクトを即時に失効させる。"
+      },
+      {
+        "id": "D",
+        "text": "S3 Transfer Acceleration を有効化してアップロードを高速化する。"
+      }
+    ],
+    "explanation": "正解は、S3 ライフサイクルルールの AbortIncompleteMultipartUpload アクションです。マルチパートアップロードが完了するまで、アップロードされたパートは S3 に保存され課金対象になります。開始から一定日数を過ぎた未完了アップロードを自動中止・削除するルールを設定すれば、完了済みオブジェクトを残したまま不要なパートの保管コストを削減できます。バージョニングの無効化や全オブジェクトの即時失効は、正常に保存しているデータまで削除するため要件に反します。オブジェクトロックは保持期間中の削除を防ぐ機能で、未完了パートの削除には使えません。Transfer Acceleration は転送速度を高める機能で、料金はむしろ増加します。SAA 5 観点では、コスト最適化のためのライフサイクル自動化が、データ保護と運用負荷の両立に有効です。",
+    "optionExplanations": {
+      "A": "不正解です。S3 オブジェクトロックは書き込み後の削除・上書きを防ぐ機能で、中断パートの自動削除やコスト削減には役立ちません。",
+      "B": "正解です。AbortIncompleteMultipartUpload を設定すると、指定日数を過ぎた未完了のマルチパートアップロードが自動的に中止され、パートの保管料金を防げます。",
+      "C": "不正解です。バージョニングの無効化や全オブジェクトの失効は、正常に完了したデータまで削除してしまい、問題の対象を誤っています。",
+      "D": "不正解です。S3 Transfer Acceleration はエッジロケーションを経由した転送を高速化する機能ですが、追加料金が発生し、未完了パートの削除も行いません。"
+    },
+    "keyPoints": [
+      "未完了のマルチパートアップロードのパートは保存され課金対象になる。",
+      "ライフサイクルルールの AbortIncompleteMultipartUpload で一定日数後に自動中止する。",
+      "Versioning 無効化や失効設定は正常データまで影響するため混同しない。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "storage-cost",
+      "s3",
+      "lifecycle",
+      "multipart-upload"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: 不完全なマルチパートアップロードを削除するライフサイクル設定",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: オブジェクトのライフサイクル管理",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "id": "saa-d04-004",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "組織横断で S3 の使用状況とベストプラクティスへの準拠を可視化する機能として最も適切なものはどれか。",
+    "scenario": "複数の AWS アカウントを持つ企業が、Amazon S3 の利用状況を組織全体で把握したいと考えています。暗号化やライフサイクルルールが未設定のバケットも含めて、ストレージ使用量とコスト削減機会を一元的に確認する要件があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "各バケットの S3 サーバーアクセスログを保存し、手作業で集計する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Cost Explorer の月別コストグラフだけを確認する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon S3 Storage Lens を組織全体で有効化し、ダッシュボードと推奨事項を確認する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS CloudTrail のデータイベントログを無期限に保存して集計する。"
+      }
+    ],
+    "explanation": "正解は、Amazon S3 Storage Lens です。S3 Storage Lens は組織またはアカウント単位で S3 の使用量、アクティビティ、コスト効率のメトリクスを集計し、暗号化やライフサイクル設定などのベストプラクティスへの準拠状況を可視化します。複数アカウント横断のダッシュボードと推奨事項により、削減機会を一元的に特定できます。パブリックアクセスの検出は IAM Access Analyzer や S3 のブロックパブリックアクセス設定など別の仕組みで確認するものとして区別します。AWS Cost Explorer は請求額の分析には使えますが、バケット設定の準拠状況や S3 固有の使用量メトリクスは確認できません。CloudTrail は API 操作の監査記録であり、ストレージ利用状況の集計には適しません。サーバーアクセスログの手作業集計は運用負荷が高く、組織横断の可視化には向きません。個別バケットのアクセスパターン分析には S3 Storage Class Analysis を使いますが、組織全体の可視化には Storage Lens が適しています。コスト可視化と運用・ガバナンスの両面を満たすかを判断します。",
+    "optionExplanations": {
+      "A": "不正解です。S3 サーバーアクセスログはオブジェクトへのアクセス記録で、保存と集計の運用負荷が高く、組織全体の設定準拠を可視化できません。",
+      "B": "不正解です。AWS Cost Explorer は請求額や使用量の分析には使えますが、バケットの暗号化やライフサイクル未設定などの設定準拠は確認できません。",
+      "C": "正解です。S3 Storage Lens は組織横断で S3 の使用量・コスト効率メトリクスとベストプラクティスへの準拠状況を可視化し、削減機会を特定できます。公開アクセスの検出は IAM Access Analyzer などの役割として区別します。",
+      "D": "不正解です。AWS CloudTrail は API 呼び出しの監査ログであり、S3 のストレージ利用状況やコスト削減機会を集計する機能ではありません。"
+    },
+    "keyPoints": [
+      "S3 Storage Lens は組織横断で使用量・コスト効率・ベストプラクティス準拠を可視化する。",
+      "S3 Storage Class Analysis は個別バケットのアクセスパターン分析に使う。",
+      "公開アクセスの検出は IAM Access Analyzer などで行い、Storage Lens のストレージ使用量・最適化指標とは区別する。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "storage-cost",
+      "s3",
+      "storage-lens",
+      "cost-visibility"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: S3 Storage Lens",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage_lens.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: ストレージクラス分析",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/analytics-storage-class.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "id": "saa-d04-005",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "パフォーマンスを維持しつつコストを削減する最も適切な対応はどれか。",
+    "scenario": "ある企業の EC2 ベースのアプリケーションは、汎用 SSD（gp2）の Amazon EBS ボリュームを多数使用しています。監視データでは、ボリュームの大半でプロビジョニング済みの IOPS とスループットに余裕があり、コスト削減が求められています。ボリュームタイプ変更の互換性は検証済みです。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "各ボリュームを io2 Block Express に変更し、最大 IOPS をプロビジョニングする。"
+      },
+      {
+        "id": "B",
+        "text": "各ボリュームを st1 に変更し、ブートボリュームとして利用する。"
+      },
+      {
+        "id": "C",
+        "text": "各ボリュームを sc1 に変更し、低レイテンシーが求められるデータベース用に利用する。"
+      },
+      {
+        "id": "D",
+        "text": "各ボリュームを gp3 に変更し、必要なベースライン性能を超える分だけ IOPS とスループットをプロビジョニングする。"
+      }
+    ],
+    "explanation": "正解は、gp2 から gp3 への変更です。gp3 は容量とは独立してベースラインのスループットと IOPS が含まれ、必要な分だけ追加でプロビジョニングできます。IOPS に余裕がある gp2 ボリュームを gp3 に変更すると、容量単価を抑えながら必要な性能を維持でき、コスト最適化につながります。st1 はスループット最適化 HDD でブートボリュームには使えず、ランダムアクセス性能も低下します。sc1 はコールド HDD で低コストですが、低レイテンシーが求められるデータベース用途には適しません。io2 Block Express は高性能 SSD で、要件以上の性能と高いコストになります。SAA 5 観点では、性能・拡張性の要件を満たしたうえでコスト最適化を図るバランスが重要です。",
+    "optionExplanations": {
+      "A": "不正解です。io2 Block Express は最高水準の IOPS とスループットを提供しますが、余裕のあるボリュームには過剰でコストも高くなります。",
+      "B": "不正解です。st1 はスループット最適化 HDD であり、ブートボリュームとして使用できず、汎用アプリケーションのランダムアクセスにも向きません。",
+      "C": "不正解です。sc1 はコールド HDD で低頻度アクセス向けのため、低レイテンシーや高いランダム IOPS が求められるデータベースには不適切です。",
+      "D": "正解です。gp3 はベースライン性能が含まれ、追加分だけプロビジョニングできるため、余剰性能のある gp2 ボリュームのコストを下げつつ性能を維持できます。"
+    },
+    "keyPoints": [
+      "gp3 はベースライン IOPS・スループットを含み、容量と性能を独立してプロビジョニングできる。",
+      "余剰性能のある gp2 ボリュームは gp3 への変更でコスト削減効果が期待できる。",
+      "st1・sc1 は HDD 系で用途と制約が異なり、低レイテンシー要件には向かない。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "storage-cost",
+      "ebs",
+      "gp3",
+      "rightsizing"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: 汎用 SSD ボリューム",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: Amazon EBS ボリュームの種類",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "id": "saa-d04-006",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "このワークロードに最も適した EBS ボリュームタイプはどれか。",
+    "scenario": "分析チームは、数百 GB の圧縮ログファイルを 1 台の EC2 インスタンスから順次読み取るバッチ処理を実行しています。処理は大容量のシーケンシャル読み取りが中心で、低レイテンシーは不要ですが、スループットとコストのバランスを重視しています。このボリュームはブートボリュームではありません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "st1（スループット最適化 HDD）"
+      },
+      {
+        "id": "B",
+        "text": "sc1（コールド HDD）"
+      },
+      {
+        "id": "C",
+        "text": "gp2（汎用 SSD）"
+      },
+      {
+        "id": "D",
+        "text": "io2（プロビジョンド IOPS SSD）"
+      }
+    ],
+    "explanation": "正解は、st1（スループット最適化 HDD）です。st1 は大容量のシーケンシャルアクセスと高スループットを低コストで提供する HDD ボリュームで、ログ処理やビッグデータのバッチ読み取りに向いています。低レイテンシーが不要でブートボリュームではないという条件にも適合します。sc1 はさらに低コストなコールド HDD ですが、スループットが低く、定期的に読み取るバッチ処理には不足しがちです。gp2 は汎用 SSD でランダム IOPS に優れますが、シーケンシャル読み取り中心の用途ではコスト過大になります。io2 は高 IOPS 向けのプロビジョンド SSD で、この用途には過剰性能かつ高額です。SAA 5 観点では、性能要件とコスト最適化のバランスからボリュームタイプを選ぶ判断が問われます。",
+    "optionExplanations": {
+      "A": "正解です。st1 はスループット重視の HDD ボリュームで、シーケンシャル読み取り中心の大容量バッチ処理に適したコスト効率の良い選択です。",
+      "B": "不正解です。sc1 は低頻度アクセス向けのコールド HDD で、スループットが低く、継続的なバッチ読み取りには性能不足になります。",
+      "C": "不正解です。gp2 は汎用 SSD でランダムアクセスに強いものの、シーケンシャル読み取りが中心のバッチでは割高になります。",
+      "D": "不正解です。io2 は高い IOPS と低レイテンシーが必要なデータベースなど向けで、この用途には性能が過剰でコストも高額です。"
+    },
+    "keyPoints": [
+      "st1 は高スループットのシーケンシャルアクセス向けで、ブートボリュームには使えない。",
+      "sc1 は低頻度アクセス向け、gp2・gp3 は汎用 SSD、io2 は高 IOPS 向け。",
+      "アクセスパターン（シーケンシャル／ランダム）と性能要件で EBS タイプを選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-ebs"
+    ],
+    "tags": [
+      "storage-cost",
+      "ebs",
+      "st1",
+      "hdd"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: スループット最適化 HDD とコールド HDD ボリューム",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/hdd-vols.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: Amazon EBS ボリュームの種類",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "id": "saa-d04-007",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "未使用の EBS ボリュームを特定し、安全にコストを削減する最初の対応として最も適切なものはどれか。",
+    "scenario": "ある企業は数百台の EC2 インスタンスを運用しており、四半期ごとにストレージコストを見直しています。調査の結果、どのインスタンスにもアタッチされていない Amazon EBS ボリュームが多数残り、継続的に課金されている可能性があります。削除前にデータを保持する必要があるか確認するプロセスも必要です。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS CloudTrail のイベント履歴だけを確認し、未使用ボリュームを自動削除する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Trusted Advisor のコスト最適化チェック「Underutilized Amazon EBS Volumes」で候補を特定し、必要なボリュームはスナップショットを作成してから削除する。"
+      },
+      {
+        "id": "C",
+        "text": "すべての EBS ボリュームを io2 に変更して監視を強化する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon S3 のライフサイクルルールを EBS ボリュームに直接適用する。"
+      }
+    ],
+    "explanation": "正解は、AWS Trusted Advisor のコスト最適化チェック「Underutilized Amazon EBS Volumes」で特定し、必要に応じてスナップショットを取得してから削除する対応です。アタッチされていない EBS ボリュームはデータが参照されていなくても保管料金が発生するため、削減対象として確認します。削除前にスナップショットを取得すれば、後から必要になった場合の復旧手段を確保できます。Trusted Advisor のコスト最適化チェックは Business Support+ / Enterprise Support / Unified Operations のサポートプランで利用できる点に注意します。ボリュームタイプを io2 に変更するとコストは増加し、問題解決になりません。CloudTrail は API 操作の監査ログであり、現在の未アタッチボリュームを網羅的に一覧化する用途には不十分です。S3 のライフサイクルルールは EBS ボリュームには適用できません。コスト最適化とデータ保護・運用の安全性を両立する手順が重要です。",
+    "optionExplanations": {
+      "A": "不正解です。CloudTrail は操作履歴の監査には使えますが、未使用ボリュームの現在の状態を網羅的に把握して安全に削除する仕組みではありません。",
+      "B": "正解です。Trusted Advisor の「Underutilized Amazon EBS Volumes」チェックで未使用の EBS ボリュームを特定し、必要ならスナップショットを取ってから削除することで、安全にコストを削減できます。このチェックは Business Support+ / Enterprise Support / Unified Operations のサポートプランで利用できます。",
+      "C": "不正解です。io2 は高性能かつ高コストなボリュームタイプであり、未使用ボリュームのコスト削減には逆効果です。",
+      "D": "不正解です。S3 のライフサイクルルールは S3 オブジェクト向けであり、EBS ボリュームには適用できません。"
+    },
+    "keyPoints": [
+      "アタッチされていない EBS ボリュームは課金され続けるため、定期的に検出して整理する。",
+      "Trusted Advisor の「Underutilized Amazon EBS Volumes」チェックで未使用の EBS ボリュームを確認できる。コスト最適化チェックには Business Support+ / Enterprise Support / Unified Operations のいずれかのサポートプランが必要。",
+      "削除前にスナップショットを取得して復旧可能性を確保する。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "aws-trusted-advisor"
+    ],
+    "tags": [
+      "storage-cost",
+      "ebs",
+      "idle-resources",
+      "trusted-advisor"
+    ],
+    "references": [
+      {
+        "title": "AWS Trusted Advisor: コスト最適化チェック",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: Amazon EBS スナップショット",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 3,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "id": "saa-d04-008",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "スナップショットの作成と保持期間の管理を自動化し、運用負荷とストレージコストを抑える最も適切なサービスはどれか。",
+    "scenario": "規制要件により、ある企業は本番 Amazon EBS ボリュームの日次スナップショットを 90 日間保持する必要があります。現在は担当者が毎日手動でスナップショットを作成し、古いものを削除しており、工数とヒューマンエラーのリスクが課題です。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon CloudWatch のアラームで 90 日後にインスタンスを停止する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon S3 のライフサイクルルールで 90 日後にオブジェクトを削除する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Data Lifecycle Manager（DLM）で EBS スナップショットのライフサイクルポリシーを作成する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Config の設定ルールで EBS ボリュームのタグを検査する。"
+      }
+    ],
+    "explanation": "正解は、Amazon Data Lifecycle Manager（DLM）です。DLM の EBS スナップショットライフサイクルポリシーを使うと、タグで対象ボリュームを指定して日次スナップショットの作成、保持日数に応じた自動削除、スケジュール管理を一括で自動化できます。手作業がなくなり、保持期間を超えたスナップショットのコストも抑えられます。S3 のライフサイクルルールは S3 オブジェクト向けで、EBS スナップショットは削除できません。AWS Config はリソース設定の評価・監査を行うサービスで、バックアップの自動作成や世代管理は行いません。CloudWatch アラームはメトリクス監視に基づくアクションで、スナップショットの作成や保持管理には適しません。SAA 5 観点では、コスト最適化とコンプライアンスを自動化により運用負荷を下げられるかがポイントです。",
+    "optionExplanations": {
+      "A": "不正解です。CloudWatch アラームはメトリクスに基づく通知や自動アクションに使いますが、スナップショットの作成・世代管理を担う機能ではありません。",
+      "B": "不正解です。S3 のライフサイクルルールは S3 オブジェクトの移行・削除を行う機能で、EBS スナップショットの管理には使えません。",
+      "C": "正解です。DLM のスナップショットライフサイクルポリシーで、タグ対象の EBS ボリュームの日次スナップショット作成と 90 日保持・自動削除を一元管理できます。",
+      "D": "不正解です。AWS Config はリソース設定の記録とルール評価を行いますが、スナップショットの作成スケジュールや保持期間の自動管理は行いません。"
+    },
+    "keyPoints": [
+      "Amazon Data Lifecycle Manager（DLM）で EBS スナップショットの作成と保持を自動化する。",
+      "タグで対象リソースを指定し、保持期間を超えたスナップショットを自動削除してコストを抑える。",
+      "S3 ライフサイクルや AWS Config は EBS スナップショット管理の代替にならない。"
+    ],
+    "relatedServices": [
+      "amazon-ebs"
+    ],
+    "tags": [
+      "storage-cost",
+      "ebs",
+      "snapshot",
+      "dlm"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: Amazon Data Lifecycle Manager によるスナップショットの自動化",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: Amazon EBS スナップショット",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "id": "saa-d04-009",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "EFS で低頻度アクセスデータを自動的に低コストのストレージクラスへ移行する最も適切な方法はどれか。",
+    "scenario": "研究部門は、Linux サーバー群で Amazon EFS の共有ファイルシステムを利用しています。解析データの多くは作成後 30 日を過ぎるとほとんどアクセスされなくなりますが、ときどき参照されるため削除はできません。低頻度アクセス用のストレージクラスへ自動移行してコストを削減したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EFS を単一 AZ の EBS ボリュームに置き換え、スナップショットを 30 日で削除する。"
+      },
+      {
+        "id": "B",
+        "text": "EFS のスループットモードを Bursting から Provisioned に変更する。"
+      },
+      {
+        "id": "C",
+        "text": "EFS ファイルシステムを S3 Intelligent-Tiering に変換する。"
+      },
+      {
+        "id": "D",
+        "text": "EFS のライフサイクル管理を有効にし、未アクセス期間に応じて Infrequent Access または Archive ストレージクラスへ移行する。"
+      }
+    ],
+    "explanation": "正解は、EFS のライフサイクル管理です。EFS のライフサイクル管理を有効にすると、一定期間アクセスされなかったファイルが Infrequent Access（IA）や Archive などの低コストなストレージクラスへ自動的に移行されます。POSIX 準拠の共有ファイルシステムのまま、参照頻度に応じたコスト最適化が可能です。EFS は S3 とは別サービスであり、S3 Intelligent-Tiering へ変換することはできません。EBS への置き換えは複数サーバーからの共有アクセスや複数 AZ の可用性を損ない、運用変更も大きくなります。スループットモードの変更は性能特性の調整であり、保管データのストレージクラスを下げるものではありません。SAA 5 観点では、共有ファイルシステムの性能・可用性を維持しつつ、アクセス頻度に基づくコスト最適化を自動化できるかがポイントです。",
+    "optionExplanations": {
+      "A": "不正解です。EBS は単一 AZ のブロックストレージで、複数サーバーからの共有ファイルアクセスや EFS のマネージドな可用性を置き換えると要件を損ないます。",
+      "B": "不正解です。スループットモードの変更はスループット性能の調整であり、データの保管単価を下げるストレージクラス移行ではありません。",
+      "C": "不正解です。Amazon EFS と Amazon S3 は別サービスであり、EFS ファイルシステムを S3 Intelligent-Tiering に変換する機能はありません。",
+      "D": "正解です。EFS のライフサイクル管理により、未アクセス期間がしきい値を超えたファイルを IA や Archive ストレージクラスへ自動移行し、共有ファイルシステムのままコストを削減できます。"
+    },
+    "keyPoints": [
+      "EFS のライフサイクル管理で未アクセスファイルを IA・Archive クラスへ自動移行する。",
+      "EFS は POSIX 共有ファイルシステムであり、S3 や EBS とは用途も課金も異なる。",
+      "スループットモードは性能設定であり、ストレージコストの階層化とは別の概念。"
+    ],
+    "relatedServices": [
+      "amazon-efs"
+    ],
+    "tags": [
+      "storage-cost",
+      "efs",
+      "lifecycle",
+      "infrequent-access"
+    ],
+    "references": [
+      {
+        "title": "Amazon EFS ユーザーガイド: ライフサイクル管理の設定",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/enable-lifecycle-management.html"
+      },
+      {
+        "title": "Amazon EFS ユーザーガイド: EFS のライフサイクル管理",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "id": "saa-d04-010",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "storage-cost",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "ストレージコストを削減するために設定すべきものの組み合わせを 2 つ選択してください。",
+    "scenario": "ある EC2 アプリケーションは、ユーザーセッションを保存する Amazon DynamoDB テーブルと、監査用ファイルを保存するバージョニング有効な Amazon S3 バケットを使用しています。DynamoDB の期限切れセッションは削除されずに残り、S3 には毎日更新される数百 MB の監査アーカイブファイルの旧バージョンが大量に蓄積しています。旧バージョンは滅多に参照されず、取り出しに数時間かかっても問題ありません。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 バケットのバージョニングを無効化し、すべての旧バージョンを即時に削除する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon EBS スナップショットのライフサイクルポリシーを S3 バケットに適用する。"
+      },
+      {
+        "id": "C",
+        "text": "S3 のライフサイクルルールで非現行バージョンを一定日数後に S3 Glacier Flexible Retrieval へ移行する。"
+      },
+      {
+        "id": "D",
+        "text": "DynamoDB の TTL 属性を設定し、有効期限を過ぎたセッション項目を自動的に削除する。"
+      },
+      {
+        "id": "E",
+        "text": "DynamoDB のキャパシティモードをプロビジョンドからオンデマンドに変更する。"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "正しい組み合わせは、DynamoDB の TTL による期限切れ項目の自動削除と、S3 非現行バージョンのライフサイクル移行です。TTL を有効にすると、有効期限の属性を持つ項目が期限後に自動削除され、不要なセッションデータの保管コストとテーブル容量を抑えられます。S3 の非現行バージョンはライフサイクルルールで一定日数後に Glacier Flexible Retrieval などの低コストクラスへ移行でき、古いバージョンを保持しながら保管料金を下げられます。ここでは数百 MB の監査アーカイブが対象であり、S3 ライフサイクルの移行対象は 128 KB 以上のオブジェクトであるという条件を満たします（128 KB 未満の小さなオブジェクトは移行されません）。DynamoDB のキャパシティモード変更は容量課金の最適化には関係しますが、すでに蓄積した期限切れデータを削除しません。バージョニングを無効化して全旧バージョンを即時削除すると、監査要件や誤操作復旧の手段を失う可能性があります。EBS のスナップショットポリシーは S3 バケットには適用できません。コスト削減とデータ保持・復旧要件のバランスを考慮する必要があります。",
+    "optionExplanations": {
+      "A": "不正解です。バージョニングの無効化と全旧バージョンの即時削除は、監査要件や誤削除からの復旧手段を失うおそれがあります。",
+      "B": "不正解です。EBS スナップショットのライフサイクルポリシーは EBS ボリューム向けであり、S3 バケットには適用できません。",
+      "C": "正解です。S3 ライフサイクルルールで非現行バージョンを Glacier Flexible Retrieval へ移行し、参照頻度の低い旧バージョンの保管コストを抑えられます。",
+      "D": "正解です。DynamoDB の TTL は期限切れのセッション項目を自動削除し、不要なデータの保管を防いでストレージ関連コストを削減します。",
+      "E": "不正解です。キャパシティモードの変更は読み書きキャパシティの課金方法を変えるもので、蓄積した期限切れセッションの削除にはなりません。"
+    },
+    "keyPoints": [
+      "DynamoDB の TTL で有効期限付き項目を自動削除し、不要データの保管を防ぐ。",
+      "S3 の非現行バージョンはライフサイクルルールで低コストなストレージクラスへ移行できる。移行対象は 128 KB 以上のオブジェクトである。",
+      "コスト削減設定が監査・復旧要件を損なわないか確認する。"
+    ],
+    "relatedServices": [
+      "amazon-dynamodb",
+      "amazon-s3",
+      "amazon-s3-glacier"
+    ],
+    "tags": [
+      "storage-cost",
+      "dynamodb",
+      "s3",
+      "ttl",
+      "lifecycle"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド: TTL を使用した項目の有効期限",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: ライフサイクル設定要素",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intro-lifecycle-rules.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d04-011",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "常時稼働する EC2 フリートに最も大きな割引を適用できる購入方式はどれか。",
+    "scenario": "ある企業は、単一リージョンの特定のインスタンスファミリーで 3 年間ほとんど常時稼働する EC2 フリートを運用しています。アーキテクチャとインスタンスファミリーを変更する計画はなく、最大の割引を得たいと考えています。同じ会社の別チームは AWS Lambda と AWS Fargate を混在させており、そちらには柔軟性の高い料金モデルが必要です。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 Instance Savings Plans を 3 年のコミットメントで購入する。"
+      },
+      {
+        "id": "B",
+        "text": "スポットインスタンスを 3 年間固定で予約する。"
+      },
+      {
+        "id": "C",
+        "text": "Compute Savings Plans を 3 年のコミットメントで購入する。"
+      },
+      {
+        "id": "D",
+        "text": "オンデマンドインスタンスだけを利用する。"
+      }
+    ],
+    "explanation": "正解は、EC2 Instance Savings Plans です。EC2 Instance Savings Plans は特定リージョンの特定インスタンスファミリーに対する利用コミットメントと引き換えに、Compute Savings Plans より大きい割引率が適用されます。ファミリーとリージョンが固定され、3 年間の継続利用が見込める今回のフリートに適しています。Compute Savings Plans は EC2 のファミリーやリージョンの変更、AWS Lambda や AWS Fargate への利用にも適用できる柔軟性がありますが、割引率は EC2 Instance Savings Plans より小さくなります。オンデマンドは割引がなく、常時稼働には割高です。スポットインスタンスは需給に応じて変動するスポット料金で利用し中断の可能性があるため、3 年間固定で予約するものではなく、常時稼働の安定要件には向きません。コスト最適化のための購入方式と、可用性・柔軟性のトレードオフを理解する必要があります。",
+    "optionExplanations": {
+      "A": "正解です。EC2 Instance Savings Plans は特定リージョン・ファミリーの継続利用を前提に最も有利な割引が得られ、変更予定のない常時稼働フリートに適しています。",
+      "B": "不正解です。スポットインスタンスは需給に応じた割引価格で利用する方式で、中断の可能性があり、3 年間固定予約する性質のものではありません。",
+      "C": "不正解です。Compute Savings Plans は Lambda や Fargate、EC2 のファミリー・リージョン変更にも柔軟に適用できますが、その分 EC2 Instance Savings Plans より割引率が低くなります。",
+      "D": "不正解です。オンデマンドは利用時間に応じた基本料金で、長期コミットメントによる割引がないため、常時稼働ではコストが高くなります。"
+    },
+    "keyPoints": [
+      "EC2 Instance Savings Plans は特定リージョン・ファミリーに絞る代わりに割引率が高い。",
+      "Compute Savings Plans は EC2 ファミリー・リージョン変更や Lambda・Fargate にも適用でき柔軟。",
+      "スポットは需給に応じたスポット料金で中断許容ワークロード向け、常時稼働の固定予約には使わない。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-lambda",
+      "aws-fargate"
+    ],
+    "tags": [
+      "compute-cost",
+      "savings-plans",
+      "ec2",
+      "pricing-model"
+    ],
+    "references": [
+      {
+        "title": "AWS ユーザーガイド: Savings Plans とは",
+        "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      },
+      {
+        "title": "Savings Plans ユーザーガイド: Savings Plans の種類",
+        "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "id": "saa-d04-012",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "リザーブドインスタンスの購入方式として最も適切なものはどれか。",
+    "scenario": "ある企業は 3 年間の利用を前提に EC2 インスタンスを大量に保有していますが、2 年目に予定しているシステム刷新でインスタンスファミリーを変更する可能性があります。割引を確保しつつ、途中で別ファミリーのインスタンスへ交換できるリザーブドインスタンスの種類を検討しています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "オンデマンドインスタンス"
+      },
+      {
+        "id": "B",
+        "text": "Convertible Reserved Instances（コンバーティブルリザーブドインスタンス）"
+      },
+      {
+        "id": "C",
+        "text": "スポットインスタンス"
+      },
+      {
+        "id": "D",
+        "text": "Standard Reserved Instances（スタンダードリザーブドインスタンス）"
+      }
+    ],
+    "explanation": "正解は、Convertible Reserved Instances です。Convertible Reserved Instances は、契約期間中に別のインスタンスファミリー、OS、テナンシーなどへ交換できる柔軟性を持ち、将来の構成変更が予想される長期利用に適しています。Standard Reserved Instances は割引率は高めで交換はできませんが、Availability Zone の変更やインスタンスサイズの一部の変更など限定的な変更は可能で、ファミリー変更を前提とする今回の要件には合いません。スポットインスタンスは中断の可能性があるため、安定した本番用途には適しません。オンデマンドインスタンスはコミットメント割引を受けられず、3 年間の継続利用ではコストが高くなります。なお、Savings Plans も柔軟な割引制度として検討対象になりますが、リザーブドインスタンスの種類を問う本問では、交換可能な Convertible Reserved Instances が該当します。コスト最適化と将来のアーキテクチャ変更への対応力を比較します。",
+    "optionExplanations": {
+      "A": "不正解です。オンデマンドインスタンスは長期コミットメントによる割引がなく、3 年間の継続利用ではコスト削減にならない可能性が高いです。",
+      "B": "正解です。Convertible Reserved Instances は契約期間中に別ファミリーなどへ交換できるため、将来の構成変更を見込む長期利用に適しています。",
+      "C": "不正解です。スポットインスタンスは余剰容量を低価格で使う方式で、AWS による中断が発生する可能性があり、安定的な本番運用には不向きです。",
+      "D": "不正解です。Standard Reserved Instances は割引率が高い一方で交換はできませんが、Availability Zone の変更など一部の変更は可能で、インスタンスファミリーの変更を前提とする要件には合いません。"
+    },
+    "keyPoints": [
+      "Convertible Reserved Instances は期間中のファミリー・OS・テナンシー交換が可能。",
+      "Standard Reserved Instances は交換不可だが、Availability Zone の変更など一部の変更は可能。",
+      "Savings Plans も柔軟な割引形態として比較対象になる。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "compute-cost",
+      "reserved-instances",
+      "convertible-ri",
+      "ec2"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: リザーブドインスタンスの種類",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-types.html"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド: リザーブドインスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "id": "saa-d04-013",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "このバッチ処理に最も適した EC2 の購入方式はどれか。",
+    "scenario": "ある企業は、数千枚の画像に対して重い変換処理を実行する夜間バッチを運営しています。ジョブは開始時刻の厳密な保証がなく、途中で中断されてもチェックポイントから再開できる設計です。処理全体は数時間で完了すればよく、コストを最優先で抑えたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Dedicated Hosts"
+      },
+      {
+        "id": "B",
+        "text": "オンデマンドインスタンス"
+      },
+      {
+        "id": "C",
+        "text": "スポットインスタンス"
+      },
+      {
+        "id": "D",
+        "text": "Standard Reserved Instances"
+      }
+    ],
+    "explanation": "正解は、スポットインスタンスです。スポットインスタンスは AWS の余剰 EC2 容量を大幅な割引価格で利用でき、容量不足や需給の変化により中断される可能性があります。開始時刻の厳密な保証がなく、チェックポイントから再開できる中断許容型の夜間バッチは、スポットの代表的な適材箇所です。オンデマンドは割引がなくコストを優先する要件に合いません。Standard Reserved Instances は常時稼働する安定ワークロード向けで、夜間のみのバッチでは未使用時間の支払いが無駄になります。Dedicated Hosts は専有ハードウェアが必要なライセンス・コンプライアンス要件がある場合に使い、割高です。SAA 5 観点では、可用性・中断許容性とコスト最適化のトレードオフから購入方式を選べるかが問われます。",
+    "optionExplanations": {
+      "A": "不正解です。Dedicated Hosts は物理サーバーを専有する高価な方式で、特別なライセンス要件のない一般的な画像変換バッチには適しません。",
+      "B": "不正解です。オンデマンドは割引がなく、中断許容型でコスト最優先の夜間バッチではスポットより割高になります。",
+      "C": "正解です。スポットインスタンスは余剰容量を大幅な割引で利用でき、中断されてもチェックポイントから再開できるバッチ処理に適しています。",
+      "D": "不正解です。Standard Reserved Instances は長期の常時稼働を前提とした割引で、夜間だけの変動ワークロードではコスト効率が悪くなります。"
+    },
+    "keyPoints": [
+      "スポットインスタンスは中断許容・開始時刻柔軟・コスト最優先のワークロードに適する。",
+      "チェックポイントと再試行で中断の影響を抑えられるか確認する。",
+      "Reserved Instances は常時稼働、Dedicated Hosts は専有要件がある場合に検討する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "compute-cost",
+      "spot-instances",
+      "ec2",
+      "batch"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド: スポットインスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド: スポットインスタンスのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "id": "saa-d04-014",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "この要件に最も適した Auto Scaling の設定はどれか。",
+    "scenario": "ある企業は、耐障害性の高い分散バッチ処理を EC2 で実行しています。複数のインスタンスタイプと複数のアベイラビリティーゾーンを利用でき、スポットインスタンスの中断リスクを抑えながらコストを最小化したいと考えています。処理は新しいインスタンスで再試行できるよう設計されています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Dedicated Hosts を複数 AZ に配置し、すべての処理を 1 台に集約する。"
+      },
+      {
+        "id": "B",
+        "text": "単一のインスタンスタイプをスポットのみで 1 つの AZ に固定する。"
+      },
+      {
+        "id": "C",
+        "text": "単一のインスタンスタイプだけをオンデマンドで起動し、AZ を 1 つに固定する。"
+      },
+      {
+        "id": "D",
+        "text": "混在インスタンスポリシーで複数のインスタンスタイプとスポット・オンデマンドを組み合わせ、price-capacity-optimized 戦略で配分する。"
+      }
+    ],
+    "explanation": "正解は、Auto Scaling グループの混在インスタンスポリシーで複数のインスタンスタイプとスポット・オンデマンドを組み合わせ、price-capacity-optimized 戦略を使う設定です。混在インスタンスポリシーは複数のインスタンスタイプと AZ を自動的に選択し、スポットの中断リスクを分散しながらコストを下げます。price-capacity-optimized は価格と容量の両方を考慮して、最も割安で中断リスクの低いインスタンスプールを優先する現在推奨の戦略です。単一インスタンスタイプをオンデマンドで 1 AZ に固定するとコストが高く、障害分離も弱くなります。単一タイプのスポットを 1 AZ に固定すると、容量不足や中断の影響が集中します。Dedicated Hosts は高コストで、分散バッチの要件には適しません。コスト最適化と可用性・耐障害性、運用の自動化を同時に満たす構成を判断します。",
+    "optionExplanations": {
+      "A": "不正解です。Dedicated Hosts は物理ホストを専有する高価な方式で、分散バッチを 1 台に集約すると可用性も損なわれます。",
+      "B": "不正解です。単一タイプのスポットを 1 AZ に固定すると、容量不足や中断が処理全体に与える影響が大きくなります。",
+      "C": "不正解です。単一タイプをオンデマンドで 1 AZ に固定すると、コストが高く単一障害点になりやすく、要件を満たしません。",
+      "D": "正解です。混在インスタンスポリシーで複数タイプ・複数 AZ・購入オプションを組み合わせ、price-capacity-optimized 戦略により中断リスクを抑えつつスポットの割引を活用できます。"
+    },
+    "keyPoints": [
+      "混在インスタンスポリシーで複数のインスタンスタイプ・AZ・購入オプションを組み合わせる。",
+      "price-capacity-optimized は価格と容量を考慮して最も割安で中断リスクの低いプールを優先する。",
+      "単一タイプ・単一 AZ の固定はコストと耐障害性の両面で劣る。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-auto-scaling"
+    ],
+    "tags": [
+      "compute-cost",
+      "ec2",
+      "auto-scaling",
+      "spot-fleet",
+      "mixed-instances"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: 混在インスタンスグループ",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-mixed-instances-groups.html"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド: スポットインスタンスのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "id": "saa-d04-015",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "利用パターンに基づく適切なインスタンスタイプとサイズの推奨を受けられるサービスはどれか。",
+    "scenario": "ある企業は 150 台の EC2 インスタンスを本番環境で運用しています。コストが継続的に増加しており、インスタンスの CPU 使用率やメモリ、ネットワークのメトリクスを見ると、平均使用率が非常に低いインスタンスが多く含まれています。利用実績に基づいて適正サイズの推奨を受けたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Compute Optimizer"
+      },
+      {
+        "id": "B",
+        "text": "AWS Budgets の予算アラート"
+      },
+      {
+        "id": "C",
+        "text": "Amazon CloudWatch のメトリクス表示のみ"
+      },
+      {
+        "id": "D",
+        "text": "AWS Trusted Advisor のセキュリティチェック"
+      }
+    ],
+    "explanation": "正解は、AWS Compute Optimizer です。Compute Optimizer は CloudWatch のメトリクスやリソース設定を分析し、EC2 インスタンス、EBS ボリューム、Lambda 関数などの適正サイズやインスタンスタイプの推奨を提示します。平均使用率が低いインスタンスに対して、コストと性能のバランスを考慮したライトサイジングの判断材料を得られます。AWS Budgets は予算に対するコスト監視としきい値通知のサービスで、インスタンスサイズの推奨は行いません。CloudWatch はメトリクスの収集・表示・アラームを行うサービスで、推奨事項の生成までは行いません。Trusted Advisor のセキュリティチェックはセキュリティ設定の点検であり、ライトサイジングには Compute Optimizer が適しています。なお、AWS Cost Explorer にも EC2 のライトサイジング推奨機能があります。コスト最適化のためのデータに基づく継続的なリソース適正化が重要です。",
+    "optionExplanations": {
+      "A": "正解です。AWS Compute Optimizer は利用メトリクスと設定を分析し、EC2 などの適正なインスタンスタイプ・サイズの推奨を提供します。",
+      "B": "不正解です。AWS Budgets は予算の監視としきい値通知に使いますが、インスタンスサイズの推奨機能はありません。",
+      "C": "不正解です。CloudWatch はメトリクスの収集と可視化を行いますが、分析結果からライトサイジングの推奨を提示する機能はありません。",
+      "D": "不正解です。Trusted Advisor のセキュリティチェックはセキュリティ設定の点検であり、EC2 の適正サイズ推奨は行いません。"
+    },
+    "keyPoints": [
+      "AWS Compute Optimizer は利用メトリクスから EC2・EBS・Lambda などのライトサイジング推奨を提示する。",
+      "AWS Budgets は予算監視、CloudWatch はメトリクス監視、Trusted Advisor のセキュリティチェックはセキュリティ点検であり役割が異なる。Cost Explorer にも EC2 のライトサイジング推奨機能がある。",
+      "低使用率のリソースは継続的に適正化し、性能要件とコストのバランスを確認する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-compute-optimizer",
+      "amazon-cloudwatch"
+    ],
+    "tags": [
+      "compute-cost",
+      "compute-optimizer",
+      "rightsizing",
+      "ec2"
+    ],
+    "references": [
+      {
+        "title": "AWS Compute Optimizer ユーザーガイド: AWS Compute Optimizer とは",
+        "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      },
+      {
+        "title": "Amazon CloudWatch ユーザーガイド: Amazon CloudWatch とは",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 3,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "id": "saa-d04-016",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "コスト効率を高める最も適切な対応はどれか。",
+    "scenario": "ある企業は、Linux 上の Java アプリケーションを EC2 で常時稼働させています。アプリケーションと依存ライブラリは ARM64 アーキテクチャに対応しており、性能要件を満たすことを検証済みです。同等以上の性能を維持しながらインスタンス料金を下げたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "x86 ベースの最新世代へ移行し、インスタンスサイズを 2 倍にする。"
+      },
+      {
+        "id": "B",
+        "text": "Graviton ベースのインスタンスファミリーへ移行する。"
+      },
+      {
+        "id": "C",
+        "text": "Dedicated Hosts を購入して同じインスタンスを実行する。"
+      },
+      {
+        "id": "D",
+        "text": "検証なしで、常時稼働インスタンスをそのままスポットインスタンスに置き換える。"
+      }
+    ],
+    "explanation": "正解は、Graviton ベースのインスタンスファミリーへの移行です。AWS Graviton プロセッサは ARM64 アーキテクチャを採用し、対応するワークロードでは x86 ベースの同クラスと比べて優れた価格性能比を提供します。アプリケーションと依存ライブラリの ARM64 対応が検証済みであるため、性能要件を満たしつつコストを下げられます。x86 の最新世代へ移行してサイズを 2 倍にすると、性能は上がる可能性がありますが料金も増加します。Dedicated Hosts は物理ホストを専有する高価な方式で、通常のアプリケーションには不要です。常時稼働インスタンスを検証なしにスポットへ置き換えると、中断による可用性低下のリスクがあります。SAA 5 観点では、性能・拡張性を維持しながらコスト最適化と可用性を両立できるかを判断します。",
+    "optionExplanations": {
+      "A": "不正解です。より大きな x86 インスタンスへ変更すると処理能力は上がっても、料金が増加しコスト削減にはなりません。",
+      "B": "正解です。Graviton ベースのインスタンスは ARM64 対応ワークロードで価格性能比に優れ、性能を維持しながら EC2 料金を削減できます。",
+      "C": "不正解です。Dedicated Hosts は物理サーバーを専有する高額な購入方式で、特別な要件のない常時稼働アプリには過剰です。",
+      "D": "不正解です。スポットインスタンスは中断の可能性があるため、中断許容設計なしに常時稼働の本番アプリを置き換えることは可用性を損ないます。"
+    },
+    "keyPoints": [
+      "Graviton は ARM64 対応ワークロードで価格性能比に優れ、コスト削減手段になる。",
+      "移行前にアプリケーションと依存ライブラリの ARM64 互換性を検証する。",
+      "Dedicated Hosts や単純なサイズ拡大はコスト増につながる。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "compute-cost",
+      "ec2",
+      "graviton",
+      "arm64"
+    ],
+    "references": [
+      {
+        "title": "AWS Graviton プロセッサ",
+        "url": "https://aws.amazon.com/ec2/graviton/"
+      },
+      {
+        "title": "Amazon EC2 ユーザーガイド: インスタンスタイプ",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "id": "saa-d04-017",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "コストと運用負荷を最も抑えられる構成はどれか。",
+    "scenario": "ある社内システムの API は、平日の業務時間中に 1 日あたり数百回だけ呼び出され、夜間や週末はほとんどリクエストがありません。現在は 2 台の EC2 インスタンスを 24 時間稼働させて処理しており、アイドル時間のコストが無駄になっています。チームはサーバー管理の運用負荷も減らしたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "3 年間の Standard Reserved Instances を 2 台分購入し、EC2 を常時稼働させる。"
+      },
+      {
+        "id": "B",
+        "text": "Dedicated Host 上で 2 台の EC2 インスタンスを常時稼働させる。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon API Gateway と AWS Lambda で API を実装し、リクエスト時のみ実行する。"
+      },
+      {
+        "id": "D",
+        "text": "4 台の EC2 インスタンスを 24 時間稼働させ、Auto Scaling でさらに増やす。"
+      }
+    ],
+    "explanation": "正解は、Amazon API Gateway と AWS Lambda によるサーバーレス構成です。Lambda はリクエストを契機にコードを実行し、実行時間とリクエスト数に応じて課金されるため、アクセスが少ない時間帯のアイドルコストが発生しません。API Gateway と組み合わせれば、サーバーのプロビジョニングや OS 管理も不要になり、断続的な低頻度ワークロードのコストと運用負荷を抑えられます。EC2 を台数増やして 24 時間稼働させると、リクエストがない時間の費用がさらに増えます。Standard Reserved Instances は常時稼働を前提とした割引で、利用が少ない API では固定費が無駄になります。Dedicated Hosts は専有ハードウェアが必要な場合の高額な方式で、今回の要件には不適切です。SAA 5 観点では、コスト最適化と運用・管理の負荷低減を同時に実現できる実行形態を選べるかがポイントです。",
+    "optionExplanations": {
+      "A": "不正解です。Standard Reserved Instances は常時稼働を前提とした割引で、低頻度利用では未使用時間の支払いが無駄になります。",
+      "B": "不正解です。Dedicated Hosts は物理サーバーを専有する高額な方式で、断続的な小規模 API には過剰です。",
+      "C": "正解です。API Gateway と Lambda はリクエスト時のみ実行され、アイドル時の費用がかからず、サーバー管理も不要なため断続的な API に適しています。",
+      "D": "不正解です。EC2 インスタンスを増やして 24 時間稼働させると、利用がない時間帯の固定費が増え、コスト削減になりません。"
+    },
+    "keyPoints": [
+      "断続的な低頻度 API には API Gateway と Lambda のサーバーレス構成がコストと運用負荷に優れる。",
+      "Lambda はリクエスト時のみ課金され、アイドル時の固定費がない。",
+      "常時稼働の EC2 や Reserved Instances、Dedicated Hosts はアイドルコストが発生しやすい。"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-api-gateway",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "compute-cost",
+      "lambda",
+      "api-gateway",
+      "serverless"
+    ],
+    "references": [
+      {
+        "title": "AWS Lambda デベロッパーガイド: AWS Lambda とは",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      },
+      {
+        "title": "Amazon API Gateway デベロッパーガイド: Amazon API Gateway とは",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "id": "saa-d04-018",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "データベース層のコスト削減のために利用すべき購入方式を 2 つ選択してください。",
+    "scenario": "ある企業は、本番環境で Amazon RDS for MySQL のインスタンスと Amazon ElastiCache for Valkey / Redis OSS のノードを 1 年間ほぼ常時稼働させています。負荷は安定しており、インスタンスタイプやノードタイプを変更する予定はありません。データベース層のコストを計画的に削減したいと考えています。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "ElastiCache ノードにリザーブドノードを購入する。"
+      },
+      {
+        "id": "B",
+        "text": "RDS インスタンスにスポット容量を利用する。"
+      },
+      {
+        "id": "C",
+        "text": "RDS インスタンスを 1 年間停止したままにする。"
+      },
+      {
+        "id": "D",
+        "text": "ElastiCache ノードをオンデマンドのまま増台して冗長化する。"
+      },
+      {
+        "id": "E",
+        "text": "RDS インスタンスにリザーブド DB インスタンスを購入する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "正しい組み合わせは、RDS のリザーブド DB インスタンスと ElastiCache のリザーブドノードの購入です。どちらも、一定期間の常時利用をコミットすることでオンデマンドより低い料金が適用される購入方式で、負荷が安定しタイプ変更の予定がない本番データベース層のコストを計画的に削減できます。RDS と ElastiCache を対象とする Database Savings Plans も柔軟な割引制度として選択肢になり得ます。RDS にはスポット容量という購入方式はなく、スポットインスタンスは EC2 向けです。ElastiCache ノードをオンデマンドのまま増台すると、冗長性は上がってもコストは増加します。RDS インスタンスを停止したままにするとサービス提供ができず、停止中の課金や制約も考慮する必要があります。コスト最適化のために安定需要に合った購入方式を選びつつ、可用性・性能要件を維持できるかを判断します。",
+    "optionExplanations": {
+      "A": "正解です。ElastiCache のリザーブドノードは、常時稼働するキャッシュノードのコストを計画的に削減できる購入方式です。",
+      "B": "不正解です。RDS にはスポット容量による購入方式はありません。スポットは EC2 インスタンス向けの購入方式です。",
+      "C": "不正解です。RDS インスタンスを 1 年間停止するとサービスを提供できず、停止中の料金や再開の制約もあり、本番環境の候補として適切ではありません。",
+      "D": "不正解です。オンデマンドのままノードを増やすとコストは増加し、コスト削減の要件を満たしません。",
+      "E": "正解です。RDS のリザーブド DB インスタンスは、1 年または 3 年の利用コミットによりオンデマンドより安価に常時稼働データベースを運用できます。"
+    },
+    "keyPoints": [
+      "RDS はリザーブド DB インスタンス、ElastiCache はリザーブドノードで常時稼働コストを削減できる。",
+      "予約購入は負荷が安定し、インスタンスタイプやノードタイプの変更予定がない場合に有効。RDS と ElastiCache を対象とする Database Savings Plans も柔軟な選択肢になる。",
+      "RDS にスポット購入はなく、停止は可用性を損なう。"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "amazon-elasticache"
+    ],
+    "tags": [
+      "compute-cost",
+      "rds",
+      "elasticache",
+      "reserved-instances"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド: リザーブド DB インスタンス",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html"
+      },
+      {
+        "title": "Amazon ElastiCache ユーザーガイド: リザーブドノード",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.Reserved.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d04-019",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "負荷変動に応じて自動的に容量を調整し、コストを最適化する最も適切な構成はどれか。",
+    "scenario": "ある企業は Amazon Aurora のデータベースを本番利用しています。負荷は時間帯によって大きく変動し、夜間は接続がほとんどありません。ピーク時には高い処理能力が必要ですが、低負荷時にプロビジョニングした大容量インスタンスを維持することにコスト上の課題を感じています。アプリケーションはダウンタイムを許容できません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "最大サイズの Aurora プロビジョニング済みインスタンスを 1 台で常時稼働させる。"
+      },
+      {
+        "id": "B",
+        "text": "Aurora を Amazon DynamoDB のオンデマンドテーブルへ移行する。"
+      },
+      {
+        "id": "C",
+        "text": "Aurora のリードレプリカを低負荷時間帯に削除し、ピーク時に再作成する。"
+      },
+      {
+        "id": "D",
+        "text": "Aurora Serverless v2 を使用し、必要に応じて ACU の範囲内で自動スケーリングする。"
+      }
+    ],
+    "explanation": "正解は、Aurora Serverless v2 です。Aurora Serverless v2 はワークロードの負荷に応じて容量（ACU）をきめ細かく自動スケーリングし、使用した容量に応じて課金されます。負荷変動が大きく夜間の接続が少ない本番データベースでも、アイドル時の固定費を抑えながらピーク性能に対応できます。最大サイズのプロビジョニング済みインスタンスを常時稼働させると、低負荷時間帯も過剰な容量分を支払うことになります。リードレプリカを時間帯ごとに削除・再作成する運用は手間がかかり、再作成中は読み取り性能や冗長性が低下します。DynamoDB への移行はリレーショナルモデルや既存アプリケーションの変更を伴い、単純なコスト最適化の対応としては大きな設計変更になります。SAA 5 観点では、コスト最適化に加えて可用性と性能を損なわずに負荷変動へ対応できるかが重要です。",
+    "optionExplanations": {
+      "A": "不正解です。最大サイズのプロビジョニング済みインスタンスを常時稼働させると、夜間の低負荷時間帯も高い固定費が発生します。",
+      "B": "不正解です。DynamoDB は NoSQL であり、Aurora のリレーショナル要件をそのまま満たせず、大規模なアプリケーション改修が必要になります。",
+      "C": "不正解です。レプリカの削除と再作成は運用負荷が高く、再作成中の可用性・読み取り性能に影響します。",
+      "D": "正解です。Aurora Serverless v2 は負荷に応じて ACU 単位で自動スケーリングし、使用容量に応じた課金でアイドル時のコストを抑えられます。"
+    },
+    "keyPoints": [
+      "Aurora Serverless v2 は ACU 単位で負荷に追従して自動スケーリングし、使った容量に応じて課金される。",
+      "負荷変動が大きくアイドル時間があるリレーショナル DB のコスト最適化に有効。",
+      "ダウンタイムを許容できない本番環境では Multi-AZ など可用性設計も確認する。"
+    ],
+    "relatedServices": [
+      "amazon-aurora"
+    ],
+    "tags": [
+      "compute-cost",
+      "aurora",
+      "aurora-serverless-v2",
+      "auto-scaling"
+    ],
+    "references": [
+      {
+        "title": "Amazon Aurora ユーザーガイド: Aurora Serverless v2",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+      },
+      {
+        "title": "Amazon Aurora ユーザーガイド: Aurora Serverless v2 の仕組み",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "id": "saa-d04-020",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "それぞれのワークロードに適したコスト削減策を 2 つ選択してください。",
+    "scenario": "ある開発チームは、2 つのワークロードのコストを見直しています。1 つは平日の日中だけ利用する EC2 ベースの検証環境で、夜間や週末は誰も利用しません。もう 1 つは、数分単位で完了するコンテナ処理を不定期に実行するバッチで、途中で中断されても再実行できる設計です。チームはサーバーの管理を増やしたくありません。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "コンテナバッチを 24 時間稼働する Dedicated Host 上の EC2 で実行する。"
+      },
+      {
+        "id": "B",
+        "text": "検証環境の EC2 インスタンスを、Auto Scaling のスケジュールまたはスケジューラで夜間・週末に停止する。"
+      },
+      {
+        "id": "C",
+        "text": "コンテナバッチを AWS Fargate のスポットキャパシティで実行する。"
+      },
+      {
+        "id": "D",
+        "text": "検証環境を 24 時間稼働のまま、最大サイズの Standard Reserved Instances で購入する。"
+      },
+      {
+        "id": "E",
+        "text": "両方のワークロードを常時稼働の Aurora クラスタ上で処理する。"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "正しい組み合わせは、検証環境のスケジュール停止と、コンテナバッチの Fargate スポット実行です。平日日中のみ利用する EC2 検証環境は、夜間・週末に停止すればインスタンスの稼働時間に応じた料金を削減でき、Auto Scaling のスケジュールアクションやスケジューラで自動化できます。数分で完了し中断後に再実行できるコンテナバッチは、サーバー管理不要な AWS Fargate のスポットキャパシティを利用すると、通常の Fargate より低コストで実行できます。24 時間稼働のまま大型の Standard Reserved Instances を購入すると、未利用時間の固定費が無駄になります。Dedicated Host は高額で、不定期バッチには過剰です。Aurora クラスタを常時稼働させて汎用バッチを処理する構成は、用途に合わず高コストです。SAA 5 観点では、コスト最適化と運用負荷の低減を両立するには、利用パターンに応じた実行形態とスケジュール管理が重要です。",
+    "optionExplanations": {
+      "A": "不正解です。Dedicated Host は物理サーバーを専有する高額な方式で、不定期・短時間のバッチ処理には適しません。",
+      "B": "正解です。利用しない夜間・週末に検証環境を停止すれば稼働時間に応じた料金を抑えられ、スケジュール機能で運用を自動化できます。",
+      "C": "正解です。AWS Fargate のスポットキャパシティは、中断許容型の短時間コンテナバッチをサーバー管理なしで低コストに実行できます。",
+      "D": "不正解です。24 時間稼働のまま大型の Standard Reserved Instances を購入すると、使わない夜間・週末の固定費も支払うことになります。",
+      "E": "不正解です。常時稼働の Aurora クラスタを汎用の開発環境やコンテナバッチに使うと、用途に合わずコストが過大になります。"
+    },
+    "keyPoints": [
+      "利用時間が決まっている開発環境はスケジュール停止で稼働時間を削減する。",
+      "中断許容型のコンテナバッチには Fargate スポットがサーバー管理不要で低コスト。",
+      "常時稼働前提の予約や専有ホストは、利用パターンに合わないとコストが増える。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-auto-scaling",
+      "aws-fargate"
+    ],
+    "tags": [
+      "compute-cost",
+      "fargate-spot",
+      "scheduling",
+      "ec2",
+      "batch"
+    ],
+    "references": [
+      {
+        "title": "Amazon ECS デベロッパーガイド: Fargate キャパシティプロバイダーとスポット",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: スケジュールに基づくスケーリング",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d04-021",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "compute-cost",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "それぞれのコストを最適化するために選択すべきものの組み合わせを 2 つ選択してください。",
+    "scenario": "ある企業には 2 つのデータ処理ワークロードがあります。1 つは、ユーザー操作に応じてトラフィックが予測不能に急増・減少し、数時間アクセスがない時間帯もある Amazon DynamoDB テーブルです。もう 1 つは、月次レポート作成時だけ使用する Amazon Redshift クラスタで、1 か月の大半はクエリが実行されません。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Redshift クラスタを 24 時間稼働のまま、ノード数を増やす。"
+      },
+      {
+        "id": "B",
+        "text": "DynamoDB テーブルに大量のプロビジョンドキャパシティを常時確保する。"
+      },
+      {
+        "id": "C",
+        "text": "両方のワークロードを Amazon S3 の Standard ストレージだけで処理する。"
+      },
+      {
+        "id": "D",
+        "text": "DynamoDB テーブルのキャパシティモードをオンデマンドにする。"
+      },
+      {
+        "id": "E",
+        "text": "Redshift クラスタを使用しない期間は一時停止（Pause）し、必要なときに再開する。"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "正しい組み合わせは、DynamoDB のオンデマンドキャパシティモードと、Redshift クラスタの一時停止です。アクセスが予測不能に変動し、利用がない時間帯もある DynamoDB では、オンデマンドモードがリクエスト数に応じて課金され、キャパシティの過剰プロビジョニングを避けられます。月次レポート時のみ使用する Redshift クラスタは、使用しない期間に一時停止しておくことでコンピュートの課金を抑えられます。ただし一時停止中もストレージ料金などは発生するため、料金体系は公式情報で確認する必要があります。大量のプロビジョンドキャパシティを常時確保すると、使わない容量の分が無駄になります。Redshift のノード増は処理能力を上げますが、使用頻度が低い場合はコスト増になります。S3 の Standard だけで DynamoDB や Redshift の機能を代替することはできません。SAA 5 観点では、ワークロードの利用パターンに合った課金方式を選び、性能とコストのバランスを取ります。",
+    "optionExplanations": {
+      "A": "不正解です。月の大半で使用しないクラスタのノード数を増やすと、性能は上がってもコストは増加します。",
+      "B": "不正解です。予測不能な負荷に対して大量のプロビジョンドキャパシティを常時確保すると、低負荷時のアイドル容量が無駄になります。",
+      "C": "不正解です。S3 の Standard ストレージはオブジェクト保存サービスであり、DynamoDB のキー値操作や Redshift のデータウェアハウス処理をそのまま代替できません。",
+      "D": "正解です。DynamoDB のオンデマンドモードはリクエスト単位の課金で、予測不能な負荷変動や空き時間に合わせて容量を確保する必要がなく、コストを抑えやすいです。",
+      "E": "正解です。Redshift クラスタを使用しない期間に一時停止すれば、コンピュートの稼働に伴う料金を削減できます。再開後にクエリを実行できます。"
+    },
+    "keyPoints": [
+      "予測不能な負荷変動には DynamoDB オンデマンドモードが適する。",
+      "使用頻度の低い Redshift クラスタは一時停止でコンピュート課金を抑える。",
+      "一時停止中も発生するストレージ料金などは公式料金ページで確認する。"
+    ],
+    "relatedServices": [
+      "amazon-dynamodb",
+      "amazon-redshift"
+    ],
+    "tags": [
+      "compute-cost",
+      "dynamodb",
+      "redshift",
+      "on-demand",
+      "pause-resume"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド: オンデマンドキャパシティモード",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode.html"
+      },
+      {
+        "title": "Amazon Redshift 管理ガイド: クラスタの管理",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/managing-cluster-operations.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d04-022",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "要件を満たすために設定すべきものの組み合わせを 2 つ選択してください。",
+    "scenario": "ある企業は、2 つの VPC から Amazon S3 バケットへアクセスしており、NAT Gateway を経由する通信のデータ処理料金を削減したい。各 VPC のプライベートサブネットから S3 へは追加の時間課金なしでプライベートに接続し、S3 バケットへのアクセスは作成した VPC エンドポイント経由に限定したいと考えている。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "各 VPC に S3 用のゲートウェイ VPC エンドポイントを作成し、プライベートサブネットのルートテーブルに関連付ける。"
+      },
+      {
+        "id": "B",
+        "text": "S3 バケットポリシーで aws:SourceVpce 条件を使い、作成した VPC エンドポイント経由のアクセスだけを許可する。"
+      },
+      {
+        "id": "C",
+        "text": "S3 用のインターフェイス VPC エンドポイントを各 AZ に作成し、NAT Gateway 経由の通信を残す。"
+      },
+      {
+        "id": "D",
+        "text": "NAT Gateway を全 VPC で削除し、EC2 インスタンスにパブリック IP アドレスを付与する。"
+      },
+      {
+        "id": "E",
+        "text": "S3 バケットをパブリック読み取り可能にし、VPC エンドポイントを経由しないアクセスも許可する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正しい組み合わせは、各 VPC に S3 用のゲートウェイ VPC エンドポイントを作成してルートテーブルに関連付けることと、S3 バケットポリシーで aws:SourceVpce 条件を使い作成した VPC エンドポイント経由のアクセスだけを許可することです。ゲートウェイ VPC エンドポイントは S3 と DynamoDB で利用でき、時間料金やデータ処理料金がかからないため、NAT Gateway のデータ処理料金を削減できます。バケットポリシーの aws:SourceVpce 条件でエンドポイント経由に限定すれば、VPC 外や他の経路からのアクセスを防げます。インターフェイス VPC エンドポイントは AZ ごとの時間料金とデータ処理料金が発生し、NAT Gateway 経由のままでは削減効果がありません。NAT Gateway を削除してパブリック IP を付与するとパブリック IPv4 の料金とセキュリティリスクが増え、S3 バケットのパブリック公開は機密性を損ないます。コスト最適化に加え、プライベート通信経路とセキュリティ境界を維持できるかを確認します。",
+    "optionExplanations": {
+      "A": "正解です。各 VPC に S3 用のゲートウェイ VPC エンドポイントをルートテーブルへ関連付けると、NAT Gateway を経由せずに S3 へアクセスでき、データ処理料金を削減できます。",
+      "B": "正解です。S3 バケットポリシーの aws:SourceVpce 条件で、作成した VPC エンドポイント経由のアクセスだけを許可し、他の経路からのアクセスを制限できます。",
+      "C": "不正解です。インターフェイス VPC エンドポイントは AZ ごとの時間料金とデータ処理料金が発生し、NAT Gateway 経由のままでは今回のコスト削減になりません。",
+      "D": "不正解です。NAT Gateway を削除してパブリック IP を付与すると、パブリック IPv4 の料金が発生し、セキュリティリスクも高まります。",
+      "E": "不正解です。バケットをパブリック読み取り可能にすると機密性を損ない、VPC エンドポイント経由に限定する要件にも反します。"
+    },
+    "keyPoints": [
+      "S3 と DynamoDB はゲートウェイ VPC エンドポイントを利用でき、時間料金・データ処理料金がかからない。",
+      "複数 VPC から利用する場合は各 VPC にエンドポイントを作成してルートテーブルに関連付ける。",
+      "S3 バケットポリシーの aws:SourceVpce 条件で VPC エンドポイント経由のアクセスに限定できる。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-s3",
+      "amazon-dynamodb"
+    ],
+    "tags": [
+      "transfer-cost",
+      "vpc-endpoint",
+      "gateway-endpoint",
+      "nat-gateway"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド: S3 のゲートウェイエンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+      },
+      {
+        "title": "AWS PrivateLink ユーザーガイド: DynamoDB のゲートウェイエンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-ddb.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d04-023",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "NAT Gateway のデータ処理料金を削減する最も適切な対応はどれか。",
+    "scenario": "ある企業は、単一のアベイラビリティーゾーンのプライベートサブネットにある EC2 から、Amazon CloudWatch Logs に毎月数十 TB のログを送信しています。現在は NAT Gateway を経由しており、データ処理料金が高額になっています。ログ送信は同一 AZ 内で完結し、可用性要件は単一 AZ で満たしています。EC2 へのパブリック IP 付与やパブリック公開は禁止されています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "CloudWatch Logs 用のインターフェイス VPC エンドポイントを作成し、EC2 からエンドポイント経由でログを送信する。"
+      },
+      {
+        "id": "B",
+        "text": "CloudWatch Logs 用のゲートウェイ VPC エンドポイントを作成する。"
+      },
+      {
+        "id": "C",
+        "text": "NAT Gateway を複数 AZ に増設してログ送信を分散する。"
+      },
+      {
+        "id": "D",
+        "text": "EC2 に Elastic IP アドレスを割り当て、パブリックインターネット経由で直接送信する。"
+      }
+    ],
+    "explanation": "正解は、CloudWatch Logs 用のインターフェイス VPC エンドポイントを作成する対応です。CloudWatch Logs はインターフェイス VPC エンドポイントをサポートしており、VPC 内からプライベートな経路でアクセスできます。インターフェイス VPC エンドポイントには AZ ごとの時間料金とデータ処理料金が発生しますが、単一 AZ で数十 TB 規模の通信を NAT Gateway 経由から切り替える場合、NAT Gateway のデータ処理料金を削減できる可能性があります。ゲートウェイ VPC エンドポイントは S3 と DynamoDB 向けであり、CloudWatch Logs には利用できません。NAT Gateway を増設してもデータ処理量は減らず固定費が増えます。プライベートサブネットにはインターネットゲートウェイ（IGW）への経路がなく、Elastic IP を割り当てても直接インターネットへ送信できないため、公開を禁止する要件にも反します。通信量と AZ 構成を踏まえてエンドポイント方式の費用構造を比較し、セキュリティとコストを両立する判断が求められます。",
+    "optionExplanations": {
+      "A": "正解です。CloudWatch Logs をサポートするインターフェイス VPC エンドポイントを単一 AZ に作成し、大量のログをプライベート経由に切り替えることで NAT Gateway のデータ処理料金を削減できます。",
+      "B": "不正解です。ゲートウェイ VPC エンドポイントが利用できるのは Amazon S3 と Amazon DynamoDB であり、CloudWatch Logs には対応していません。",
+      "C": "不正解です。NAT Gateway を増やしても処理するデータ量は変わらず、AZ ごとの固定費が追加されるためコスト削減になりません。",
+      "D": "不正解です。プライベートサブネットには IGW への経路がないため Elastic IP を割り当てても直接インターネットへ送信できず、IGW 経路を追加するとパブリック公開禁止の要件にも反し、データ転送料金とパブリック IPv4 料金も発生します。"
+    },
+    "keyPoints": [
+      "CloudWatch Logs はインターフェイス VPC エンドポイントでプライベート接続できる。",
+      "インターフェイスエンドポイントは AZ ごとの時間料金とデータ処理料金がかかるため、通信量と AZ 数で採算を判断する。",
+      "ゲートウェイエンドポイントは S3 と DynamoDB 専用で、CloudWatch Logs には使えない。プライベートサブネットは IGW 経路を持たず、Elastic IP だけではインターネットへ出られない。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-cloudwatch",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "transfer-cost",
+      "vpc-endpoint",
+      "interface-endpoint",
+      "nat-gateway"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド: インターフェイス VPC エンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/interface-endpoints.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: NAT Gateway",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "id": "saa-d04-024",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "コスト最適化の観点から、現状の設計について最も適切な判断はどれか。",
+    "scenario": "ある企業は 3 つのアベイラビリティーゾーンにプライベートサブネットを持ち、各 AZ に 1 台ずつ NAT Gateway を配置しています。複数のアプリケーションが AWS Secrets Manager や Amazon SQS へ 1 日あたり数 GB 程度の小規模な通信を行っています。可用性のため 3 AZ 構成は維持する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "可用性要件を無視して AZ を 1 つに減らし、NAT Gateway を 1 台にする。"
+      },
+      {
+        "id": "B",
+        "text": "既存の NAT Gateway 経由の通信を維持する。小規模な通信では、3 AZ にインターフェイス VPC エンドポイントを追加すると AZ ごとの時間料金が増える可能性が高い。"
+      },
+      {
+        "id": "C",
+        "text": "3 つの AZ すべてにインターフェイス VPC エンドポイントを追加し、NAT Gateway を即時削除する。"
+      },
+      {
+        "id": "D",
+        "text": "すべての通信をパブリックインターネット経由に変更し、NAT Gateway を削除する。"
+      }
+    ],
+    "explanation": "正解は、既存の NAT Gateway 経由の通信を維持する判断です。インターフェイス VPC エンドポイントは AZ ごとに時間料金が発生し、さらにデータ処理料金もかかります。Secrets Manager や SQS への通信量が 1 日数 GB 程度と小規模で、すでに 3 AZ の NAT Gateway を運用している場合、3 AZ にインターフェイスエンドポイントを追加すると固定費の増加がデータ処理料金の削減を上回る可能性が高いです。すべての AZ にエンドポイントを追加して NAT Gateway を削除すると、可用性を維持するための固定費が増える可能性があります。AZ を 1 つに減らすと可用性要件に反します。パブリックインターネット経由に変更すると、データ転送料金やセキュリティリスクが増します。SAA 5 観点では、コスト最適化の判断に通信量・AZ 数・可用性要件を含め、インターフェイスエンドポイントを必ずしも常に有利と決めつけないことが重要です。",
+    "optionExplanations": {
+      "A": "不正解です。AZ を 1 つに減らすと可用性要件を満たさず、NAT Gateway の障害時にも影響が大きくなります。",
+      "B": "正解です。通信量が少ない場合、AZ ごとの時間料金が発生するインターフェイスエンドポイントより、既存の NAT Gateway を共有する方がコスト効率が良い可能性があります。",
+      "C": "不正解です。3 AZ にインターフェイスエンドポイントを追加すると AZ ごとの時間料金が積み上がり、小規模通信ではコストが増える可能性が高いです。",
+      "D": "不正解です。パブリックインターネット経由にすると通信が露出し、データ転送料金やセキュリティリスクが増加します。"
+    },
+    "keyPoints": [
+      "インターフェイス VPC エンドポイントは AZ ごとの時間料金とデータ処理料金が発生する。",
+      "通信量が少なく既存 NAT Gateway がある場合は、エンドポイント追加が割高になるケースがある。",
+      "可用性のための 3 AZ 構成を維持しつつ、通信量と固定費を比較して判断する。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "aws-secrets-manager",
+      "amazon-sqs"
+    ],
+    "tags": [
+      "transfer-cost",
+      "vpc-endpoint",
+      "interface-endpoint",
+      "nat-gateway"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド: インターフェイス VPC エンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/interface-endpoints.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: NAT Gateway",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "id": "saa-d04-025",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "データ転送コストとダウンロード時間を最も効果的に削減する構成はどれか。",
+    "scenario": "ある企業は、世界中の利用者に配信する数千の静的ファイルを Amazon S3 バケットから直接公開しています。利用者の増加に伴い、S3 からのデータ転送料金が増え、遠隔地の利用者ではダウンロードに時間がかかるという課題が出ています。ファイルは頻繁に更新されず、同じ内容が繰り返しダウンロードされます。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 Transfer Acceleration を有効にして、すべてのダウンロードを高速化する。"
+      },
+      {
+        "id": "B",
+        "text": "S3 バケットを複数リージョンに複製し、利用者に複数の URL を配布する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon CloudFront を S3 バケットの前段に配置し、エッジロケーションでキャッシュする。"
+      },
+      {
+        "id": "D",
+        "text": "S3 のストレージクラスを Glacier Instant Retrieval に変更する。"
+      }
+    ],
+    "explanation": "正解は、Amazon CloudFront を前段に配置し、エッジロケーションでキャッシュする構成です。CloudFront は世界各地のエッジロケーションからコンテンツを配信し、同じファイルを繰り返し利用する場合にキャッシュヒット率が高まります。S3 オリジンからのデータ転送量を減らし、遠隔地の利用者のダウンロード時間も短縮できます。S3 Transfer Acceleration はクライアントと S3 エッジ間の転送を高速化する機能でダウンロードにも使えますが、キャッシュではなく追加料金が発生し、繰り返しダウンロードされる静的コンテンツのオリジン転送量削減にはなりません。S3 バケットを複数リージョンに複製すると、ストレージ料金とリージョン間レプリケーションの転送料金が増え、URL の振り分け運用も必要になります。Glacier Instant Retrieval は低頻度アクセス向けのストレージクラスで、取得料金が発生し、直接配信の転送料金問題は解決しません。コスト最適化と性能・ユーザー体験を同時に改善できる配信設計を選べるかがポイントです。",
+    "optionExplanations": {
+      "A": "不正解です。S3 Transfer Acceleration はクライアントと S3 エッジ間の転送を高速化する機能でダウンロードにも使えますが、キャッシュではなく追加料金がかかり、繰り返しダウンロードされる静的コンテンツのキャッシュにはなりません。",
+      "B": "不正解です。複数リージョンへのバケット複製はストレージとレプリケーションの転送料金を増やし、配信先の振り分け運用も複雑になります。",
+      "C": "正解です。CloudFront はエッジでコンテンツをキャッシュし、S3 オリジンからのデータ転送を減らすとともに、世界中の利用者へのダウンロード時間を短縮できます。",
+      "D": "不正解です。Glacier Instant Retrieval は低頻度アクセスデータ向けのストレージクラスで、取得料金が発生し、配信の転送料金を削減する機能ではありません。"
+    },
+    "keyPoints": [
+      "CloudFront のエッジキャッシュはオリジンからのデータ転送量を減らし、グローバル配信のレイテンシーも下げる。",
+      "S3 Transfer Acceleration はダウンロードにも使えるがキャッシュではなく追加料金がかかり、繰り返し配信のオリジン転送量削減には向かない。",
+      "配信要件とストレージクラスの役割を混同しない。"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "amazon-s3"
+    ],
+    "tags": [
+      "transfer-cost",
+      "cloudfront",
+      "s3",
+      "caching"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: Amazon CloudFront とは",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      },
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: キャッシュの設定",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ConfiguringCaching.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "id": "saa-d04-026",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "可用性を維持しつつ AZ 間データ転送料金を削減する最も適切な設計はどれか。",
+    "scenario": "ある企業は、2 つのマイクロサービスをそれぞれ別のアベイラビリティーゾーンに配置しており、2 つのサービス間で毎日大量のデータを同期通信しています。AZ 間のデータ転送料金がコストの大部分を占めています。各サービス自体は 2 台構成で冗長化されており、サービス間の通信要件は単一 AZ 内でも満たせます。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "すべてのインスタンスを単一 AZ の 1 台ずつに集約する。"
+      },
+      {
+        "id": "B",
+        "text": "2 つのサービス間の通信をパブリックインターネット経由に変更する。"
+      },
+      {
+        "id": "C",
+        "text": "NAT Gateway を介してサービス間を通信させる。"
+      },
+      {
+        "id": "D",
+        "text": "通信頻度の高い 2 つのサービスを同じ AZ 内に配置し、各サービスを複数 AZ に分散して冗長化する。"
+      }
+    ],
+    "explanation": "正解は、通信頻度の高い 2 つのサービスを同じ AZ 内に配置し、各サービスを複数 AZ に分散して冗長化する設計です。AZ をまたぐ通信にはデータ転送料金が発生するため、やり取りの多いサービスを同じ AZ にまとめると AZ 間転送量を抑えられます。各サービスを複数 AZ に分散しておけば、1 つの AZ に障害が発生しても別 AZ のインスタンスで継続できます。さらに、クライアントを同一 AZ のエンドポイントへ誘導する AZ アフィニティ（AZ アフィニティルーティング）や、ロードバランサーのクロスゾーン無効化を組み合わせることで AZ 間通信を抑えられます。すべてのインスタンスを単一 AZ に 1 台ずつ集約すると可用性が大きく低下します。パブリックインターネット経由にするとデータ転送料金が発生しセキュリティも悪化します。NAT Gateway を介した通信は追加のデータ処理料金がかかり、AZ 間通信の費用削減にもなりません。コスト最適化のために通信パターンを見直しつつ、可用性・耐障害性を損なわない設計が重要です。",
+    "optionExplanations": {
+      "A": "不正解です。単一 AZ に 1 台ずつ集約すると AZ 障害でサービス全体が停止する単一障害点になり、可用性要件を満たしません。",
+      "B": "不正解です。パブリックインターネット経由の通信はデータ転送料金やセキュリティリスクが増え、コスト削減にもなりません。",
+      "C": "不正解です。NAT Gateway を介するとデータ処理料金が追加され、サービス間の通信コストはむしろ増加します。",
+      "D": "正解です。通信頻度の高いサービスを同じ AZ に配置して AZ 間転送を減らしつつ、各サービスを複数 AZ に分散することで可用性も維持できます。AZ アフィニティによるルーティングも併用できます。"
+    },
+    "keyPoints": [
+      "AZ をまたぐデータ転送には料金が発生するため、通信頻度の高いコンポーネントは同一 AZ にまとめる。",
+      "コスト削減と引き換えに単一障害点を作らず、各サービスは複数 AZ に分散して冗長化する。AZ アフィニティ等のルーティングも検討する。",
+      "NAT Gateway 経由はデータ処理料金が追加されるため、内部通信には使わない。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "transfer-cost",
+      "cross-az",
+      "data-transfer",
+      "availability"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework: データ転送コストを最適化するコンポーネントの選択 (COST08-BP02)",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_data_transfer_optimized_components.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework: データ転送の計画 (COST08)",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/plan-for-data-transfer.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "id": "saa-d04-027",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "各拠点に適した接続方式の組み合わせを 2 つ選択してください。",
+    "scenario": "ある企業はオンプレミスの 2 つの拠点から AWS へ接続しています。本社は毎月数十 TB のデータを継続的に転送しており、帯域と安定性が重要です。支店は月に数 GB 程度の管理データを送るだけで、既存のインターネット回線を利用できます。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "本社には AWS Site-to-Site VPN のみを利用する。"
+      },
+      {
+        "id": "B",
+        "text": "支店には既存のインターネット回線上の AWS Site-to-Site VPN を利用する。"
+      },
+      {
+        "id": "C",
+        "text": "両拠点の通信を Amazon CloudFront 経由の HTTPS に変更する。"
+      },
+      {
+        "id": "D",
+        "text": "本社には AWS Direct Connect を専用接続として導入する。"
+      },
+      {
+        "id": "E",
+        "text": "支店には AWS Direct Connect の専用ポートを導入する。"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "正しい組み合わせは、本社に AWS Direct Connect、支店にインターネット回線上の AWS Site-to-Site VPN を利用する構成です。本社のように毎月数十 TB の大容量データを継続的に転送する拠点では、Direct Connect の専用接続により安定した帯域を確保し、大量データ転送に適した料金体系を活用できます。支店のように月数 GB 程度の小規模通信では、ポート時間料金がかかる Direct Connect より、既存のインターネット回線を使う Site-to-Site VPN の方が固定費を抑えられます。本社に VPN のみでは大容量転送の帯域や安定性が課題になりやすいです。支店に Direct Connect を導入すると小規模利用に対して固定費が過剰になります。CloudFront は主にコンテンツ配信向けで、拠点間のプライベート接続の代替にはなりません。SAA 5 観点では、コスト最適化のため通信量に応じて専用線と VPN を使い分ける判断が求められます。",
+    "optionExplanations": {
+      "A": "不正解です。毎月数十 TB の継続転送をインターネット上の VPN のみで扱うと、帯域や安定性が要件を満たさない可能性が高くなります。",
+      "B": "正解です。支店の小規模な通信には、既存のインターネット回線を使う Site-to-Site VPN が低い固定費で要件を満たします。",
+      "C": "不正解です。Amazon CloudFront はウェブコンテンツ配信のための CDN であり、オンプレミス拠点と AWS を結ぶ専用接続や VPN の代替にはなりません。",
+      "D": "正解です。本社の大容量・継続的な転送には、専用帯域と安定性を提供する AWS Direct Connect が適しています。",
+      "E": "不正解です。月に数 GB 程度の支店通信に Direct Connect の専用ポートを導入すると、固定費が過剰になります。"
+    },
+    "keyPoints": [
+      "大容量・定常的なオンプレミス接続には AWS Direct Connect を検討する。",
+      "小規模・低頻度の拠点接続にはインターネット上の Site-to-Site VPN が低コスト。",
+      "Direct Connect はポート時間料金とデータ転送料金の両方を公式料金で見積もる。"
+    ],
+    "relatedServices": [
+      "aws-direct-connect",
+      "aws-site-to-site-vpn"
+    ],
+    "tags": [
+      "transfer-cost",
+      "direct-connect",
+      "site-to-site-vpn",
+      "hybrid"
+    ],
+    "references": [
+      {
+        "title": "AWS Direct Connect ユーザーガイド: AWS Direct Connect とは",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "AWS Site-to-Site VPN ユーザーガイド: AWS Site-to-Site VPN とは",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d04-028",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "復旧要件を満たしながらレプリケーションのコストを削減する最も適切な方法はどれか。",
+    "scenario": "ある企業は災害対策として、東京リージョンの Amazon S3 バケットの全オブジェクトをシンガポールリージョンへクロスリージョンレプリケーション（CRR）しています。実際の復旧要件では、業務継続に必要な一部の重要データ（プレフィックス critical/ 配下）だけを保護すれば十分です。現在は毎日大量の一時ログも複製され、転送量と保管コストが増えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 レプリケーションルールを設定し、重要データのプレフィックスまたはタグを持つオブジェクトだけをレプリケートする。"
+      },
+      {
+        "id": "B",
+        "text": "レプリケーションを同一リージョン内のレプリケーションに変更する。"
+      },
+      {
+        "id": "C",
+        "text": "バケットのバージョニングを無効化し、S3 Transfer Acceleration を有効にする。"
+      },
+      {
+        "id": "D",
+        "text": "すべてのオブジェクトを S3 Glacier Deep Archive に移行してからレプリケートする。"
+      }
+    ],
+    "explanation": "正解は、S3 レプリケーションルールのフィルターを使って重要データだけを複製する方法です。S3 レプリケーションはプレフィックスやタグで対象オブジェクトを絞り込めるため、critical/ 配下など業務継続に必要なデータだけをシンガポールリージョンへ複製できます。不要な一時ログのレプリケーションを止めることで、リージョン間データ転送料金とコピー先のストレージ料金を削減しつつ、復旧要件を満たせます。Glacier Deep Archive へ移行してから複製する方法は、取得時間や料金の面で災害対策に適さず、レプリケーションの対象制御にもなりません。同一リージョン内レプリケーションに変更すると、リージョン全体の障害に対する保護を失います。バージョニングの無効化は CRR の前提条件を損ない、Transfer Acceleration は追加料金が発生します。SAA 5 観点では、コスト最適化のために保護範囲を復旧要件に合わせて絞り、可用性・耐障害性の要件は維持する判断が重要です。",
+    "optionExplanations": {
+      "A": "正解です。S3 レプリケーションルールでプレフィックスやタグによるフィルターを設定すれば、重要なオブジェクトだけを別リージョンへ複製し、転送・保管コストを削減できます。",
+      "B": "不正解です。同一リージョン内レプリケーションではリージョン全体の障害に対するコピーを保持できず、復旧要件を満たしません。",
+      "C": "不正解です。CRR にはバージョニングの有効化が前提であり、無効化するとレプリケーションできなくなります。Transfer Acceleration も追加料金が発生します。",
+      "D": "不正解です。Glacier Deep Archive への移行は取得に時間がかかり、災害時の迅速な復旧に適しません。また不要なオブジェクトの複製を止める対策にもなりません。"
+    },
+    "keyPoints": [
+      "S3 レプリケーションルールはプレフィックスやタグで対象を絞り込める。",
+      "復旧要件に必要なデータだけを複製し、リージョン間転送料金と保管料金を削減する。",
+      "CRR にはソースとコピー先のバージョニングが前提。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "transfer-cost",
+      "s3",
+      "cross-region-replication",
+      "lifecycle"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: レプリケーション",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: レプリケーション設定ファイル",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-add-config.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "id": "saa-d04-029",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "構成の複雑さを増やさずにコストを削減する最も適切な方法はどれか。",
+    "scenario": "ある企業は 2 つの VPC 間で大容量のデータを継続的に転送しています。2 つの VPC は同一リージョンにあり、今後 VPC の数を増やす予定はありません。現在は AWS Transit Gateway を経由しており、データ処理料金が課題になっています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "VPC 間の通信を AWS Site-to-Site VPN に置き換える。"
+      },
+      {
+        "id": "B",
+        "text": "2 つの VPC 間を VPC ピアリングで直接接続し、Transit Gateway を経由しない。"
+      },
+      {
+        "id": "C",
+        "text": "各 VPC に NAT Gateway を追加し、通信を NAT 経由にする。"
+      },
+      {
+        "id": "D",
+        "text": "VPC の数を増やして Transit Gateway の接続数を拡大する。"
+      }
+    ],
+    "explanation": "正解は、2 つの VPC 間を VPC ピアリングで直接接続する方法です。VPC ピアリングは 2 つの VPC 間に直接プライベート接続を作成し、Transit Gateway のようなハブ経由のデータ処理料金を回避できます。VPC が 2 つだけで今後も増えないため、多数の VPC を集約する Transit Gateway の利点を必要とせず、構成もシンプルに保てます。なお、AZ をまたぐ通信のデータ転送料金は別途確認が必要です。VPC を増やして Transit Gateway の接続を広げると、コストと複雑さが増します。Site-to-Site VPN への置き換えはインターネット経由となり、帯域・運用面の課題が増えます。NAT Gateway は VPC 間のプライベート接続を提供せず、追加のデータ処理料金が発生します。SAA 5 観点では、将来的な拡張性と現在のコスト・複雑さを比較し、最適な接続方式を選べるかが問われます。",
+    "optionExplanations": {
+      "A": "不正解です。Site-to-Site VPN に置き換えるとインターネット経由の通信となり、帯域や安定性、運用負荷の面で不利になります。",
+      "B": "正解です。VPC 数が少なく増加予定がない場合、VPC ピアリングは Transit Gateway のデータ処理料金を回避し、シンプルかつ低コストに接続できます。",
+      "C": "不正解です。NAT Gateway は VPC 間のプライベート接続を実現するものではなく、データ処理料金が追加されます。",
+      "D": "不正解です。VPC を増やして Transit Gateway の利用を拡大すると、接続数とデータ処理料金がさらに増加します。"
+    },
+    "keyPoints": [
+      "VPC ピアリングは VPC 間に直接プライベート接続を作り、Transit Gateway のハブ処理料金を回避できる。",
+      "VPC 数が少なく拡張予定がなければ、ピアリングの方が構成がシンプルでコスト効率が良い。",
+      "AZ 間データ転送料やルート管理は別途確認する。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "aws-transit-gateway"
+    ],
+    "tags": [
+      "transfer-cost",
+      "vpc-peering",
+      "transit-gateway",
+      "networking"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: VPC ピアリングとは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+      },
+      {
+        "title": "AWS Transit Gateway ユーザーガイド: AWS Transit Gateway とは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "id": "saa-d04-030",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "コストと性能を改善する最も適切な対応はどれか。",
+    "scenario": "東京リージョンの EC2 インスタンスで稼働する分析アプリケーションが、米国東部（バージニア北部）リージョンの Amazon S3 バケットに保存された数 TB のデータを毎日読み取っています。利用者は日本国内のみで、リージョン間のデータ転送料金と読み取りレイテンシーが問題になっています。データの更新元も東京リージョンにあります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "東京リージョンの EC2 に Elastic IP アドレスを追加する。"
+      },
+      {
+        "id": "B",
+        "text": "バージニア北部のバケットで S3 Transfer Acceleration を有効にして読み取る。"
+      },
+      {
+        "id": "C",
+        "text": "データを東京リージョンの S3 バケットに移し、EC2 から同一リージョン内で読み取る。"
+      },
+      {
+        "id": "D",
+        "text": "バージニア北部のバケットを S3 Standard-IA に変更する。"
+      }
+    ],
+    "explanation": "正解は、データを東京リージョンの S3 バケットに移し、EC2 から同一リージョン内で読み取る対応です。リージョンをまたぐ S3 へのアクセスにはリージョン間データ転送料金が発生し、距離によるレイテンシーも加わります。利用者もデータ更新元も東京リージョンにあるため、データを東京に配置すれば転送料金と遅延を同時に削減できます。S3 Transfer Acceleration を有効にするとエッジ経由の転送が追加料金の対象となり、バッチ読み取りのコスト削減にはつながりません。ストレージクラスを Standard-IA に変えてもリージョン間転送料金やレイテンシーは解決しません。Elastic IP の追加はネットワーク経路やデータ転送料金の改善には無関係です。SAA 5 観点では、コスト最適化と性能・拡張性の両面から、データの配置場所を利用場所に近づける設計判断が重要です。",
+    "optionExplanations": {
+      "A": "不正解です。Elastic IP の追加はパブリック IP を固定するもので、S3 のリージョン間転送コストや遅延の解決にはなりません。",
+      "B": "不正解です。S3 Transfer Acceleration は追加料金が発生する転送高速化機能で、リージョン間の読み取りコストを削減するものではありません。",
+      "C": "正解です。データを利用する EC2 と同じ東京リージョンに移すことで、リージョン間データ転送料金を回避し、レイテンシーも下げられます。",
+      "D": "不正解です。S3 Standard-IA はストレージクラスの一つで、リージョン間のデータ転送料金やレイテンシーには影響しません。取得料金が発生する可能性もあります。"
+    },
+    "keyPoints": [
+      "リージョン間の S3 アクセスにはデータ転送料金とレイテンシーが発生する。",
+      "データの利用場所と同じリージョンに S3 バケットを配置する。",
+      "Transfer Acceleration は追加料金が発生するため、コスト削減策としては適切でない場合が多い。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "transfer-cost",
+      "s3",
+      "cross-region",
+      "data-transfer"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework: データ転送コストを削減するサービスの実装 (COST08-BP03)",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/cost_data_transfer_implement_services.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: Amazon S3 とは",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "id": "saa-d04-031",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "transfer-cost",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "ネットワーク費用を削減する対応として最も適切なものはどれか。",
+    "scenario": "ある企業の AWS 環境では、開発チームが作成した多数の Elastic IP アドレスのうち、EC2 インスタンスにも NAT Gateway にも関連付けられていないものが残っています。また、同一 VPC 内の EC2 インスタンス同士が Elastic IP アドレスを使って通信している箇所があります。ネットワーク関連費用を見直したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "各サブネットに NAT Gateway を追加し、Elastic IP アドレスは保持したままにする。"
+      },
+      {
+        "id": "B",
+        "text": "すべての Elastic IP アドレスを追加で割り当て、各サブネットに固定する。"
+      },
+      {
+        "id": "C",
+        "text": "VPC 内の EC2 間通信をすべてパブリックインターネット経由に変更する。"
+      },
+      {
+        "id": "D",
+        "text": "未関連付けの Elastic IP アドレスを解放し、VPC 内の EC2 間通信はプライベート IP アドレスに変更する。"
+      }
+    ],
+    "explanation": "正解は、未関連付けの Elastic IP アドレスを解放し、VPC 内の EC2 間通信をプライベート IP アドレスに変更する対応です。パブリック IPv4 アドレスには料金が発生するため、使っていない Elastic IP アドレスを残すと不要な費用が継続します。また、同一 VPC 内の通信はプライベート IP アドレスで行う方が、パブリック IPv4 の利用を減らせ、セキュリティ面でも適切です。Elastic IP を追加で割り当てて固定すると、パブリック IPv4 の費用が増えます。VPC 内通信をパブリックインターネット経由にすると、データ転送料金とセキュリティリスクが増します。NAT Gateway の追加は AZ ごとの時間料金とデータ処理料金が発生し、Elastic IP を保持したままではコスト削減になりません。コスト最適化とネットワークのセキュリティ・最小権限の考え方を合わせて見直すことが重要です。",
+    "optionExplanations": {
+      "A": "不正解です。NAT Gateway を追加すると固定費とデータ処理料金が増え、Elastic IP を保持したままではコスト削減になりません。",
+      "B": "不正解です。Elastic IP を追加で割り当てて各サブネットに固定すると、パブリック IPv4 の料金が増加します。",
+      "C": "不正解です。VPC 内の通信をパブリックインターネット経由にすると、データ転送料金が発生し、セキュリティリスクも高まります。",
+      "D": "正解です。未関連付けの Elastic IP を解放してパブリック IPv4 の不要な料金をなくし、VPC 内通信をプライベート IP に寄せることでコストとセキュリティを改善できます。"
+    },
+    "keyPoints": [
+      "パブリック IPv4 アドレスには料金が発生するため、未使用の Elastic IP は解放する。",
+      "VPC 内の通信はプライベート IP アドレスを使い、不要なパブリック IP 利用を避ける。",
+      "NAT Gateway の追加は固定費とデータ処理料金を増やすため、必要性を精査する。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "transfer-cost",
+      "elastic-ip",
+      "public-ipv4",
+      "networking"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC の料金（パブリック IPv4 アドレスとデータ転送）",
+        "url": "https://aws.amazon.com/vpc/pricing/"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: IP アドレス指定",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-ip-addressing.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "id": "saa-d04-032",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "cost-governance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "予算額と実績・予測を監視し、しきい値超過時に通知する最も適切なサービスはどれか。",
+    "scenario": "ある企業は、月間の AWS 利用料金が予算を超えそうになったときに、財務部門とエンジニアリング部門へ事前に通知を受け取りたいと考えています。追加の有料ツールは使わず、AWS 標準の機能で予算額と実績・予測を監視する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Budgets でコスト予算を作成し、実績または予測がしきい値を超えたときに Amazon SNS 経由で通知する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Cost Explorer のグラフを毎日手動で確認する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Trusted Advisor のセキュリティチェックを有効化する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Pricing Calculator で毎月の見積もりを作成する。"
+      }
+    ],
+    "explanation": "正解は、AWS Budgets です。AWS Budgets ではコストや使用量、Savings Plans のカバレッジなどに対する予算を設定し、実績または予測がしきい値を超えたときに Amazon SNS トピックやメールで通知できます。予算の超過を事前に把握し、財務部門とエンジニアリング部門へ自動通知する要件に合致します。AWS Cost Explorer のグラフはコスト分析に有効ですが、毎日手動で確認する運用は通知の自動化にならず、人的負荷もかかります。AWS Pricing Calculator は導入前の見積もりを作成するツールで、継続的な予算監視やアラートには使えません。Trusted Advisor のセキュリティチェックはセキュリティ上の推奨事項を確認するもので、予算管理とは目的が異なります。SAA 5 観点では、コスト最適化を継続するために、可視化だけでなくしきい値に基づく自動通知とガバナンスを組み込めるかが重要です。",
+    "optionExplanations": {
+      "A": "正解です。AWS Budgets は予算に対する実績・予測を監視し、しきい値超過時に Amazon SNS などで通知できるため、予算管理を自動化できます。",
+      "B": "不正解です。Cost Explorer はコスト分析に便利ですが、しきい値超過を自動通知するには手動確認が必要で、要件を満たしません。",
+      "C": "不正解です。Trusted Advisor のセキュリティチェックはセキュリティ診断であり、コスト予算の監視や通知には使えません。",
+      "D": "不正解です。Pricing Calculator は新規構成の費用見積もりを作成するツールで、継続的な予算の監視やアラート通知は行いません。"
+    },
+    "keyPoints": [
+      "AWS Budgets は予算に対する実績・予測を監視し、しきい値超過時に SNS などで通知できる。",
+      "Cost Explorer は分析、Pricing Calculator は導入前見積もり、Trusted Advisor は利用状況に応じた診断が主な役割。",
+      "予算アラートで関係者への自動通知を設定し、コスト超過を早期に検知する。"
+    ],
+    "relatedServices": [
+      "aws-budgets",
+      "amazon-sns"
+    ],
+    "tags": [
+      "cost-governance",
+      "budgets",
+      "alerting",
+      "cost-management"
+    ],
+    "references": [
+      {
+        "title": "AWS コスト管理ユーザーガイド: AWS Budgets によるコスト管理",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      },
+      {
+        "title": "Amazon SNS デベロッパーガイド: Amazon SNS とは",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "id": "saa-d04-033",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "cost-governance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "先月の請求額増加の原因をサービス別・タグ別・アカウント別に分析できるサービスはどれか。",
+    "scenario": "ある企業では、複数のサービスチームが共通の AWS アカウントを使用しています。先月の請求額が前月より大きく増加したため、原因をサービス別・タグ別・アカウント別にドリルダウンして特定し、傾向をグラフで確認したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Budgets"
+      },
+      {
+        "id": "B",
+        "text": "AWS Cost Explorer"
+      },
+      {
+        "id": "C",
+        "text": "Amazon CloudWatch Logs"
+      },
+      {
+        "id": "D",
+        "text": "AWS CloudTrail"
+      }
+    ],
+    "explanation": "正解は、AWS Cost Explorer です。Cost Explorer は AWS のコストと使用量を可視化し、サービス別、タグ別、リンクされたアカウント別などのディメンションでドリルダウン分析できます。月別の傾向グラフや予測を確認できるため、先月の請求額増加の原因を特定する用途に適しています。AWS Budgets は予算の設定としきい値の通知を行うサービスで、原因分析のための多角的なドリルダウンには向きません。AWS CloudTrail は AWS API 操作の監査ログを記録するサービスで、料金の内訳分析は行いません。Amazon CloudWatch Logs はアプリケーションやシステムのログを保存・監視するサービスであり、請求データの分析には使えません。SAA 5 観点では、コスト最適化の第一歩として、コストを適切な粒度で可視化し原因を特定できるツールを選ぶことが重要です。",
+    "optionExplanations": {
+      "A": "不正解です。AWS Budgets は予算のしきい値監視と通知が中心で、多角的なコスト分析や傾向の探索には向きません。",
+      "B": "正解です。AWS Cost Explorer はコストと使用量をサービス別・タグ別・アカウント別にドリルダウンでき、請求額増加の原因を特定しやすいサービスです。",
+      "C": "不正解です。Amazon CloudWatch Logs はログデータの保存・監視サービスであり、AWS の請求と使用量の分析には使えません。",
+      "D": "不正解です。AWS CloudTrail は API 呼び出しの監査記録を残すサービスであり、請求額の内訳やタグ別分析は行えません。"
+    },
+    "keyPoints": [
+      "AWS Cost Explorer はサービス・タグ・アカウントなどの軸でコストをドリルダウン分析できる。",
+      "Budgets は予算監視、CloudTrail は API 監査、CloudWatch Logs はログ監視と役割が異なる。",
+      "原因分析には適切なタグ付けと組み合わせて Cost Explorer を活用する。"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer"
+    ],
+    "tags": [
+      "cost-governance",
+      "cost-explorer",
+      "cost-analysis",
+      "tagging"
+    ],
+    "references": [
+      {
+        "title": "AWS コスト管理ユーザーガイド: AWS Cost Explorer とは",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      },
+      {
+        "title": "AWS 請求ユーザーガイド: コスト配分タグ",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "id": "saa-d04-034",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "cost-governance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "時間単位・リソース単位の請求データを S3 に配信し、Athena で分析する最も適切な仕組みはどれか。",
+    "scenario": "ある企業は、AWS の請求データを時間単位・リソース ID 単位で長期間保存し、Amazon Athena で SQL を使って独自の分析を行いたいと考えています。請求データは Amazon S3 バケットに定期的に配信され、必要に応じて Parquet 形式などに変換して分析コストも抑えたい要件があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Pricing Calculator の見積もり結果をエクスポートして分析する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS CloudTrail の証跡を S3 に保存し、Athena で課金額を集計する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Data Exports で Cost and Usage Report (CUR 2.0) を作成して S3 に配信し、Athena でクエリする。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Budgets の予算レポートだけをダウンロードして分析する。"
+      }
+    ],
+    "explanation": "正解は、AWS Data Exports で Cost and Usage Report（CUR 2.0）を作成して S3 に配信し、Athena でクエリする方法です。AWS Data Exports の CUR 2.0 は時間単位・リソースレベルで詳細なコストと使用量データを提供し、Amazon S3 バケットへ配信できます。Athena と組み合わせれば SQL で独自の分析ができ、Parquet 形式での出力や圧縮、パーティション分割によってクエリのスキャン量とコストを抑えられます。AWS Budgets のレポートは予算管理向けで、時間単位・リソース単位の詳細な請求データを長期分析する用途には不十分です。CloudTrail は API 操作の監査ログであり、課金額を集計するデータではありません。AWS Pricing Calculator は新しい構成の見積もりを作成するツールで、実際の請求データを出力しません。コスト最適化のための詳細な分析基盤を、サーバーレスのクエリサービスと列指向データ形式で低コストに構築できるかがポイントです。",
+    "optionExplanations": {
+      "A": "不正解です。AWS Pricing Calculator は導入前の費用見積もりを作成するツールで、実際に発生した請求データの出力には使えません。",
+      "B": "不正解です。CloudTrail は API 呼び出しの監査ログを記録するサービスで、請求額や使用量のデータを提供するものではありません。",
+      "C": "正解です。AWS Data Exports の CUR 2.0 は時間単位・リソース ID 単位の詳細なコストと使用量データを S3 に配信し、Athena で直接クエリできるため、詳細分析とコスト可視化に適しています。",
+      "D": "不正解です。AWS Budgets の予算レポートは予算の監視向けであり、時間単位・リソース単位の詳細な請求データ分析には不十分です。"
+    },
+    "keyPoints": [
+      "AWS Data Exports の Cost and Usage Report（CUR 2.0）は時間単位・リソース単位の詳細なコストと使用量データを S3 に配信できる。",
+      "Athena で CUR 2.0 を直接クエリでき、Parquet・圧縮・パーティションでスキャン量と費用を抑える。",
+      "Budgets や Pricing Calculator は詳細な請求分析のデータ源にはならない。"
+    ],
+    "relatedServices": [
+      "amazon-athena",
+      "amazon-s3",
+      "aws-cost-explorer"
+    ],
+    "tags": [
+      "cost-governance",
+      "cur",
+      "athena",
+      "s3",
+      "parquet"
+    ],
+    "references": [
+      {
+        "title": "AWS コスト管理ユーザーガイド: データエクスポートの表示と作成",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/access-data-exports.html"
+      },
+      {
+        "title": "AWS Cost and Usage Reports ユーザーガイド: Cost and Usage Reports とは",
+        "url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "id": "saa-d04-035",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "cost-governance",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "機械学習ベースで通常の支出パターンから外れる異常を検知し、アラート通知する最も適切なサービスはどれか。",
+    "scenario": "ある企業は、複数の AWS アカウントとサービスを運用しており、設定ミスによる予期しない費用増加を早期に検知したいと考えています。これまでは月次の請求確認で発覚することが多く、通知が遅れていました。通常の支出パターンから外れる異常を検知し、しきい値超過時にアラートを通知してほしいという要件があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Cost Explorer の日次レポートを手動で確認する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Budgets で固定の月額予算だけを設定する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Config でリソース設定の変更履歴を監視する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Cost Anomaly Detection でコストモニターを作成し、異常検出時にアラート通知を設定する。"
+      }
+    ],
+    "explanation": "正解は、AWS Cost Anomaly Detection です。AWS Cost Anomaly Detection は機械学習を使ってアカウントやサービスの過去の支出パターンを学習し、通常と異なる支出の急増を検知します。コストモニターで監視対象を設定し、異常検出時にしきい値超過のアラートを Amazon SNS などで通知できるため、設定ミスによる予期しない費用増加を早期に把握できます。AWS Budgets で固定の月額予算だけを設定する方法は、あらかじめ決めたしきい値に対する通知であり、通常パターンからの逸脱を機械学習で検知する機能ではありません。Cost Explorer の日次レポートを手動確認すると、検知が遅れ人的負荷もかかります。AWS Config はリソース設定の変更や準拠状況を記録・評価するサービスで、コスト異常の検知は行いません。コスト最適化のためには監視と早期検知の自動化が重要であり、Budgets と Cost Anomaly Detection の役割分担を理解する必要があります。",
+    "optionExplanations": {
+      "A": "不正解です。Cost Explorer のレポートを手動で確認する方法は、検知が遅く、自動化された異常検知の要件を満たしません。",
+      "B": "不正解です。AWS Budgets は固定の予算に対するしきい値通知には有効ですが、機械学習で通常パターンからの逸脱を検知する機能ではありません。",
+      "C": "不正解です。AWS Config はリソースの設定変更や準拠状況を評価するサービスであり、請求額の異常検知には使えません。",
+      "D": "正解です。AWS Cost Anomaly Detection は機械学習で支出パターンの異常を検知し、コストモニターに基づいてアラート通知できるため、予期しない費用増加を早期に把握できます。"
+    },
+    "keyPoints": [
+      "AWS Cost Anomaly Detection は機械学習で支出の異常を検知し、しきい値超過時にアラートを通知する。",
+      "AWS Budgets は設定した予算しきい値に対する通知に使う。",
+      "異常検知と予算監視を組み合わせて、コスト超過の早期発見とガバナンスを強化する。"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer",
+      "amazon-sns"
+    ],
+    "tags": [
+      "cost-governance",
+      "cost-anomaly-detection",
+      "alerting",
+      "cost-management"
+    ],
+    "references": [
+      {
+        "title": "AWS コスト管理ユーザーガイド: AWS Cost Anomaly Detection による異常支出の検出",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+      },
+      {
+        "title": "AWS コスト管理ユーザーガイド: AWS Cost Anomaly Detection の開始方法",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/getting-started-ad.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "id": "saa-d04-036",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "cost-governance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "AWS Organizations の一括請求で得られる主な効果はどれか。",
+    "scenario": "ある企業は、これまで独立して運用してきた 10 個の AWS アカウントを AWS Organizations へ統合し、一括請求を有効化しようとしています。現状は各アカウントで個別に請求されており、ボリュームディスカウントや購入済みの Savings Plans、リザーブドインスタンスの割引が十分に共有されていない可能性があります。一括請求の仕組みを活用して全アカウントのコストを最適化したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "全メンバーアカウントの使用量が合算されてボリュームディスカウントの対象になり、購入した Savings Plans やリザーブドインスタンスの割引をアカウント間で共有できる。"
+      },
+      {
+        "id": "B",
+        "text": "メンバーアカウントは個別の請求書を発行し、割引を重複して受け取る。"
+      },
+      {
+        "id": "C",
+        "text": "すべてのメンバーアカウントのリソースが自動的に単一リージョンに配置される。"
+      },
+      {
+        "id": "D",
+        "text": "各メンバーアカウントの IAM ユーザーとアクセスキーが自動的に共有される。"
+      }
+    ],
+    "explanation": "正解は、全メンバーアカウントの使用量が合算されてボリュームディスカウントの対象になり、Savings Plans やリザーブドインスタンスの割引をアカウント間で共有できる効果です。AWS Organizations の一括請求では、管理アカウントが全メンバーアカウントの請求をまとめて支払い、使用量を合算して階層型ボリュームディスカウントを適用できます。また、組織内で購入した Savings Plans やリザーブドインスタンスの割引を、条件に合う他のアカウントの利用に充当できます。IAM ユーザーやアクセスキーはアカウントごとに分離されており、自動共有されません。リソースのリージョン配置も自動的に統一されず、各アカウントで設計します。請求書は管理アカウントに集約されるため、メンバーアカウントが個別に請求書を発行して割引を重複して受け取ることはありません。コスト最適化とマルチアカウントのガバナンスを両立する組織設計として理解する必要があります。",
+    "optionExplanations": {
+      "A": "正解です。一括請求では使用量が合算されてボリュームディスカウントの対象になり、組織内で購入した Savings Plans やリザーブドインスタンスの割引をアカウント間で共有できます。",
+      "B": "不正解です。一括請求では管理アカウントに請求が集約され、メンバーアカウントごとに個別の請求書が発行されるわけでも、割引が重複して適用されるわけでもありません。",
+      "C": "不正解です。リソースの配置リージョンは各アカウントの設計に従い、一括請求で自動的に単一リージョンへ集約されることはありません。",
+      "D": "不正解です。IAM ユーザーやアクセスキーはアカウントごとに独立して管理され、一括請求によって自動共有されることはありません。"
+    },
+    "keyPoints": [
+      "Organizations の一括請求は全アカウントの使用量を合算し、ボリュームディスカウントの対象にする。",
+      "組織内の Savings Plans やリザーブドインスタンスの割引をアカウント間で共有できる。",
+      "IAM やリージョン配置はアカウントごとに管理され、一括請求で自動共有されない。"
+    ],
+    "relatedServices": [
+      "aws-organizations"
+    ],
+    "tags": [
+      "cost-governance",
+      "organizations",
+      "consolidated-billing",
+      "savings-plans"
+    ],
+    "references": [
+      {
+        "title": "AWS 請求ユーザーガイド: 一括請求",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+      },
+      {
+        "title": "AWS Organizations ユーザーガイド: 請求と料金",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/pricing.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "A"
+    ]
+  },
+  {
+    "id": "saa-d04-037",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "cost-governance",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "タグをコスト配分に利用するために必要な対応として最も適切なものはどれか。",
+    "scenario": "ある企業は、開発・検証・本番の各環境と複数の部門のリソースを 1 つの AWS アカウントで運用しています。Cost Explorer で部門別・環境別のコストを正しく集計するため、リソースに共通のタグを付ける方針を決めましたが、まだコスト配分レポートに反映されていません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS が自動的に生成するタグだけを使えば、ユーザー定義タグの有効化は不要である。"
+      },
+      {
+        "id": "B",
+        "text": "ユーザー定義のコスト配分タグを有効化し、リソース作成時に部門・環境タグを一貫して付与する。"
+      },
+      {
+        "id": "C",
+        "text": "タグの代わりにリソースの ARN だけで Cost Explorer をグループ化する。"
+      },
+      {
+        "id": "D",
+        "text": "各リソースにタグを付ければ、有効化しなくても即座にコスト配分レポートへ反映される。"
+      }
+    ],
+    "explanation": "正解は、ユーザー定義のコスト配分タグを有効化し、リソース作成時に部門・環境タグを一貫して付与する対応です。コスト配分タグは、タグ付けしただけでは請求データの集計軸として使われず、管理アカウントでコスト配分タグとして有効化する必要があります。有効化後にリソースへ一貫してタグを付けることで、Cost Explorer やコスト配分レポートで部門別・環境別の集計ができます。AWS が自動生成するタグは種類が限られ、部門や環境の分類には十分ではありません。タグを付けただけで有効化しなくても反映されるわけではなく、反映までには時間がかかる場合があります。ARN だけでは部門や環境の意味的な分類軸として Cost Explorer をグループ化できません。SAA 5 観点では、コスト配分の精度を高めるために、タグ設計と有効化の運用手順を整えることが重要です。",
+    "optionExplanations": {
+      "A": "不正解です。AWS 生成タグは限られた情報しか含まないため、部門や環境などの任意の分類にはユーザー定義タグの作成と有効化が必要です。",
+      "B": "正解です。ユーザー定義タグはコスト配分タグとして有効化して初めて請求データの集計軸に使えるため、有効化と一貫したタグ付与の両方が必要です。",
+      "C": "不正解です。ARN はリソース識別子であり、部門・環境のような分類軸として Cost Explorer のグループ化にそのまま使えるものではありません。",
+      "D": "不正解です。タグを付けるだけではコスト配分レポートに反映されず、コスト配分タグとしての有効化が必要です。"
+    },
+    "keyPoints": [
+      "ユーザー定義タグはコスト配分タグとして有効化すると請求データの集計に使える。",
+      "部門・環境などの分類軸を統一し、リソース作成時に一貫してタグを付与する。",
+      "AWS 生成タグだけでは任意の組織分類を網羅できない。"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer"
+    ],
+    "tags": [
+      "cost-governance",
+      "cost-allocation-tags",
+      "tagging",
+      "cost-explorer"
+    ],
+    "references": [
+      {
+        "title": "AWS 請求ユーザーガイド: コスト配分タグ",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+      },
+      {
+        "title": "AWS 請求ユーザーガイド: コスト配分タグの有効化",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activating-tags.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "B"
+    ]
+  },
+  {
+    "id": "saa-d04-038",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "cost-governance",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "関連付けられていない Elastic IP やアイドル状態のリソースを確認する基本的なコスト最適化チェックとして最も適切なものはどれか。",
+    "scenario": "ある企業は、AWS アカウントの基本的なコスト最適化チェックを短時間で実施したいと考えています。具体的には、関連付けられていない Elastic IP アドレス、トラフィックがないロードバランサー、アイドル状態の Amazon RDS インスタンスなどを網羅的に確認したい要件があります。詳細なインスタンスサイズの推奨までは必須ではありません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Macie の検出結果を確認する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Compute Optimizer の EC2 推奨事項だけを確認する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Trusted Advisor のコスト最適化チェック（Business Support+ / Enterprise Support / Unified Operations で利用可能）を確認する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS WAF のログを確認する。"
+      }
+    ],
+    "explanation": "正解は、AWS Trusted Advisor のコスト最適化チェックを確認する対応です。Trusted Advisor は、関連付けられていない Elastic IP アドレス、アイドル状態のロードバランサー、アイドル状態の RDS インスタンス、低使用率の EC2 インスタンス、未アタッチの EBS ボリュームなど、基本的なコスト最適化の機会をチェックとして提示します。コスト最適化チェックは Business Support+ / Enterprise Support / Unified Operations のサポートプランで利用できる点に注意します。アカウント全体を短時間で点検する用途に適しています。AWS Compute Optimizer は EC2、EBS、Lambda などの利用メトリクスに基づくライトサイジング推奨が中心で、Elastic IP やロードバランサーのアイドルチェックは行いません。Amazon Macie は S3 内の機密データを検出・保護するサービスで、コスト最適化とは目的が異なります。AWS WAF はウェブアプリケーションの通信を保護するファイアウォールサービスで、コストチェックには使えません。コスト最適化チェックをセキュリティや運用の点検と組み合わせ、定期的に確認する運用が重要です。",
+    "optionExplanations": {
+      "A": "不正解です。Amazon Macie は S3 の機密データを検出・保護するセキュリティサービスで、コスト最適化のためのリソース点検には適しません。",
+      "B": "不正解です。AWS Compute Optimizer は主に利用メトリクスに基づくリソースのライトサイジング推奨を提供し、Elastic IP やロードバランサーのアイドルチェックは対象外です。",
+      "C": "正解です。AWS Trusted Advisor のコスト最適化チェックでは、未関連付けの Elastic IP、アイドル状態のロードバランサーや RDS インスタンスなどの基本的な削減機会を確認できます。Business Support+ / Enterprise Support / Unified Operations のサポートプランが必要です。",
+      "D": "不正解です。AWS WAF はウェブリクエストを検査するセキュリティサービスであり、未使用リソースやアイドルリソースのコストチェックは行いません。"
+    },
+    "keyPoints": [
+      "Trusted Advisor のコスト最適化チェックで未関連付けの Elastic IP、アイドル状態の LB・RDS などを確認できる。",
+      "Trusted Advisor のコスト最適化チェックには Business Support+ / Enterprise Support / Unified Operations のいずれかのサポートプランが必要。",
+      "Compute Optimizer はライトサイジング推奨に特化しており、役割が異なる。"
+    ],
+    "relatedServices": [
+      "aws-trusted-advisor"
+    ],
+    "tags": [
+      "cost-governance",
+      "trusted-advisor",
+      "cost-optimization",
+      "idle-resources"
+    ],
+    "references": [
+      {
+        "title": "AWS Trusted Advisor: コスト最適化チェック",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/cost-optimization-checks.html"
+      },
+      {
+        "title": "AWS Trusted Advisor ユーザーガイド: AWS Trusted Advisor",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 3,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "C"
+    ]
+  },
+  {
+    "id": "saa-d04-039",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "cost-governance",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "リソースを作成する前に複数リージョン・購入方式の月額見積もりを作成して共有する最も適切なサービスはどれか。",
+    "scenario": "ある企業は、来四半期に新規システムを AWS 上に構築する計画を立てています。まだリソースは作成しておらず、複数のリージョン、インスタンスタイプ、購入方式を比較して、承認申請用の月額見積もりを作成する必要があります。見積もりはダウンロードして関係者と共有したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Budgets で新規システムの予算アラートを作成する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS CloudTrail で見積もり対象の API 呼び出しを記録する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Cost Explorer で過去の利用実績から新規システムのコストを確認する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Pricing Calculator で構成を作成し、見積もりを保存・共有する。"
+      }
+    ],
+    "explanation": "正解は、AWS Pricing Calculator です。AWS Pricing Calculator は、リソースを作成する前に AWS サービスの構成と利用量を入力して費用を見積もるツールで、複数のリージョンやサービス、購入方式を比較できます。作成した見積もりは保存してリンクやファイルで関係者と共有でき、承認申請用の資料としても利用できます。AWS Cost Explorer は既存の利用実績とコストを分析するサービスで、まだ存在しない構成の見積もりには使えません。AWS Budgets は予算のしきい値を監視して通知するサービスで、設計段階の費用見積もりには向きません。AWS CloudTrail は API 操作の監査ログを記録するもので、費用の見積もり機能はありません。SAA 5 観点では、コスト最適化を計画段階から組み込み、複数案を比較して意思決定できることが重要です。",
+    "optionExplanations": {
+      "A": "不正解です。AWS Budgets は予算のしきい値を監視して通知するサービスであり、事前の構成比較や見積もり作成には向きません。",
+      "B": "不正解です。AWS CloudTrail は API 呼び出しの監査記録を残すサービスで、費用の見積もりを作成する機能はありません。",
+      "C": "不正解です。AWS Cost Explorer は既存の利用実績とコストの可視化・分析を行うサービスで、まだ作成していない構成の見積もりは作成できません。",
+      "D": "正解です。AWS Pricing Calculator はリソース作成前に複数の構成・リージョン・購入方式を比較して見積もりを作成し、保存・共有できるため、計画段階の費用検討に適しています。"
+    },
+    "keyPoints": [
+      "AWS Pricing Calculator は導入前に構成・リージョン・購入方式を比較して費用を見積もれる。",
+      "見積もりは保存・共有でき、承認申請やコスト計画の資料に使える。",
+      "Cost Explorer は実績分析、Budgets は予算監視、CloudTrail は API 監査に使う。"
+    ],
+    "relatedServices": [
+      "aws-pricing-calculator"
+    ],
+    "tags": [
+      "cost-governance",
+      "pricing-calculator",
+      "estimation",
+      "cost-planning"
+    ],
+    "references": [
+      {
+        "title": "AWS Pricing Calculator ユーザーガイド: AWS Pricing Calculator とは",
+        "url": "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      },
+      {
+        "title": "AWS 料金",
+        "url": "https://aws.amazon.com/pricing/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 1,
+    "deprecatedAt": null,
+    "correctAnswers": [
+      "D"
+    ]
+  },
+  {
+    "id": "saa-d04-040",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d4",
+    "category": "cost-governance",
+    "difficulty": "practical",
+    "type": "multiple",
+    "question": "コスト配分とタグ付けガバナンスのために導入すべきものの組み合わせを 2 つ選択してください。",
+    "scenario": "ある企業は AWS Organizations 配下の多数のアカウントを運用し、共通のネットワーク費用やサポート費用を部門へ配分したいと考えています。また、リソース作成時に必須タグが付いていない場合にタグ付け方針への準拠違反として検知する仕組みも必要です。すべてのリソースに一貫したタグ付けを求める方針です。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon CloudFront のキャッシュポリシーでコスト配分タグを付与する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Pricing Calculator で各部門の見積もりを手動で作成する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Cost Categories でタグやアカウントなどのルールに基づき、共通コストを部門へ配分する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Shield Advanced を有効化してタグ付けを自動化する。"
+      },
+      {
+        "id": "E",
+        "text": "AWS Config の required-tags ルールで、必須タグが欠落したリソースを検出する。"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "正しい組み合わせは、AWS Cost Categories によるコスト配分ルールと、AWS Config の required-tags ルールによるタグ付けガバナンスです。AWS Cost Categories は、タグ、アカウント、サービスなどのルールを使ってコストを部門やプロジェクトの分類にマッピングし、共通コストの配分や内訳の整理に使えます。AWS Config の required-tags ルールは、指定した必須タグがリソースに付いていない場合にルール違反として検出し、タグ付け方針への準拠状況を監視できます。AWS Pricing Calculator は導入前の費用見積もりツールで、継続的なコスト配分やタグ付け方針への準拠を担うものではありません。AWS Shield Advanced は DDoS 対策サービスで、タグ付けを自動化する機能はありません。CloudFront のキャッシュポリシーは配信キャッシュの挙動を制御する機能で、コスト配分タグの付与には関係しません。コストの可視化・配分とガバナンスの自動化を組み合わせ、組織全体で継続的に改善できる仕組みが重要です。",
+    "optionExplanations": {
+      "A": "不正解です。Amazon CloudFront のキャッシュポリシーはキャッシュキーや TTL を制御する機能で、コスト配分タグの付与には使えません。",
+      "B": "不正解です。AWS Pricing Calculator は事前見積もり用のツールで、継続的なコスト配分やタグ付け違反の検出には使えません。",
+      "C": "正解です。AWS Cost Categories はタグやアカウントのルールに基づいてコストを分類・配分でき、共通ネットワーク費用などの部門配分に活用できます。",
+      "D": "不正解です。AWS Shield Advanced は DDoS 攻撃からの保護サービスであり、タグ付けの自動化やコスト配分ルールの機能はありません。",
+      "E": "正解です。AWS Config の required-tags ルールは必須タグが欠落したリソースを検出し、タグ付け方針への準拠状況を監視できます。"
+    },
+    "keyPoints": [
+      "AWS Cost Categories はタグ・アカウントなどのルールでコストを分類し、共通コストを配分できる。",
+      "AWS Config の required-tags ルールで必須タグの欠落を検出し、タグ付け方針への準拠状況を監視する。",
+      "見積もり・セキュリティ・CDN の機能はコスト配分やタグ付け強制の代替にならない。"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer",
+      "aws-organizations",
+      "aws-config"
+    ],
+    "tags": [
+      "cost-governance",
+      "cost-categories",
+      "aws-config",
+      "tagging"
+    ],
+    "references": [
+      {
+        "title": "AWS 請求ユーザーガイド: コストカテゴリの作成",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/create-cost-categories.html"
+      },
+      {
+        "title": "AWS Config デベロッパーガイド: required-tags ルール",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/required-tags.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  }
+]

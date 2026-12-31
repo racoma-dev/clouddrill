@@ -1,0 +1,2159 @@
+[
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 2,
+    "id": "diag-001",
+    "pattern": "fill-in-blank",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "D2",
+    "title": "マルチAZ構成の3層Webアプリを完成させる",
+    "difficulty": "standard",
+    "scenario": "ECサイトのWebアプリを、単一AZの障害でも継続できる3層構成にしたい。利用者はインターネットからHTTPSでアクセスし、URLパス（/api、/images）に応じてアプリ層のEC2へ振り分けたい。アプリ層は2つのAZに分散したEC2で処理する。ロードバランサーは2つのAZのパブリックサブネットに配置する。データ層にはリレーショナルDBを使い、AZ障害時に自動で切り替わる構成が必要である。",
+    "prompt": "図のスロット1とスロット2に、要件を満たすAWSサービスをそれぞれ1つ配置せよ。候補は6つあり、同じ候補を複数回使うことはできない。",
+    "altText": "左から順に、ユーザー、インターネット、AZ-AとAZ-Bのパブリックサブネットにまたがるスロット1、プライベートサブネットAZ-A内のEC2、プライベートサブネットAZ-B内のEC2、データ層のスロット2が配置されている。ユーザーはインターネットを経由してスロット1へHTTPSで接続し、スロット1はURLパス（/api、/images）に応じてAZ-AとAZ-Bの2台のEC2へ負荷分散する。スロット1は2つのAZのパブリックサブネットに配置され、2台のEC2はどちらもデータ層のスロット2へ接続する。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "ユーザー",
+        "kind": "user",
+        "x": 20,
+        "y": 210
+      },
+      {
+        "id": "internet",
+        "label": "インターネット",
+        "kind": "internet",
+        "x": 120,
+        "y": 210
+      },
+      {
+        "id": "slot-1",
+        "label": "スロット1",
+        "sublabel": "AZ-A/AZ-B のパブリックサブネット / 負荷分散",
+        "kind": "slot",
+        "slotId": "slot-1",
+        "x": 400,
+        "y": 210
+      },
+      {
+        "id": "ec2-a",
+        "label": "EC2 (AZ-A)",
+        "sublabel": "プライベートサブネット",
+        "kind": "aws",
+        "x": 580,
+        "y": 120
+      },
+      {
+        "id": "ec2-b",
+        "label": "EC2 (AZ-B)",
+        "sublabel": "プライベートサブネット",
+        "kind": "aws",
+        "x": 580,
+        "y": 300
+      },
+      {
+        "id": "slot-2",
+        "label": "スロット2",
+        "sublabel": "データ層 / 自動フェイルオーバー",
+        "kind": "slot",
+        "slotId": "slot-2",
+        "x": 785,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "user",
+        "to": "internet"
+      },
+      {
+        "id": "e2",
+        "from": "internet",
+        "to": "slot-1",
+        "label": "HTTPS"
+      },
+      {
+        "id": "e3",
+        "from": "slot-1",
+        "to": "ec2-a",
+        "label": "HTTP"
+      },
+      {
+        "id": "e4",
+        "from": "slot-1",
+        "to": "ec2-b",
+        "label": "HTTP"
+      },
+      {
+        "id": "e5",
+        "from": "ec2-a",
+        "to": "slot-2",
+        "label": "SQL"
+      },
+      {
+        "id": "e6",
+        "from": "ec2-b",
+        "to": "slot-2",
+        "label": "SQL"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-pub-a",
+        "label": "パブリックサブネット (AZ-A)",
+        "x": 180,
+        "y": 105,
+        "width": 270,
+        "height": 102,
+        "tone": "public"
+      },
+      {
+        "id": "g-pub-b",
+        "label": "パブリックサブネット (AZ-B)",
+        "x": 180,
+        "y": 213,
+        "width": 270,
+        "height": 122,
+        "tone": "public"
+      },
+      {
+        "id": "g-priv-a",
+        "label": "プライベートサブネット (AZ-A)",
+        "x": 495,
+        "y": 60,
+        "width": 175,
+        "height": 120,
+        "tone": "private"
+      },
+      {
+        "id": "g-priv-b",
+        "label": "プライベートサブネット (AZ-B)",
+        "x": 495,
+        "y": 240,
+        "width": 175,
+        "height": 120,
+        "tone": "private"
+      },
+      {
+        "id": "g-data",
+        "label": "データ層 (マルチAZ)",
+        "x": 685,
+        "y": 85,
+        "width": 180,
+        "height": 250,
+        "tone": "private"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slot-1",
+        "label": "2つのAZのパブリックサブネットにある負荷分散サービス",
+        "x": 400,
+        "y": 210
+      },
+      {
+        "id": "slot-2",
+        "label": "データ層のマネージドリレーショナルDB",
+        "x": 785,
+        "y": 210
+      }
+    ],
+    "candidates": [
+      {
+        "id": "cand-alb",
+        "label": "Application Load Balancer (ALB)",
+        "category": "networking"
+      },
+      {
+        "id": "cand-nlb",
+        "label": "Network Load Balancer (NLB)",
+        "category": "networking"
+      },
+      {
+        "id": "cand-ec2",
+        "label": "Amazon EC2",
+        "category": "compute"
+      },
+      {
+        "id": "cand-rds",
+        "label": "Amazon RDS (Multi-AZ)",
+        "category": "database"
+      },
+      {
+        "id": "cand-dynamodb",
+        "label": "Amazon DynamoDB",
+        "category": "database"
+      },
+      {
+        "id": "cand-igw",
+        "label": "インターネットゲートウェイ",
+        "category": "networking"
+      }
+    ],
+    "validSolutions": [
+      {
+        "slot-1": "cand-alb",
+        "slot-2": "cand-rds"
+      }
+    ],
+    "hints": [
+      "スロット1はHTTP/HTTPSをURLパス（/api、/images）で振り分け、複数AZのEC2へ負荷分散する必要がある。レイヤー7のロードバランサーを思い出そう。",
+      "ロードバランサーは2つのAZのパブリックサブネットに配置する。スロット2はリレーショナルDBで、AZ障害時に自動フェイルオーバーする構成が必要。DynamoDBはNoSQLであり、この要件の「リレーショナルDB」に合わない。"
+    ],
+    "explanation": "正解はスロット1に Application Load Balancer（ALB）、スロット2に Amazon RDS（マルチAZ）である。ALBはレイヤー7で動作し、URLパス（/api、/images）に応じたルーティングを行いながら、複数AZのターゲットグループへヘルスチェック付きでHTTPS/HTTPトラフィックを分散する。ALBは2つのAZのパブリックサブネットに配置して高可用性を確保する。RDSマルチAZは別AZのスタンバイへ同期的に複製し、AZ障害時に自動フェイルオーバーするため、データ層の高可用性要件を満たす。NLBはレイヤー4のTCP/UDP向けでHTTPのパスルーティングには向かない。EC2はすでにアプリ層にあり、負荷分散の役割を担わない。DynamoDBはNoSQLでリレーショナルDBではない。インターネットゲートウェイはVPCとインターネットの接続用であり、負荷分散やDBの役割は持たない。",
+    "keyPoints": [
+      "ALBはレイヤー7（HTTP/HTTPS）でURLパスやホストに基づくルーティングと複数AZへの負荷分散を行う",
+      "ALBは2つのAZのパブリックサブネットに配置する",
+      "RDSマルチAZは同期複製と自動フェイルオーバーで高可用性を提供する"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing",
+      "amazon-ec2",
+      "amazon-rds"
+    ],
+    "references": [
+      {
+        "title": "Application Load Balancer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド - マルチ AZ",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 2,
+    "id": "diag-002",
+    "pattern": "fill-in-blank",
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "domain": "D3",
+    "title": "OACで保護したS3静的サイト配信を完成させる",
+    "difficulty": "standard",
+    "scenario": "企業の製品サイトを、サーバー管理なしで世界中の利用者へ低レイテンシに配信したい。コンテンツはS3バケットに置き、バケットへの直接のパブリックアクセスは禁止する。利用者は独自ドメインでアクセスし、HTTPSで暗号化された通信を行う。",
+    "prompt": "図のスロット1とスロット2に、要件を満たすAWSサービスを配置せよ。候補は6つあり、同じ候補は1回だけ使える。",
+    "altText": "ユーザーの上段に Amazon Route 53（DNS）があり、右にエッジ配信のスロット1、プライベートバケットのスロット2の順に並ぶ。ユーザーと Route 53 の間で DNS 問い合わせと名前解決応答が行われる。ユーザーは Route 53 を通らずスロット1へ直接 HTTPS で接続する。スロット1はOrigin Access Control（OAC）を使った認証付きアクセスでスロット2のS3バケットからコンテンツを取得する。スロット2への直接パブリックアクセスは許可されていない。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "ユーザー",
+        "kind": "user",
+        "x": 45,
+        "y": 210
+      },
+      {
+        "id": "route53",
+        "label": "Amazon Route 53",
+        "sublabel": "DNS / 独自ドメイン",
+        "kind": "aws",
+        "x": 150,
+        "y": 85
+      },
+      {
+        "id": "slot-1",
+        "label": "スロット1",
+        "sublabel": "グローバルなエッジ配信",
+        "kind": "slot",
+        "slotId": "slot-1",
+        "x": 335,
+        "y": 210
+      },
+      {
+        "id": "slot-2",
+        "label": "スロット2",
+        "sublabel": "非公開オブジェクトストレージ",
+        "kind": "slot",
+        "slotId": "slot-2",
+        "x": 625,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "user",
+        "to": "route53",
+        "label": "DNS 問い合わせ/応答"
+      },
+      {
+        "id": "e3",
+        "from": "user",
+        "to": "slot-1",
+        "label": "HTTPS 接続"
+      },
+      {
+        "id": "e4",
+        "from": "slot-1",
+        "to": "slot-2",
+        "label": "OAC 認証付きオリジンアクセス"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-edge",
+        "label": "エッジ (グローバル)",
+        "x": 255,
+        "y": 150,
+        "width": 160,
+        "height": 120,
+        "tone": "public"
+      },
+      {
+        "id": "g-region",
+        "label": "AWS リージョン",
+        "x": 525,
+        "y": 150,
+        "width": 195,
+        "height": 120,
+        "tone": "private"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slot-1",
+        "label": "エッジでキャッシュ配信するCDN",
+        "x": 335,
+        "y": 210
+      },
+      {
+        "id": "slot-2",
+        "label": "非公開のオブジェクトストレージ",
+        "x": 625,
+        "y": 210
+      }
+    ],
+    "candidates": [
+      {
+        "id": "cand-cloudfront",
+        "label": "Amazon CloudFront",
+        "category": "networking"
+      },
+      {
+        "id": "cand-s3",
+        "label": "Amazon S3",
+        "category": "storage"
+      },
+      {
+        "id": "cand-alb",
+        "label": "Application Load Balancer",
+        "category": "networking"
+      },
+      {
+        "id": "cand-ec2",
+        "label": "Amazon EC2",
+        "category": "compute"
+      },
+      {
+        "id": "cand-apigw",
+        "label": "Amazon API Gateway",
+        "category": "integration"
+      },
+      {
+        "id": "cand-ebs",
+        "label": "Amazon EBS",
+        "category": "storage"
+      }
+    ],
+    "validSolutions": [
+      {
+        "slot-1": "cand-cloudfront",
+        "slot-2": "cand-s3"
+      }
+    ],
+    "hints": [
+      "スロット1は世界中のエッジロケーションからコンテンツを配信し、S3へのアクセスをOACで制御できるサービスが適する。",
+      "スロット2はオブジェクトストレージである必要がある。EBSはEC2にアタッチするブロックストレージであり、直接の静的サイト配信には使わない。"
+    ],
+    "explanation": "正解はスロット1に Amazon CloudFront、スロット2に Amazon S3 である。Route 53 はドメイン名の名前解決を返すだけで、利用者は CloudFront のエンドポイントへ直接 HTTPS 接続する。CloudFrontはエッジロケーションでコンテンツをキャッシュし、グローバルな低レイテンシ配信を実現する。Origin Access Control（OAC）を設定すると、CloudFrontからの署名付きリクエストだけがS3バケットへアクセスできるようになり、バケットのパブリックアクセスを遮断したまま配信できる。ALBはVPC内のアプリへの負荷分散用、EC2は仮想サーバー、API GatewayはAPI管理用、EBSはEC2用のブロックストレージであり、静的サイトのグローバル配信とオリジン保護の組み合わせにはならない。",
+    "keyPoints": [
+      "CloudFront + S3 + OAC でパブリックアクセスを禁止したまま配信できる",
+      "Route 53で独自ドメインをCloudFrontへエイリアスできる",
+      "HTTPS証明書はACM（CloudFront用は米国東部リージョン）で発行する"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "amazon-s3",
+      "amazon-route-53"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "title": "Amazon CloudFront - OAC",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "id": "diag-003",
+    "pattern": "fill-in-blank",
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "domain": "D3",
+    "title": "サーバーレスAPIの構成を完成させる",
+    "difficulty": "standard",
+    "scenario": "モバイルアプリ向けのToDo管理APIを、サーバーをプロビジョニングせずに構築したい。APIはHTTPSで受け付け、APIキーによる使用量管理とスロットリングを行い、リクエストごとに関数を実行して認証と処理を行う。データはキーバリュー形式で高いスループットを処理できるマネージドNoSQLに保存する。",
+    "prompt": "図のスロット1〜3に、左から順に適切なAWSサービスを配置せよ。候補は6つで、同じ候補は1回だけ使える。",
+    "altText": "左から、ユーザー、API層のスロット1、コンピュート層のスロット2、データ層のスロット3が一列に並ぶ。ユーザーはスロット1へHTTPSリクエストを送り、スロット1はスロット2を呼び出し、スロット2がスロット3へデータを読み書きする。各層は別々のグループで示されている。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "モバイルアプリ",
+        "kind": "user",
+        "x": 50,
+        "y": 210
+      },
+      {
+        "id": "slot-1",
+        "label": "スロット1",
+        "sublabel": "API 層",
+        "kind": "slot",
+        "slotId": "slot-1",
+        "x": 230,
+        "y": 210
+      },
+      {
+        "id": "slot-2",
+        "label": "スロット2",
+        "sublabel": "コンピュート層",
+        "kind": "slot",
+        "slotId": "slot-2",
+        "x": 410,
+        "y": 210
+      },
+      {
+        "id": "slot-3",
+        "label": "スロット3",
+        "sublabel": "データ層",
+        "kind": "slot",
+        "slotId": "slot-3",
+        "x": 610,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "user",
+        "to": "slot-1",
+        "label": "HTTPS"
+      },
+      {
+        "id": "e2",
+        "from": "slot-1",
+        "to": "slot-2",
+        "label": "呼び出し"
+      },
+      {
+        "id": "e3",
+        "from": "slot-2",
+        "to": "slot-3",
+        "label": "読み書き"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-api",
+        "label": "API 層",
+        "x": 155,
+        "y": 155,
+        "width": 150,
+        "height": 110,
+        "tone": "public"
+      },
+      {
+        "id": "g-compute",
+        "label": "コンピュート層",
+        "x": 335,
+        "y": 155,
+        "width": 150,
+        "height": 110,
+        "tone": "private"
+      },
+      {
+        "id": "g-data",
+        "label": "データ層",
+        "x": 530,
+        "y": 155,
+        "width": 165,
+        "height": 110,
+        "tone": "private"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slot-1",
+        "label": "HTTPS API を公開するサービス",
+        "x": 230,
+        "y": 210
+      },
+      {
+        "id": "slot-2",
+        "label": "サーバーレスの関数実行基盤",
+        "x": 410,
+        "y": 210
+      },
+      {
+        "id": "slot-3",
+        "label": "マネージドNoSQLデータベース",
+        "x": 610,
+        "y": 210
+      }
+    ],
+    "candidates": [
+      {
+        "id": "cand-apigw",
+        "label": "Amazon API Gateway",
+        "category": "integration"
+      },
+      {
+        "id": "cand-lambda",
+        "label": "AWS Lambda",
+        "category": "compute"
+      },
+      {
+        "id": "cand-dynamodb",
+        "label": "Amazon DynamoDB",
+        "category": "database"
+      },
+      {
+        "id": "cand-alb",
+        "label": "Application Load Balancer",
+        "category": "networking"
+      },
+      {
+        "id": "cand-ec2",
+        "label": "Amazon EC2",
+        "category": "compute"
+      },
+      {
+        "id": "cand-rds",
+        "label": "Amazon RDS",
+        "category": "database"
+      }
+    ],
+    "validSolutions": [
+      {
+        "slot-1": "cand-apigw",
+        "slot-2": "cand-lambda",
+        "slot-3": "cand-dynamodb"
+      }
+    ],
+    "hints": [
+      "API層にはHTTPS APIを作成し、APIキーによる使用量管理・スロットリング・認証・Lambda統合を担うサービスが適する。",
+      "コンピュート層はサーバーレスで関数を実行する必要がある。データ層は「NoSQL」という条件に注目する。"
+    ],
+    "explanation": "正解はスロット1に Amazon API Gateway、スロット2に AWS Lambda、スロット3に Amazon DynamoDB である。API GatewayがHTTPSエンドポイントを提供し、APIキーによる使用量管理とスロットリング、認証を行いながらLambdaを呼び出す。Lambdaはサーバーを管理せずリクエスト単位で関数を実行する。DynamoDBはフルマネージドのNoSQLキーバリュー／ドキュメントDBで、オンデマンドキャパシティを選べばトラフィック変動にも追従しやすい。ALBはVPC内のレイヤー7ロードバランサーでリクエストをターゲットへ振り分けるが、API GatewayのようなAPIキーによる使用量管理やスロットリング、API公開機能を単体で代替するものではない。EC2は常時稼働する仮想サーバー、RDSはリレーショナルDBであり、「サーバーレス」と「NoSQL」の要件から外れる。",
+    "keyPoints": [
+      "API Gateway + Lambda + DynamoDB は代表的なサーバーレス構成",
+      "API GatewayはAPIキーによる使用量管理とスロットリングを提供する",
+      "Lambdaはイベント駆動で、サーバー管理とキャパシティ計画の多くをAWSが担う",
+      "DynamoDBはキーバリュー／ドキュメント型のNoSQLで、リレーショナルDBとはデータモデルが異なる"
+    ],
+    "relatedServices": [
+      "amazon-api-gateway",
+      "aws-lambda",
+      "amazon-dynamodb"
+    ],
+    "references": [
+      {
+        "title": "AWS Lambda デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      },
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      },
+      {
+        "title": "Amazon API Gateway デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "id": "diag-004",
+    "pattern": "fill-in-blank",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "D1",
+    "title": "プライベートサブネットからの外向き通信を完成させる",
+    "difficulty": "standard",
+    "scenario": "プライベートサブネット内のEC2から、インターネット上のパッケージリポジトリへHTTPSでソフトウェア更新を取得したい。EC2にパブリックIPアドレスは付与せず、インターネットからの内向き接続も許可しない。VPCにはインターネット接続用のゲートウェイを用意する。",
+    "prompt": "図のスロット1とスロット2に、外向き通信を実現するサービスを配置せよ。通信はEC2 → スロット1 → スロット2 → インターネットの順に流れる。候補は6つで、同じ候補は1回だけ使える。",
+    "altText": "左端にインターネットがあり、その右にスロット2、右上のパブリックサブネット内にスロット1、左下のプライベートサブネット内にEC2がある。EC2からスロット1へ送信通信の矢印、スロット1からスロット2へ、スロット2から左端のインターネットへ矢印が伸びる。EC2にはパブリックIPがなく、インターネットからEC2への直接の矢印はない。",
+    "nodes": [
+      {
+        "id": "internet",
+        "label": "インターネット",
+        "kind": "internet",
+        "x": 45,
+        "y": 140
+      },
+      {
+        "id": "slot-2",
+        "label": "スロット2",
+        "sublabel": "VPC レベルの出口ゲートウェイ",
+        "kind": "slot",
+        "slotId": "slot-2",
+        "x": 200,
+        "y": 140
+      },
+      {
+        "id": "slot-1",
+        "label": "スロット1",
+        "sublabel": "パブリックサブネット内",
+        "kind": "slot",
+        "slotId": "slot-1",
+        "x": 420,
+        "y": 140
+      },
+      {
+        "id": "ec2",
+        "label": "EC2",
+        "sublabel": "プライベートサブネット / パブリックIPなし",
+        "kind": "aws",
+        "x": 270,
+        "y": 310
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "ec2",
+        "to": "slot-1",
+        "label": "HTTPS 送信"
+      },
+      {
+        "id": "e2",
+        "from": "slot-1",
+        "to": "slot-2"
+      },
+      {
+        "id": "e3",
+        "from": "slot-2",
+        "to": "internet"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-pub",
+        "label": "パブリックサブネット",
+        "x": 330,
+        "y": 75,
+        "width": 195,
+        "height": 125,
+        "tone": "public"
+      },
+      {
+        "id": "g-priv",
+        "label": "プライベートサブネット",
+        "x": 165,
+        "y": 235,
+        "width": 215,
+        "height": 135,
+        "tone": "private"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slot-1",
+        "label": "プライベートサブネットの送信通信を中継するゲートウェイ",
+        "x": 420,
+        "y": 140
+      },
+      {
+        "id": "slot-2",
+        "label": "VPCをインターネットへ接続するゲートウェイ",
+        "x": 200,
+        "y": 140
+      }
+    ],
+    "candidates": [
+      {
+        "id": "cand-nat",
+        "label": "NAT ゲートウェイ",
+        "category": "networking"
+      },
+      {
+        "id": "cand-igw",
+        "label": "インターネットゲートウェイ",
+        "category": "networking"
+      },
+      {
+        "id": "cand-endpoint",
+        "label": "VPC ゲートウェイエンドポイント",
+        "category": "networking"
+      },
+      {
+        "id": "cand-alb",
+        "label": "Application Load Balancer",
+        "category": "networking"
+      },
+      {
+        "id": "cand-dx",
+        "label": "AWS Direct Connect",
+        "category": "networking"
+      },
+      {
+        "id": "cand-peering",
+        "label": "VPC ピアリング",
+        "category": "networking"
+      }
+    ],
+    "validSolutions": [
+      {
+        "slot-1": "cand-nat",
+        "slot-2": "cand-igw"
+      }
+    ],
+    "hints": [
+      "プライベートサブネットのインスタンスはパブリックIPを持たないため、送信通信を代理するNAT機能が必要。マネージド版はパブリックサブネットに配置する。",
+      "VPCとインターネットの境界にアタッチし、パブリックIPへの通信を可能にするのはインターネットゲートウェイである。"
+    ],
+    "explanation": "正解はスロット1に NAT ゲートウェイ、スロット2にインターネットゲートウェイ（IGW）である。プライベートサブネットのルートテーブルで外部宛てをNATゲートウェイへ向け、NATゲートウェイはパブリックサブネットに配置してIGW経由でインターネットへ送信する。戻りトラフィックはNATゲートウェイの変換情報に基づいてEC2へ戻るが、インターネットから新規にEC2へ接続することはできない。VPCゲートウェイエンドポイントはS3やDynamoDBへのプライベート接続用で、一般のインターネット通信は通さない。ALBは受信負荷分散、Direct Connectはオンプレミス専用線、VPCピアリングはVPC間接続であり、インターネットへの送信出口にはならない。",
+    "keyPoints": [
+      "NATゲートウェイはパブリックサブネットに置き、プライベートサブネットの送信通信を中継する",
+      "インターネットゲートウェイはVPCをインターネットへ接続する",
+      "S3/DynamoDBへの接続はNATではなくVPCエンドポイントで閉じられる"
+    ],
+    "relatedServices": [
+      "amazon-vpc"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド - NAT ゲートウェイ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド - インターネットゲートウェイ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "id": "diag-005",
+    "pattern": "service-selection",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "D2",
+    "title": "注文受付と在庫処理を非同期に疎結合する",
+    "difficulty": "standard",
+    "scenario": "注文受付サービスは注文を受け付けると在庫処理ワーカーに処理を依頼する。セール時に注文が急増しても受付を失敗させず、ワーカーが自分の処理速度でメッセージを取得して処理し、処理後にメッセージを削除したい。処理中のメッセージは可視性タイムアウトで再処理できるようにする。",
+    "prompt": "図の「対象サービス」（ハイライトされたノード）に導入すべきAWSサービスを1つ選択せよ。",
+    "altText": "左から、ユーザー、注文受付サービス（EC2 / Auto Scaling）、ハイライトされた対象サービス、在庫処理ワーカー（EC2）の順に並ぶ。ユーザーは注文受付サービスへ注文を送り、注文受付サービスは対象サービスへ注文メッセージを渡す。在庫処理ワーカーは対象サービスからメッセージをポーリング取得して処理する。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "ユーザー",
+        "kind": "user",
+        "x": 40,
+        "y": 210
+      },
+      {
+        "id": "web",
+        "label": "注文受付サービス",
+        "sublabel": "EC2 / Auto Scaling",
+        "kind": "aws",
+        "x": 200,
+        "y": 210
+      },
+      {
+        "id": "target-sqs",
+        "label": "対象サービス",
+        "sublabel": "疎結合キュー",
+        "kind": "slot",
+        "highlight": true,
+        "x": 400,
+        "y": 210
+      },
+      {
+        "id": "worker",
+        "label": "在庫処理ワーカー",
+        "sublabel": "EC2 / ポーリング処理",
+        "kind": "aws",
+        "x": 615,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "user",
+        "to": "web",
+        "label": "注文"
+      },
+      {
+        "id": "e2",
+        "from": "web",
+        "to": "target-sqs",
+        "label": "注文メッセージ"
+      },
+      {
+        "id": "e3",
+        "from": "target-sqs",
+        "to": "worker",
+        "label": "取得・処理後に削除"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-web",
+        "label": "注文受付層",
+        "x": 125,
+        "y": 155,
+        "width": 155,
+        "height": 110,
+        "tone": "public"
+      },
+      {
+        "id": "g-worker",
+        "label": "在庫処理層",
+        "x": 535,
+        "y": 155,
+        "width": 165,
+        "height": 110,
+        "tone": "private"
+      }
+    ],
+    "targetNodeId": "target-sqs",
+    "options": [
+      {
+        "id": "opt-sns",
+        "label": "Amazon SNS",
+        "description": "pub/subのプッシュ配信。サブスクライバーへ即時通知する用途で、ワーカーが自分のペースで取得して処理後に削除するキューの代替にはならない。"
+      },
+      {
+        "id": "opt-sqs",
+        "label": "Amazon SQS",
+        "description": "フルマネージドのメッセージキュー。送信側と処理側を非同期に分離し、可視性タイムアウトで処理中のメッセージを再配信できる。"
+      },
+      {
+        "id": "opt-kinesis",
+        "label": "Amazon Kinesis Data Streams",
+        "description": "リアルタイムストリーム。大量データの収集と複数コンシューマーによる再生向けで、処理後にメッセージを削除するキューではない。"
+      },
+      {
+        "id": "opt-stepfunctions",
+        "label": "AWS Step Functions",
+        "description": "ワークフローのオーケストレーション。処理手順や分岐を制御するサービスで、注文のバッファリングとワーカーによる独立ポーリングを担うものではない。"
+      }
+    ],
+    "validOptionIds": [
+      "opt-sqs"
+    ],
+    "optionExplanations": {
+      "opt-sqs": "正解。SQSはプロデューサーとコンシューマーを疎結合し、注文の急増をキューに蓄積できる。可視性タイムアウト中は他のコンシューマーから見えず、失敗時は再配信されるため要件に合う。",
+      "opt-sns": "誤り。SNSはトピックへの発行をサブスクライバーへプッシュするpub/subであり、ワーカーが取得して削除する可視性タイムアウト付きのキューではない。SNSからSQSへ配信する構成なら可能だが、対象サービス単体では要件を満たさない。",
+      "opt-kinesis": "誤り。Kinesis Data Streamsはシャード上のデータを保持期間内保持し、複数コンシューマーが読み取るストリームサービス。処理後にメッセージを削除して再配信を制御するキューとは設計が異なる。",
+      "opt-stepfunctions": "誤り。Step Functionsは状態遷移でワークフローを制御するオーケストレーションサービスであり、注文メッセージをバッファリングしてワーカーがポーリングするキューではない。"
+    },
+    "hints": [
+      "キューにメッセージを蓄積し、コンシューマーが取得して処理後に削除する「可視性タイムアウト」を提供するサービスを探す。",
+      "プッシュ型のSNSやストリーム再生型のKinesisとは、メッセージの消費モデルが異なる。"
+    ],
+    "explanation": "正解は Amazon SQS である。注文受付サービスがSQSへメッセージを送信し、在庫処理ワーカーがポーリングして受け取ることで、受付と処理の速度差を吸収できる。処理中のメッセージは可視性タイムアウトの間は他のワーカーから見えず、処理が失敗してタイムアウトすると再配信される。SNSはプッシュ型のpub/sub、Kinesis Data Streamsは保持期間内のストリーム再生、Step Functionsはワークフロー制御であり、いずれもこのキューの要件を単独では満たさない。",
+    "keyPoints": [
+      "SQSはキューによる非同期疎結合と負荷平準化を提供する",
+      "可視性タイムアウトとデッドレターキューで失敗処理を制御する",
+      "SNSはプッシュ配信、Kinesisはストリーム、SQSはキューの消費モデル"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-sns",
+      "aws-auto-scaling"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      },
+      {
+        "title": "Amazon SQS デベロッパーガイド - デッドレターキュー",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      },
+      {
+        "title": "Amazon SNS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:37:00+09:00",
+    "version": 3,
+    "id": "diag-006",
+    "pattern": "service-selection",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "D3",
+    "title": "RDSの読み取り負荷をインメモリキャッシュで軽減する",
+    "difficulty": "standard",
+    "scenario": "EC2上のWebアプリは、Amazon RDS for MySQLの同じ商品データを繰り返し読み取っており、DBのCPU負荷が高い。アプリケーションのクエリ結果をサブミリ秒のインメモリキャッシュに保存し、キャッシュヒット時はDBへアクセスせず応答したい。キャッシュミス時のみRDSへ問い合わせる。",
+    "prompt": "図の「対象サービス」（ハイライトされたノード）に導入すべきAWSサービスを1つ選択せよ。",
+    "altText": "左からユーザー、ALB、アプリ（EC2）、RDS（MySQL）の順に並び、アプリとRDSの上段にハイライトされた対象サービスがある。ユーザーはALB経由でアプリへ接続し、アプリはまず対象サービスでキャッシュを参照する。キャッシュミス時はアプリがRDSへ直接問い合わせる。Web層、キャッシュ層、データ層はそれぞれ別のグループに分かれている。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "ユーザー",
+        "kind": "user",
+        "x": 35,
+        "y": 210
+      },
+      {
+        "id": "alb",
+        "label": "ALB",
+        "kind": "aws",
+        "x": 165,
+        "y": 210
+      },
+      {
+        "id": "app",
+        "label": "アプリ (EC2)",
+        "kind": "aws",
+        "x": 325,
+        "y": 210
+      },
+      {
+        "id": "target-cache",
+        "label": "対象サービス",
+        "sublabel": "読み取りキャッシュ層",
+        "kind": "slot",
+        "highlight": true,
+        "x": 500,
+        "y": 85
+      },
+      {
+        "id": "rds",
+        "label": "RDS (MySQL)",
+        "sublabel": "プライマリDB",
+        "kind": "aws",
+        "x": 665,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "user",
+        "to": "alb"
+      },
+      {
+        "id": "e2",
+        "from": "alb",
+        "to": "app"
+      },
+      {
+        "id": "e3",
+        "from": "app",
+        "to": "target-cache",
+        "label": "キャッシュ参照"
+      },
+      {
+        "id": "e4",
+        "from": "app",
+        "to": "rds",
+        "label": "キャッシュミス時のみ"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-web",
+        "label": "Web 層",
+        "x": 105,
+        "y": 155,
+        "width": 295,
+        "height": 110,
+        "tone": "public"
+      },
+      {
+        "id": "g-cache",
+        "label": "キャッシュ層",
+        "x": 425,
+        "y": 30,
+        "width": 150,
+        "height": 110,
+        "tone": "private"
+      },
+      {
+        "id": "g-data",
+        "label": "データ層",
+        "x": 580,
+        "y": 155,
+        "width": 160,
+        "height": 110,
+        "tone": "private"
+      }
+    ],
+    "targetNodeId": "target-cache",
+    "options": [
+      {
+        "id": "opt-readreplica",
+        "label": "Amazon RDS リードレプリカ",
+        "description": "RDSの読み取り専用レプリカ。読み取りスケールには有効だが、インメモリキャッシュではなく、同じクエリ結果を高速に返すキャッシュ層ではない。"
+      },
+      {
+        "id": "opt-dax",
+        "label": "Amazon DynamoDB Accelerator (DAX)",
+        "description": "DynamoDB専用のインメモリキャッシュ。RDS for MySQLのクエリ結果をキャッシュする用途には使えない。"
+      },
+      {
+        "id": "opt-elasticache",
+        "label": "Amazon ElastiCache",
+        "description": "Redis/ValkeyやMemcached互換のマネージドインメモリキャッシュ。クエリ結果やセッションをサブミリ秒で読み取れる。"
+      },
+      {
+        "id": "opt-cloudfront",
+        "label": "Amazon CloudFront",
+        "description": "HTTPコンテンツのCDN。エッジでHTTPレスポンスをキャッシュするが、アプリからRDSへのインメモリキャッシュ層としては機能しない。"
+      }
+    ],
+    "validOptionIds": [
+      "opt-elasticache"
+    ],
+    "optionExplanations": {
+      "opt-elasticache": "正解。ElastiCacheはマネージドのインメモリキャッシュを提供し、アプリのクエリ結果をサブミリ秒で返せる。キャッシュミス時だけRDSへ問い合わせるキャッシュアサイド構成に合う。",
+      "opt-readreplica": "誤り。リードレプリカはRDSの読み取り処理を分散するが、クエリ結果をアプリのインメモリにキャッシュするものではない。レプリケーション遅延もあり、サブミリ秒キャッシュの代替にはならない。",
+      "opt-dax": "誤り。DAXはDynamoDB専用のキャッシュであり、RDS for MySQLには適用できない。",
+      "opt-cloudfront": "誤り。CloudFrontはHTTP/HTTPSレスポンスのエッジ配信・キャッシュ向けで、VPC内のアプリからRDSへのデータアクセスをキャッシュする層ではない。"
+    },
+    "hints": [
+      "RDSの前段に置く「インメモリ」のマネージドキャッシュサービスを探す。",
+      "リードレプリカは読み取りスケール、DAXはDynamoDB専用、CloudFrontはHTTP配信という違いに注目する。"
+    ],
+    "explanation": "正解は Amazon ElastiCache である。ElastiCacheをRDSの前段に置き、キャッシュヒット時はRDSへアクセスせずに応答することで、DBの読み取り負荷とレイテンシを下げられる。キャッシュミス時はアプリ自身がRDSへ問い合わせる。リードレプリカは読み取り容量を増やすが、キャッシュではなくレプリケーション遅延も生じる。DAXはDynamoDB専用のキャッシュ、CloudFrontはHTTPレベルのCDNであり、RDSのクエリ結果をキャッシュする用途には合わない。",
+    "keyPoints": [
+      "ElastiCacheはインメモリキャッシュでDBの読み取り負荷を軽減する",
+      "キャッシュアサイドでは、キャッシュミス時にアプリがRDSへ問い合わせる",
+      "リードレプリカは読み取りスケール用で、キャッシュとは役割が異なる",
+      "DAXはDynamoDB専用であり、RDSには使えない"
+    ],
+    "relatedServices": [
+      "amazon-elasticache",
+      "amazon-rds"
+    ],
+    "references": [
+      {
+        "title": "Amazon ElastiCache ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド - リードレプリカ",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "id": "diag-007",
+    "pattern": "service-selection",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "D1",
+    "title": "オンプレミスとVPCの冗長なハイブリッド接続を選ぶ",
+    "difficulty": "applied",
+    "scenario": "オンプレミスのデータセンターとAWSのVPC間で、業務データを常時転送している。通常時は帯域が安定した専用線で低レイテンシを確保し、専用線の障害時はインターネット経由の暗号化トンネルへ切り替えて可用性を保ちたい。コストより帯域の安定性と冗長性を優先する。",
+    "prompt": "図の「対象サービス」（ハイライトされたノード）に導入すべき接続構成を選択肢から1つ選択せよ。",
+    "altText": "左にオンプレミス（データセンター）、左下にインターネットがあり、中央のハイライトされた対象サービスを経由して、右のVPC内のEC2へ接続する。オンプレミスから対象サービスへは主経路の実線（専用線）、オンプレミスからインターネットを経由して対象サービスへは予備経路の破線（VPN）が伸びる。対象サービスからVPC内のEC2へプライベート通信の矢印がある。",
+    "nodes": [
+      {
+        "id": "onprem",
+        "label": "オンプレミス",
+        "sublabel": "データセンター",
+        "kind": "onprem",
+        "x": 75,
+        "y": 140
+      },
+      {
+        "id": "internet",
+        "label": "インターネット",
+        "kind": "internet",
+        "x": 75,
+        "y": 315
+      },
+      {
+        "id": "target-hybrid",
+        "label": "対象サービス",
+        "sublabel": "ハイブリッド接続",
+        "kind": "slot",
+        "highlight": true,
+        "x": 330,
+        "y": 210
+      },
+      {
+        "id": "ec2",
+        "label": "EC2",
+        "sublabel": "VPC プライベートサブネット",
+        "kind": "aws",
+        "x": 600,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "onprem",
+        "to": "target-hybrid",
+        "label": "主: 専用線"
+      },
+      {
+        "id": "e2",
+        "from": "onprem",
+        "to": "internet",
+        "label": "予備経路",
+        "dashed": true
+      },
+      {
+        "id": "e3",
+        "from": "internet",
+        "to": "target-hybrid",
+        "label": "VPN (IPsec)",
+        "dashed": true
+      },
+      {
+        "id": "e4",
+        "from": "target-hybrid",
+        "to": "ec2",
+        "label": "プライベート通信"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-vpc",
+        "label": "VPC (プライベートサブネット)",
+        "x": 470,
+        "y": 150,
+        "width": 250,
+        "height": 120,
+        "tone": "vpc"
+      }
+    ],
+    "targetNodeId": "target-hybrid",
+    "options": [
+      {
+        "id": "opt-dx-only",
+        "label": "AWS Direct Connect のみ",
+        "description": "安定した専用線だが、単一の接続経路の障害時に切り替える予備経路がない。"
+      },
+      {
+        "id": "opt-vpn-only",
+        "label": "AWS Site-to-Site VPN のみ",
+        "description": "インターネット経由の暗号化トンネルで低コストだが、帯域とレイテンシが変動しやすく、専用線の安定性要件を満たさない。"
+      },
+      {
+        "id": "opt-tgw-igw",
+        "label": "AWS Transit Gateway + インターネットゲートウェイ",
+        "description": "VPC間やオンプレミス接続を集約するが、インターネットゲートウェイ単体ではオンプレミスとの専用線や暗号化された冗長接続を提供しない。"
+      },
+      {
+        "id": "opt-dx-vpn",
+        "label": "AWS Direct Connect + AWS Site-to-Site VPN",
+        "description": "通常はDirect Connectの専用線を使い、障害時はSite-to-Site VPNのIPsecトンネルへフェイルオーバーする冗長構成。"
+      }
+    ],
+    "validOptionIds": [
+      "opt-dx-vpn"
+    ],
+    "optionExplanations": {
+      "opt-dx-vpn": "正解。Direct Connectで通常時の安定した専用接続を確保し、Site-to-Site VPNを予備経路として組み合わせることで、専用線障害時にも暗号化通信でVPCへ接続できる。",
+      "opt-dx-only": "誤り。帯域とレイテンシは安定するが、単一の専用線障害時に切り替える予備経路がなく、冗長性の要件を満たさない。",
+      "opt-vpn-only": "誤り。暗号化トンネルは確保できるが、インターネット経由のため帯域・遅延が変動しやすく、「帯域の安定性を優先」という要件に反する。",
+      "opt-tgw-igw": "誤り。Transit GatewayはVPCやオンプレミス接続のハブだが、それ単体では専用線接続を提供しない。インターネットゲートウェイもオンプレミスとの暗号化トンネルを終端しない。"
+    },
+    "hints": [
+      "「通常時は安定した専用線」「障害時はインターネット経由の暗号化トンネル」という2つの経路を組み合わせる必要がある。",
+      "Direct Connectは専用線、Site-to-Site VPNはIPsecトンネルを提供する。両者を主・副として組み合わせる構成を考える。"
+    ],
+    "explanation": "正解は AWS Direct Connect と AWS Site-to-Site VPN の組み合わせである。Direct Connectで通常時の安定した帯域と低レイテンシを確保し、Site-to-Site VPNをバックアップ経路として構成すると、専用線障害時にもオンプレミスからインターネットを経由し、Site-to-Site VPN の IPsec トンネルで VPC へ接続できる。Direct Connectのみでは単一障害点が残り、VPNのみではインターネット経由の帯域・遅延変動が要件に合わない。Transit Gatewayは接続の集約ハブであり、単体で専用線や暗号化トンネルを提供するものではない。",
+    "keyPoints": [
+      "Direct Connectは専用線で安定した帯域とレイテンシを提供する",
+      "Site-to-Site VPNはオンプレミスからインターネットを経由するIPsecトンネルで、バックアップ経路に使える",
+      "冗長化には異なる経路（専用線とインターネット）の組み合わせが有効"
+    ],
+    "relatedServices": [
+      "aws-direct-connect",
+      "aws-site-to-site-vpn",
+      "amazon-vpc"
+    ],
+    "references": [
+      {
+        "title": "AWS Direct Connect ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "AWS Site-to-Site VPN ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 2,
+    "id": "diag-008",
+    "pattern": "data-flow",
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "domain": "D3",
+    "title": "WebリクエストがRDSに到達するまでの順序を並べる",
+    "difficulty": "standard",
+    "scenario": "利用者が独自ドメインでWebアプリへアクセスする。DNS解決の後、コンテンツ配信層、ロードバランサー、アプリケーション層、データベース層の順にリクエストが処理される構成である。各ステップの処理内容を正しい順序に並べたい。",
+    "prompt": "図の構成で、利用者のリクエストが処理される正しい順序にステップを並べ替えよ。",
+    "altText": "左下のユーザーが Amazon Route 53 へ DNS 問い合わせを行い、名前解決後に Amazon CloudFront へ直接 HTTPS 接続する。CloudFront は AWS リージョン（VPC）グループ内の Application Load Balancer へ転送し、ALB は EC2 へ振り分け、EC2 は Amazon RDS へ SQL でアクセスする構成図。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "ユーザー",
+        "kind": "user",
+        "x": 35,
+        "y": 330
+      },
+      {
+        "id": "route53",
+        "label": "Amazon Route 53",
+        "sublabel": "DNS 解決",
+        "kind": "aws",
+        "x": 90,
+        "y": 170
+      },
+      {
+        "id": "cloudfront",
+        "label": "Amazon CloudFront",
+        "sublabel": "エッジキャッシュ / 転送",
+        "kind": "aws",
+        "x": 250,
+        "y": 205
+      },
+      {
+        "id": "alb",
+        "label": "ALB",
+        "sublabel": "負荷分散",
+        "kind": "aws",
+        "x": 440,
+        "y": 205
+      },
+      {
+        "id": "ec2",
+        "label": "EC2",
+        "sublabel": "アプリ処理",
+        "kind": "aws",
+        "x": 600,
+        "y": 205
+      },
+      {
+        "id": "rds",
+        "label": "Amazon RDS",
+        "sublabel": "データ読み書き",
+        "kind": "aws",
+        "x": 730,
+        "y": 205
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "user",
+        "to": "route53",
+        "label": "DNS 問い合わせ/応答"
+      },
+      {
+        "id": "e3",
+        "from": "user",
+        "to": "cloudfront",
+        "label": "HTTPS 接続"
+      },
+      {
+        "id": "e4",
+        "from": "cloudfront",
+        "to": "alb",
+        "label": "オリジンへ転送"
+      },
+      {
+        "id": "e5",
+        "from": "alb",
+        "to": "ec2",
+        "label": "振り分け"
+      },
+      {
+        "id": "e6",
+        "from": "ec2",
+        "to": "rds",
+        "label": "SQL"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-edge",
+        "label": "DNS・エッジ (グローバル)",
+        "x": 30,
+        "y": 120,
+        "width": 280,
+        "height": 145,
+        "tone": "public"
+      },
+      {
+        "id": "g-region",
+        "label": "AWS リージョン (VPC)",
+        "x": 385,
+        "y": 120,
+        "width": 425,
+        "height": 145,
+        "tone": "vpc"
+      }
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "nodeId": "route53",
+        "label": "Route 53 がドメイン名をIPアドレス（CloudFront）へ解決する"
+      },
+      {
+        "id": "step-2",
+        "nodeId": "cloudfront",
+        "label": "CloudFront がエッジキャッシュから応答するか、オリジンのALBへ転送する"
+      },
+      {
+        "id": "step-3",
+        "nodeId": "alb",
+        "label": "ALB がヘルスチェック済みのEC2へリクエストを振り分ける"
+      },
+      {
+        "id": "step-4",
+        "nodeId": "ec2",
+        "label": "EC2 がアプリケーションのリクエストを処理する"
+      },
+      {
+        "id": "step-5",
+        "nodeId": "rds",
+        "label": "RDS がデータを読み書きして結果を返す"
+      }
+    ],
+    "validOrders": [
+      [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4",
+        "step-5"
+      ]
+    ],
+    "hints": [
+      "クライアントは最初にドメイン名を解決するため、DNSサービスであるRoute 53が最初になる。",
+      "CloudFrontはALBより前段のオリジン配信層にあり、ALBはEC2へ振り分け、EC2が最後にRDSへアクセスする。"
+    ],
+    "explanation": "正しい順序は Route 53 → CloudFront → ALB → EC2 → RDS である。まず利用者がドメイン名を問い合わせ、Route 53がCloudFrontのエンドポイントへ名前解決を返す。利用者は CloudFront へ直接 HTTPS 接続し、CloudFrontはエッジキャッシュにヒットすれば即座に応答し、ミス時はオリジンであるALBへリクエストを転送する。ALBはヘルスチェック済みのEC2へ負荷分散し、EC2のアプリがRDSへSQLでデータを読み書きする。CloudFrontはグローバルなエッジ層、ALB・EC2・RDSはリージョン内のVPCに配置される点も押さえたい。Route 53 は名前解決専用であり、コンテンツやリクエストを転送するものではない。",
+    "keyPoints": [
+      "Route 53 は DNS で名前解決を返し、利用者は CloudFront へ直接接続する",
+      "CloudFrontはエッジでキャッシュし、キャッシュミス時にオリジンへ転送する",
+      "ALBはリージョン内でEC2へ負荷分散し、EC2がRDSへアクセスする"
+    ],
+    "relatedServices": [
+      "amazon-route-53",
+      "amazon-cloudfront",
+      "elastic-load-balancing",
+      "amazon-ec2",
+      "amazon-rds"
+    ],
+    "references": [
+      {
+        "title": "Amazon Route 53 デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      },
+      {
+        "title": "Amazon CloudFront デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      },
+      {
+        "title": "Application Load Balancer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 2,
+    "id": "diag-009",
+    "pattern": "data-flow",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "D2",
+    "title": "S3イベントからLambda処理までの順序を並べる",
+    "difficulty": "applied",
+    "scenario": "S3バケットに画像がアップロードされると、EventBridgeのルールがイベントをフィルタしてSQSへメッセージをルーティングする。LambdaはSQSをポーリングし、画像のサムネイル生成処理を実行する。処理の遅延や急増に備えて、キューでバッファリングする構成である。",
+    "prompt": "画像アップロード後にイベントが処理される正しい順序にステップを並べ替えよ。",
+    "altText": "左からAmazon S3、Amazon EventBridge、Amazon SQS、AWS Lambdaの順に一列に並ぶ。S3でオブジェクトが作成されるとObjectCreatedイベントがEventBridgeへ送られ、EventBridgeのルールがSQSへルーティングし、LambdaがイベントソースマッピングでSQSをポーリングして処理する。",
+    "nodes": [
+      {
+        "id": "s3",
+        "label": "Amazon S3",
+        "sublabel": "ObjectCreated",
+        "kind": "aws",
+        "x": 95,
+        "y": 210
+      },
+      {
+        "id": "eventbridge",
+        "label": "Amazon EventBridge",
+        "sublabel": "イベントバス / ルール",
+        "kind": "aws",
+        "x": 320,
+        "y": 210
+      },
+      {
+        "id": "sqs",
+        "label": "Amazon SQS",
+        "sublabel": "バッファキュー",
+        "kind": "aws",
+        "x": 545,
+        "y": 210
+      },
+      {
+        "id": "lambda",
+        "label": "AWS Lambda",
+        "sublabel": "サムネイル生成",
+        "kind": "aws",
+        "x": 755,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "s3",
+        "to": "eventbridge",
+        "label": "ObjectCreated イベント"
+      },
+      {
+        "id": "e2",
+        "from": "eventbridge",
+        "to": "sqs",
+        "label": "ルールでルーティング"
+      },
+      {
+        "id": "e3",
+        "from": "sqs",
+        "to": "lambda",
+        "label": "SQS をポーリング"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-region",
+        "label": "イベント駆動処理 (リージョン)",
+        "x": 20,
+        "y": 150,
+        "width": 815,
+        "height": 120,
+        "tone": "region"
+      }
+    ],
+    "steps": [
+      {
+        "id": "step-1",
+        "nodeId": "s3",
+        "label": "S3 にオブジェクトが作成され、ObjectCreated イベントが発行される"
+      },
+      {
+        "id": "step-2",
+        "nodeId": "eventbridge",
+        "label": "EventBridge がイベントを受け取り、ルールに一致するか照合する"
+      },
+      {
+        "id": "step-3",
+        "nodeId": "sqs",
+        "label": "一致したイベントが SQS キューへルーティングされ、メッセージが蓄積される"
+      },
+      {
+        "id": "step-4",
+        "nodeId": "lambda",
+        "label": "Lambda がイベントソースマッピングでキューをポーリングし、画像処理を実行する"
+      }
+    ],
+    "validOrders": [
+      [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    ],
+    "hints": [
+      "イベントの発行元はS3であり、S3から直接SQSへではなくEventBridgeへイベントが送られる構成に注目する。",
+      "LambdaはSQSをプッシュで呼ばれるのではなく、イベントソースマッピングを使ってポーリングする。"
+    ],
+    "explanation": "正しい順序は S3 → EventBridge → SQS → Lambda である。S3でオブジェクトが作成されるとObjectCreatedイベントがEventBridgeへ送信され、ルールが内容を照合してSQSへ配信する。SQSに蓄積されたメッセージをLambdaがイベントソースマッピングでポーリングし、サムネイル生成を実行する。S3からEventBridgeを経由せずSQSへ直接通知する構成も可能だが、この図ではEventBridgeのルールによるフィルタとルーティングが間に挟まる点が要点である。",
+    "keyPoints": [
+      "S3のイベント通知をEventBridge経由でルーティングできる",
+      "SQSでバッファリングし、処理の急増や障害時の再試行を吸収する",
+      "LambdaのSQSイベントソースマッピングはポーリング方式で動作する"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-eventbridge",
+      "amazon-sqs",
+      "aws-lambda"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "title": "Amazon EventBridge ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      },
+      {
+        "title": "Amazon SQS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      },
+      {
+        "title": "AWS Lambda デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 2,
+    "id": "diag-010",
+    "pattern": "architecture-improvement",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "D2",
+    "title": "単一AZ・パブリック配置のRDSを改善する",
+    "difficulty": "applied",
+    "scenario": "現在、WebアプリはパブリックサブネットのEC2から、同じくパブリックサブネットに配置したSingle-AZのAmazon RDSへ接続している。AZ障害でDBが停止せず、インターネットからDBへ直接到達できない構成へ改善したい。アプリの接続先エンドポイント以外の構成変更は最小限にする。",
+    "prompt": "可用性とセキュリティを両立する改善案を1つ選択せよ。改善後の構成は「改善後」表示で確認できる。",
+    "altText": "現状の図では、ユーザーがインターネット経由でパブリックサブネット内の EC2 へ HTTPS で接続し、EC2 は同じパブリックサブネット内の Single-AZ の Amazon RDS へ接続している構成図。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "ユーザー",
+        "kind": "user",
+        "x": 35,
+        "y": 210
+      },
+      {
+        "id": "internet",
+        "label": "インターネット",
+        "kind": "internet",
+        "x": 150,
+        "y": 210
+      },
+      {
+        "id": "ec2",
+        "label": "EC2 (Web)",
+        "sublabel": "パブリックサブネット",
+        "kind": "aws",
+        "x": 300,
+        "y": 210
+      },
+      {
+        "id": "rds",
+        "label": "Amazon RDS",
+        "sublabel": "Single-AZ / パブリック配置",
+        "kind": "aws",
+        "x": 470,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "user",
+        "to": "internet"
+      },
+      {
+        "id": "e2",
+        "from": "internet",
+        "to": "ec2",
+        "label": "HTTPS"
+      },
+      {
+        "id": "e3",
+        "from": "ec2",
+        "to": "rds",
+        "label": "DB 接続"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-public",
+        "label": "パブリックサブネット (AZ-A)",
+        "x": 225,
+        "y": 150,
+        "width": 310,
+        "height": 120,
+        "tone": "public"
+      },
+      {
+        "id": "g-data",
+        "label": "データ層",
+        "x": 565,
+        "y": 45,
+        "width": 200,
+        "height": 310,
+        "tone": "private"
+      }
+    ],
+    "goal": "availability",
+    "options": [
+      {
+        "id": "opt-scale-up",
+        "label": "RDSインスタンスクラスを拡大し、パブリック配置のままにする",
+        "description": "性能は上がるが単一AZのままで障害時は停止し、パブリック露出も残る。"
+      },
+      {
+        "id": "opt-ha-private",
+        "label": "RDSをマルチAZ構成へ変更し、プライベートサブネットへ移動する",
+        "description": "同期複製による自動フェイルオーバーで可用性を高め、パブリックアクセスを遮断してセキュリティも改善する。"
+      },
+      {
+        "id": "opt-replica-same-az",
+        "label": "同一AZにリードレプリカを追加し、パブリックサブネットに配置する",
+        "description": "読み取り分散はできるがAZ障害時の自動フェイルオーバーはなく、パブリック配置も解消されない。"
+      },
+      {
+        "id": "opt-multiaz-public",
+        "label": "マルチAZ構成へ変更するが、パブリックサブネットのままにする",
+        "description": "可用性は改善するが、DBがパブリックサブネットに残りセキュリティ要件を満たさない。"
+      }
+    ],
+    "correctOptionIds": [
+      "opt-ha-private"
+    ],
+    "optionExplanations": {
+      "opt-ha-private": "正解。RDSマルチAZは別AZのスタンバイへ同期複製し、障害時に自動フェイルオーバーする。プライベートサブネットへ移すことでインターネットからの直接到達も防げる。",
+      "opt-scale-up": "誤り。インスタンスクラスの拡大は垂直スケーリングであり、AZ障害による停止を防げない。パブリック配置も残るためセキュリティ要件を満たさない。",
+      "opt-replica-same-az": "誤り。リードレプリカは非同期複製で、同一AZ配置のためAZ障害時にはプライマリとともに利用できなくなる。自動フェイルオーバーもなく、パブリック露出も残る。",
+      "opt-multiaz-public": "誤り。マルチAZ化で可用性は向上するが、DBがパブリックサブネットに残るため、インターネットから到達できないというセキュリティ要件を満たさない。"
+    },
+    "improvedNodes": [
+      {
+        "id": "user",
+        "label": "ユーザー",
+        "kind": "user",
+        "x": 35,
+        "y": 210
+      },
+      {
+        "id": "internet",
+        "label": "インターネット",
+        "kind": "internet",
+        "x": 150,
+        "y": 210
+      },
+      {
+        "id": "ec2",
+        "label": "EC2 (Web)",
+        "sublabel": "パブリックサブネット",
+        "kind": "aws",
+        "x": 310,
+        "y": 210
+      },
+      {
+        "id": "rds-primary",
+        "label": "RDS プライマリ",
+        "sublabel": "プライベート AZ-A",
+        "kind": "aws",
+        "x": 640,
+        "y": 110
+      },
+      {
+        "id": "rds-standby",
+        "label": "RDS スタンバイ",
+        "sublabel": "プライベート AZ-B / 同期複製",
+        "kind": "aws",
+        "x": 640,
+        "y": 310
+      }
+    ],
+    "improvedEdges": [
+      {
+        "id": "ie1",
+        "from": "user",
+        "to": "internet"
+      },
+      {
+        "id": "ie2",
+        "from": "internet",
+        "to": "ec2",
+        "label": "HTTPS"
+      },
+      {
+        "id": "ie3",
+        "from": "ec2",
+        "to": "rds-primary",
+        "label": "DB 接続"
+      },
+      {
+        "id": "ie4",
+        "from": "ec2",
+        "to": "rds-standby",
+        "label": "フェイルオーバー時",
+        "dashed": true
+      }
+    ],
+    "hints": [
+      "可用性の要件には、別AZのスタンバイへ同期複製し自動フェイルオーバーするRDSマルチAZ構成が適する。",
+      "セキュリティの要件も満たすには、DBをパブリックサブネットからプライベートサブネットへ移動する必要がある。"
+    ],
+    "explanation": "正解は RDSをマルチAZ構成へ変更し、プライベートサブネットへ移動する案である。RDSマルチAZは別AZに同期レプリケーションされたスタンバイを持ち、AZ障害やインスタンス障害時に自動フェイルオーバーする。プライベートサブネットへ移すことでインターネットからの直接到達を遮断できる。インスタンスクラスの拡大は単一障害点を解消せず、同一AZのリードレプリカはAZ障害に弱い。マルチAZ化だけでパブリック配置を維持すると、セキュリティ要件を満たさない。",
+    "keyPoints": [
+      "RDSマルチAZは同期複製と自動フェイルオーバーを提供する",
+      "データベースはプライベートサブネットに置き、パブリックアクセスを避ける",
+      "リードレプリカは読み取りスケール用で、AZ障害時の自動フェイルオーバーは担わない"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "amazon-vpc",
+      "amazon-ec2"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド - マルチ AZ",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "id": "diag-011",
+    "pattern": "architecture-improvement",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "D2",
+    "title": "単一EC2のバッチ処理をスケーラブルで信頼性の高い構成へ改善する",
+    "difficulty": "applied",
+    "scenario": "現在、単一のEC2インスタンスがS3バケットを定期的にポーリングし、新着ファイルを順番に処理している。ファイルが急増すると処理が遅延し、EC2障害時は処理が止まってしまう。処理能力を需要に応じて拡張し、失敗したジョブを後から再処理できる構成に改善したい。",
+    "prompt": "処理能力の拡張と失敗時の再処理を両立する改善案を1つ選択せよ。",
+    "altText": "現状の図では、Amazon S3 と単一の EC2 が破線で結ばれ、EC2 が S3 を定期ポーリングしている構成図。",
+    "nodes": [
+      {
+        "id": "s3",
+        "label": "Amazon S3",
+        "sublabel": "入力ファイル",
+        "kind": "aws",
+        "x": 120,
+        "y": 210
+      },
+      {
+        "id": "ec2",
+        "label": "単一 EC2",
+        "sublabel": "定期ポーリングでバッチ処理",
+        "kind": "aws",
+        "x": 400,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "s3",
+        "to": "ec2",
+        "label": "定期ポーリング",
+        "dashed": true
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-batch",
+        "label": "現状: 単一EC2で処理",
+        "x": 300,
+        "y": 150,
+        "width": 210,
+        "height": 120,
+        "tone": "private"
+      }
+    ],
+    "goal": "performance",
+    "options": [
+      {
+        "id": "opt-bigger",
+        "label": "単一EC2を最大サイズへスケールアップし、ポーリング間隔を短くする",
+        "description": "一時的な処理能力は上がるが、単一障害点と需要変動への弱さは残る。"
+      },
+      {
+        "id": "opt-fixed-asg",
+        "label": "Auto ScalingグループでEC2を固定3台にし、各インスタンスがS3を個別にポーリングする",
+        "description": "台数は増えるが同じファイルを重複処理する可能性があり、需要に応じた伸縮も失敗ジョブの隔離もできない。"
+      },
+      {
+        "id": "opt-sqs-asg",
+        "label": "S3イベントをSQSへ送り、Auto ScalingグループのEC2ワーカーがキューを処理する。失敗ジョブ用にDLQを設定する",
+        "description": "キューで負荷を平準化し、需要に応じてワーカーを増減できる。失敗したジョブはDLQに隔離して再処理できる。"
+      },
+      {
+        "id": "opt-direct-lambda",
+        "label": "S3イベントからLambdaを直接呼び出すだけにし、リトライとDLQを設定しない",
+        "description": "呼び出し失敗時にジョブが失われやすく、大量ファイルの処理ではスロットリングも考慮できていない。"
+      }
+    ],
+    "correctOptionIds": [
+      "opt-sqs-asg"
+    ],
+    "optionExplanations": {
+      "opt-sqs-asg": "正解。SQSでジョブをバッファリングし、Auto Scalingグループがキューの深さに応じてワーカーを増減する。失敗ジョブはDLQへ隔離して後から再処理できる。",
+      "opt-bigger": "誤り。スケールアップは単一障害点を残し、処理量の急増に合わせて自動拡張できない。ポーリングの無駄も解消されない。",
+      "opt-fixed-asg": "誤り。各インスタンスがS3を個別にポーリングすると重複処理が起きうる。固定台数のため需要変動に追従できず、失敗ジョブの隔離や再処理の仕組みもない。",
+      "opt-direct-lambda": "誤り。直接呼び出しだけでは失敗時の再試行や失敗ジョブの隔離が不十分で、「後から再処理できる」要件を満たさない。"
+    },
+    "improvedNodes": [
+      {
+        "id": "s3",
+        "label": "Amazon S3",
+        "sublabel": "入力ファイル",
+        "kind": "aws",
+        "x": 100,
+        "y": 210
+      },
+      {
+        "id": "sqs",
+        "label": "Amazon SQS",
+        "sublabel": "ジョブキュー",
+        "kind": "aws",
+        "x": 290,
+        "y": 210
+      },
+      {
+        "id": "worker-a",
+        "label": "EC2 ワーカー",
+        "sublabel": "Auto Scaling グループ",
+        "kind": "aws",
+        "x": 480,
+        "y": 130
+      },
+      {
+        "id": "worker-b",
+        "label": "EC2 ワーカー",
+        "sublabel": "Auto Scaling グループ",
+        "kind": "aws",
+        "x": 480,
+        "y": 290
+      },
+      {
+        "id": "dlq",
+        "label": "デッドレターキュー",
+        "sublabel": "失敗ジョブを隔離",
+        "kind": "aws",
+        "x": 650,
+        "y": 210
+      }
+    ],
+    "improvedEdges": [
+      {
+        "id": "ie1",
+        "from": "s3",
+        "to": "sqs",
+        "label": "ObjectCreated イベント"
+      },
+      {
+        "id": "ie2",
+        "from": "sqs",
+        "to": "worker-a",
+        "label": "ポーリング"
+      },
+      {
+        "id": "ie3",
+        "from": "sqs",
+        "to": "worker-b",
+        "label": "ポーリング"
+      },
+      {
+        "id": "ie4",
+        "from": "sqs",
+        "to": "dlq",
+        "label": "最大受信回数超過時",
+        "dashed": true
+      }
+    ],
+    "hints": [
+      "処理の急増を吸収し、ワーカーが自分のペースで取得するにはキューサービスを使う。需要に応じた台数調整にはAuto Scalingグループを組み合わせる。",
+      "失敗したジョブを後から再処理するには、SQSのデッドレターキュー（DLQ）を設定する。"
+    ],
+    "explanation": "正解は S3イベントをSQSへ送り、Auto ScalingグループのEC2ワーカーが処理し、失敗ジョブをDLQへ送る構成である。SQSが処理の急増をバッファリングし、Auto Scalingがキューに応じてワーカーを増減させる。処理に失敗して最大受信回数を超えたメッセージはDLQへ移動するため、後から調査・再処理できる。インスタンスのスケールアップや固定台数では需要変動と単一障害点の課題が残り、リトライとDLQのない直接Lambda呼び出しでは失敗ジョブの再処理要件を満たさない。",
+    "keyPoints": [
+      "SQSでジョブをキューイングし、Auto Scalingで処理能力を需要に追従させる",
+      "DLQで失敗ジョブを隔離し、再処理や調査を可能にする",
+      "S3イベント通知とキューを組み合わせるとポーリングの無駄をなくせる"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-s3",
+      "aws-auto-scaling"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      },
+      {
+        "title": "Amazon SQS デベロッパーガイド - デッドレターキュー",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      }
+    ]
+  },
+  {
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "id": "diag-012",
+    "pattern": "architecture-improvement",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "D2",
+    "title": "手動バックアップを自動化し、クロスリージョンDRへ改善する",
+    "difficulty": "applied",
+    "scenario": "プライマリリージョンで稼働するAmazon RDSとAmazon EBSのバックアップを、管理者が手動でスナップショット取得している。取得漏れがあり、バックアップは同一リージョンにしか存在しない。バックアップを自動化し、リージョン全体の障害に備えて別リージョンにもコピーを保持したい。",
+    "prompt": "バックアップの自動化とリージョン障害への備えを両立する改善案を1つ選択せよ。",
+    "altText": "現状の図では、プライマリリージョン内の Amazon RDS と Amazon EBS が、バックアップ領域の手動スナップショットへそれぞれ手動取得の矢印でつながっている構成図。",
+    "nodes": [
+      {
+        "id": "rds",
+        "label": "Amazon RDS",
+        "sublabel": "本番 DB",
+        "kind": "aws",
+        "x": 170,
+        "y": 140
+      },
+      {
+        "id": "ebs",
+        "label": "Amazon EBS",
+        "sublabel": "アプリボリューム",
+        "kind": "aws",
+        "x": 170,
+        "y": 300
+      },
+      {
+        "id": "snapshot",
+        "label": "手動スナップショット",
+        "sublabel": "同一リージョン / 手動取得",
+        "kind": "aws",
+        "x": 530,
+        "y": 210
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "rds",
+        "to": "snapshot",
+        "label": "手動取得"
+      },
+      {
+        "id": "e2",
+        "from": "ebs",
+        "to": "snapshot",
+        "label": "手動取得"
+      }
+    ],
+    "groups": [
+      {
+        "id": "g-primary",
+        "label": "プライマリリージョン",
+        "x": 55,
+        "y": 65,
+        "width": 230,
+        "height": 300,
+        "tone": "region"
+      },
+      {
+        "id": "g-backup",
+        "label": "バックアップ / DR 領域",
+        "x": 390,
+        "y": 140,
+        "width": 340,
+        "height": 140,
+        "tone": "private"
+      }
+    ],
+    "goal": "availability",
+    "options": [
+      {
+        "id": "opt-manual-x2",
+        "label": "手動スナップショットの取得頻度を1日2回に増やし、同一リージョンに保存する",
+        "description": "取得漏れのリスクは残り、リージョン障害時にはバックアップも失われる。"
+      },
+      {
+        "id": "opt-ebs-only",
+        "label": "EBSのスナップショットだけを自動化し、RDSはバックアップしない",
+        "description": "RDSのデータが保護されず、要件を満たさない。"
+      },
+      {
+        "id": "opt-glacier",
+        "label": "S3ライフサイクルポリシーでバックアップをGlacierへ移行する",
+        "description": "S3オブジェクト向けの機能であり、RDSやEBSのバックアップ自動化とクロスリージョンコピーは行えない。"
+      },
+      {
+        "id": "opt-backup-copy",
+        "label": "AWS Backupでバックアッププランを作成し、RDSとEBSを自動バックアップして別リージョンへクロスリージョンコピーする",
+        "description": "バックアップ取得を自動化し、別リージョンのバックアップVaultへコピーすることでリージョン障害に備える。"
+      }
+    ],
+    "correctOptionIds": [
+      "opt-backup-copy"
+    ],
+    "optionExplanations": {
+      "opt-backup-copy": "正解。AWS BackupのバックアッププランでRDSとEBSの取得スケジュールと保持期間を一元管理し、クロスリージョンコピーで別リージョンのVaultへ複製できる。",
+      "opt-manual-x2": "誤り。手動運用のため取得漏れが残り、同一リージョン保存ではリージョン障害時にバックアップも失われる。",
+      "opt-ebs-only": "誤り。EBSのみではRDSのデータが保護されず、対象リソースの両方をバックアップする要件を満たさない。",
+      "opt-glacier": "誤り。S3ライフサイクルはS3オブジェクトのストレージクラス移行用であり、RDSやEBSのバックアップ取得・クロスリージョンコピーは担わない。"
+    },
+    "improvedNodes": [
+      {
+        "id": "rds",
+        "label": "Amazon RDS",
+        "sublabel": "本番 DB",
+        "kind": "aws",
+        "x": 170,
+        "y": 140
+      },
+      {
+        "id": "ebs",
+        "label": "Amazon EBS",
+        "sublabel": "アプリボリューム",
+        "kind": "aws",
+        "x": 170,
+        "y": 300
+      },
+      {
+        "id": "backup",
+        "label": "AWS Backup",
+        "sublabel": "バックアッププラン",
+        "kind": "aws",
+        "x": 450,
+        "y": 210
+      },
+      {
+        "id": "copy",
+        "label": "バックアップコピー",
+        "sublabel": "別リージョン / Vault",
+        "kind": "aws",
+        "x": 650,
+        "y": 210
+      }
+    ],
+    "improvedEdges": [
+      {
+        "id": "ie1",
+        "from": "rds",
+        "to": "backup",
+        "label": "自動バックアップ"
+      },
+      {
+        "id": "ie2",
+        "from": "ebs",
+        "to": "backup",
+        "label": "自動バックアップ"
+      },
+      {
+        "id": "ie3",
+        "from": "backup",
+        "to": "copy",
+        "label": "クロスリージョンコピー"
+      }
+    ],
+    "hints": [
+      "複数サービスのバックアップをポリシーで一元管理し、別リージョンへコピーできるサービスを探す。",
+      "手動スナップショットの頻度増加では自動化もリージョン冗長化も解決しない。AWS Backupのクロスリージョンコピーに注目する。"
+    ],
+    "explanation": "正解は AWS Backup のバックアッププランでRDSとEBSを自動バックアップし、クロスリージョンコピーで別リージョンへ複製する案である。AWS Backupはスケジュール・保持期間・対象リソースをタグやリソースIDで一元管理し、取得漏れを防ぐ。別リージョンのVaultへコピーすることで、リージョン規模の障害時にも復旧元を確保できる。手動取得の頻度増加では自動化とリージョン冗長化の要件を満たさず、EBSのみの保護ではRDSが漏れ、S3ライフサイクルはS3以外のバックアップを管理できない。",
+    "keyPoints": [
+      "AWS Backupで複数サービスのバックアップをプランとして自動化できる",
+      "クロスリージョンコピーで別リージョンにバックアップを保持し、リージョン障害に備える",
+      "Vault Lockや保持ポリシーでバックアップの保護と保持期間を管理できる"
+    ],
+    "relatedServices": [
+      "aws-backup",
+      "amazon-rds",
+      "amazon-ebs"
+    ],
+    "references": [
+      {
+        "title": "AWS Backup デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      }
+    ]
+  }
+]

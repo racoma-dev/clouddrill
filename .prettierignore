@@ -1,0 +1,15 @@
+.agents/
+.claude/
+.impeccable/
+dist/
+dev-dist/
+coverage/
+playwright-report/
+test-results/
+pnpm-lock.yaml
+# 主要UI実装の担当外のファイルは整形しない
+*.md
+!docs/DESIGN.md
+assets/
+content/
+scripts/design-scan.mjs

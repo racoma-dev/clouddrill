@@ -1,0 +1,3838 @@
+[
+  {
+    "id": "cmp-ec2-lambda-fargate",
+    "title": "Amazon EC2 / AWS Lambda / AWS Fargate",
+    "category": "compute",
+    "serviceIds": [
+      "amazon-ec2",
+      "aws-lambda",
+      "aws-fargate"
+    ],
+    "summary": "サーバーをどこまで管理するか（OS 管理の EC2、関数実行の Lambda、コンテナ実行基盤の Fargate）で選び分ける比較です。実行時間、起動特性、ワークロード形態、運用負荷が判断軸になります。",
+    "matrix": {
+      "basic": {
+        "amazon-ec2": "OS から設定できる仮想サーバー（インスタンス）上で任意のアプリケーションを実行する IaaS。",
+        "aws-lambda": "イベントや API 呼び出しを契機にコード（関数）を実行するサーバーレス FaaS。",
+        "aws-fargate": "ECS または EKS のコンテナを EC2 ノード管理なしで実行するサーバーレスコンピュート。"
+      },
+      "data-model": {
+        "amazon-ec2": "インスタンス内のファイルシステムや接続する EBS・EFS・データベースを自由に設計。状態をインスタンスや外部ストレージに保持できる。",
+        "aws-lambda": "ステートレスな関数中心。状態は S3・DynamoDB などの外部サービスや一時領域（/tmp）に置く。",
+        "aws-fargate": "コンテナ内のアプリケーションが状態を扱うが、タスクは原則エフェメラルで永続データは外部に置く。"
+      },
+      "performance": {
+        "amazon-ec2": "インスタンスファミリーの選定で CPU・メモリ・GPU・ネットワーク性能を細かく制御できる。",
+        "aws-lambda": "自動で並列スケールするが、1 回の実行時間に上限がある。同時実行数やメモリ割り当てが性能に影響する。",
+        "aws-fargate": "タスクごとに vCPU・メモリを指定してスケールする。ホストレベルのチューニングや特殊なインスタンス要件には制約がある。"
+      },
+      "availability": {
+        "amazon-ec2": "複数 AZ にインスタンスを分散し、ELB と Auto Scaling を組み合わせて高可用性を設計する。",
+        "aws-lambda": "マネージドで高可用。非同期処理ではリトライや DLQ で失敗に備える。",
+        "aws-fargate": "複数 AZ のプライベートサブネットにタスクを分散し、ECS/EKS のサービス機能で維持・再起動する。"
+      },
+      "security": {
+        "amazon-ec2": "OS パッチ適用、セキュリティグループ、IAM ロール、SSM 等を利用者が組み合わせて管理する。",
+        "aws-lambda": "実行ロールによる最小権限が中心。環境変数の暗号化や VPC 接続も設定できる。",
+        "aws-fargate": "タスクロールと実行ロールで権限を分離する。ホスト OS へのアクセスは利用者に開放されない。"
+      },
+      "ops-overhead": {
+        "amazon-ec2": "OS のパッチ、監視、スケーリング、キャパシティ計画など運用負荷は最も高い。",
+        "aws-lambda": "サーバー管理が不要で運用負荷は低い。関数コードと設定の管理に集中できる。",
+        "aws-fargate": "EC2 ノードの管理が不要で、コンテナイメージとタスク定義の管理が中心になる。"
+      },
+      "cost": {
+        "amazon-ec2": "稼働時間ベースの従量課金に、RI・Savings Plans・Spot の割引を組み合わせられる。常時稼働に強い。",
+        "aws-lambda": "リクエスト数と実行時間（GB 秒）による従量課金。アイドル時間は課金されない。",
+        "aws-fargate": "タスクの vCPU・メモリ割り当てと実行時間による課金。常時稼働では EC2 より割高になりやすい。"
+      },
+      "selection": {
+        "amazon-ec2": "OS やミドルウェアを自由に構成したい、常時稼働や特殊なインスタンス種別が必要な場合。",
+        "aws-lambda": "短時間のイベント処理、API バックエンド、定期実行など、サーバー管理を避けたい場合。",
+        "aws-fargate": "コンテナ化したアプリを、ノード管理なしで実行・スケールさせたい場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-ec2": [
+        "OS 設定や特殊なソフトウェアが必要なワークロード",
+        "常時稼働でコスト最適化したい仮想サーバー",
+        "GPU や大容量メモリなど特定インスタンス種別が必要な処理"
+      ],
+      "aws-lambda": [
+        "イベント駆動の短時間処理",
+        "サーバー管理を避けたい API や自動化",
+        "負荷変動が大きくアイドル時間が多い処理"
+      ],
+      "aws-fargate": [
+        "コンテナ化済みアプリのサーバーレス実行",
+        "EC2 ノードの運用を避けたいチーム",
+        "タスク単位でスケールする API・バッチ"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-ec2": [
+        "OS の管理やパッチ適用を一切行いたくない場合",
+        "実行時間が短くアイドルが多い小規模処理"
+      ],
+      "aws-lambda": [
+        "実行時間が長い常駐処理や状態を保持するサーバー",
+        "ホスト OS やカーネル設定を細かく制御したい場合"
+      ],
+      "aws-fargate": [
+        "特権コンテナやホストレベルのカスタマイズが必須な場合",
+        "常時稼働で EC2 とのコスト差が大きい大規模処理"
+      ]
+    },
+    "examTips": [
+      "「サーバー管理不要」「イベント駆動」「短時間実行」は Lambda、「コンテナをサーバーレスで」は Fargate、「OS を管理する仮想サーバー」は EC2 が手がかり。",
+      "Fargate は単独のサービスではなく、ECS または EKS の起動タイプである点を混同しない。",
+      "Lambda の実行時間上限や同時実行、Fargate のタスクサイズ課金、EC2 の Spot 活用は SAA の頻出論点。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "S3 に画像がアップロードされたら自動でサムネイルを生成し、追加サーバーなしで負荷変動に対応したい。",
+        "recommendedServiceId": "aws-lambda",
+        "reason": "S3 のイベントを契機に短時間処理を自動スケールでき、サーバー管理が不要なため。"
+      },
+      {
+        "requirement": "既存のコンテナ化された Web API を、EC2 ノードを管理せずに実行しタスク単位でスケールさせたい。",
+        "recommendedServiceId": "aws-fargate",
+        "reason": "ECS/EKS のコンテナをノード管理なしで実行でき、タスク単位のスケーリングが可能なため。"
+      },
+      {
+        "requirement": "市販の業務アプリケーションを特殊な OS 設定で常時稼働させ、インスタンスタイプを細かく選びたい。",
+        "recommendedServiceId": "amazon-ec2",
+        "reason": "OS やミドルウェアを自由に構成でき、インスタンスファミリーと割引モデルを選択できるため。"
+      }
+    ],
+    "relatedTags": [
+      "compute",
+      "ec2",
+      "lambda",
+      "fargate",
+      "serverless",
+      "containers"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      },
+      {
+        "title": "AWS Lambda デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      },
+      {
+        "title": "AWS Fargate ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-ecs-eks",
+    "title": "Amazon ECS / Amazon EKS",
+    "category": "compute",
+    "serviceIds": [
+      "amazon-ecs",
+      "amazon-eks"
+    ],
+    "summary": "どちらもコンテナオーケストレーションのマネージドサービスです。AWS 独自の ECS はシンプルで AWS との統合が密、EKS は Kubernetes 互換性とエコシステムの活用が強みです。",
+    "matrix": {
+      "basic": {
+        "amazon-ecs": "AWS 独自のマネージドコンテナオーケストレーション。タスク定義とサービスでコンテナを管理する。",
+        "amazon-eks": "Kubernetes のマネージドコントロールプレーンを提供し、標準的な Kubernetes の概念とツールを使える。"
+      },
+      "data-model": {
+        "amazon-ecs": "クラスタ・タスク定義・タスク・サービスという AWS 独自のモデル。",
+        "amazon-eks": "Kubernetes の Namespace、Pod、Deployment、Service などの標準オブジェクトを使用。"
+      },
+      "performance": {
+        "amazon-ecs": "EC2 または Fargate を実行基盤に選び、必要に応じてサービスオートスケーリングで拡張。",
+        "amazon-eks": "EC2 ノードグループ、Fargate プロファイル、Karpenter 等で柔軟にスケールできる。"
+      },
+      "availability": {
+        "amazon-ecs": "複数 AZ にタスクを分散し、ALB とサービスで正常タスク数を維持する。",
+        "amazon-eks": "コントロールプレーンはマネージドで高可用。ワーカーノードや Pod の分散は設計・運用で確保する。"
+      },
+      "security": {
+        "amazon-ecs": "タスクロールと実行ロール、タスク定義の権限分離、AWS IAM との統合が中心。",
+        "amazon-eks": "IAM と Kubernetes RBAC の両方を管理する必要があり、設計がやや複雑。"
+      },
+      "ops-overhead": {
+        "amazon-ecs": "AWS ネイティブで学習コストが比較的低く、Fargate ならノード管理も不要。",
+        "amazon-eks": "Kubernetes の知識とアドオン・クラスタの運用が必要。マネージドでもノードやアドオン管理の責任が残る。"
+      },
+      "cost": {
+        "amazon-ecs": "ECS 自体の追加料金はなく、EC2 や Fargate の料金のみ。",
+        "amazon-eks": "クラスタごとの時間課金に加え、EC2 や Fargate 等の実行基盤の料金がかかる。"
+      },
+      "selection": {
+        "amazon-ecs": "AWS 中心の構成でシンプルにコンテナを運用したい、学習・運用負荷を抑えたい場合。",
+        "amazon-eks": "既存の Kubernetes 資産・ツール・人材を活かしたい、マルチクラウドや高度なエコシステム連携が必要な場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-ecs": [
+        "AWS ネイティブでシンプルにコンテナを運用したい場合",
+        "少人数チームで運用負荷を抑えたい場合",
+        "Fargate と組み合わせたサーバーレスコンテナ"
+      ],
+      "amazon-eks": [
+        "既存の Kubernetes ワークロードやツールを移行・活用したい場合",
+        "Kubernetes エコシステムや高度なスケジューリングが必要な場合",
+        "マルチクラウド・ハイブリッド環境で共通基盤を持ちたい場合"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-ecs": [
+        "Kubernetes 互換性や既存の K8s エコシステムが必須要件の場合"
+      ],
+      "amazon-eks": [
+        "シンプルなコンテナ実行のためだけに Kubernetes の学習・運用コストをかけたくない場合"
+      ]
+    },
+    "examTips": [
+      "「Kubernetes 互換」「既存の Kubernetes マニフェスト」という要件があれば EKS が候補になる。",
+      "「シンプル」「AWS 統合」「Fargate でコンテナを動かす」は ECS が手がかり。",
+      "EKS はコントロールプレーンのクラスタ料金が発生し、ECS はオーケストレーション自体の追加料金がない点も押さえる。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "Kubernetes のマニフェストとエコシステムをそのまま AWS で利用し、コントロールプレーンの運用を AWS に任せたい。",
+        "recommendedServiceId": "amazon-eks",
+        "reason": "Kubernetes 互換のマネージドコントロールプレーンを提供し、既存の K8s 資産を活用できるため。"
+      },
+      {
+        "requirement": "小規模チームが AWS ネイティブな構成で、Fargate 上にコンテナ化した Web API をシンプルに運用したい。",
+        "recommendedServiceId": "amazon-ecs",
+        "reason": "ECS は AWS との統合が密で学習・運用負荷が低く、Fargate 起動タイプでノード管理も不要なため。"
+      }
+    ],
+    "relatedTags": [
+      "compute",
+      "containers",
+      "ecs",
+      "eks",
+      "kubernetes",
+      "fargate"
+    ],
+    "references": [
+      {
+        "title": "Amazon ECS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      },
+      {
+        "title": "Amazon EKS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-s3-ebs-efs",
+    "title": "Amazon S3 / Amazon EBS / Amazon EFS",
+    "category": "storage",
+    "serviceIds": [
+      "amazon-s3",
+      "amazon-ebs",
+      "amazon-efs"
+    ],
+    "summary": "同じストレージでも、オブジェクトストレージの S3、EC2 用ブロックストレージの EBS、Linux 向け共有ファイルストレージの EFS はデータ形式・接続方法・共有範囲が異なります。",
+    "matrix": {
+      "basic": {
+        "amazon-s3": "バケットにオブジェクトを保存するオブジェクトストレージ。HTTP API でアクセスする。",
+        "amazon-ebs": "EC2 インスタンスにアタッチして使うブロックストレージボリューム。",
+        "amazon-efs": "NFSv4 で複数の Linux インスタンスからマウントできる共有ファイルストレージ。"
+      },
+      "data-model": {
+        "amazon-s3": "オブジェクト（キーと値）とメタデータ。バケット内でフラットな名前空間を持つ。",
+        "amazon-ebs": "ブロックデバイス。利用者がファイルシステムを構築して使う。",
+        "amazon-efs": "POSIX 準拠のディレクトリとファイルで構成される共有ファイルシステム。"
+      },
+      "performance": {
+        "amazon-s3": "高いスループットと並列アクセスに強く、ストレージクラスやリクエストパターンで特性が変わる。",
+        "amazon-ebs": "ボリュームタイプ（gp3、io2 等）で IOPS とスループットを細かく設計できる。低レイテンシ。",
+        "amazon-efs": "容量に応じて自動スケールし、スループットモードで性能を調整する。共有アクセスに強い。"
+      },
+      "availability": {
+        "amazon-s3": "複数 AZ にまたがる高い耐久性。リージョンやストレージクラスで可用性特性が変わる。",
+        "amazon-ebs": "単一 AZ 内でレプリケート。AZ 障害にはスナップショットやマルチ AZ 設計で備える。",
+        "amazon-efs": "Standard は複数 AZ にまたがり高可用。One Zone は単一 AZ のため可用性が低い。"
+      },
+      "security": {
+        "amazon-s3": "バケットポリシー、IAM、ACL、暗号化、パブリックアクセスブロックで制御。",
+        "amazon-ebs": "IAM と KMS による暗号化、EC2 インスタンスやインスタンスのセキュリティグループ経由でアクセス制御する（EBS ボリューム自体にセキュリティグループは付与できない）。",
+        "amazon-efs": "セキュリティグループ、IAM、ファイルシステムポリシー、KMS 暗号化で制御。"
+      },
+      "ops-overhead": {
+        "amazon-s3": "フルマネージドで容量管理が不要。ライフサイクルやポリシー管理が中心。",
+        "amazon-ebs": "容量・IOPS の設計、スナップショット、インスタンスとのアタッチ管理が必要。",
+        "amazon-efs": "マネージドで容量管理は不要。マウント設定やスループットモードの検討が必要。"
+      },
+      "cost": {
+        "amazon-s3": "保存容量、リクエスト数、データ転送量、ストレージクラスに応じた従量課金。",
+        "amazon-ebs": "プロビジョニング容量、ボリュームタイプ、IOPS・スループット設定、スナップショット量に応じた課金。",
+        "amazon-efs": "実際の使用容量と、ストレージクラス・スループットに応じた課金。"
+      },
+      "selection": {
+        "amazon-s3": "静的ファイル、バックアップ、データレイク、Web 配信など、HTTP でアクセスする大容量データ。",
+        "amazon-ebs": "EC2 の OS ディスクやデータベースなど、低レイテンシのブロック I/O が必要な単一インスタンス向け用途。",
+        "amazon-efs": "複数の Linux インスタンスやコンテナで共有する設定・コンテンツ・アプリケーションデータ。"
+      }
+    },
+    "bestFor": {
+      "amazon-s3": [
+        "静的 Web サイトやメディアの配信元",
+        "データレイク・バックアップ・アーカイブ",
+        "多数のクライアントから HTTP でアクセスするデータ"
+      ],
+      "amazon-ebs": [
+        "EC2 の OS ボリュームやデータベースボリューム",
+        "高い IOPS と低レイテンシが求められる処理",
+        "インスタンス単位で永続化したいファイルシステム"
+      ],
+      "amazon-efs": [
+        "複数 EC2・ECS タスク間の共有ファイル領域",
+        "Web サーバーの共有コンテンツ",
+        "Linux アプリケーションの NFS 共有"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-s3": [
+        "POSIX ファイルシステムとしてマウントし、頻繁な部分書き換えを行う用途",
+        "単一インスタンスの低レイテンシなブロック I/O"
+      ],
+      "amazon-ebs": [
+        "複数 AZ・複数インスタンスで同時に共有したいファイルストレージ",
+        "HTTP で直接配信するオブジェクトストレージ"
+      ],
+      "amazon-efs": [
+        "Windows の SMB 共有（FSx for Windows File Server を検討）",
+        "単一 EC2 の OS ブートボリューム"
+      ]
+    },
+    "examTips": [
+      "オブジェクトなら S3、ブロックなら EBS、共有ファイル（NFS）なら EFS という対応を軸に整理する。",
+      "EBS は AZ 単位、EFS Standard は複数 AZ、S3 はリージョン内で複数 AZ にまたがる点が頻出。",
+      "共有アクセス要件があるのに EBS を選ぶ、Windows ファイル共有に EFS を選ぶ、といった誤答に注意する。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "複数 AZ の Linux Web サーバー群で、アップロードされたファイルを同じパスで共有したい。",
+        "recommendedServiceId": "amazon-efs",
+        "reason": "EFS は複数 AZ の複数インスタンスから NFS で同時にマウントできる共有ファイルシステムのため。"
+      },
+      {
+        "requirement": "EC2 上で動くデータベースのデータファイルを、高い IOPS と低レイテンシで保存したい。",
+        "recommendedServiceId": "amazon-ebs",
+        "reason": "EBS はインスタンスにアタッチするブロックストレージで、ボリュームタイプにより高い IOPS を確保できるため。"
+      },
+      {
+        "requirement": "大量のログを長期保存し、Athena で分析できるデータレイクの基盤にしたい。",
+        "recommendedServiceId": "amazon-s3",
+        "reason": "S3 はスケーラブルなオブジェクトストレージで、Athena が直接クエリできライフサイクルでコスト最適化もできるため。"
+      }
+    ],
+    "relatedTags": [
+      "storage",
+      "s3",
+      "ebs",
+      "efs",
+      "object-storage",
+      "block-storage",
+      "file-storage"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      },
+      {
+        "title": "Amazon EFS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-efs-fsx",
+    "title": "Amazon EFS / Amazon FSx",
+    "category": "storage",
+    "serviceIds": [
+      "amazon-efs",
+      "amazon-fsx"
+    ],
+    "summary": "どちらもマネージドファイルストレージですが、EFS は Linux 向けの汎用 NFS、FSx は Windows の SMB や Lustre・NetApp ONTAP・OpenZFS など用途特化型の選択肢を持つサービス群です。",
+    "matrix": {
+      "basic": {
+        "amazon-efs": "Linux 向けのマネージド NFS ファイルストレージ。複数のコンピュートから簡便に共有できる。",
+        "amazon-fsx": "FSx for Windows File Server（SMB）、Lustre（HPC）、NetApp ONTAP、OpenZFS の総称。"
+      },
+      "data-model": {
+        "amazon-efs": "POSIX 準拠の NFSv4 ファイルシステム。ディレクトリとファイル。",
+        "amazon-fsx": "FSx のタイプごとに異なる。Windows は SMB、Lustre は並列ファイルシステム、ONTAP/OpenZFS はそれぞれのファイルシステム機能を持つ。"
+      },
+      "performance": {
+        "amazon-efs": "自動スケールし、スループットモードで性能を調整。汎用ワークロード向け。",
+        "amazon-fsx": "Lustre は非常に高いスループットと並列アクセス、Windows は SMB と AD 統合、ONTAP は高度なデータ管理機能を備える。"
+      },
+      "availability": {
+        "amazon-efs": "Standard は複数 AZ にまたがる高可用構成、One Zone は単一 AZ。",
+        "amazon-fsx": "タイプごとにシングル AZ・マルチ AZ の選択肢がある。Lustre や Windows 等で構成を選ぶ。"
+      },
+      "security": {
+        "amazon-efs": "セキュリティグループ、IAM、ファイルシステムポリシー、KMS 暗号化。",
+        "amazon-fsx": "VPC ネットワーク制御に加え、Windows は Active Directory 連携、各タイプで暗号化やアクセス制御を設定。"
+      },
+      "ops-overhead": {
+        "amazon-efs": "容量管理が不要でシンプル。NFS クライアント設定が中心。",
+        "amazon-fsx": "要件に合うタイプの選定と構成管理が必要。Windows は AD 連携、Lustre は HPC 向け設定の理解が求められる。"
+      },
+      "cost": {
+        "amazon-efs": "使用容量とストレージクラス、スループットに応じた課金。",
+        "amazon-fsx": "タイプごとにストレージ容量、スループット、IOPS、バックアップ等の利用量に応じた課金。"
+      },
+      "selection": {
+        "amazon-efs": "Linux アプリケーションやコンテナで、シンプルな NFS 共有が必要な場合。",
+        "amazon-fsx": "Windows SMB 共有、HPC の高速並列ファイルアクセス、NetApp/OpenZFS の機能が要件に含まれる場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-efs": [
+        "Linux 向けの汎用共有ファイルストレージ",
+        "ECS/EC2/Lambda からの共有マウント",
+        "シンプルな NFS 要件"
+      ],
+      "amazon-fsx": [
+        "Windows アプリケーション向けの SMB 共有",
+        "機械学習・HPC の高スループット並列ファイルシステム",
+        "NetApp ONTAP や ZFS の機能をクラウドで使いたい場合"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-efs": [
+        "Windows の SMB ファイル共有や Active Directory 統合が必須の場合"
+      ],
+      "amazon-fsx": [
+        "単純な Linux 共有だけで十分な場合（構成・コストが過剰になりやすい）",
+        "オブジェクトストレージとして HTTP で大容量データを配信する用途"
+      ]
+    },
+    "examTips": [
+      "Windows ファイルサーバーの SMB 共有なら FSx for Windows File Server、Linux の NFS 共有なら EFS が基本。",
+      "Lustre は HPC・機械学習の高スループット処理、ONTAP は NetApp 互換、OpenZFS は ZFS 機能がキーワード。",
+      "EFS の One Zone と Standard の可用性・コストの違いも併せて確認する。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "Windows Server のアプリケーションから Active Directory 認証で SMB ファイル共有を利用したい。",
+        "recommendedServiceId": "amazon-fsx",
+        "reason": "FSx for Windows File Server が SMB と Active Directory 連携をネイティブにサポートするため。"
+      },
+      {
+        "requirement": "Linux の Web サーバー群と ECS タスクで、設定ファイルを同じ NFS パスで共有したい。",
+        "recommendedServiceId": "amazon-efs",
+        "reason": "EFS は複数 AZ の Linux リソースから NFSv4 で共有できるマネージドファイルストレージのため。"
+      }
+    ],
+    "relatedTags": [
+      "storage",
+      "efs",
+      "fsx",
+      "nfs",
+      "smb",
+      "lustre"
+    ],
+    "references": [
+      {
+        "title": "Amazon EFS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      },
+      {
+        "title": "Amazon FSx for Windows File Server ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-rds-dynamodb",
+    "title": "Amazon RDS / Amazon DynamoDB",
+    "category": "database",
+    "serviceIds": [
+      "amazon-rds",
+      "amazon-dynamodb"
+    ],
+    "summary": "リレーショナル DB のマネージドサービス RDS と、サーバーレス NoSQL の DynamoDB を、データモデル・スケーリング・トランザクション要件から比較します。",
+    "matrix": {
+      "basic": {
+        "amazon-rds": "MySQL・PostgreSQL・Oracle・SQL Server 等のリレーショナル DB をマネージドで提供。",
+        "amazon-dynamodb": "キーバリュー型・ドキュメント型の NoSQL データベースをサーバーレスで提供。"
+      },
+      "data-model": {
+        "amazon-rds": "固定スキーマの表、行、列と SQL の JOIN・複雑なクエリ・トランザクション。",
+        "amazon-dynamodb": "テーブル・項目・属性。パーティションキーとソートキーに基づくアクセス。JOIN は基本サポートしない。"
+      },
+      "performance": {
+        "amazon-rds": "インスタンスサイズで性能を決め、リードレプリカで読み取りをスケールする。",
+        "amazon-dynamodb": "キー設計とキャパシティモードに応じて自動スケール。一桁ミリ秒のレイテンシを得意とする。"
+      },
+      "availability": {
+        "amazon-rds": "Multi-AZ で待機系を持ち自動フェイルオーバー。バックアップとポイントインタイム復旧。",
+        "amazon-dynamodb": "リージョン内で複数 AZ にデータを複製し高可用。Global Tables でマルチリージョンにも対応。"
+      },
+      "security": {
+        "amazon-rds": "VPC 内配置、セキュリティグループ、IAM 認証、KMS 暗号化、Secrets Manager 連携。",
+        "amazon-dynamodb": "IAM による細かな認可、KMS 暗号化、VPC エンドポイント、リソースベースポリシー。"
+      },
+      "ops-overhead": {
+        "amazon-rds": "パッチやバックアップの一部は自動化されるが、インスタンスサイズやパラメータの管理が必要。",
+        "amazon-dynamodb": "サーバー管理が不要でスケーリングも自動。テーブルとアクセスパターンの設計に注力できる。"
+      },
+      "cost": {
+        "amazon-rds": "インスタンスの稼働時間・サイズ、ストレージ、バックアップ、I/O 等に応じた課金。",
+        "amazon-dynamodb": "オンデマンドではリクエスト数とデータ量、プロビジョンドではキャパシティユニットに応じた課金。"
+      },
+      "selection": {
+        "amazon-rds": "複雑なリレーション、JOIN、厳密なトランザクション、既存 SQL アプリケーションの移行。",
+        "amazon-dynamodb": "大規模で予測可能なキーアクセス、低レイテンシ、サーバーレスなアプリケーション。"
+      }
+    },
+    "bestFor": {
+      "amazon-rds": [
+        "既存のリレーショナルアプリケーションや SQL ベースの業務システム",
+        "複雑な検索や JOIN を含む処理",
+        "既存の DB エンジンとスキーマを活かしたい場合"
+      ],
+      "amazon-dynamodb": [
+        "高トラフィックの Web API やモバイルバックエンド",
+        "サーバーレス構成のデータストア",
+        "低レイテンシと自動スケールが求められるキーアクセス"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-rds": [
+        "極端に高トラフィックなキーバリューアクセスを最小の運用負荷でさばきたい場合"
+      ],
+      "amazon-dynamodb": [
+        "複雑なアドホック SQL や多表 JOIN が中心の分析・業務システム",
+        "アクセスパターンが頻繁に変わりキー設計を固定できない用途"
+      ]
+    },
+    "examTips": [
+      "「リレーショナル」「SQL」「JOIN」「既存 DB エンジン」なら RDS、「サーバーレス」「キーバリュー」「一桁ミリ秒」「無制限に近いスケール」なら DynamoDB が手がかり。",
+      "DynamoDB はアクセスパターンからキーを設計する点、RDS は Multi-AZ とリードレプリカの役割分担が頻出。",
+      "DynamoDB のトランザクションは限定的であり、複雑なリレーショナル処理の代替と単純に考えない。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "数百万ユーザーのモバイルアプリのセッションとプロフィールを、サーバー管理なしで低レイテンシに読み書きしたい。",
+        "recommendedServiceId": "amazon-dynamodb",
+        "reason": "DynamoDB はサーバーレスで自動スケールし、キーアクセスに低レイテンシを提供できるため。"
+      },
+      {
+        "requirement": "既存の PostgreSQL アプリケーションを、複雑な JOIN とトランザクションを保ったまま AWS へ移行したい。",
+        "recommendedServiceId": "amazon-rds",
+        "reason": "RDS は PostgreSQL 互換のマネージド DB で、既存の SQL とトランザクション処理をそのまま活かせるため。"
+      }
+    ],
+    "relatedTags": [
+      "database",
+      "rds",
+      "dynamodb",
+      "sql",
+      "nosql"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-rds-aurora",
+    "title": "Amazon RDS / Amazon Aurora",
+    "category": "database",
+    "serviceIds": [
+      "amazon-rds",
+      "amazon-aurora"
+    ],
+    "summary": "どちらもマネージドリレーショナル DB ですが、RDS は複数エンジンを選べる標準的なマネージド DB、Aurora は MySQL/PostgreSQL 互換でクラウド向けに設計された高性能・高可用な DB です。",
+    "matrix": {
+      "basic": {
+        "amazon-rds": "MySQL、PostgreSQL、MariaDB、Oracle、SQL Server 等を選べるマネージドリレーショナル DB。",
+        "amazon-aurora": "MySQL または PostgreSQL と互換性を持つ、AWS が設計したクラウドネイティブのマネージド DB。"
+      },
+      "data-model": {
+        "amazon-rds": "選択したエンジンのリレーショナルモデルと SQL を使用。",
+        "amazon-aurora": "MySQL/PostgreSQL 互換のリレーショナルモデルと SQL を使用。"
+      },
+      "performance": {
+        "amazon-rds": "インスタンスサイズに依存し、リードレプリカで読み取りを拡張する。",
+        "amazon-aurora": "分散ストレージと最大 15 本のリードレプリカで高いスループットと読み取りスケールを実現しやすい。"
+      },
+      "availability": {
+        "amazon-rds": "Multi-AZ で待機系を持ちフェイルオーバー。エンジンにより機能差がある。",
+        "amazon-aurora": "複数 AZ に 6 箇所のデータコピーを持ち、高速フェイルオーバーと Backtrack（Aurora MySQL のみ、手動実行）等の機能を備える。"
+      },
+      "security": {
+        "amazon-rds": "VPC、セキュリティグループ、IAM 認証、KMS 暗号化、Secrets Manager 連携。",
+        "amazon-aurora": "同様のセキュリティ機能に加え、Aurora 固有のエンドポイントやデータ保護機能を利用できる。"
+      },
+      "ops-overhead": {
+        "amazon-rds": "エンジンごとのパラメータやパッチ、インスタンス管理が必要。",
+        "amazon-aurora": "ストレージが自動管理され、Serverless v2 やレプリカ構成で運用を簡素化できる。"
+      },
+      "cost": {
+        "amazon-rds": "インスタンス時間、ストレージ、バックアップ、I/O 等の従量課金。",
+        "amazon-aurora": "インスタンス時間または ACU、ストレージ、I/O、バックアップ等の従量課金。"
+      },
+      "selection": {
+        "amazon-rds": "Oracle・SQL Server 等の商用エンジンが必要、既存エンジンの構成やライセンスを活かしたい場合。",
+        "amazon-aurora": "MySQL/PostgreSQL 互換で高い性能・可用性・スケーラビリティを求める場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-rds": [
+        "Oracle や SQL Server 等、Aurora では選べないエンジンが必要な場合",
+        "既存の RDS エンジンと設定をできるだけ維持したい場合",
+        "コストを抑えた小規模なリレーショナル DB"
+      ],
+      "amazon-aurora": [
+        "高スループット・高可用性が求められる Web アプリケーション",
+        "MySQL/PostgreSQL から高性能なマネージド DB へ移行したい場合",
+        "負荷変動に合わせて Aurora Serverless v2 を使いたい場合"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-rds": [
+        "大規模な読み取りスケールとストレージ性能を最優先し、MySQL/PostgreSQL 互換で十分な場合"
+      ],
+      "amazon-aurora": [
+        "Oracle や SQL Server の固有機能・ライセンスが必要な場合",
+        "極小規模でコスト最小化を最優先する検証用途"
+      ]
+    },
+    "examTips": [
+      "Oracle・SQL Server が必要なら Aurora ではなく RDS の該当エンジンを選ぶ。",
+      "Aurora の特徴は「MySQL/PostgreSQL 互換」「最大 15 リードレプリカ」「複数 AZ にまたがる分散ストレージ」「高速フェイルオーバー」「Serverless v2」。",
+      "Aurora Global Database はリージョン間の読み取り分散や DR に使えるが、書き込み先は通常 1 リージョン。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "MySQL 互換で、急な負荷変動に合わせて自動的に容量を調整しつつ高可用性を確保したい。",
+        "recommendedServiceId": "amazon-aurora",
+        "reason": "Aurora は MySQL 互換で、Serverless v2 による細かな自動スケーリングと高可用な分散ストレージを備えるため。"
+      },
+      {
+        "requirement": "既存の SQL Server アプリケーションをライセンスとエンジン機能を維持して AWS へ移行したい。",
+        "recommendedServiceId": "amazon-rds",
+        "reason": "RDS は SQL Server を含む複数エンジンに対応しており、Aurora では SQL Server を選択できないため。"
+      }
+    ],
+    "relatedTags": [
+      "database",
+      "rds",
+      "aurora",
+      "mysql",
+      "postgresql",
+      "relational"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "Amazon Aurora ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-rds-multiaz-readreplica",
+    "title": "RDS Multi-AZ / RDS リードレプリカ",
+    "category": "database",
+    "serviceIds": [
+      "rds-multi-az",
+      "rds-read-replica"
+    ],
+    "relatedServiceIds": [
+      "amazon-rds",
+      "amazon-aurora"
+    ],
+    "summary": "どちらも RDS/Aurora のレプリケーション機能ですが、Multi-AZ は可用性・フェイルオーバーのための待機系、リードレプリカは読み取り性能を拡張するための複製です。",
+    "matrix": {
+      "basic": {
+        "rds-multi-az": "プライマリとは別 AZ に同期的な待機系インスタンスを配置し、障害時に自動フェイルオーバーする機能。",
+        "rds-read-replica": "プライマリの非同期レプリカを作成し、読み取りクエリを分散する機能。"
+      },
+      "data-model": {
+        "rds-multi-az": "プライマリと同じデータを同期複製。アプリは通常 1 つのプライマリエンドポイントを使う。",
+        "rds-read-replica": "非同期に複製された読み取り専用の DB インスタンス。レプリカごとにエンドポイントを持つ。"
+      },
+      "performance": {
+        "rds-multi-az": "待機系は通常読み取りに使わないため、読み取り性能は向上しない。フェイルオーバー時間の短縮が目的。",
+        "rds-read-replica": "読み取りクエリを複数レプリカへ分散でき、読み取りスループットを高められる。"
+      },
+      "availability": {
+        "rds-multi-az": "AZ 障害やインスタンス障害時に自動で待機系へ切り替わり、可用性を高める。",
+        "rds-read-replica": "手動でレプリカを昇格できるが、フェイルオーバーは自動ではない。可用性より読み取り拡張が主目的。"
+      },
+      "security": {
+        "rds-multi-az": "それぞれの AZ のインスタンスにセキュリティグループや暗号化を適用。",
+        "rds-read-replica": "レプリカも独立したインスタンスとしてセキュリティ設定が必要。暗号化やネットワーク設定を確認する。"
+      },
+      "ops-overhead": {
+        "rds-multi-az": "構成を有効化すれば AWS がフェイルオーバーを自動化。運用負荷は比較的低い。",
+        "rds-read-replica": "レプリカの監視、遅延（レプリケーションラグ）の管理、アプリ側のエンドポイント使い分けが必要。"
+      },
+      "cost": {
+        "rds-multi-az": "待機系インスタンス分の費用が追加で発生し、通常はデータベース費用がほぼ倍になる。",
+        "rds-read-replica": "レプリカインスタンスとストレージの費用が追加。読み取り用に必要な数だけ増やす。"
+      },
+      "selection": {
+        "rds-multi-az": "AZ 障害時の自動フェイルオーバーと高可用性が要件の場合。",
+        "rds-read-replica": "読み取り負荷が高く、レプリカへの分散で性能を改善したい場合。"
+      }
+    },
+    "bestFor": {
+      "rds-multi-az": [
+        "高可用性と自動フェイルオーバーが必須の本番 DB",
+        "AZ 障害に備えたい業務システム"
+      ],
+      "rds-read-replica": [
+        "読み取りクエリが多い Web アプリケーション",
+        "レポートや分析クエリをプライマリから分離したい場合",
+        "レプリカを別リージョンに置いて読み取り提供や DR 候補にしたい場合"
+      ]
+    },
+    "notIdealFor": {
+      "rds-multi-az": [
+        "読み取り性能の拡張だけが目的の場合（レプリカの方が適する）",
+        "コストを最小限に抑えたい開発環境"
+      ],
+      "rds-read-replica": [
+        "自動フェイルオーバーによる高可用性を主目的とする場合（Multi-AZ を検討）",
+        "強い一貫性が求められる読み取りをレプリカに任せる場合"
+      ]
+    },
+    "examTips": [
+      "「高可用性」「自動フェイルオーバー」「AZ 障害」は Multi-AZ、「読み取り負荷分散」「読み取りスケール」「分析クエリの分離」はリードレプリカ。",
+      "リードレプリカは非同期のためレプリケーション遅延が発生し得る。",
+      "Multi-AZ の待機系は通常は読み取りに使えない（特定の Multi-AZ DB クラスタ構成等は別）。両機能を併用することも可能。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "本番データベースで AZ 障害が発生した際に、自動的にフェイルオーバーしてサービスを継続したい。",
+        "recommendedServiceId": "rds-multi-az",
+        "reason": "Multi-AZ は別 AZ の同期待機系へ自動フェイルオーバーし、可用性を高めるため。"
+      },
+      {
+        "requirement": "EC サイトの商品ページ閲覧が増加し、読み取りクエリを複数の DB インスタンスに分散して負荷を下げたい。",
+        "recommendedServiceId": "rds-read-replica",
+        "reason": "リードレプリカは読み取り専用の複製を作成し、読み取りクエリを分散できるため。"
+      }
+    ],
+    "relatedTags": [
+      "database",
+      "rds",
+      "multi-az",
+      "read-replica",
+      "high-availability"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "Amazon RDS Multi-AZ 配置",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-sqs-sns-eventbridge",
+    "title": "Amazon SQS / Amazon SNS / Amazon EventBridge",
+    "category": "integration",
+    "serviceIds": [
+      "amazon-sqs",
+      "amazon-sns",
+      "amazon-eventbridge"
+    ],
+    "summary": "非同期連携を支える 3 サービスを、メッセージの届け方（キュー・配信・ルーティング）と使いどころで比較します。組み合わせて使うことも多い関係です。",
+    "matrix": {
+      "basic": {
+        "amazon-sqs": "メッセージをキューに蓄積し、コンシューマーがポーリングして処理するメッセージキュー。",
+        "amazon-sns": "トピックに発行されたメッセージを複数の購読者へプッシュ配信する pub/sub サービス。",
+        "amazon-eventbridge": "AWS やアプリ、SaaS のイベントをルールに基づいてターゲットへルーティングするイベントバス。"
+      },
+      "data-model": {
+        "amazon-sqs": "キュー内のメッセージ。可視性タイムアウトで処理中を管理し、処理後に削除する。",
+        "amazon-sns": "トピックとサブスクリプション。メッセージ属性やフィルタポリシーで配信先を絞れる。",
+        "amazon-eventbridge": "イベントバス、ルール、イベントパターン。イベント内容に基づき複数ターゲットへ配信する。"
+      },
+      "performance": {
+        "amazon-sqs": "大量メッセージをバッファリングして負荷を平準化。標準キューは高スループット、FIFO は順序保証。",
+        "amazon-sns": "多数の購読者へのファンアウトに適し、大規模配信をマネージドで処理する。",
+        "amazon-eventbridge": "高スループットのイベントルーティングに対応し、スケジュール実行や Pipes も提供する。"
+      },
+      "availability": {
+        "amazon-sqs": "リージョン内で複数 AZ に分散して高可用。メッセージ保持期間内は再取得可能。",
+        "amazon-sns": "マネージドで高可用。配信失敗時の再試行や DLQ を設定できる。",
+        "amazon-eventbridge": "マネージドで高可用。ルールのターゲットへの配信失敗に再試行と DLQ を設定できる。"
+      },
+      "security": {
+        "amazon-sqs": "IAM とキューアクセスポリシー、KMS による SSE。",
+        "amazon-sns": "IAM とトピックポリシー、KMS 暗号化。",
+        "amazon-eventbridge": "IAM とイベントバスポリシー、KMS 暗号化。リソースベースポリシーでクロスアカウント連携可能。"
+      },
+      "ops-overhead": {
+        "amazon-sqs": "キューとコンシューマーのポーリング処理、DLQ や可視性タイムアウトの設計が必要。",
+        "amazon-sns": "トピックと購読の管理が中心で比較的シンプル。",
+        "amazon-eventbridge": "ルールやイベントスキーマの設計が必要だが、ルーティングの柔軟性が高い。"
+      },
+      "cost": {
+        "amazon-sqs": "リクエスト数に応じた従量課金（標準と FIFO で異なる）。",
+        "amazon-sns": "発行メッセージ数と配信数に応じた従量課金（SMS 等は別料金）。",
+        "amazon-eventbridge": "カスタムイベント発行数やスケジュール実行数、Pipes の処理量に応じた従量課金。"
+      },
+      "selection": {
+        "amazon-sqs": "処理を非同期化し、ワーカーが自分のペースで処理するキューイングが必要な場合。",
+        "amazon-sns": "1 つのイベントを複数の購読者へ同時通知・ファンアウトしたい場合。",
+        "amazon-eventbridge": "イベント内容に応じたルーティング、AWS/SaaS イベント連携、定期実行をしたい場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-sqs": [
+        "処理の非同期化と負荷平準化",
+        "マイクロサービス間の疎結合なキュー連携",
+        "リトライや DLQ を伴うワーカー処理"
+      ],
+      "amazon-sns": [
+        "複数システムへの同時通知やファンアウト",
+        "メール・SMS などの通知配信",
+        "SQS と組み合わせたファンアウト構成"
+      ],
+      "amazon-eventbridge": [
+        "イベントパターンに基づくルーティング",
+        "AWS サービスや SaaS のイベント統合",
+        "cron によるスケジュール実行"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-sqs": [
+        "1 対多のイベント配信や複数購読者への同時通知を単独で行いたい場合",
+        "スケジュール実行や SaaS イベントの統合"
+      ],
+      "amazon-sns": [
+        "メッセージを蓄積してワーカーが後から取り出すキュー処理を単独で行いたい場合",
+        "複雑なイベントパターンによるルーティング"
+      ],
+      "amazon-eventbridge": [
+        "単純なキューイングや大量メッセージのバッファリングが主目的の場合",
+        "高頻度の SQS ポーリング型処理をそのまま置き換えたい場合"
+      ]
+    },
+    "examTips": [
+      "「キューにためる」「非同期的に処理する」は SQS、「トピックに発行し複数に届ける」は SNS、「ルールでイベントをルーティング」「スケジュール」は EventBridge。",
+      "SNS → SQS のファンアウト構成は頻出。SNS は直接配信、SQS は蓄積・再試行の役割。",
+      "EventBridge は CloudWatch Events の後継として、AWS イベントや SaaS イベントの統合に使われる。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "注文確定イベントを、在庫・メール・分析の 3 つの独立したシステムへ同時に通知したい。",
+        "recommendedServiceId": "amazon-sns",
+        "reason": "SNS のトピックによる pub/sub ファンアウトで、複数の購読者へ同時配信できるため。"
+      },
+      {
+        "requirement": "画像処理の重いタスクを、アクセス急増時にも落とさずバッファリングして後続ワーカーに処理させたい。",
+        "recommendedServiceId": "amazon-sqs",
+        "reason": "SQS はメッセージをキューに蓄積し、ワーカーが自分のペースでポーリング処理できるため。"
+      },
+      {
+        "requirement": "EC2 の状態変化イベントを契機に、条件に合うものだけ Lambda や Step Functions へ振り分けたい。",
+        "recommendedServiceId": "amazon-eventbridge",
+        "reason": "EventBridge はイベントパターンに基づくルーティングと複数ターゲットへの配信を提供するため。"
+      }
+    ],
+    "relatedTags": [
+      "integration",
+      "sqs",
+      "sns",
+      "eventbridge",
+      "messaging",
+      "event-driven"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      },
+      {
+        "title": "Amazon SNS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      },
+      {
+        "title": "Amazon EventBridge ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-alb-nlb-gwlb",
+    "title": "Application Load Balancer / Network Load Balancer / Gateway Load Balancer",
+    "category": "networking",
+    "serviceIds": [
+      "alb",
+      "nlb",
+      "gwlb"
+    ],
+    "relatedServiceIds": [
+      "elastic-load-balancing"
+    ],
+    "summary": "ELB の 3 タイプを、扱うレイヤー（L7/L4/L3）と主な用途で比較します。Web アプリの振り分け、TCP/UDP の高速分散、セキュリティアプライアンスの経由で選び分けます。",
+    "matrix": {
+      "basic": {
+        "alb": "HTTP/HTTPS の L7 ロードバランサー。パスやホストヘッダに基づくルーティングを行う。",
+        "nlb": "TCP/UDP/TLS の L4 ロードバランサー。非常に高いスループットと静的 IP を特徴とする。",
+        "gwlb": "L3 ゲートウェイロードバランサー。ファイアウォール等のサードパーティアプライアンスへトラフィックを透過的に転送する。"
+      },
+      "data-model": {
+        "alb": "リスナー、ルール、ターゲットグループで HTTP リクエストを振り分ける。",
+        "nlb": "リスナーとターゲットグループで TCP/UDP フローを振り分ける。",
+        "gwlb": "ゲートウェイロードバランサーエンドポイントとターゲットグループで IP パケットを転送する。"
+      },
+      "performance": {
+        "alb": "HTTP/HTTPS のリクエスト処理に最適化。WebSocket や HTTP/2 にも対応。",
+        "nlb": "低レイテンシ・高スループットの TCP/UDP 処理に優れる。接続ベースの処理に強い。",
+        "gwlb": "暗号化されたトラフィックを含むパケットを透過的に検査アプライアンスへ送る。"
+      },
+      "availability": {
+        "alb": "複数 AZ にまたがる高可用構成。ヘルスチェックで正常なターゲットへのみ転送。",
+        "nlb": "複数 AZ にまたがる高可用構成。静的 IP や Elastic IP を割り当てられる。",
+        "gwlb": "複数 AZ のエンドポイントで高可用にアプライアンスへ転送する。"
+      },
+      "security": {
+        "alb": "セキュリティグループ、ACM による TLS 終端、WAF の関連付けが可能。",
+        "nlb": "TLS 終端に対応し、セキュリティグループの利用も可能。静的 IP によるアクセス制限と相性が良い。",
+        "gwlb": "GWLB 自体はセキュリティグループをサポートしない。アプライアンス側で検査し、VPC ルーティングやエンドポイント設計で制御する。"
+      },
+      "ops-overhead": {
+        "alb": "マネージドで運用負荷が低く、L7 ルーティングは設定しやすい。",
+        "nlb": "マネージドで高速。L4 のため HTTP レベルのルーティングはできない。",
+        "gwlb": "アプライアンスのデプロイとルーティング（Geneve カプセル化等）の設計が加わる。"
+      },
+      "cost": {
+        "alb": "稼働時間課金と LCU に応じた従量課金。",
+        "nlb": "稼働時間課金と処理量に応じた従量課金。固定 IP 等の機能を利用する。",
+        "gwlb": "稼働時間課金と処理量に応じた従量課金。アプライアンス側の料金も別途。"
+      },
+      "selection": {
+        "alb": "HTTP/HTTPS の Web アプリケーションで、パス・ホストルーティングや WAF 連携が必要な場合。",
+        "nlb": "TCP/UDP の高スループット・低レイテンシや静的 IP が必要な場合。",
+        "gwlb": "ファイアウォールや IDS/IPS などのセキュリティアプライアンスを中央で経由させたい場合。"
+      }
+    },
+    "bestFor": {
+      "alb": [
+        "Web アプリケーションやマイクロサービスの HTTP ルーティング",
+        "WAF・ACM と組み合わせた HTTPS 公開",
+        "パスやホストに応じた振り分けが必要な場合"
+      ],
+      "nlb": [
+        "TCP/UDP の低レイテンシ・高スループット処理",
+        "固定 IP や Elastic IP が必要な場合",
+        "非 HTTP プロトコルの負荷分散"
+      ],
+      "gwlb": [
+        "サードパーティのファイアウォールや IPS の挿入",
+        "複数 VPC でアプライアンスを共有する検査構成",
+        "透過的なパケット検査が求められる場合"
+      ]
+    },
+    "notIdealFor": {
+      "alb": [
+        "UDP や固定 IP を必須とする非 HTTP プロトコルの分散",
+        "HTTP を解釈できないレガシープロトコルの透過処理"
+      ],
+      "nlb": [
+        "パスベースの HTTP ルーティングや WAF による L7 検査が主目的の場合"
+      ],
+      "gwlb": [
+        "通常の Web アプリのリクエスト分散（ALB の方が適する）",
+        "セキュリティアプライアンスを伴わない構成"
+      ]
+    },
+    "examTips": [
+      "「パス/ホストベースのルーティング」「HTTP/HTTPS」「WAF」は ALB、「TCP/UDP」「固定 IP」「極めて低いレイテンシ」は NLB。",
+      "「セキュリティアプライアンスを透過的に経由」は GWLB がキーワード。",
+      "NLB は L4 のため HTTP ヘッダを見たルーティングができない点を押さえる。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "HTTPS の Web アプリで、URL パスに応じて複数のマイクロサービスへルーティングし、WAF で保護したい。",
+        "recommendedServiceId": "alb",
+        "reason": "ALB は L7 でパス・ホストベースのルーティングができ、WAF や ACM と組み合わせやすいため。"
+      },
+      {
+        "requirement": "ゲームサーバーの TCP 通信を低レイテンシで分散し、クライアントの許可リスト用に固定 IP を提供したい。",
+        "recommendedServiceId": "nlb",
+        "reason": "NLB は L4 で TCP/UDP の高スループット分散に優れ、静的 IP を利用できるため。"
+      },
+      {
+        "requirement": "検査 VPC に配置したサードパーティ製ファイアウォールを、全 VPC の通信が透過的に経由するようにしたい。",
+        "recommendedServiceId": "gwlb",
+        "reason": "GWLB は L3 でパケットを透過的にアプライアンスへ転送するため。"
+      }
+    ],
+    "relatedTags": [
+      "networking",
+      "elb",
+      "alb",
+      "nlb",
+      "gwlb",
+      "load-balancing"
+    ],
+    "references": [
+      {
+        "title": "Elastic Load Balancing ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      },
+      {
+        "title": "Application Load Balancer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+      },
+      {
+        "title": "Network Load Balancer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-cloudwatch-cloudtrail-config",
+    "title": "Amazon CloudWatch / AWS CloudTrail / AWS Config",
+    "category": "monitoring",
+    "serviceIds": [
+      "amazon-cloudwatch",
+      "aws-cloudtrail",
+      "aws-config"
+    ],
+    "summary": "監視・監査・ガバナンスの 3 サービスを、「何を記録するか」（性能とログ、API 操作、設定状態）で整理します。この 3 つは置き換えではなく補完関係です。",
+    "matrix": {
+      "basic": {
+        "amazon-cloudwatch": "メトリクス、ログ、アラーム、ダッシュボードでリソースとアプリの状態を監視する。",
+        "aws-cloudtrail": "誰がどの API をいつ実行したかを記録する監査・ガバナンスサービス。",
+        "aws-config": "AWS リソースの設定履歴を記録し、ルールへの準拠状況を評価する。"
+      },
+      "data-model": {
+        "amazon-cloudwatch": "名前空間・ディメンション付きのメトリクス、ログイベント、アラーム。",
+        "aws-cloudtrail": "イベント（API 呼び出しの記録）。管理イベントとデータイベントがある。",
+        "aws-config": "構成項目（リソース設定のスナップショット）と構成履歴、ルール評価結果。"
+      },
+      "performance": {
+        "amazon-cloudwatch": "ほぼリアルタイムにメトリクスとログを収集・集計し、アラームで通知できる。",
+        "aws-cloudtrail": "API 呼び出しを記録し、S3 や CloudWatch Logs へ配信。大量のデータイベントは追加設定が必要。",
+        "aws-config": "設定変更を継続的に記録し、ルール評価を実行する。評価タイミングは変更時や定期実行。"
+      },
+      "availability": {
+        "amazon-cloudwatch": "マネージドで高可用。リージョンごとにデータを保持し、複数リージョンはダッシュボード等で集約。",
+        "aws-cloudtrail": "全リージョン・全アカウントの証跡を組織単位で集約できる。",
+        "aws-config": "リージョン単位で記録し、集約アカウントで複数アカウント・リージョンのデータを集約できる。"
+      },
+      "security": {
+        "amazon-cloudwatch": "IAM によるアクセス制御と KMS 暗号化。ロググループの保持設定に注意。",
+        "aws-cloudtrail": "証跡の S3 バケット保護や KMS 暗号化、ログファイル整合性検証が重要。",
+        "aws-config": "設定履歴は監査証跡として重要。IAM と S3 暗号化で保護する。"
+      },
+      "ops-overhead": {
+        "amazon-cloudwatch": "メトリクスやアラームの設計、ログ保持とコスト管理が必要。",
+        "aws-cloudtrail": "証跡を有効化し、保存先と保持期間を設計する。運用負荷は比較的低い。",
+        "aws-config": "ルールや修復アクションの設計が必要。対象リソースが多いと評価コストが増える。"
+      },
+      "cost": {
+        "amazon-cloudwatch": "メトリクス、ログ取り込み・保存、アラーム、ダッシュボード等の従量課金。",
+        "aws-cloudtrail": "管理イベントの初回証跡配信は無料。追加コピー・データイベント・S3 保存等に料金。",
+        "aws-config": "構成項目の記録数、ルール評価数、コンフォーマンスパック数等の従量課金。"
+      },
+      "selection": {
+        "amazon-cloudwatch": "リソースの性能監視、ログ調査、アラーム通知、自動スケーリング連携を行いたい場合。",
+        "aws-cloudtrail": "API 操作の監査、インシデント調査、コンプライアンスの証跡が必要な場合。",
+        "aws-config": "リソース設定の準拠評価、設定変更履歴、自動修復のガバナンスが必要な場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-cloudwatch": [
+        "パフォーマンス監視とアラーム通知",
+        "アプリケーションログの収集・分析",
+        "メトリクスに基づく自動スケーリング"
+      ],
+      "aws-cloudtrail": [
+        "API 操作の監査証跡",
+        "セキュリティインシデントの原因調査",
+        "コンプライアンスのための操作ログ保存"
+      ],
+      "aws-config": [
+        "リソース設定のコンプライアンス評価",
+        "設定変更の履歴追跡と構成ドリフト検出",
+        "ルール逸脱時の自動修復"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-cloudwatch": [
+        "API 操作の完全な監査ログや設定準拠の評価を単独で行う用途"
+      ],
+      "aws-cloudtrail": [
+        "リアルタイムの性能監視やリソース設定の準拠評価を単独で行う用途"
+      ],
+      "aws-config": [
+        "アプリケーションのメトリクス監視や API 操作の詳細な監査を単独で行う用途"
+      ]
+    },
+    "examTips": [
+      "「性能監視・アラーム・ログ」は CloudWatch、「API 操作の記録・監査」は CloudTrail、「リソース設定の履歴とルール評価」は Config と結びつける。",
+      "CloudTrail は操作の記録、Config は設定の状態と変化、CloudWatch は稼働状況の監視という役割の違いを混同しない。",
+      "3 つは組み合わせて使う。例: Config で逸脱検出 → EventBridge → Lambda → CloudTrail で操作を確認。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "本番環境で S3 バケットが誤ってパブリックに変更された場合に、その設定変更の履歴を追い、ルール違反として検出したい。",
+        "recommendedServiceId": "aws-config",
+        "reason": "Config はリソース設定の履歴を記録し、ルールに基づいて準拠状況を評価できるため。"
+      },
+      {
+        "requirement": "不正アクセスが疑われる場合に、誰がいつどの IAM 操作や S3 操作を実行したかを確認したい。",
+        "recommendedServiceId": "aws-cloudtrail",
+        "reason": "CloudTrail は API 呼び出しの実行者・時刻・操作内容を記録する監査サービスのため。"
+      },
+      {
+        "requirement": "EC2 の CPU 使用率が高くなったらアラームを上げ、Auto Scaling をトリガーしたい。",
+        "recommendedServiceId": "amazon-cloudwatch",
+        "reason": "CloudWatch はメトリクスを監視し、しきい値に基づくアラームで Auto Scaling 等をトリガーできるため。"
+      }
+    ],
+    "relatedTags": [
+      "monitoring",
+      "cloudwatch",
+      "cloudtrail",
+      "config",
+      "audit",
+      "observability"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudWatch ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      },
+      {
+        "title": "AWS CloudTrail ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      },
+      {
+        "title": "AWS Config デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-iam-user-role",
+    "title": "IAM ユーザー / IAM ロール",
+    "category": "security",
+    "serviceIds": [
+      "iam-user",
+      "iam-role"
+    ],
+    "relatedServiceIds": [
+      "aws-iam",
+      "aws-iam-identity-center"
+    ],
+    "summary": "IAM の ID のうち、長期的な認証情報を持つユーザーと、一時的な認証情報を引き受けるロールの違いを、用途・セキュリティ・運用の観点で比較します。",
+    "matrix": {
+      "basic": {
+        "iam-user": "AWS アカウント内の特定の人間またはアプリケーションを表す ID。パスワードやアクセスキーを持てる。",
+        "iam-role": "信頼された主体が引き受けることで一時的な認証情報を得られる ID。特定のユーザーに紐づかない。"
+      },
+      "data-model": {
+        "iam-user": "名前付きの永続 ID。付与したポリシーに従って操作できる。",
+        "iam-role": "信頼ポリシーで誰が引き受けられるかを定義し、許可ポリシーで権限を定義する。"
+      },
+      "performance": {
+        "iam-user": "認証情報の有効性は長期間続くため、適切なローテーションが運用課題になる。",
+        "iam-role": "STS により短期間の認証情報が発行され、自動的に期限切れになる。"
+      },
+      "availability": {
+        "iam-user": "アカウント内の永続的な ID のため、退職・異動時の無効化や棚卸しを運用で管理する必要がある。",
+        "iam-role": "セッションやロールの引き受けに依存する。IAM Identity Center やフェデレーションで一元的に管理できる。"
+      },
+      "security": {
+        "iam-user": "長期のアクセスキーは漏洩リスクが高い。MFA やキーのローテーションが必須。",
+        "iam-role": "一時認証情報を使うため、キーをコードや設定に埋め込まずに済み、最小権限と監査に適する。"
+      },
+      "ops-overhead": {
+        "iam-user": "ユーザーごとの鍵管理、パスワード管理、定期的な棚卸しの負担が大きい。",
+        "iam-role": "ロールの設計と信頼ポリシーの管理は必要だが、長期的なキー管理が不要でスケールしやすい。"
+      },
+      "cost": {
+        "iam-user": "IAM の利用自体に料金はかからない。",
+        "iam-role": "IAM および STS の利用自体に料金はかからない。"
+      },
+      "selection": {
+        "iam-user": "AWS を学習する個人や、どうしても長期アクセスキーが必要なレガシーなツール等の限定的な用途。",
+        "iam-role": "EC2・Lambda 等の AWS サービス、クロスアカウントアクセス、人間のフェデレーション、標準的なアプリケーション権限付与。"
+      }
+    },
+    "bestFor": {
+      "iam-user": [
+        "学習・検証目的で 1 つのアカウントに限定した利用",
+        "長期アクセスキーしか対応しないレガシーツールの一時的な利用"
+      ],
+      "iam-role": [
+        "EC2 や Lambda からの AWS サービス利用",
+        "クロスアカウントアクセスとフェデレーション",
+        "最小権限の一時認証情報をアプリケーションに付与する場合"
+      ]
+    },
+    "notIdealFor": {
+      "iam-user": [
+        "本番アプリケーションに長期アクセスキーを埋め込む用途",
+        "多数の従業員の権限をアカウントごとに管理する用途"
+      ],
+      "iam-role": [
+        "有効期限のない固定アクセスキーがどうしても必要なレガシーシステム（ただし代替を優先検討）"
+      ]
+    },
+    "examTips": [
+      "「一時認証情報」「EC2 に権限を付与」「クロスアカウント」は IAM ロール。",
+      "アクセスキーをコードに埋め込まず、EC2 インスタンスプロファイルや Lambda の実行ロールを使うのがベストプラクティス。",
+      "人には IAM Identity Center、AWS サービスにはロール、アプリのエンドユーザーには Cognito と整理する。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "プライベートサブネットの EC2 上で動くアプリが、コードにアクセスキーを保存せずに S3 へアクセスできるようにしたい。",
+        "recommendedServiceId": "iam-role",
+        "reason": "EC2 インスタンスプロファイルとしてロールを付与し、一時認証情報を自動的に取得できるため。"
+      },
+      {
+        "requirement": "検証用の単一アカウントで、CLI を使って学習するための最小限の ID を作成したい。",
+        "recommendedServiceId": "iam-user",
+        "reason": "IAM ユーザーは単一アカウント内の操作者として利用でき、学習目的では構成しやすいため（MFA 等の保護は必須）。"
+      }
+    ],
+    "relatedTags": [
+      "security",
+      "iam",
+      "iam-user",
+      "iam-role",
+      "least-privilege",
+      "sts"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+      },
+      {
+        "title": "IAM ロール",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-sg-nacl",
+    "title": "セキュリティグループ / ネットワーク ACL",
+    "category": "networking",
+    "serviceIds": [
+      "security-group",
+      "network-acl"
+    ],
+    "relatedServiceIds": [
+      "amazon-vpc"
+    ],
+    "summary": "VPC の代表的なアクセス制御を、適用範囲（インスタンス・サブネット）、ステートフル/ステートレス、許可/拒否ルールの違いで比較します。多層防御として組み合わせて使います。",
+    "matrix": {
+      "basic": {
+        "security-group": "ENI（インスタンス等）に適用する仮想ファイアウォール。許可ルールで通信を制御する。",
+        "network-acl": "サブネットに適用する仮想ファイアウォール。許可ルールと拒否ルールの両方を設定できる。"
+      },
+      "data-model": {
+        "security-group": "許可ルールのみを定義し、明示的に許可されていない通信はすべて拒否される。",
+        "network-acl": "ルール番号順に評価し、一致したルールで許可または拒否する。最後に暗黙の拒否ルールがある。"
+      },
+      "performance": {
+        "security-group": "ステートフル。許可された通信の戻り通信は自動的に許可される。",
+        "network-acl": "ステートレス。戻り通信もエフェメラルポートを含めて明示的に許可する必要がある。"
+      },
+      "availability": {
+        "security-group": "複数のサブネットや AZ にまたがるリソースに同じグループを適用できる。",
+        "network-acl": "サブネット単位の適用になるため、AZ ごとにサブネットの NACL を確認する。"
+      },
+      "security": {
+        "security-group": "インスタンス単位のきめ細かな制御に適し、参照グループによる柔軟なルールも可能。",
+        "network-acl": "サブネット境界での拒否ルールや IP レンジ単位のブロックに適する。"
+      },
+      "ops-overhead": {
+        "security-group": "ルール管理が比較的シンプル。ただしグループ数を増やしすぎると管理が複雑になる。",
+        "network-acl": "ルール番号の順序管理や、エフェメラルポートを含む戻り通信の設定に注意が必要。"
+      },
+      "cost": {
+        "security-group": "セキュリティグループ自体の追加料金はなく、利用するリソースの料金のみ。",
+        "network-acl": "ネットワーク ACL 自体の追加料金はなく、利用するリソースの料金のみ。"
+      },
+      "selection": {
+        "security-group": "EC2、RDS、ENI、Lambda の ENI など、リソース単位のアクセス制御が中心の場合。",
+        "network-acl": "サブネット全体に対する追加の防御層や、特定 IP レンジの明示的な拒否が必要な場合。"
+      }
+    },
+    "bestFor": {
+      "security-group": [
+        "リソース単位の許可ベースのアクセス制御",
+        "アプリケーションやサービスごとに異なる通信要件の管理",
+        "参照グループを使った動的なルール管理"
+      ],
+      "network-acl": [
+        "サブネット境界での明示的な拒否ルール",
+        "IP アドレスレンジ単位のブロック",
+        "セキュリティグループと組み合わせた多層防御"
+      ]
+    },
+    "notIdealFor": {
+      "security-group": [
+        "明示的な拒否ルールをルール表に含めて IP レンジを一括ブロックしたい場合（NACL の方が向く）"
+      ],
+      "network-acl": [
+        "リソース単位の細かな許可制御や、多数のサービスごとに異なるルールを管理する場合"
+      ]
+    },
+    "examTips": [
+      "セキュリティグループは「ステートフル」「許可ルールのみ」「ENI 単位」。NACL は「ステートレス」「許可と拒否」「サブネット単位」。",
+      "NACL は戻り通信のためにエフェメラルポート（1024-65535 等）の許可が必要な点が頻出。",
+      "セキュリティグループは同じグループを参照してルールを設定できる。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "Web サーバーのインスタンスには 443 番ポートだけを許可し、他の通信は自動的に禁止したい。",
+        "recommendedServiceId": "security-group",
+        "reason": "セキュリティグループは許可ルールのみで構成でき、明示的に許可されない通信を拒否するステートフルな制御のため。"
+      },
+      {
+        "requirement": "特定の悪意ある IP アドレス範囲からの通信をサブネット境界で明示的に拒否したい。",
+        "recommendedServiceId": "network-acl",
+        "reason": "NACL はサブネット単位で拒否ルールを設定でき、IP レンジ単位のブロックに適するため。"
+      }
+    ],
+    "relatedTags": [
+      "networking",
+      "security-group",
+      "network-acl",
+      "vpc",
+      "firewall"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC セキュリティグループ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      },
+      {
+        "title": "ネットワーク ACL",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-natgw-igw",
+    "title": "NAT ゲートウェイ / インターネットゲートウェイ",
+    "category": "networking",
+    "serviceIds": [
+      "nat-gateway",
+      "internet-gateway"
+    ],
+    "relatedServiceIds": [
+      "amazon-vpc"
+    ],
+    "summary": "どちらも VPC を外部と接続するゲートウェイですが、インターネットゲートウェイ（IGW）はパブリックサブネットの双方向通信、NAT ゲートウェイはプライベートサブネットからのアウトバウンド通信に使います。",
+    "matrix": {
+      "basic": {
+        "nat-gateway": "プライベートサブネットのインスタンスが、インターネットへアウトバウンド接続するためのマネージド NAT ゲートウェイ。",
+        "internet-gateway": "VPC とインターネットを接続し、パブリック IP を持つリソースとの双方向通信を可能にする VPC コンポーネント。"
+      },
+      "data-model": {
+        "nat-gateway": "パブリックサブネット（または指定サブネット）に配置し、プライベートサブネットのルートテーブルから参照する。",
+        "internet-gateway": "VPC に 1 つアタッチし、パブリックサブネットのルートテーブルにデフォルトルートを追加する。"
+      },
+      "performance": {
+        "nat-gateway": "マネージドで自動スケールするが、帯域や接続数に応じたデータ処理料金が発生する。",
+        "internet-gateway": "マネージドで高帯域に対応。VPC ごとに 1 つアタッチする。"
+      },
+      "availability": {
+        "nat-gateway": "AZ を指定するゾーン型 NAT ゲートウェイは単一 AZ に配置されるため、高可用性には AZ ごとに 1 つ作成してルートを分ける必要がある。複数 AZ にまたがる Regional NAT Gateway も提供されており、用途に応じて選択する。",
+        "internet-gateway": "リージョン内で高可用に提供され、AZ 障害の影響を受けにくい。"
+      },
+      "security": {
+        "nat-gateway": "プライベート IP の送信元を変換し、外部からは NAT ゲートウェイへ直接アクセスできない。インバウンドは開始できない。",
+        "internet-gateway": "パブリック IP を持つインスタンスを直接公開する。セキュリティグループや NACL で保護する必要がある。"
+      },
+      "ops-overhead": {
+        "nat-gateway": "マネージドだが、AZ ごとの配置や Elastic IP、ルートテーブルの管理が必要。",
+        "internet-gateway": "VPC にアタッチしてルートを設定するシンプルな管理。"
+      },
+      "cost": {
+        "nat-gateway": "稼働時間課金とデータ処理量に応じた従量課金がかかる。",
+        "internet-gateway": "IGW 自体の追加料金はなく、パブリック IPv4 アドレスやデータ転送料金がかかる。"
+      },
+      "selection": {
+        "nat-gateway": "プライベートサブネットから、ソフトウェア更新や外部 API 呼び出しなどのアウトバウンド通信を行いたい場合。",
+        "internet-gateway": "Web サーバーや ALB など、インターネットからアクセスされるパブリックサブネットのリソースを置く場合。"
+      }
+    },
+    "bestFor": {
+      "nat-gateway": [
+        "プライベートサブネットからのアウトバウンド通信",
+        "パッチ取得や外部 API 呼び出しをセキュアに行う構成",
+        "インバウンド通信を公開したくないアプリケーション"
+      ],
+      "internet-gateway": [
+        "インターネット公開する ALB や Web サーバー",
+        "パブリックサブネットとインターネット間の双方向通信",
+        "パブリック IPv4 アドレスを持つリソースの配置"
+      ]
+    },
+    "notIdealFor": {
+      "nat-gateway": [
+        "インターネットからのインバウンド接続を受け付ける用途",
+        "同一 AZ 単一構成で高可用性を重視する本番環境"
+      ],
+      "internet-gateway": [
+        "プライベートサブネットからのアウトバウンド専用接続（NAT ゲートウェイを使う）",
+        "インターネットとの通信を完全に遮断したいプライベート専用サブネット"
+      ]
+    },
+    "examTips": [
+      "プライベートサブネット → インターネットへのアウトバウンドは NAT ゲートウェイ、インターネット → パブリックサブネットの双方向は IGW。",
+      "NAT ゲートウェイは AZ 単位で配置されるため、高可用性には AZ ごとに作成し、各 AZ のプライベートサブネットのルートを同じ AZ の NAT へ向ける。",
+      "NAT ゲートウェイのデータ処理料金は SAA のコスト問題で頻出。S3/DynamoDB なら VPC エンドポイントで回避できる。ゾーン型は単一 AZ、複数 AZ 対応の Regional NAT Gateway もある。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "プライベートサブネットの EC2 が、インターネット公開せずに OS パッチをダウンロードできるようにしたい。",
+        "recommendedServiceId": "nat-gateway",
+        "reason": "NAT ゲートウェイはプライベートサブネットからのアウトバウンド通信を可能にし、インバウンドは許可しないため。"
+      },
+      {
+        "requirement": "複数 AZ のパブリックサブネットに配置した ALB をインターネットに公開したい。",
+        "recommendedServiceId": "internet-gateway",
+        "reason": "IGW が VPC のパブリックサブネットとインターネットの双方向通信を可能にするため。"
+      }
+    ],
+    "relatedTags": [
+      "networking",
+      "nat-gateway",
+      "internet-gateway",
+      "vpc",
+      "subnet"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC NAT ゲートウェイ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      },
+      {
+        "title": "インターネットゲートウェイ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-cloudfront-globalaccelerator",
+    "title": "Amazon CloudFront / AWS Global Accelerator",
+    "category": "networking",
+    "serviceIds": [
+      "amazon-cloudfront",
+      "aws-global-accelerator"
+    ],
+    "summary": "どちらもグローバルなエッジを活用してアプリケーションの性能と可用性を高めますが、CloudFront は HTTP/HTTPS コンテンツのキャッシュ配信（CDN）、Global Accelerator は TCP/UDP の経路最適化と静的 IP を提供します。",
+    "matrix": {
+      "basic": {
+        "amazon-cloudfront": "エッジロケーションでコンテンツをキャッシュし、HTTP/HTTPS のリクエストを高速に配信する CDN。通常は共有のエッジ IP を使うが、Anycast の静的 IP アドレスをオプションで利用できる。",
+        "aws-global-accelerator": "エニーキャストの静的 IP を入口に、AWS のグローバルネットワークで TCP/UDP 通信を最適なエンドポイントへ転送する。"
+      },
+      "data-model": {
+        "amazon-cloudfront": "ディストリビューション、オリジン、キャッシュビヘイビア、キャッシュキーでコンテンツを管理する。",
+        "aws-global-accelerator": "アクセラレーター、リスナー、エンドポイントグループ、エンドポイントで経路を管理する。"
+      },
+      "performance": {
+        "amazon-cloudfront": "キャッシュヒット時はエッジから即座に配信し、オリジン負荷とレイテンシを大幅に下げられる。",
+        "aws-global-accelerator": "キャッシュはせず、クライアントから最寄りのエッジ→AWS バックボーン経由でオリジンへ転送し、TCP/UDP のレイテンシを改善する。"
+      },
+      "availability": {
+        "amazon-cloudfront": "エッジロケーションの分散とオリジンフェイルオーバー（オリジングループ）で可用性を高める。",
+        "aws-global-accelerator": "エンドポイントのヘルスチェックに基づき、正常なリージョンやターゲットへ自動フェイルオーバーする。"
+      },
+      "security": {
+        "amazon-cloudfront": "TLS 終端、ACM 証明書、WAF/Shield 連携、署名付き URL や OAC によるオリジン保護。",
+        "aws-global-accelerator": "AWS Shield Standard による保護、クライアント IP 保持の設定、VPC セキュリティグループとの併用。"
+      },
+      "ops-overhead": {
+        "amazon-cloudfront": "キャッシュポリシーや無効化、オリジン設定の管理が必要。マネージドで運用負荷は低い。",
+        "aws-global-accelerator": "リスナーやエンドポイントグループの設定は比較的シンプル。キャッシュ制御は不要。"
+      },
+      "cost": {
+        "amazon-cloudfront": "エッジからのデータ転送量、リクエスト数、無効化等に応じた従量課金。",
+        "aws-global-accelerator": "アクセラレーターの時間固定費と、データ転送料金（DT-Premium）に応じた従量課金。"
+      },
+      "selection": {
+        "amazon-cloudfront": "静的・動的 HTTP/HTTPS コンテンツのキャッシュ配信、セキュリティ強化、エッジ処理が要件の場合。",
+        "aws-global-accelerator": "TCP/UDP、固定 IP、非 HTTP プロトコル、DNS キャッシュの影響を避けたいマルチリージョン構成の場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-cloudfront": [
+        "静的コンテンツや動画のグローバル配信",
+        "Web サイトの HTTPS 化とキャッシュによる高速化",
+        "署名付き URL やエッジ関数を使った配信制御"
+      ],
+      "aws-global-accelerator": [
+        "ゲーム・VoIP など TCP/UDP の低レイテンシ通信",
+        "固定 IP を必要とするクライアント",
+        "複数リージョンの ALB/NLB への高速フェイルオーバー"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-cloudfront": [
+        "UDP や TCP の非 HTTP プロトコルの経路最適化",
+        "クライアントに固定 IP を提供することが必須の要件（Anycast 静的 IP のオプションはあるが、Global Accelerator の TCP/UDP 向け静的 IP とは用途が異なる）"
+      ],
+      "aws-global-accelerator": [
+        "HTTP コンテンツのキャッシュによるオリジン負荷軽減が主目的の場合（CloudFront が適する）"
+      ]
+    },
+    "examTips": [
+      "「キャッシュ」「CDN」「HTTP/HTTPS」「静的コンテンツ」は CloudFront、「固定 IP」「TCP/UDP」「非 HTTP」「経路最適化（キャッシュなし）」は Global Accelerator。",
+      "CloudFront は L7、Global Accelerator は L4 相当の経路制御と整理する。",
+      "Global Accelerator は DNS 応答を待たずにエニーキャスト IP で即座に最適経路へ誘導できる点が Route 53 との違い。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "世界中のユーザーに静的コンテンツと動画を低レイテンシで配信し、オリジンへの負荷を下げたい。",
+        "recommendedServiceId": "amazon-cloudfront",
+        "reason": "CloudFront はエッジでコンテンツをキャッシュし、リクエスト数とオリジン負荷を削減できるため。"
+      },
+      {
+        "requirement": "UDP ベースのゲームサーバーを複数リージョンで運用し、固定 IP と高速なリージョンフェイルオーバーを実現したい。",
+        "recommendedServiceId": "aws-global-accelerator",
+        "reason": "Global Accelerator は静的エニーキャスト IP と TCP/UDP の経路最適化、ヘルスチェックによるフェイルオーバーを提供するため。"
+      }
+    ],
+    "relatedTags": [
+      "networking",
+      "cloudfront",
+      "global-accelerator",
+      "cdn",
+      "edge"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      },
+      {
+        "title": "AWS Global Accelerator デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-dx-vpn",
+    "title": "AWS Direct Connect / AWS Site-to-Site VPN",
+    "category": "networking",
+    "serviceIds": [
+      "aws-direct-connect",
+      "aws-site-to-site-vpn"
+    ],
+    "summary": "オンプレミスと AWS を接続する 2 方式を、帯域・レイテンシの安定性、導入までの時間、暗号化、コストの観点で比較します。両者を組み合わせて冗長化する設計も一般的です。",
+    "matrix": {
+      "basic": {
+        "aws-direct-connect": "オンプレミスから AWS のロケーションへ専用の物理接続を確立するサービス。",
+        "aws-site-to-site-vpn": "インターネット上に IPsec の暗号化トンネルを張り、オンプレミスと VPC を接続するサービス。"
+      },
+      "data-model": {
+        "aws-direct-connect": "専用ポート、VIF（プライベート/パブリック/トランジット）、仮想インターフェイスで接続を構成する。",
+        "aws-site-to-site-vpn": "VPN 接続、カスタマーゲートウェイ、ターゲットゲートウェイ（VGW/TGW）、2 本のトンネルで構成する。"
+      },
+      "performance": {
+        "aws-direct-connect": "帯域とレイテンシが安定し、大容量データ転送に強い。",
+        "aws-site-to-site-vpn": "帯域や遅延はインターネット回線の品質に依存し、変動しやすい。"
+      },
+      "availability": {
+        "aws-direct-connect": "単一接続は障害リスクがあるため、複数接続や複数ロケーション、VPN バックアップで冗長化する。",
+        "aws-site-to-site-vpn": "2 本のトンネルで冗長化できるが、インターネット経路自体の障害の影響は受ける。"
+      },
+      "security": {
+        "aws-direct-connect": "専用線だが標準では暗号化されない。MACsec によるレイヤー 2 暗号化に対応し（対応ポート・接続に限る）、必要に応じて VPN over Direct Connect 等も併用する。",
+        "aws-site-to-site-vpn": "IPsec による暗号化が標準で、インターネット上の通信を保護する。"
+      },
+      "ops-overhead": {
+        "aws-direct-connect": "回線事業者やコロケーション契約、物理接続の開通に時間と運用調整が必要。",
+        "aws-site-to-site-vpn": "設定後は比較的短期間で開通でき、運用負荷も低い。"
+      },
+      "cost": {
+        "aws-direct-connect": "ポート時間（容量・接続タイプ）とデータ転送量の料金に加え、回線事業者・コロケーション費用が別途かかる。",
+        "aws-site-to-site-vpn": "VPN 接続の時間料金とインターネット転送料金で、比較的低コストから始められる。"
+      },
+      "selection": {
+        "aws-direct-connect": "帯域・レイテンシの安定性や大容量の継続転送が求められる基幹連携。",
+        "aws-site-to-site-vpn": "迅速に接続したい、コストを抑えたい、小規模拠点やバックアップ回線として使いたい場合。"
+      }
+    },
+    "bestFor": {
+      "aws-direct-connect": [
+        "安定した高帯域・低レイテンシが求められる基幹システム連携",
+        "大量データの継続的な転送",
+        "ハイブリッドクラウドのプライベート接続"
+      ],
+      "aws-site-to-site-vpn": [
+        "迅速なオンプレミス接続",
+        "Direct Connect のバックアップ回線",
+        "小規模拠点や開発環境の接続"
+      ]
+    },
+    "notIdealFor": {
+      "aws-direct-connect": [
+        "とりあえず短期間で接続したい場合（開通に時間がかかる）",
+        "回線コストを最小限に抑えたい小規模接続"
+      ],
+      "aws-site-to-site-vpn": [
+        "帯域保証や安定した低レイテンシが必須の基幹接続",
+        "インターネット経由を避けることがセキュリティ要件の場合"
+      ]
+    },
+    "examTips": [
+      "「専用線」「安定した帯域・レイテンシ」「大容量」は Direct Connect、「迅速」「暗号化」「インターネット経由」「バックアップ回線」は Site-to-Site VPN。",
+      "Direct Connect 単体は標準では暗号化されないため、暗号化要件がある場合は MACsec や VPN over Direct Connect 等を検討する。",
+      "本番の高可用構成では Direct Connect と VPN を組み合わせた冗長化が頻出。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "オンプレミスの基幹システムと AWS 間で大量データを安定した帯域と低レイテンシで継続転送したい。",
+        "recommendedServiceId": "aws-direct-connect",
+        "reason": "Direct Connect は専用線で安定した帯域とレイテンシを提供し、大容量の継続転送に適するため。"
+      },
+      {
+        "requirement": "小規模な支店と VPC を、短期間かつ低コストで暗号化接続したい。",
+        "recommendedServiceId": "aws-site-to-site-vpn",
+        "reason": "Site-to-Site VPN はインターネット経由の IPsec 暗号化トンネルで、迅速かつ比較的低コストに接続できるため。"
+      }
+    ],
+    "relatedTags": [
+      "networking",
+      "direct-connect",
+      "vpn",
+      "hybrid",
+      "site-to-site-vpn"
+    ],
+    "references": [
+      {
+        "title": "AWS Direct Connect ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "AWS Site-to-Site VPN ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:37:00+09:00",
+    "version": 2
+  },
+  {
+    "id": "cmp-guardduty-inspector-macie",
+    "title": "Amazon GuardDuty / Amazon Inspector / Amazon Macie",
+    "category": "security",
+    "serviceIds": [
+      "amazon-guardduty",
+      "amazon-inspector",
+      "amazon-macie"
+    ],
+    "summary": "3 つともセキュリティ検出サービスですが、検出対象が異なります。GuardDuty は脅威、Inspector は脆弱性、Macie は S3 の機密データです。目的に応じて使い分け、Security Hub CSPM で集約します。",
+    "matrix": {
+      "basic": {
+        "amazon-guardduty": "CloudTrail の管理イベントと S3 データイベント、VPC フローログ等を分析し、不正アクセスやマルウェアなど脅威の兆候を検出する。",
+        "amazon-inspector": "EC2、ECR イメージ、Lambda の脆弱性（CVE）や露出を継続的に評価する。",
+        "amazon-macie": "S3 のオブジェクトを分析し、PII などの機密データや公開リスクを検出する。"
+      },
+      "data-model": {
+        "amazon-guardduty": "検出結果（Finding）を重要度付きで提供。ログ分析を中心に、エージェント不要。",
+        "amazon-inspector": "脆弱性の検出結果を重要度・影響度付きで提供。EC2 や ECR のスキャン結果。",
+        "amazon-macie": "機密データ検出結果とバケットのセキュリティ評価を提供。"
+      },
+      "performance": {
+        "amazon-guardduty": "AWS 全体のログを継続的に機械学習と脅威インテリジェンスで分析。",
+        "amazon-inspector": "リソースの変更時や定期スキャンで継続的に評価。",
+        "amazon-macie": "スケジュールした検出ジョブや自動検出で S3 データをサンプリング・分析。"
+      },
+      "availability": {
+        "amazon-guardduty": "マネージドで複数アカウント・リージョンに展開し、委任管理者で集約できる。",
+        "amazon-inspector": "同様に複数アカウント・リージョンで有効化し、組織全体をカバーできる。",
+        "amazon-macie": "複数アカウントの組織構成に対応し、中央管理が可能。"
+      },
+      "security": {
+        "amazon-guardduty": "検出と通知が中心で、ブロックは行わない。EventBridge で自動対応と連携する。",
+        "amazon-inspector": "脆弱性の優先順位付けを行い、パッチ適用や修正は別途運用で対応する。",
+        "amazon-macie": "機密データの場所を特定し、アクセス制御の是正は別途行う。結果の取り扱いにも注意が必要。"
+      },
+      "ops-overhead": {
+        "amazon-guardduty": "有効化すればエージェント不要で運用が始まる。検出結果への対応フローを整備する。",
+        "amazon-inspector": "EC2 には SSM エージェント等が必要な場合がある。検出結果の優先順位付けと修復計画が必要。",
+        "amazon-macie": "検出ジョブの対象範囲と頻度の設計がコストと運用に影響する。"
+      },
+      "cost": {
+        "amazon-guardduty": "分析する CloudTrail の管理イベントと S3 データイベント、VPC フローログ、DNS ログ等の量に応じた従量課金。",
+        "amazon-inspector": "対象インスタンス数と評価時間、イメージのスキャン量、Lambda 関数の数と対象期間に応じた従量課金。",
+        "amazon-macie": "分析した S3 データ量と検出ジョブの実行量に応じた従量課金。"
+      },
+      "selection": {
+        "amazon-guardduty": "不審な API 呼び出しや通信、アカウント侵害の兆候を検知したい場合。",
+        "amazon-inspector": "EC2 やコンテナのソフトウェア脆弱性を管理したい場合。",
+        "amazon-macie": "S3 に保存された個人情報や機密情報の有無を確認したい場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-guardduty": [
+        "不正アクセスやアカウント乗っ取りの検知",
+        "暗号通貨マイニングなど不審な通信の検出",
+        "複数アカウントの脅威監視"
+      ],
+      "amazon-inspector": [
+        "EC2 の CVE 脆弱性管理",
+        "ECR イメージのデプロイ前スキャン",
+        "Lambda の依存関係の脆弱性確認"
+      ],
+      "amazon-macie": [
+        "S3 の個人情報探索とデータ保護",
+        "データプライバシー規制への対応支援",
+        "公開バケットのリスク可視化"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-guardduty": [
+        "EC2 の OS パッケージの脆弱性一覧や S3 の個人情報検索が主目的の場合"
+      ],
+      "amazon-inspector": [
+        "実行時の不正活動の検知や DDoS 防御が主目的の場合"
+      ],
+      "amazon-macie": [
+        "EC2 の脆弱性スキャンやリアルタイムの脅威検知が主目的の場合"
+      ]
+    },
+    "examTips": [
+      "「脅威検知」は GuardDuty、「脆弱性スキャン（EC2/ECR/Lambda）」は Inspector、「S3 の機密データ / PII」は Macie。",
+      "3 つとも検出サービスであり、自動でブロック・修正するわけではない。Security Hub CSPM に集約できる。",
+      "GuardDuty はエージェントレスでログを分析する点も特徴。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "S3 のデータレイクに個人情報が意図せず保存されていないか定期的に確認したい。",
+        "recommendedServiceId": "amazon-macie",
+        "reason": "Macie は S3 内のオブジェクトを機械学習とパターンで分析し、PII などの機密データを検出できるため。"
+      },
+      {
+        "requirement": "EC2 インスタンスの OS パッケージに既知の脆弱性がないか継続的に評価したい。",
+        "recommendedServiceId": "amazon-inspector",
+        "reason": "Inspector は EC2 のソフトウェア脆弱性（CVE）を継続的にスキャンするため。"
+      },
+      {
+        "requirement": "IAM アクセスキーが外部から不正利用され、通常と異なるリージョンで API が呼ばれた疑いを検知したい。",
+        "recommendedServiceId": "amazon-guardduty",
+        "reason": "GuardDuty は CloudTrail 等を分析して不審な API 呼び出しや脅威の兆候を検出するため。"
+      }
+    ],
+    "relatedTags": [
+      "security",
+      "guardduty",
+      "inspector",
+      "macie",
+      "detection"
+    ],
+    "references": [
+      {
+        "title": "Amazon GuardDuty ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      },
+      {
+        "title": "Amazon Inspector ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      },
+      {
+        "title": "Amazon Macie ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-secretsmanager-ssmparam",
+    "title": "AWS Secrets Manager / Systems Manager Parameter Store",
+    "category": "security",
+    "serviceIds": [
+      "aws-secrets-manager",
+      "ssm-parameter-store"
+    ],
+    "relatedServiceIds": [
+      "aws-systems-manager",
+      "aws-secrets-manager"
+    ],
+    "summary": "どちらも設定値や秘密情報を管理できますが、Secrets Manager は秘密情報の安全な保管と自動ローテーションに特化し、Parameter Store は設定値・パラメータの一元管理とコスト効率に優れます。",
+    "matrix": {
+      "basic": {
+        "aws-secrets-manager": "パスワード、API キー、DB 認証情報などの秘密情報を暗号化して保管し、ローテーションを管理するサービス。",
+        "ssm-parameter-store": "Systems Manager の機能として、設定値や構成データ、秘密情報を階層的に保管するパラメータストア。"
+      },
+      "data-model": {
+        "aws-secrets-manager": "シークレット単位で保管し、バージョン管理とステージングラベルを持つ。",
+        "ssm-parameter-store": "階層パス付きのパラメータ（String、StringList、SecureString）。"
+      },
+      "performance": {
+        "aws-secrets-manager": "API 呼び出しでシークレットを取得。アプリや Lambda から利用でき、キャッシュ併用が推奨される。",
+        "ssm-parameter-store": "標準スループットと高スループットモードがあり、パラメータ取得 API を提供する。"
+      },
+      "availability": {
+        "aws-secrets-manager": "マネージドで高可用。クロスリージョン複製による DR にも対応。",
+        "ssm-parameter-store": "マネージドで高可用。リージョン単位で管理する。"
+      },
+      "security": {
+        "aws-secrets-manager": "KMS 暗号化、IAM によるきめ細かなアクセス制御、CloudTrail 監査、自動ローテーション。",
+        "ssm-parameter-store": "SecureString で KMS 暗号化可能。IAM と階層パスでアクセス制御。"
+      },
+      "ops-overhead": {
+        "aws-secrets-manager": "マネージドローテーションは Lambda を用意せずに構成できる場合があり、カスタムローテーションでは Lambda 関数を使う。",
+        "ssm-parameter-store": "シンプルで管理しやすいが、ローテーションは自前で実装する必要がある。"
+      },
+      "cost": {
+        "aws-secrets-manager": "シークレット数と API リクエスト数に応じた従量課金。",
+        "ssm-parameter-store": "標準パラメータは一定数まで無料。アドバンスドパラメータや高スループットは追加料金。"
+      },
+      "selection": {
+        "aws-secrets-manager": "DB 認証情報など自動ローテーションや監査が求められる秘密情報。",
+        "ssm-parameter-store": "アプリ設定値や環境設定、コストを抑えたい秘密情報の保管。"
+      }
+    },
+    "bestFor": {
+      "aws-secrets-manager": [
+        "RDS/Aurora の認証情報の自動ローテーション",
+        "外部 API キーなどライフサイクル管理が必要な秘密情報",
+        "クロスリージョンで共有する秘密情報"
+      ],
+      "ssm-parameter-store": [
+        "アプリケーションの設定値や構成パラメータの管理",
+        "コストを抑えて秘密情報を保管したい場合",
+        "階層パスで環境ごとの設定を整理する用途"
+      ]
+    },
+    "notIdealFor": {
+      "aws-secrets-manager": [
+        "単純な設定値の大量管理や無料枠で済ませたい場合（Parameter Store が適する）"
+      ],
+      "ssm-parameter-store": [
+        "組み込みの自動ローテーションや高度な秘密情報ライフサイクル管理が必須の場合"
+      ]
+    },
+    "examTips": [
+      "「自動ローテーション」「DB 認証情報」は Secrets Manager、「設定値」「コスト重視」「無料枠」は Parameter Store がキーワード。",
+      "Parameter Store の SecureString も暗号化できるが、自動ローテーションは標準機能ではない。Secrets Manager のマネージドローテーションは Lambda 不要で構成できる場合がある（カスタムローテーションは Lambda を使用）。",
+      "どちらも KMS と IAM で保護し、アプリに秘密情報を埋め込まない設計に使う。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "RDS の管理者パスワードを定期的に自動ローテーションし、アプリには Secrets Manager から取得させたい。",
+        "recommendedServiceId": "aws-secrets-manager",
+        "reason": "Secrets Manager は RDS と統合した自動ローテーションを提供するため。"
+      },
+      {
+        "requirement": "複数環境のアプリケーション設定値（ログレベルや機能フラグ）を階層的に管理し、コストを抑えたい。",
+        "recommendedServiceId": "ssm-parameter-store",
+        "reason": "Parameter Store は階層パスで設定値を整理でき、標準パラメータはコスト効率が良いため。"
+      }
+    ],
+    "relatedTags": [
+      "security",
+      "secrets-manager",
+      "parameter-store",
+      "ssm",
+      "secrets"
+    ],
+    "references": [
+      {
+        "title": "AWS Secrets Manager ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "title": "AWS Systems Manager Parameter Store",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-s3-storage-classes",
+    "title": "Amazon S3 ストレージクラスの使い分け",
+    "category": "storage",
+    "serviceIds": [
+      "s3-standard",
+      "s3-intelligent-tiering",
+      "s3-standard-ia",
+      "s3-glacier-classes"
+    ],
+    "relatedServiceIds": [
+      "amazon-s3",
+      "amazon-s3-glacier"
+    ],
+    "summary": "アクセス頻度、取り出し時間、保持期間に応じて S3 のストレージクラスを選びます。Standard は頻繁なアクセス、Intelligent-Tiering は変動するアクセス、Standard-IA は低頻度だが即時アクセス、Glacier 系はアーカイブに適します。",
+    "matrix": {
+      "basic": {
+        "s3-standard": "頻繁にアクセスするデータ向けの標準ストレージクラス。低レイテンシと高スループット。",
+        "s3-intelligent-tiering": "アクセス頻度を監視し、頻繁アクセス層と低頻度アクセス層の間を自動的に移動するクラス。",
+        "s3-standard-ia": "アクセス頻度が低いデータ向けで、必要なときは即時に取り出せる低コストクラス。",
+        "s3-glacier-classes": "長期アーカイブ向けのクラス群。Instant Retrieval、Flexible Retrieval、Deep Archive があり、取り出し時間とコストが異なる。"
+      },
+      "data-model": {
+        "s3-standard": "オブジェクト単位で保存。バケットのライフサイクルで他のクラスへ移行可能。",
+        "s3-intelligent-tiering": "オブジェクトごとにアクセスパターンに応じて自動階層化。少額の監視・階層化料金がかかる。",
+        "s3-standard-ia": "Standard と同じ即時アクセス性だが、最低保存期間と最低課金サイズがある。",
+        "s3-glacier-classes": "アーカイブ用オブジェクト。クラスごとに最低保存期間と取り出し時間が異なる。"
+      },
+      "performance": {
+        "s3-standard": "ミリ秒台の最初のバイトまでの時間と高いスループット。",
+        "s3-intelligent-tiering": "アクセス時は Standard 同様の低レイテンシ。頻繁アクセス層に自動で戻る。",
+        "s3-standard-ia": "即時アクセス可能だが、Standard と比べ取り出し料金やスループット特性が異なる。",
+        "s3-glacier-classes": "Instant Retrieval は即時、Flexible Retrieval は分〜時間、Deep Archive は標準で約 12 時間かかる。"
+      },
+      "availability": {
+        "s3-standard": "複数 AZ にまたがる高い耐久性。",
+        "s3-intelligent-tiering": "複数 AZ にまたがる高い耐久性。",
+        "s3-standard-ia": "Standard-IA は複数 AZ、One Zone-IA は単一 AZ で可用性が低い。",
+        "s3-glacier-classes": "複数 AZ にまたがる高い耐久性。ただし取り出しには時間がかかる場合がある。"
+      },
+      "security": {
+        "s3-standard": "バケットポリシー、IAM、暗号化、アクセスログ等の S3 共通機能を利用可能。",
+        "s3-intelligent-tiering": "S3 共通の暗号化やアクセス制御を利用可能。",
+        "s3-standard-ia": "S3 共通のセキュリティ機能を利用可能。",
+        "s3-glacier-classes": "S3 共通のセキュリティ機能を利用可能。"
+      },
+      "ops-overhead": {
+        "s3-standard": "ライフサイクルルールを設定しなければ移行管理は不要。",
+        "s3-intelligent-tiering": "アクセスパターンの分析や手動移行が不要になる。",
+        "s3-standard-ia": "アクセスが稀なデータをライフサイクルで移行する設計が必要。",
+        "s3-glacier-classes": "取り出し操作と復元時間を考慮した運用設計が必要。"
+      },
+      "cost": {
+        "s3-standard": "保存単価は高めだが、取り出し料金や最低保存期間の制約が少ない。",
+        "s3-intelligent-tiering": "オブジェクトはアクセス頻度に応じて階層別の単価が適用され、監視・階層化の少額料金が加わる。",
+        "s3-standard-ia": "保存単価は Standard より低いが、取り出し料金と最低保存期間・最低課金サイズがある。",
+        "s3-glacier-classes": "保存単価が最も低く抑えられるが、取り出し料金・取り出し時間・最低保存期間の制約が大きい。"
+      },
+      "selection": {
+        "s3-standard": "頻繁に読み書きされ、低レイテンシと高いスループットが必要なデータ。",
+        "s3-intelligent-tiering": "アクセスパターンが不明または変動するデータを自動で最適化したい場合。",
+        "s3-standard-ia": "月に数回程度の低頻度アクセスだが、必要時は即時に取得したいデータ。",
+        "s3-glacier-classes": "四半期・年単位でほとんど参照しない長期保存やコンプライアンスアーカイブ。"
+      }
+    },
+    "bestFor": {
+      "s3-standard": [
+        "頻繁にアクセスされる Web コンテンツやアプリケーションデータ",
+        "低レイテンシと高スループットが求められるデータレイクのホット層"
+      ],
+      "s3-intelligent-tiering": [
+        "アクセス頻度が予測できないデータ",
+        "自動的にコスト最適化したい大規模なデータセット"
+      ],
+      "s3-standard-ia": [
+        "低頻度だが即時アクセスが必要なバックアップやログ",
+        "アクセス回数が少ない参照データ"
+      ],
+      "s3-glacier-classes": [
+        "長期のコンプライアンスアーカイブ",
+        "めったに取り出さない過去データやメディア資産"
+      ]
+    },
+    "notIdealFor": {
+      "s3-standard": [
+        "ほとんどアクセスされない長期保存データ（コストが高くなる）"
+      ],
+      "s3-intelligent-tiering": [
+        "アクセス頻度が完全に予測でき、手動のライフサイクル移行で十分な小規模データ"
+      ],
+      "s3-standard-ia": [
+        "頻繁にアクセスするデータ（取り出し料金が高くつく）",
+        "数日で削除する一時データ（最低保存期間・最低課金サイズに注意）"
+      ],
+      "s3-glacier-classes": [
+        "即時アクセスが必須のデータ（Instant Retrieval を除く）",
+        "頻繁に読み書きするデータ"
+      ]
+    },
+    "examTips": [
+      "アクセス頻度が不明・変動 → Intelligent-Tiering、低頻度だが即時アクセス → Standard-IA（または One Zone-IA）、長期アーカイブ → Glacier 系。",
+      "Glacier 系は取り出し時間で Instant / Flexible / Deep Archive を選ぶ。Deep Archive は標準で約 12 時間。",
+      "Standard-IA や Glacier には最低保存期間と最低課金サイズがあるため、短期間で削除するデータには向かない。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "アクセス頻度が月によって大きく変動し、事前に予測できない大量のデータを自動でコスト最適化したい。",
+        "recommendedServiceId": "s3-intelligent-tiering",
+        "reason": "Intelligent-Tiering はアクセスパターンを監視し、オブジェクトを自動的に適切な階層へ移動するため。"
+      },
+      {
+        "requirement": "年に数回だけ監査で取り出す長期保存のログを、最も低い保存コストで保管したい（取り出しに時間がかかってもよい）。",
+        "recommendedServiceId": "s3-glacier-classes",
+        "reason": "Glacier Deep Archive などのアーカイブクラスは保存コストが低く、長期保持に適するため。"
+      },
+      {
+        "requirement": "月に数回アクセスするバックアップを、必要時には待ち時間なしで即座に取り出したい。",
+        "recommendedServiceId": "s3-standard-ia",
+        "reason": "Standard-IA は低頻度アクセス向けの低コストを保ちつつ、即時取り出しが可能なため。"
+      }
+    ],
+    "relatedTags": [
+      "storage",
+      "s3",
+      "storage-classes",
+      "glacier",
+      "intelligent-tiering",
+      "lifecycle"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ストレージクラス",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      },
+      {
+        "title": "Amazon S3 ライフサイクル",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/lifecycle-transition-general-considerations.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-sp-ri-spot",
+    "title": "Savings Plans / Reserved Instances / Spot Instances",
+    "category": "cost",
+    "serviceIds": [
+      "savings-plans",
+      "reserved-instances",
+      "spot-instances"
+    ],
+    "relatedServiceIds": [
+      "amazon-ec2",
+      "aws-compute-optimizer"
+    ],
+    "summary": "EC2 などの料金割引モデルを、柔軟性・割引率・中断リスクの観点で比較します。常時稼働は Savings Plans や RI、中断可能な処理は Spot が候補になります。",
+    "matrix": {
+      "basic": {
+        "savings-plans": "一定の使用量（$/時間）を 1 年または 3 年コミットすることで、オンデマンドより割引を受ける料金モデル。Compute Savings Plans と EC2 Instance Savings Plans がある。",
+        "reserved-instances": "特定のインスタンスファミリー・リージョン等を 1 年または 3 年コミットする割引モデル。標準型とコンバーティブル型がある。",
+        "spot-instances": "AWS の余剰キャパシティを需給に基づくスポット料金（Amazon EC2 が設定）で利用する料金モデル。中断される可能性がある。"
+      },
+      "data-model": {
+        "savings-plans": "Compute Savings Plans はインスタンスファミリーやリージョン、OS をまたいで適用可能。",
+        "reserved-instances": "指定したインスタンス属性に紐づく。標準型はリージョン固定、コンバーティブル型もリージョンは変更不可で、インスタンスファミリーや OS などを交換できる。",
+        "spot-instances": "インスタンス単位の一時的な利用。中断通知を受けて終了する前提で設計する。"
+      },
+      "performance": {
+        "savings-plans": "利用するインスタンス性能は通常のオンデマンドと同じ。",
+        "reserved-instances": "利用するインスタンス性能は通常のオンデマンドと同じ。",
+        "spot-instances": "オンデマンドと同じインスタンスタイプを利用できるが、需要により中断される可能性がある。"
+      },
+      "availability": {
+        "savings-plans": "コミットした使用量に対して割引が適用される。キャパシティ予約は含まれない。",
+        "reserved-instances": "リージョン単位の RI は容量予約を伴わない割引モデル。キャパシティ予約が必要な場合は Zonal RI や Capacity Reservations などの別機能を使う。コンバーティブル RI もリージョンは変更できない。",
+        "spot-instances": "中断に備えてチェックポイントや複数 AZ・複数インスタンスタイプへの分散が必要。"
+      },
+      "security": {
+        "savings-plans": "利用するリソースのセキュリティ設定は通常の EC2 等と同じ。",
+        "reserved-instances": "利用するリソースのセキュリティ設定は通常の EC2 等と同じ。",
+        "spot-instances": "同じくセキュリティ設定は通常と同じだが、中断時のデータ保護とクリーンアップを設計する。"
+      },
+      "ops-overhead": {
+        "savings-plans": "使用量の見込みとコミットメントの管理が必要。比較的柔軟性が高い。",
+        "reserved-instances": "対象インスタンスの選択と更新・交換の管理が必要。",
+        "spot-instances": "中断対応や多様なインスタンスタイプの活用など、アプリ側の耐障害設計が必要。"
+      },
+      "cost": {
+        "savings-plans": "コミット量と期間に応じた割引。柔軟性と引き換えに割引率は RI よりやや低い場合がある。",
+        "reserved-instances": "全額前払い・一部前払い・前払いなしで割引率が変わる。標準型は特定ファミリーで高い割引。",
+        "spot-instances": "オンデマンドより大幅に安くなる場合が多いが、価格変動と中断リスクがある。"
+      },
+      "selection": {
+        "savings-plans": "インスタンスのファミリーやリージョンを将来変更する可能性があり、柔軟に割引を受けたい常時稼働ワークロード。",
+        "reserved-instances": "特定のインスタンスファミリーとリージョンで長期間安定して稼働し、最大限の割引を狙いたい場合。",
+        "spot-instances": "中断可能なバッチ処理、CI/CD、レンダリング、データ分析などのコスト最適化。"
+      }
+    },
+    "bestFor": {
+      "savings-plans": [
+        "常時稼働する EC2 や Lambda、Fargate のベースライン負荷",
+        "将来のインスタンス変更を見据えた柔軟な割引"
+      ],
+      "reserved-instances": [
+        "特定ファミリー・リージョンで長期安定稼働する RDS や Redshift、EC2",
+        "Zonal RI でキャパシティ予約が必要な場合"
+      ],
+      "spot-instances": [
+        "中断可能なバッチ処理やデータ分析",
+        "開発・テスト環境やコンテナワーカー",
+        "CI/CD の一時的なビルド処理"
+      ]
+    },
+    "notIdealFor": {
+      "savings-plans": [
+        "短期間の一時的な利用や、使用量が読めない立ち上げ初期"
+      ],
+      "reserved-instances": [
+        "インスタンスタイプやリージョンを頻繁に変更するワークロード"
+      ],
+      "spot-instances": [
+        "中断が許容できないデータベースや常時稼働の基幹サービス"
+      ]
+    },
+    "examTips": [
+      "「最大 90% 割引」「中断可能」「バッチ処理」は Spot、「柔軟性が高く EC2 以外にも適用可能なコミットメント」は Savings Plans、「特定インスタンスの予約で高い割引」は Reserved Instances。",
+      "Spot は中断通知（2 分前）とチェックポイント設計、複数 AZ/インスタンスタイプの活用が SAA 頻出。",
+      "Savings Plans はキャパシティ予約ではなく割引モデルである点に注意。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "夜間に実行する画像変換バッチ処理のコストをできるだけ下げたい。中断が発生したら再試行できる設計になっている。",
+        "recommendedServiceId": "spot-instances",
+        "reason": "Spot は中断可能なワークロードに大幅な割引を適用でき、再試行可能なバッチ処理に適するため。"
+      },
+      {
+        "requirement": "3 年間は安定して稼働する予定の EC2 で、インスタンスファミリーやリージョンを後から変更する可能性もあるため柔軟性を残しつつ割引を受けたい。",
+        "recommendedServiceId": "savings-plans",
+        "reason": "Compute Savings Plans はファミリーやリージョン、OS をまたいで割引が適用され、柔軟性が高いため。"
+      }
+    ],
+    "relatedTags": [
+      "cost",
+      "savings-plans",
+      "reserved-instances",
+      "spot",
+      "pricing"
+    ],
+    "references": [
+      {
+        "title": "Savings Plans ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      },
+      {
+        "title": "Amazon EC2 リザーブドインスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      },
+      {
+        "title": "Amazon EC2 Spot インスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-awsbackup-snapshots",
+    "title": "AWS Backup / EBS・RDS スナップショット",
+    "category": "storage",
+    "serviceIds": [
+      "aws-backup",
+      "ebs-rds-snapshots"
+    ],
+    "relatedServiceIds": [
+      "aws-backup",
+      "amazon-ebs",
+      "amazon-rds"
+    ],
+    "summary": "個別サービスのスナップショット機能と、複数サービスを横断してバックアップを一元管理する AWS Backup を、管理範囲・ポリシー・自動化・復旧の観点で比較します。",
+    "matrix": {
+      "basic": {
+        "aws-backup": "EBS、RDS、DynamoDB、EFS、FSx、S3 など複数サービスのバックアップをバックアッププランで一元管理するサービス。",
+        "ebs-rds-snapshots": "EBS ボリュームのスナップショットや RDS の自動・手動スナップショットなど、各サービスが提供する個別バックアップ機能。"
+      },
+      "data-model": {
+        "aws-backup": "バックアッププラン、バックアップボールト、復旧ポイントで管理する。",
+        "ebs-rds-snapshots": "EBS スナップショットや RDS スナップショットなど、サービスごとに異なる形式で保存される。"
+      },
+      "performance": {
+        "aws-backup": "初回フルバックアップと増分バックアップを管理し、復元時は復旧ポイントを指定する。",
+        "ebs-rds-snapshots": "EBS は初回以降増分、RDS は自動バックアップやスナップショットから復元できる。"
+      },
+      "availability": {
+        "aws-backup": "クロスリージョン・クロスアカウントのバックアップコピーをポリシーで自動化できる。ボールトロックで削除保護も可能。",
+        "ebs-rds-snapshots": "スナップショットのコピー自体は可能だが、複数サービス横断のコピーや保持ポリシーは個別に設定する必要がある。EBS スナップショットには EBS Snapshot Lock で削除保護を設定できる。"
+      },
+      "security": {
+        "aws-backup": "IAM、KMS、ボールトアクセスポリシー、ボールトロック（コンプライアンスモード）で保護できる。",
+        "ebs-rds-snapshots": "IAM と KMS で保護する。スナップショットの公開設定や共有範囲の管理に注意が必要。EBS スナップショットは EBS Snapshot Lock でも削除保護できる。"
+      },
+      "ops-overhead": {
+        "aws-backup": "バックアッププランでスケジュールと保持を一元管理でき、監査と自動化の負荷を下げられる。",
+        "ebs-rds-snapshots": "サービスごとにスナップショットの作成・保持・コピーを個別に管理する必要があり、抜け漏れが起きやすい。"
+      },
+      "cost": {
+        "aws-backup": "バックアップストレージ量、復元、クロスリージョン転送等に応じた課金。",
+        "ebs-rds-snapshots": "各サービスのスナップショット保存量とリクエスト等に応じた課金。"
+      },
+      "selection": {
+        "aws-backup": "複数サービスのバックアップを統一ポリシーで管理し、コンプライアンスや DR を強化したい場合。",
+        "ebs-rds-snapshots": "単一サービス内の簡易なバックアップや、特定のスナップショットを手動で取得・復元したい場合。"
+      }
+    },
+    "bestFor": {
+      "aws-backup": [
+        "複数サービスのバックアップを一元管理する組織",
+        "クロスアカウント・クロスリージョンでのバックアップ保持と削除保護",
+        "監査要件に沿った統制されたバックアップ運用"
+      ],
+      "ebs-rds-snapshots": [
+        "EBS や RDS 単体の素早いスナップショット取得・復元",
+        "小規模でシンプルなバックアップ要件"
+      ]
+    },
+    "notIdealFor": {
+      "aws-backup": [
+        "単一スナップショットを一度だけ手動で取得したいだけの軽微な用途（設定が過剰になる場合）"
+      ],
+      "ebs-rds-snapshots": [
+        "複数サービスを横断した統一的なバックアップポリシーや保持管理が必要な場合",
+        "削除保護やコンプライアンス統制が求められる場合"
+      ]
+    },
+    "examTips": [
+      "「複数サービスのバックアップを一元的に管理」「クロスアカウントコピー」「削除保護（ボールトロック）」は AWS Backup。",
+      "スナップショットは各サービスの機能で、バックアップの種類によっては AWS Backup の方が統制しやすい。",
+      "バックアップはデータ保護、Elastic Disaster Recovery は迅速な復旧（DR）という役割の違いも確認する。EBS Snapshot Lock は EBS スナップショットの削除保護に使える。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "組織全体で EBS・RDS・DynamoDB のバックアップを統一ポリシーで取得し、別アカウントにも保管して削除から保護したい。",
+        "recommendedServiceId": "aws-backup",
+        "reason": "AWS Backup は複数サービスのバックアップをプランで一元管理し、クロスアカウントコピーとボールトロックを提供するため。"
+      },
+      {
+        "requirement": "EBS ボリュームの作業前バックアップを一度だけ手動で取得し、後で復元したい。",
+        "recommendedServiceId": "ebs-rds-snapshots",
+        "reason": "EBS スナップショットは単一ボリュームの手動バックアップと復元をシンプルに行えるため。"
+      }
+    ],
+    "relatedTags": [
+      "storage",
+      "backup",
+      "snapshots",
+      "ebs",
+      "rds",
+      "dr"
+    ],
+    "references": [
+      {
+        "title": "AWS Backup デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      },
+      {
+        "title": "Amazon EBS スナップショット",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      },
+      {
+        "title": "Amazon RDS バックアップ",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_CommonTasks.BackupRestore.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-route53-routing",
+    "title": "Amazon Route 53 ルーティングポリシー比較",
+    "category": "networking",
+    "serviceIds": [
+      "simple-routing",
+      "weighted-routing",
+      "latency-routing",
+      "failover-routing",
+      "geolocation-routing",
+      "multivalue-answer-routing"
+    ],
+    "relatedServiceIds": [
+      "amazon-route-53"
+    ],
+    "summary": "Route 53 の主なルーティングポリシーを、用途・評価の仕組み・可用性・ユースケースの観点で比較します。要件に応じて使い分け、組み合わせることも可能です。",
+    "matrix": {
+      "basic": {
+        "simple-routing": "1 つのレコードに対して単一のリソース（または複数 IP を返す単純な設定）を返す基本的なポリシー。",
+        "weighted-routing": "複数のリソースに重み付けしてトラフィックを配分するポリシー。",
+        "latency-routing": "クライアントに最もレイテンシが低いと推定されるリージョンへルーティングする。",
+        "failover-routing": "プライマリとセカンダリのレコードを定義し、プライマリのヘルスチェック失敗時にセカンダリへ切り替える。",
+        "geolocation-routing": "クライアントの地理位置情報（国・大陸・米国州）に基づいてレコードを返す。",
+        "multivalue-answer-routing": "複数の正常なレコードをランダムに返し、クライアント側でのロードバランシングを助ける。"
+      },
+      "data-model": {
+        "simple-routing": "1 レコードに 1 つのルーティング設定。ヘルスチェックは単純な用途では不可。",
+        "weighted-routing": "レコードごとに重み（0〜255）を設定し、割合を制御する。",
+        "latency-routing": "リージョンごとにレコードを定義し、AWS がクライアントとのレイテンシを評価する。",
+        "failover-routing": "プライマリ/セカンダリのフェイルオーバー ID を紐付ける。",
+        "geolocation-routing": "国・大陸・米国州の地理的位置に対応するレコードを定義する。",
+        "multivalue-answer-routing": "同一レコード名に複数の値を設定し、正常なものだけを返す。"
+      },
+      "performance": {
+        "simple-routing": "高度な分散や最適化は行わない。",
+        "weighted-routing": "トラフィックの配分比率を柔軟に制御できる。カナリアリリースに便利。",
+        "latency-routing": "レイテンシに基づき最適なリージョンへ誘導する。",
+        "failover-routing": "性能最適化より可用性確保が主目的。",
+        "geolocation-routing": "地理的要件やデータ所在地に基づくルーティングに適する。",
+        "multivalue-answer-routing": "クライアント側で複数の候補から接続を試せるが、グローバルなレイテンシ最適化は行わない。"
+      },
+      "availability": {
+        "simple-routing": "単一リソースへの依存。高可用性のためのフェイルオーバーは行わない。",
+        "weighted-routing": "ヘルスチェックと組み合わせて異常なレコードを除外できる。",
+        "latency-routing": "ヘルスチェックと組み合わせてリージョン障害時に別リージョンへ誘導できる。",
+        "failover-routing": "プライマリ障害時にセカンダリへ自動切り替えできる。",
+        "geolocation-routing": "ヘルスチェックとの併用で地域ごとの障害時に別リージョンへ切り替えられる。",
+        "multivalue-answer-routing": "ヘルスチェックされた正常なレコードのみを返すため、簡易な可用性向上に役立つ。"
+      },
+      "security": {
+        "simple-routing": "DNSSEC 署名やホストゾーンのアクセス制御はポリシーに依存しない。",
+        "weighted-routing": "Route 53 共通の DNSSEC、IAM、プライベートホストゾーン機能を利用可能。",
+        "latency-routing": "Route 53 共通のセキュリティ機能を利用可能。",
+        "failover-routing": "Route 53 共通のセキュリティ機能を利用可能。",
+        "geolocation-routing": "データ所在地要件に合わせた地域別ルーティングに使える。",
+        "multivalue-answer-routing": "Route 53 共通のセキュリティ機能を利用可能。"
+      },
+      "ops-overhead": {
+        "simple-routing": "設定が最もシンプル。",
+        "weighted-routing": "重みの設計とヘルスチェックの管理が必要。",
+        "latency-routing": "対象リージョンとヘルスチェックの管理が必要。",
+        "failover-routing": "プライマリ・セカンダリの整合性とヘルスチェックの管理が必要。",
+        "geolocation-routing": "地理的ルールの網羅性チェックとデフォルトレコードの設計が必要。",
+        "multivalue-answer-routing": "ヘルスチェックとレコードセットの管理が必要。"
+      },
+      "cost": {
+        "simple-routing": "ホストゾーンとクエリ数に応じた基本料金。",
+        "weighted-routing": "基本料金に加え、ヘルスチェックの料金がかかる場合がある。",
+        "latency-routing": "基本料金に加え、ヘルスチェックの料金がかかる場合がある。",
+        "failover-routing": "基本料金に加え、ヘルスチェックの料金がかかる。",
+        "geolocation-routing": "基本料金に加え、ヘルスチェックの料金がかかる場合がある。",
+        "multivalue-answer-routing": "基本料金に加え、ヘルスチェックの料金がかかる場合がある。"
+      },
+      "selection": {
+        "simple-routing": "単一のエンドポイントや、シンプルなサイトの DNS 設定。",
+        "weighted-routing": "A/B テスト、カナリアリリース、複数リージョンへの比率分散。",
+        "latency-routing": "複数リージョンに展開し、ユーザーに近いリージョンへ誘導したい場合。",
+        "failover-routing": "プライマリ/セカンダリ構成で DR や可用性を高めたい場合。",
+        "geolocation-routing": "国や地域ごとに異なるコンテンツや規制対応をしたい場合。",
+        "multivalue-answer-routing": "複数の正常なエンドポイントへ簡易に分散したい場合。"
+      }
+    },
+    "bestFor": {
+      "simple-routing": [
+        "単一の Web サイトや小規模な DNS 設定",
+        "高度な分散が不要なシンプルな構成"
+      ],
+      "weighted-routing": [
+        "新バージョンへの段階的トラフィック移行",
+        "複数リージョンへの配分比率制御"
+      ],
+      "latency-routing": [
+        "複数リージョン展開でのレイテンシ最適化"
+      ],
+      "failover-routing": [
+        "アクティブ・パッシブの DR 構成",
+        "プライマリ障害時の自動切り替え"
+      ],
+      "geolocation-routing": [
+        "地域別コンテンツの出し分け",
+        "データ所在地の要件への対応"
+      ],
+      "multivalue-answer-routing": [
+        "複数エンドポイントへの簡易な負荷分散と正常性フィルタ"
+      ]
+    },
+    "notIdealFor": {
+      "simple-routing": [
+        "複数リージョンのフェイルオーバーや比率制御が必要な場合"
+      ],
+      "weighted-routing": [
+        "地理的な位置に基づく厳密な出し分けが主目的の場合（Geolocation を検討）"
+      ],
+      "latency-routing": [
+        "レイテンシではなくコストやデータ所在地で厳密に振り分けたい場合"
+      ],
+      "failover-routing": [
+        "アクティブ・アクティブで負荷分散したい場合"
+      ],
+      "geolocation-routing": [
+        "地理情報が取得できない・不正確なクライアントを考慮する必要がある場合（デフォルトの設計が必要）"
+      ],
+      "multivalue-answer-routing": [
+        "厳密な地理ルーティングやレイテンシ最適化が必須の場合"
+      ]
+    },
+    "examTips": [
+      "「比率で分散」「カナリア」は Weighted、「最もレイテンシが低いリージョン」は Latency、「障害時にバックアップへ」は Failover、「国・地域ごと」は Geolocation。",
+      "Multivalue Answer は複数の正常なレコードを返すが、ELB のような完全なロードバランシングではない。",
+      "ヘルスチェックと組み合わせることで異常なエンドポイントを除外できるポリシーが多い。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "新バージョンのアプリケーションに、まず全体の 10% のユーザーだけを段階的に誘導したい。",
+        "recommendedServiceId": "weighted-routing",
+        "reason": "Weighted ルーティングは重みでトラフィック比率を制御でき、カナリアリリースに適するため。"
+      },
+      {
+        "requirement": "東京とバージニアにリージョン展開し、ユーザーから最もレイテンシが低いリージョンへ誘導したい。",
+        "recommendedServiceId": "latency-routing",
+        "reason": "Latency ルーティングはクライアントと各リージョンのレイテンシに基づいて振り分けるため。"
+      },
+      {
+        "requirement": "プライマリリージョンのサービス異常を検知したら、自動的に DR リージョンへ切り替えたい。",
+        "recommendedServiceId": "failover-routing",
+        "reason": "Failover ルーティングはヘルスチェックに基づき、プライマリ異常時にセカンダリへ切り替えるため。"
+      }
+    ],
+    "relatedTags": [
+      "networking",
+      "route53",
+      "dns",
+      "routing-policy",
+      "failover"
+    ],
+    "references": [
+      {
+        "title": "Amazon Route 53 ルーティングポリシー",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      },
+      {
+        "title": "Amazon Route 53 デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-kinesis-sqs",
+    "title": "Amazon Kinesis Data Streams / Amazon SQS",
+    "category": "integration",
+    "serviceIds": [
+      "amazon-kinesis-data-streams",
+      "amazon-sqs"
+    ],
+    "summary": "どちらもデータを非同期にやり取りしますが、Kinesis Data Streams はリアルタイムのストリームデータを保持して複数コンシューマーで処理するためのサービス、SQS はメッセージをキューに蓄積してワーカーが処理するためのキューサービスです。",
+    "matrix": {
+      "basic": {
+        "amazon-kinesis-data-streams": "連続して発生するストリーミングデータをリアルタイムに収集し、複数コンシューマーが処理できるストリームサービス。",
+        "amazon-sqs": "メッセージをキューに蓄積し、コンシューマーがポーリングして処理するメッセージキューサービス。"
+      },
+      "data-model": {
+        "amazon-kinesis-data-streams": "ストリーム、シャード、レコード。パーティションキーで順序を保証し、保持期間内は複数回読み取れる。",
+        "amazon-sqs": "キューとメッセージ。コンシューマーが取得すると可視性タイムアウト中は他のコンシューマーから見えなくなり、処理後に削除する。"
+      },
+      "performance": {
+        "amazon-kinesis-data-streams": "シャード単位またはオンデマンドモードでスループットをスケールする。大量の連続データに適する。",
+        "amazon-sqs": "標準キューは高スループットで、FIFO キューは順序を保証する。負荷平準化に適する。"
+      },
+      "availability": {
+        "amazon-kinesis-data-streams": "リージョン内で複数 AZ にデータが複製され高可用。",
+        "amazon-sqs": "リージョン内で複数 AZ にメッセージが保存され高可用。"
+      },
+      "security": {
+        "amazon-kinesis-data-streams": "IAM、KMS によるサーバー側暗号化、VPC エンドポイント。",
+        "amazon-sqs": "IAM、キューアクセスポリシー、KMS 暗号化、VPC エンドポイント。"
+      },
+      "ops-overhead": {
+        "amazon-kinesis-data-streams": "シャード数やパーティションキー、コンシューマー（KCL 等）の設計と監視が必要。",
+        "amazon-sqs": "キューとワーカーのポーリング、可視性タイムアウト、DLQ の設計が中心。"
+      },
+      "cost": {
+        "amazon-kinesis-data-streams": "プロビジョンドではシャード時間と Put レコード数、オンデマンドではストリーム時間とデータ量に応じた課金。",
+        "amazon-sqs": "リクエスト数に応じた従量課金。標準キューと FIFO で料金体系が異なる。データ転送料金がかかる場合がある（メッセージ保持期間そのものに課金はない）。"
+      },
+      "selection": {
+        "amazon-kinesis-data-streams": "クリックストリーム、IoT、ログなど連続したデータを複数の処理系でリアルタイム分析したい場合。",
+        "amazon-sqs": "タスクやジョブを非同期に処理し、ワーカー間でメッセージを競合消費させたい場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-kinesis-data-streams": [
+        "リアルタイムのログ・イベントストリームの収集",
+        "IoT センサーデータの継続的な処理",
+        "複数の分析アプリが同じストリームを読む用途"
+      ],
+      "amazon-sqs": [
+        "Web リクエストとバックグラウンド処理の非同期化",
+        "マイクロサービス間の疎結合なタスクキュー",
+        "負荷変動のバッファリングとリトライ"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-kinesis-data-streams": [
+        "単純なタスクキューやメッセージの競合消費が主目的の場合（SQS の方がシンプル）"
+      ],
+      "amazon-sqs": [
+        "同じデータを複数の独立したコンシューマーが繰り返し読み取るストリーム処理",
+        "順序付きの長期間保持が必要なストリーム分析"
+      ]
+    },
+    "examTips": [
+      "「ストリーム」「リアルタイム分析」「複数コンシューマー」「保持期間内は再読み取り可能」は Kinesis Data Streams。",
+      "「キュー」「非同期処理」「ワーカーがポーリング」「DLQ」は SQS。",
+      "Kinesis は Firehose と組み合わせて保存先へ配信する構成、SQS は SNS と組み合わせたファンアウト構成が頻出。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "EC サイトのクリックストリームをリアルタイムに収集し、推薦エンジンと分析基盤の両方が同じデータを処理したい。",
+        "recommendedServiceId": "amazon-kinesis-data-streams",
+        "reason": "Kinesis Data Streams はデータを保持し、複数のコンシューマーがストリームを並行して処理できるため。"
+      },
+      {
+        "requirement": "注文確定後のメール送信や在庫更新を、Web リクエストから切り離して非同期に処理したい。",
+        "recommendedServiceId": "amazon-sqs",
+        "reason": "SQS はメッセージをキューに蓄積し、バックグラウンドのワーカーが非同期に処理できるため。"
+      }
+    ],
+    "relatedTags": [
+      "integration",
+      "analytics",
+      "kinesis",
+      "sqs",
+      "streaming",
+      "queue"
+    ],
+    "references": [
+      {
+        "title": "Amazon Kinesis Data Streams デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+      },
+      {
+        "title": "Amazon SQS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-cfn-cdk",
+    "title": "AWS CloudFormation / AWS CDK",
+    "category": "monitoring",
+    "serviceIds": [
+      "aws-cloudformation",
+      "aws-cdk"
+    ],
+    "summary": "Infrastructure as Code を実現する 2 つの手段を、定義方法・抽象化・チームのスキル・デプロイの仕組みの観点で比較します。CDK は CloudFormation を基盤として動作します。",
+    "matrix": {
+      "basic": {
+        "aws-cloudformation": "JSON/YAML のテンプレートで AWS リソースを宣言的に定義し、スタックとしてプロビジョニングするサービス。",
+        "aws-cdk": "TypeScript、Python、Java、C#、Go などのプログラミング言語でインフラを定義し、CloudFormation テンプレートを生成するフレームワーク。"
+      },
+      "data-model": {
+        "aws-cloudformation": "テンプレート、リソース、パラメータ、出力、スタックで構成される。",
+        "aws-cdk": "アプリ、スタック、Construct（L1/L2/L3）で構成される。synth により CloudFormation テンプレートを生成する。"
+      },
+      "performance": {
+        "aws-cloudformation": "AWS がスタックの作成・更新・削除を実行する。大規模構成では変更セットやネストスタックで管理する。",
+        "aws-cdk": "生成される CloudFormation テンプレート次第で性能は決まる。アプリ側でループや条件分岐を使い構成を表現できる。"
+      },
+      "availability": {
+        "aws-cloudformation": "ロールバックやドリフト検出など、スタックの整合性を保つ機能を提供する。",
+        "aws-cdk": "生成されるリソースの可用性は設計と CloudFormation の機能に依存する。"
+      },
+      "security": {
+        "aws-cloudformation": "IAM 権限、サービスロール、StackSets による統制が可能。",
+        "aws-cdk": "IAM ポリシー生成を助ける Construct もあるが、権限設計は利用者の責任。"
+      },
+      "ops-overhead": {
+        "aws-cloudformation": "テンプレートの記述と管理が中心。宣言的なので学習しやすい。",
+        "aws-cdk": "プログラミング言語の知識を活かせるが、CDK のバージョン管理や生成テンプレートの理解も必要。"
+      },
+      "cost": {
+        "aws-cloudformation": "CloudFormation 自体の追加料金なし。作成したリソースの料金のみ。",
+        "aws-cdk": "CDK 自体は無料のオープンソース。作成したリソースの料金のみ。"
+      },
+      "selection": {
+        "aws-cloudformation": "シンプルな宣言的定義、既存テンプレートの活用、少ない学習コストを求める場合。",
+        "aws-cdk": "アプリ開発と同じ言語でインフラを管理し、再利用可能な Construct で標準化したい場合。"
+      }
+    },
+    "bestFor": {
+      "aws-cloudformation": [
+        "YAML/JSON でシンプルに定義したいチーム",
+        "既存の CloudFormation テンプレートや StackSets を活用する組織",
+        "宣言的な構成管理を好む場合"
+      ],
+      "aws-cdk": [
+        "開発チームがアプリと同じ言語でインフラを管理したい場合",
+        "社内標準の Construct ライブラリを構築したい場合",
+        "条件分岐やループで動的に構成を生成したい場合"
+      ]
+    },
+    "notIdealFor": {
+      "aws-cloudformation": [
+        "複雑な抽象化やプログラミング言語の表現力を活かして大量の構成を再利用したい場合（CDK を検討）"
+      ],
+      "aws-cdk": [
+        "テンプレートを直接管理したい、CDK の学習・依存管理コストをかけたくない場合"
+      ]
+    },
+    "examTips": [
+      "「JSON/YAML テンプレート」「スタック」「変更セット」「ドリフト検出」は CloudFormation。",
+      "「TypeScript/Python などのプログラミング言語」「Construct」「synth で CloudFormation テンプレートを生成」は CDK。",
+      "CDK は CloudFormation を置き換えるものではなく、テンプレートを生成してデプロイする関係。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "アプリケーションエンジニアが使い慣れた TypeScript でインフラを定義し、再利用可能な社内部品で標準化したい。",
+        "recommendedServiceId": "aws-cdk",
+        "reason": "CDK はプログラミング言語でインフラを記述でき、Construct による再利用と標準化を支援するため。"
+      },
+      {
+        "requirement": "シンプルな VPC と EC2 構成を YAML テンプレートで定義し、複数リージョンに StackSets で展開したい。",
+        "recommendedServiceId": "aws-cloudformation",
+        "reason": "CloudFormation の宣言的テンプレートと StackSets が、複数アカウント・リージョンへの展開に適するため。"
+      }
+    ],
+    "relatedTags": [
+      "monitoring",
+      "iac",
+      "cloudformation",
+      "cdk",
+      "devops"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudFormation ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "AWS CDK デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-cognito-identitycenter",
+    "title": "Amazon Cognito / AWS IAM Identity Center",
+    "category": "security",
+    "serviceIds": [
+      "amazon-cognito",
+      "aws-iam-identity-center"
+    ],
+    "summary": "どちらも ID 管理サービスですが、対象者が異なります。Cognito はアプリケーションのエンドユーザー向け、IAM Identity Center は組織の従業員・運用者向けのシングルサインオンです。",
+    "matrix": {
+      "basic": {
+        "amazon-cognito": "Web・モバイルアプリのエンドユーザー向けにサインアップ、サインイン、MFA、ソーシャルログインを提供するカスタマー ID サービス。",
+        "aws-iam-identity-center": "従業員が複数の AWS アカウントや業務アプリへシングルサインオンするためのワークフォース ID サービス。"
+      },
+      "data-model": {
+        "amazon-cognito": "ユーザープール（認証）と ID プール（AWS 認証情報の一時発行）で構成される。",
+        "aws-iam-identity-center": "ID ストアまたは外部 IdP のユーザーを、アクセス許可セット（Permission Sets）とメンバーアカウントのロールへ割り当てる。"
+      },
+      "performance": {
+        "amazon-cognito": "大規模なエンドユーザー数の認証をマネージドで処理する。",
+        "aws-iam-identity-center": "組織の従業員数規模の SSO をマネージドで処理する。"
+      },
+      "availability": {
+        "amazon-cognito": "マネージドで高可用。ユーザープールはリージョン単位。",
+        "aws-iam-identity-center": "マネージドで高可用。Organizations と連携して複数アカウントへアクセスできる。"
+      },
+      "security": {
+        "amazon-cognito": "MFA、パスワードポリシー、OIDC/SAML 連携、高度なセキュリティ機能、JWT トークン。",
+        "aws-iam-identity-center": "外部 IdP との SAML 2.0 連携、SCIM によるプロビジョニング、MFA、アクセス許可セット（Permission Sets）による権限のテンプレート化、一時認証情報でのロール切り替え。"
+      },
+      "ops-overhead": {
+        "amazon-cognito": "ユーザープールの設定、アプリ統合、トークン検証の実装が必要。",
+        "aws-iam-identity-center": "Organizations や IdP との連携設計が必要だが、従業員のアカウント・権限管理を一元化できる。"
+      },
+      "cost": {
+        "amazon-cognito": "月間アクティブユーザー（MAU）数等に応じた従量課金。無料枠あり。",
+        "aws-iam-identity-center": "IAM Identity Center 自体は追加料金なしで利用できる。"
+      },
+      "selection": {
+        "amazon-cognito": "アプリの利用者（顧客・会員）を認証し、必要なら AWS リソースへの一時アクセスを付与したい場合。",
+        "aws-iam-identity-center": "組織の従業員を複数 AWS アカウントや業務アプリへ SSO させたい場合。"
+      }
+    },
+    "bestFor": {
+      "amazon-cognito": [
+        "モバイル・Web アプリのユーザーサインイン",
+        "ソーシャルログインや外部 IdP との連携",
+        "アプリユーザーへの限定的な AWS 認証情報の発行"
+      ],
+      "aws-iam-identity-center": [
+        "複数 AWS アカウントを運用する組織の従業員アクセス",
+        "Okta や Entra ID 等と連携した社内 SSO",
+        "退職・異動時の権限管理の一元化"
+      ]
+    },
+    "notIdealFor": {
+      "amazon-cognito": [
+        "従業員の複数 AWS アカウントへの SSO（Identity Center が適する）"
+      ],
+      "aws-iam-identity-center": [
+        "一般消費者向けアプリのサインアップ・サインイン機能（Cognito が適する）",
+        "アプリからの AWS リソース直接アクセスのための顧客 ID 管理"
+      ]
+    },
+    "examTips": [
+      "「アプリのエンドユーザー」「モバイル/Web アプリの認証」「ユーザープール/ID プール」は Cognito。",
+      "「従業員」「複数 AWS アカウントへの SSO」「外部 IdP とのフェデレーション」は IAM Identity Center。",
+      "IAM は AWS リソースの権限管理、Cognito は顧客 ID、Identity Center は従業員 SSO と整理する。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "スマートフォンアプリの利用者がメールアドレスで会員登録し、ソーシャルアカウントでもログインできるようにしたい。",
+        "recommendedServiceId": "amazon-cognito",
+        "reason": "Cognito のユーザープールはアプリのエンドユーザー向けにサインアップ・サインインやソーシャルログインを提供するため。"
+      },
+      {
+        "requirement": "会社の従業員が 1 回のサインインで複数の AWS アカウントへ権限に応じてアクセスできるようにしたい。",
+        "recommendedServiceId": "aws-iam-identity-center",
+        "reason": "IAM Identity Center は組織の従業員に複数 AWS アカウントへの SSO とアクセス許可セット（Permission Sets）による権限管理を提供するため。"
+      }
+    ],
+    "relatedTags": [
+      "security",
+      "cognito",
+      "iam-identity-center",
+      "sso",
+      "authentication"
+    ],
+    "references": [
+      {
+        "title": "Amazon Cognito デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      },
+      {
+        "title": "AWS IAM Identity Center ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "cmp-vpc-endpoints",
+    "title": "Gateway VPC Endpoint / Interface VPC Endpoint",
+    "category": "networking",
+    "serviceIds": [
+      "gateway-vpc-endpoint",
+      "interface-vpc-endpoint"
+    ],
+    "relatedServiceIds": [
+      "amazon-vpc",
+      "aws-privatelink"
+    ],
+    "summary": "VPC エンドポイントの 2 タイプを、対応サービス・仕組み・料金・DNS の観点で比較します。Gateway 型は S3 と DynamoDB 向けで無料、Interface 型は PrivateLink を使い多くのサービスに対応します。S3 と DynamoDB は Gateway 型と Interface 型の両方に対応します。",
+    "matrix": {
+      "basic": {
+        "gateway-vpc-endpoint": "S3 と DynamoDB へのプライベート接続をルートテーブルで設定するゲートウェイ型エンドポイント。",
+        "interface-vpc-endpoint": "AWS PrivateLink を使って ENI を VPC 内に作成し、多数の AWS サービスやサードパーティサービスへ接続するインターフェイス型エンドポイント。"
+      },
+      "data-model": {
+        "gateway-vpc-endpoint": "VPC のルートテーブルに関連付ける。同一ルートテーブルを使うサブネットから利用できる。",
+        "interface-vpc-endpoint": "サブネット内に ENI（プライベート IP）を作成し、セキュリティグループで制御する。"
+      },
+      "performance": {
+        "gateway-vpc-endpoint": "ルートベースでシンプル。S3/DynamoDB への大量アクセスに適する。",
+        "interface-vpc-endpoint": "ENI 経由で接続する。帯域や接続数はマネージドでスケールする。"
+      },
+      "availability": {
+        "gateway-vpc-endpoint": "リージョン内で高可用。VPC ごとに作成する。",
+        "interface-vpc-endpoint": "複数 AZ のサブネットに ENI が作成され高可用。"
+      },
+      "security": {
+        "gateway-vpc-endpoint": "エンドポイントポリシーとバケットポリシー等でアクセス制御する。",
+        "interface-vpc-endpoint": "セキュリティグループ、エンドポイントポリシー、プライベート DNS で制御する。"
+      },
+      "ops-overhead": {
+        "gateway-vpc-endpoint": "ルートテーブルへの関連付けが中心で比較的シンプル。",
+        "interface-vpc-endpoint": "ENI、セキュリティグループ、DNS 設定の管理が必要。"
+      },
+      "cost": {
+        "gateway-vpc-endpoint": "追加料金なし。データ転送料金も通常の S3/DynamoDB 利用に準じる。",
+        "interface-vpc-endpoint": "エンドポイントの時間課金とデータ処理量に応じた従量課金がかかる。"
+      },
+      "selection": {
+        "gateway-vpc-endpoint": "プライベートサブネットから S3 や DynamoDB へ NAT ゲートウェイを使わずに接続したい場合。",
+        "interface-vpc-endpoint": "多数の AWS サービスやサードパーティのサービスへプライベート接続したい場合（S3 と DynamoDB も Interface 型を利用できる）。"
+      }
+    },
+    "bestFor": {
+      "gateway-vpc-endpoint": [
+        "S3 へのプライベートアクセスと NAT ゲートウェイのコスト削減",
+        "DynamoDB へのプライベートアクセス"
+      ],
+      "interface-vpc-endpoint": [
+        "ECS、ECR、API Gateway、Systems Manager など多様なサービスへのプライベート接続",
+        "サードパーティの SaaS への PrivateLink 接続",
+        "オンプレミスから Direct Connect 経由での AWS サービス利用"
+      ]
+    },
+    "notIdealFor": {
+      "gateway-vpc-endpoint": [
+        "S3/DynamoDB 以外のサービスへの接続（Interface 型を使う）",
+        "S3/DynamoDB への接続でも、セキュリティグループやオンプレミス経由など Interface 型の機能が必要な場合"
+      ],
+      "interface-vpc-endpoint": [
+        "S3/DynamoDB へのアクセスだけで、追加料金をかけたくない場合（Gateway 型が適する。ただし Interface 型でも S3/DynamoDB に接続できる）"
+      ]
+    },
+    "examTips": [
+      "S3 と DynamoDB 向けの Gateway 型 VPC エンドポイントは無料で、ルートテーブルに関連付ける。",
+      "S3 と DynamoDB は Gateway 型 VPC エンドポイント（無料・ルートテーブル関連付け）と Interface 型（PrivateLink）の両方に対応する。それ以外の多くのサービスは Interface 型を使い、ENI とセキュリティグループが作成され料金がかかる。",
+      "Interface 型はプライベート DNS を有効化するとサービス名でアクセスできる。オンプレミスからは Direct Connect や Inbound Resolver 等の考慮が必要。"
+    ],
+    "scenarios": [
+      {
+        "requirement": "プライベートサブネットの EC2 から S3 へ、NAT ゲートウェイのデータ処理料金をかけずにプライベート接続したい。",
+        "recommendedServiceId": "gateway-vpc-endpoint",
+        "reason": "S3 向けの Gateway VPC エンドポイントは無料で、ルートテーブルに関連付けるだけでプライベート接続できるため。"
+      },
+      {
+        "requirement": "プライベートサブネットの ECS タスクから ECR と CloudWatch Logs へ、インターネットを経由せずに接続したい。",
+        "recommendedServiceId": "interface-vpc-endpoint",
+        "reason": "ECR や CloudWatch Logs は Interface VPC エンドポイント（PrivateLink）でプライベート接続するため。"
+      }
+    ],
+    "relatedTags": [
+      "networking",
+      "vpc-endpoints",
+      "privatelink",
+      "s3",
+      "dynamodb"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC エンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      },
+      {
+        "title": "ゲートウェイ VPC エンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+      },
+      {
+        "title": "インターフェイス VPC エンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"
+      }
+    ],
+    "axes": [
+      {
+        "id": "basic",
+        "label": "基本機能・主な用途"
+      },
+      {
+        "id": "data-model",
+        "label": "データモデル・整合性・仕組み"
+      },
+      {
+        "id": "performance",
+        "label": "性能・スケーラビリティ"
+      },
+      {
+        "id": "availability",
+        "label": "可用性・耐久性・障害耐性"
+      },
+      {
+        "id": "security",
+        "label": "セキュリティ"
+      },
+      {
+        "id": "ops-overhead",
+        "label": "運用負荷"
+      },
+      {
+        "id": "cost",
+        "label": "料金モデル・コストの考え方"
+      },
+      {
+        "id": "selection",
+        "label": "選定基準・向くケース"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  }
+]

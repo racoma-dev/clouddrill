@@ -1,0 +1,37 @@
+{
+  "id": "fc-template-001",
+  "examId": "clf-c02",
+  "domain": "clf-d1",
+  "category": "cloud-concepts",
+  "serviceId": "amazon-s3",
+  "abbreviation": "S3",
+  "front": "責任共有モデル",
+  "questionPrompt": "AWS と利用者のセキュリティ責任の分担を表すモデルは？",
+  "back": "責任共有モデル。AWS はクラウド自体のセキュリティを担当し、利用者はクラウド内のデータやアクセス管理などを担当する。",
+  "primaryUseCase": "クラウド利用時のセキュリティ責任の範囲を整理する場面",
+  "keyPoints": [
+    "AWS は物理設備や基盤のセキュリティを担当する。",
+    "利用者はデータ、アクセス権限、設定などのセキュリティを担当する。",
+    "サービスの種類によって利用者の管理範囲は変わる。"
+  ],
+  "relatedServices": [
+    "amazon-s3"
+  ],
+  "confusableTerms": [
+    "最小権限の原則（必要な権限だけを付与する考え方）",
+    "多要素認証（複数の要素で本人確認する仕組み）"
+  ],
+  "tags": [
+    "template",
+    "security"
+  ],
+  "references": [
+    {
+      "title": "AWS ホワイトペーパー: Shared Responsibility Model",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/security-and-compliance.html"
+    }
+  ],
+  "reviewStatus": "draft",
+  "lastVerifiedAt": null,
+  "version": 1
+}

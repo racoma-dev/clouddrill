@@ -1,0 +1,4239 @@
+[
+  {
+    "id": "saa-d01-001",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "アクセスキーをインスタンスやコードに保存せずに S3 への書き込み権限を付与する方法として、最も適切なものはどれか。",
+    "scenario": "ある企業は EC2 インスタンス上の夜間バッチ処理から、Amazon S3 バケットへ処理結果を書き込んでいます。セキュリティポリシーにより、長期的なアクセスキーを AMI やソースコード、環境変数に保存することは禁止されています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 への書き込み権限を持つ IAM ロールを作成し、EC2 の信頼ポリシーを設定してインスタンスプロファイルとしてインスタンスに関連付ける。"
+      },
+      {
+        "id": "B",
+        "text": "IAM ユーザーを作成してアクセスキーを発行し、インスタンスのユーザーデータに埋め込んで起動時に環境変数へ設定する。"
+      },
+      {
+        "id": "C",
+        "text": "S3 バケットの ACL をパブリック書き込み可能に設定し、認証なしでバッチ処理からアップロードする。"
+      },
+      {
+        "id": "D",
+        "text": "AWS アカウントのルートユーザーのアクセスキーを発行し、インスタンスの EBS ボリュームに保存する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、S3 への書き込み権限を持つ IAM ロールを EC2 のインスタンスプロファイルとして関連付ける構成です。EC2 上のアプリはインスタンスメタデータサービスから自動更新される一時認証情報を取得でき、長期的なアクセスキーを保存せずに済みます。ロールの権限は対象バケットと必要なアクションだけに絞って最小権限を満たします。IAM ユーザーのアクセスキーをユーザーデータへ埋め込む案は漏えいとローテーション負荷が残り、パブリック書き込みは認証を失い、ルートユーザーのキーを EBS に保存する案は侵害時の影響がアカウント全体に及びます。セキュリティと運用負荷の観点から、一時認証情報を最小権限で使う構成が最適です。",
+    "optionExplanations": {
+      "A": "正解です。インスタンスプロファイルにより、EC2 はロールの一時認証情報を自動取得でき、キーの配布や保存が不要になります。",
+      "B": "不正解です。ユーザーデータにアクセスキーを埋め込むと、AMI や起動設定からキーが読み取られる可能性があり、長期的な秘匿情報の保存禁止に反します。",
+      "C": "不正解です。パブリック書き込みを許可すると、悪意ある第三者が任意のデータをバケットへ投入でき、データ整合性と機密性を損ないます。",
+      "D": "不正解です。ルートユーザーのアクセスキーは全権限を持つ最上位の資格情報であり、通常業務へ利用すると侵害時の影響がアカウント全体に及びます。"
+    },
+    "keyPoints": [
+      "EC2 から AWS サービスへアクセスさせる場合は、インスタンスプロファイルを関連付けた IAM ロールで一時認証情報を渡す。",
+      "長期的なアクセスキーの保存は漏えいとローテーション負荷の両面で避け、ロールの権限は対象リソース単位で最小化する。",
+      "ルートユーザーの資格情報やパブリック書き込みは、最大権限・無認証の設計として要件から外れる。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-s3",
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "iam-role",
+      "instance-profile",
+      "least-privilege"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: IAM ロールに使用するインスタンスプロファイル",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: IAM ロール",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-002",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "長期的な認証情報を共有せず、権限をいつでも取り消せる形でパートナー企業の S3 バケットを読み取る設計として最も適切なものはどれか。",
+    "scenario": "自社の AWS アカウントにあるアプリケーションが、パートナー企業の AWS アカウントにある Amazon S3 バケットのデータを毎時読み取ります。両社間でアクセスキーを共有することは禁止されており、契約終了時には即時にアクセスを停止できる必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "パートナー企業側で適切な信頼ポリシーを持つ IAM ロールを作成し、自社側の IAM プリンシパルに sts:AssumeRole を許可して一時認証情報で読み取る。"
+      },
+      {
+        "id": "B",
+        "text": "パートナー企業の IAM ユーザーのアクセスキーを発行してもらい、自社の Secrets Manager に保存して利用する。"
+      },
+      {
+        "id": "C",
+        "text": "パートナー企業の S3 バケットをパブリック読み取り可能にして、自社アプリケーションから認証なしで読み取る。"
+      },
+      {
+        "id": "D",
+        "text": "パートナー企業の S3 バケットポリシーで Principal をワイルドカードにし、任意の AWS アカウントから読み取れるようにする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、パートナー企業側で信頼ポリシーを持つ IAM ロールを作成し、自社の IAM プリンシパルが STS AssumeRole で一時認証情報を取得する設計です。クロスアカウントアクセスではリソース所有側が信頼ポリシーで許可し、利用側はロールを引き受けます。信頼ポリシーの変更で新規の引き受けを止められますが、発行済みの一時認証情報は有効期限まで有効なため、即時停止にはアクティブセッションの取り消し（Revoke）または aws:TokenIssueTime などを使った明示的な Deny が必要です。長期アクセスキーの共有は漏えいとローテーション負荷が残り、パブリック読み取りやワイルドカード Principal は第三者のアクセスを許します。セキュリティ・監査性・運用負荷の観点でロールと一時認証情報が優れます。",
+    "optionExplanations": {
+      "A": "正解です。クロスアカウントの IAM ロールと STS AssumeRole は信頼関係を集中管理できます。信頼ポリシー変更だけでは発行済みセッションは失効しないため、即時停止にはアクティブセッションの取り消しまたは明示的な Deny を併用します。",
+      "B": "不正解です。IAM ユーザーのアクセスキーを共有すると、長期的な資格情報の漏えい対策と定期的なローテーションが必要になり、要件の禁止事項に反します。",
+      "C": "不正解です。パブリック読み取りは認証を不要にし、機密データがインターネット上の誰からでも取得可能になります。",
+      "D": "不正解です。Principal のワイルドカード指定は、想定外の AWS アカウントからのアクセスを許す過剰な権限付与です。"
+    },
+    "keyPoints": [
+      "クロスアカウントアクセスは、信頼ポリシーで権限を定義した IAM ロールと STS AssumeRole による一時認証情報で設計する。",
+      "信頼ポリシー変更後も発行済みの一時認証情報は有効期限まで有効であり、即時停止にはアクティブセッションの取り消し（Revoke）または明示的な Deny が必要。",
+      "パブリックバケットやワイルドカード Principal は最小権限を満たさない。"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "amazon-s3"
+    ],
+    "tags": [
+      "identity-design",
+      "cross-account",
+      "sts-assumerole",
+      "iam-role"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: 別の AWS アカウントの IAM ロールにアクセスする",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: IAM ロール",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-003",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS Lambda が DynamoDB へアクセスするための最小権限の実装として適切なものを2つ選択してください。",
+    "scenario": "ある開発チームは、AWS Lambda 関数から Amazon DynamoDB の注文テーブルへ項目を書き込む API を新規に構築します。アクセスキーをコードへ埋め込まず、対象テーブルに必要な操作だけを許可する方針です。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Lambda の実行ロールに、対象テーブルと必要なアクションだけを許可する IAM ポリシーをアタッチする。"
+      },
+      {
+        "id": "B",
+        "text": "実行ロールの信頼ポリシーで、プリンシパルに lambda.amazonaws.com を指定して Lambda がロールを引き受けられるようにする。"
+      },
+      {
+        "id": "C",
+        "text": "IAM ユーザーを作成してアクセスキーを発行し、Lambda 関数の環境変数へ保存する。"
+      },
+      {
+        "id": "D",
+        "text": "実行ロールに AdministratorAccess をアタッチし、不要な権限はコードレビューで確認する。"
+      },
+      {
+        "id": "E",
+        "text": "DynamoDB のテーブルごとに IAM ユーザーを作成し、テーブル名をパスワードとして Lambda へ渡す。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、Lambda の実行ロールに必要な DynamoDB 操作だけを許可する ID ベースポリシーをアタッチし、そのロールの信頼ポリシーで lambda.amazonaws.com をプリンシパルに指定する組み合わせです。Lambda は実行ロールを引き受け、ロールの権限で DynamoDB にアクセスするため、信頼ポリシーと権限ポリシーの両方を設定します。環境変数へのアクセスキー保存は長期認証情報の漏えいリスク、AdministratorAccess は過大な権限、テーブルごとの IAM ユーザー作成は一時認証情報の利点を失います。セキュリティ（最小権限）と運用負荷の観点から実行ロールの一時認証情報が適切です。",
+    "optionExplanations": {
+      "A": "正解です。実行ロールの ID ベースポリシーで、対象テーブル ARN と必要なアクションだけを許可します。",
+      "B": "正解です。Lambda が実行ロールを引き受けるには、ロールの信頼ポリシーで lambda.amazonaws.com を許可する必要があります。",
+      "C": "不正解です。環境変数のアクセスキーは長期的な認証情報の保存となり、漏えいとローテーションのリスクを抱えます。",
+      "D": "不正解です。AdministratorAccess は全サービスへの広範な権限であり、コードレビューがあっても最小権限にはなりません。",
+      "E": "不正解です。IAM ユーザーとパスワードの配布は認証情報の管理を複雑にし、Lambda の実行ロールを使う設計より安全ではありません。"
+    },
+    "keyPoints": [
+      "Lambda から AWS サービスへアクセスさせるには、実行ロールの信頼ポリシーと権限ポリシーの両方を設定する。",
+      "対象テーブル ARN 単位でアクションを限定し、AdministratorAccess やアクセスキー埋め込みを避ける。"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-dynamodb",
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "lambda-execution-role",
+      "least-privilege",
+      "trust-policy"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: サービスにリンクされたロールとサービスロールの作成",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: IAM のベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-004",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "複数アカウントの一元的なシングルサインオンと権限管理を、最小の運用負荷で実現する設計はどれか。",
+    "scenario": "ある企業は AWS Organizations 配下に 120 個の AWS アカウントを持ち、従業員は社内の Microsoft Entra ID で認証されています。従業員ごとに 120 アカウント分の IAM ユーザーを作成せず、職務に応じた権限セットを複数アカウントへ一括付与し、入退社時の権限変更を自動的に反映したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS IAM Identity Center を外部 IdP と SAML 連携し、SCIM によるユーザー・グループの自動プロビジョニングを設定したうえで、職務ごとの許可セットをアカウントへ割り当てる。"
+      },
+      {
+        "id": "B",
+        "text": "各アカウントへ従業員分の IAM ユーザーを作成し、入退社のたびに全アカウントの IAM を更新するスクリプトを運用する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Cognito ユーザープールを作成し、従業員を登録して各アカウントの IAM ロールを直接割り当てる。"
+      },
+      {
+        "id": "D",
+        "text": "共有の IAM ロールを 1 つだけ作成し、全従業員が同じ認証情報でログインする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、IAM Identity Center を外部 IdP と SAML 連携し、SCIM によるユーザー・グループの自動プロビジョニングを設定したうえで、職務ごとの許可セットを複数アカウントへ割り当てる構成です。従業員は一度のサインインで必要なアカウントへアクセスでき、入退社や異動は外部 IdP と許可セットの更新で一貫して反映されます。アカウントごとに IAM ユーザーを作る案は運用負荷が高く、共有ロールは個人の追跡と最小権限を失います。Cognito はアプリ利用者向けの ID 基盤であり、社内 Workforce のマルチアカウント AWS アクセス管理には IAM Identity Center を使います。セキュリティと運用負荷の観点で許可セットと自動プロビジョニングが優ります。",
+    "optionExplanations": {
+      "A": "正解です。外部 IdP との SAML 連携、SCIM による自動プロビジョニング、許可セットにより、多数のアカウントへ最小権限を一元的に配布できます。",
+      "B": "不正解です。アカウント数と従業員数の積だけ IAM ユーザーを管理する必要があり、退職時の削除漏れも起こりやすくなります。",
+      "C": "不正解です。Cognito はアプリ利用者向けの ID 基盤であり、社内 Workforce のマルチアカウント権限管理を標準機能では担いません。",
+      "D": "不正解です。共有のロールと認証情報では個々の操作を監査できず、最小権限も実現できません。"
+    },
+    "keyPoints": [
+      "多数の AWS アカウントをまたぐ Workforce の SSO は IAM Identity Center の許可セットで設計する。",
+      "既存の外部 IdP がある場合は SAML フェデレーションと SCIM の自動プロビジョニングで連携し、IAM ユーザーをアカウントごとに複製しない。",
+      "Cognito はアプリ利用者向けの ID 基盤で、IAM Identity Center は社内利用者の AWS アクセス管理が役割。"
+    ],
+    "relatedServices": [
+      "aws-iam-identity-center",
+      "aws-organizations",
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "iam-identity-center",
+      "sso",
+      "federation",
+      "organizations"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM Identity Center ユーザーガイド: AWS IAM Identity Center とは",
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: フェデレーションされたユーザーの一般的なシナリオ",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_federated-users.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-005",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "開発チームが作成する IAM ロールの権限が必要以上に広がらないようにする統制として、最も適切なものはどれか。",
+    "scenario": "ある企業のセキュリティチームは、開発チームに自社アプリ用の IAM ロールを作成する権限を委任しようとしています。開発者が誤って AdministratorAccess をアタッチした場合でも、作成されたロールの権限が、チームに許可されたサービス範囲とリージョン範囲を超えないようにしたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "開発チームが作成するロールに、チームの許可上限を定義したアクセス許可境界を必ずアタッチするよう、IAM ポリシーと作成手順で強制する。"
+      },
+      {
+        "id": "B",
+        "text": "開発チームへ AdministratorAccess を付与し、作成されたロールのポリシーは毎月の目視レビューで確認する。"
+      },
+      {
+        "id": "C",
+        "text": "開発チームの IAM ユーザーに MFA を必須にするだけに留め、ロールの権限内容は制限しない。"
+      },
+      {
+        "id": "D",
+        "text": "S3 バケットポリシーで開発チームの操作をすべて拒否し、ロール作成はセキュリティチームが毎回手動で行う。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、開発チームが作成するロールにチームの許可上限を定義したアクセス許可境界を必ずアタッチするよう、IAM ポリシーと作成手順で強制する統制です。アクセス許可境界はロールの ID ベースポリシーとは独立して最大権限を制限するため、AdministratorAccess が誤ってアタッチされても境界外の操作は実行できません。事後の目視レビューは過剰権限が有効な期間が残り、MFA は認証強化であって認可の上限を定めず、すべての作成を中央集約すると委任の目的を失います。セキュリティ（権限昇格の防止）と運用負荷の観点から、作成時の境界強制が最適です。",
+    "optionExplanations": {
+      "A": "正解です。アクセス許可境界でロールの最大権限を制限し、作成時にアタッチを強制することで、誤設定による過剰権限を防ぎます。",
+      "B": "不正解です。事後レビューまでの間は過剰権限が有効であり、最小権限を継続的に保証できません。",
+      "C": "不正解です。MFA はなりすまし対策には有効ですが、ロールに付与される権限の範囲を制限する仕組みではありません。",
+      "D": "不正解です。ロール作成をすべて中央に集約すると委任の目的を失い、開発速度と運用負荷の面で要件に合いません。"
+    },
+    "keyPoints": [
+      "アクセス許可境界は、ID ベースポリシーとは独立して IAM エンティティの最大権限を制限する。",
+      "ロール作成を委任する場合は、作成時に境界を必須化して権限昇格を防ぐ。",
+      "SCP はアカウント全体の上限、アクセス許可境界は個別エンティティの上限という適用範囲の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "permissions-boundary",
+      "delegation",
+      "least-privilege"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: IAM エンティティのアクセス許可境界",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: ポリシーの評価ロジック",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-006",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "ロールの基本権限は変えずに、特定の AssumeRole 呼び出しだけ権限をさらに絞る方法として最も適切なものはどれか。",
+    "scenario": "ある企業は、外部の監査ツールに本番アカウントの IAM ロールを引き受けさせています。ロールには複数の監査対象プレフィックスへの読み取り権限がありますが、今回の監査では特定のプレフィックス 1 つだけを読み取れるようにしたいと考えています。ロールの ID ベースポリシーは他の監査でも使うため変更できません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "STS AssumeRole の呼び出し時にセッションポリシーを渡し、ロールの ID ベースポリシーとセッションポリシーの共通部分だけを有効にする。"
+      },
+      {
+        "id": "B",
+        "text": "呼び出し元の IAM ユーザーへアクセス許可境界をアタッチし、AssumeRole 後の権限を制限する。"
+      },
+      {
+        "id": "C",
+        "text": "S3 バケットの ACL を変更して、監査ツールのロールには今回のプレフィックスだけが見えるようにする。"
+      },
+      {
+        "id": "D",
+        "text": "ロールの信頼ポリシーに IP アドレス条件を追加し、対象プレフィックスを指定する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、STS AssumeRole の呼び出し時にセッションポリシーを渡し、ロールの ID ベースポリシーとセッションポリシーの共通部分だけを有効にする方法です。セッションポリシーはロール自体の権限を変更せず、その呼び出しのセッションだけをさらに絞るため、他の監査へ影響させずに特定プレフィックスだけを許可できます。呼び出し元へのアクセス許可境界は既に引き受けたロールのリソース範囲を絞る仕組みではなく、S3 ACL はプレフィックス単位の制御に適せず、信頼ポリシーの IP 条件はリソース範囲を制限できません。セキュリティと運用負荷の観点でセッションポリシーが適切です。",
+    "optionExplanations": {
+      "A": "正解です。セッションポリシーを渡すと、ロールの権限とセッションポリシーの許可の積集合がセッションの権限になります。",
+      "B": "不正解です。アクセス許可境界は IAM エンティティの最大権限を定義するもので、既に引き受けたロールのセッション権限をリソース単位で絞る用途ではありません。",
+      "C": "不正解です。S3 の ACL はバケットやオブジェクト単位の簡易的な権限制御であり、プレフィックス単位のきめ細かな制限やロールごとの制御には適しません。",
+      "D": "不正解です。信頼ポリシーの条件は誰がロールを引き受けられるかを制御するもので、引き受け後の S3 プレフィックスへのアクセス範囲を制限しません。"
+    },
+    "keyPoints": [
+      "STS AssumeRole のセッションポリシーは、ロールの権限を変更せず呼び出しごとに権限をさらに制限する。",
+      "有効権限は ID ベースポリシーとセッションポリシーの共通部分になる。",
+      "信頼ポリシーは assume の可否、アクセス許可境界は IAM エンティティの上限という役割の違いを理解する。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "session-policy",
+      "sts",
+      "assumerole"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: ポリシーの評価ロジック",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: IAM ロール",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-007",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS Organizations のサービスコントロールポリシー（SCP）の説明として正しいものを2つ選択してください。",
+    "scenario": "ある企業は AWS Organizations を導入し、管理アカウントの下に本番用と開発用の組織単位（OU）を作成しました。各社員には IAM ロールで必要な権限を付与しつつ、アカウント全体として利用できる操作の上限を統制したいと考えています。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "アタッチされたメンバーアカウント（そのアカウントのルートユーザーを含む）で利用できる最大権限を制限する。"
+      },
+      {
+        "id": "B",
+        "text": "許可を付与するものではなく、IAM ポリシーで許可された権限の上限を定義する。"
+      },
+      {
+        "id": "C",
+        "text": "Organizations の管理アカウント自身のルートユーザーの権限も必ず制限する。"
+      },
+      {
+        "id": "D",
+        "text": "OU 内の各アカウントへ管理ポリシーを自動でアタッチして、権限を直接付与する。"
+      },
+      {
+        "id": "E",
+        "text": "アカウント間のデータ転送を常に暗号化するようにネットワーク設定を自動変更する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、SCP がアタッチされたメンバーアカウント（ルートユーザーを含む）の最大権限を制限し、許可を付与せず IAM ポリシーやリソースベースポリシーの許可の上限を定めるという2点です。SCP は Organizations の管理アカウントには適用されず、メンバーアカウントのルートユーザーを含むプリンシパルに効きます。SCP 自体は権限を付与せず、データ転送の暗号化やネットワーク設定を自動変更する機能でもありません。セキュリティとガバナンスの観点から、組織レベルで回避不能な許可上限を定義する仕組みとして理解します。",
+    "optionExplanations": {
+      "A": "正解です。SCP はメンバーアカウントのルートユーザーにも適用され、アカウント全体の操作上限を制限します。",
+      "B": "正解です。SCP は許可の上限であり、権限を付与するものではないため、利用者側の IAM ポリシーと併せて評価されます。",
+      "C": "不正解です。Organizations の管理アカウントは SCP の適用対象外であり、管理アカウント側の保護は別途行う必要があります。",
+      "D": "不正解です。SCP はポリシーを自動でアタッチして権限を付与する機能ではなく、許可の上限を定義するだけです。",
+      "E": "不正解です。SCP は API 操作の許可を制御するものであり、データ転送の暗号化設定を自動変更する機能はありません。"
+    },
+    "keyPoints": [
+      "SCP はメンバーアカウント（ルートユーザーを含む）の最大権限を制限し、管理アカウントには適用されない。",
+      "SCP は許可を付与せず、IAM ポリシーやリソースポリシーと組み合わせて評価される。",
+      "SCP はリソース設定やネットワーク暗号化を直接制御するものではない。"
+    ],
+    "relatedServices": [
+      "aws-organizations",
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "scp",
+      "organizations",
+      "guardrails"
+    ],
+    "references": [
+      {
+        "title": "AWS Organizations ユーザーガイド: サービスコントロールポリシー（SCP）",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: ポリシーの評価ロジック",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-008",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "メンバーアカウントの管理者やルートユーザーでも回避できないAWSサービス利用地域の制限方法として、最も適切なものはどれか。",
+    "scenario": "ある企業は AWS Organizations の全メンバーアカウントに対して、CloudTrail の無効化を禁止し、利用できるリージョンを東京（ap-northeast-1）とバージニア北部（us-east-1）に限定するガバナンスを適用したいと考えています。各アカウントの管理者が IAM ポリシーを変更しても、この制限を回避できないようにする必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "OU に SCP をアタッチし、cloudtrail:StopLogging と cloudtrail:DeleteTrail を拒否し、許可したリージョン以外の操作を aws:RequestedRegion 条件で拒否する。"
+      },
+      {
+        "id": "B",
+        "text": "各アカウントの管理者 IAM ユーザーに拒否ポリシーをアタッチし、管理者が変更できないようにする。"
+      },
+      {
+        "id": "C",
+        "text": "CloudTrail のログバケットポリシーでログの削除を拒否し、リージョン制限はセキュリティグループで行う。"
+      },
+      {
+        "id": "D",
+        "text": "VPC のネットワーク ACL で許可したリージョンのエンドポイント以外への通信を拒否する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、OU に SCP をアタッチして CloudTrail の停止・削除を拒否し、aws:RequestedRegion 条件で許可リージョン以外の操作を拒否する方法です。SCP はメンバーアカウントのルートユーザーを含む全 IAM プリンシパルに適用されるため、アカウント管理者が IAM ポリシーを変更しても回避できません。ただし IAM などのグローバルサービスは常に us-east-1 として評価されるため、NotAction 等でグローバルサービスを除外しないと呼び出しが拒否されます。また、サービスにリンクされたロールは SCP の影響を受けないため、別途の統制が必要です。アカウント内の IAM ポリシーは管理者が外せて不十分で、バケットポリシーやネットワーク ACL は API レベルのリージョン制限を実現しません。セキュリティと運用負荷の観点で組織レベルの SCP が適切です。",
+    "optionExplanations": {
+      "A": "正解です。SCP の明示的な拒否はアカウント内の IAM 権限より優先され、aws:RequestedRegion 条件で利用リージョンを統制できます。",
+      "B": "不正解です。アカウントの管理者権限を持つ利用者は、自身の IAM ポリシーを変更して制限を解除できます。",
+      "C": "不正解です。バケットポリシーはログの保護に役立ちますが、CloudTrail 設定の変更禁止やリージョン利用制限は行えず、セキュリティグループもリージョン制御には使えません。",
+      "D": "不正解です。ネットワーク ACL は VPC 内の通信を制御するもので、AWS API の呼び出しリージョンを制限する仕組みではありません。"
+    },
+    "keyPoints": [
+      "組織全体で回避不能なガバナンスを強制する場合は、SCP の明示的な拒否を使用する。",
+      "aws:RequestedRegion 条件で許可リージョン以外の API 操作を拒否できる。ただし IAM などのグローバルサービスは常に us-east-1 として評価されるため、NotAction 等でグローバルサービスを除外しないと呼び出しが拒否される。サービスにリンクされたロールも別途考慮する。",
+      "IAM ポリシーはアカウント管理者に変更され得るため、組織レベルの統制には SCP が必要。"
+    ],
+    "relatedServices": [
+      "aws-organizations",
+      "aws-cloudtrail",
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "scp",
+      "region-restriction",
+      "guardrails",
+      "cloudtrail"
+    ],
+    "references": [
+      {
+        "title": "AWS Organizations ユーザーガイド: サービスコントロールポリシーの例",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html"
+      },
+      {
+        "title": "AWS Organizations ユーザーガイド: サービスコントロールポリシー（SCP）",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 3,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-009",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "モバイルアプリの利用者に、S3 へ直接アップロードするための一時的な AWS 認証情報を安全に発行する仕組みはどれか。",
+    "scenario": "ある企業はスマートフォンアプリで、利用者が Google アカウントでサインインした後に撮影写真を Amazon S3 へ直接アップロードさせます。アプリに AWS の長期的なアクセスキーを埋め込むことは禁止されており、ユーザーごとに適切な S3 権限を付与する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Cognito の ID プールで Google の ID トークンを検証し、マッピングした IAM ロールの一時的な AWS 認証情報をアプリへ渡す。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Cognito のユーザープールだけでサインインさせ、S3 バケットをパブリック書き込み可能にして直接アップロードさせる。"
+      },
+      {
+        "id": "C",
+        "text": "利用者ごとに IAM ユーザーを作成し、アクセスキーをアプリの配布パッケージに同梱する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS アカウントのルートユーザーのアクセスキーをアプリに埋め込み、アップロード時に利用する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon Cognito の ID プールで Google の ID トークンを検証し、マッピングした IAM ロールの一時的な AWS 認証情報をアプリへ渡す構成です。ID プールは外部 ID プロバイダーのトークンを検証して AWS 認証情報を発行するため、アプリは長期的なアクセスキーを持たずに S3 へ直接アップロードできます。Cognito ユーザープールはサインインを担いますが AWS 認証情報は発行せず、パブリック書き込みは誰でもアップロードできる状態を作り、IAM ユーザーやルートユーザーのキー埋め込みは漏えいリスクを高めます。セキュリティと運用負荷の観点で ID プールとロールの一時認証情報が適切です。",
+    "optionExplanations": {
+      "A": "正解です。ID プールで外部 ID プロバイダーのトークンを引き換え、ロールに基づく一時認証情報を利用者へ払い出します。",
+      "B": "不正解です。Cognito ユーザープールはサインイン機能を提供しますが AWS 認証情報は発行せず、パブリック書き込みは制御不能なアップロードを許します。",
+      "C": "不正解です。数百万の利用者分の IAM ユーザーとキーをアプリに同梱するのは現実的でなく、キーの漏えいリスクも極めて高くなります。",
+      "D": "不正解です。ルートユーザーの認証情報をアプリに埋め込むと、アカウント全体が侵害される危険があります。"
+    },
+    "keyPoints": [
+      "Cognito User Pools はサインインとトークン発行、ID Pools は AWS の一時認証情報の発行を担当する。",
+      "外部 ID プロバイダーのトークンと ID プールを組み合わせ、アプリは長期的な AWS キーを持たない。",
+      "ID プールのロールマッピングで利用者に最小限の S3 権限を付与する。"
+    ],
+    "relatedServices": [
+      "amazon-cognito",
+      "amazon-s3",
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "cognito-identity-pool",
+      "federation",
+      "temporary-credentials"
+    ],
+    "references": [
+      {
+        "title": "Amazon Cognito デベロッパーガイド: Amazon Cognito ID プール",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html"
+      },
+      {
+        "title": "Amazon Cognito デベロッパーガイド: Amazon Cognito ユーザープール",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-010",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "顧客向け Web アプリのサインアップ・サインイン・MFA・ソーシャルログインを実装するために最も適切なサービスはどれか。",
+    "scenario": "ある企業は顧客向けの Web アプリケーションを開発しています。利用者はメールアドレスとパスワードで登録し、必要に応じて MFA を設定し、Google アカウントでもログインできる必要があります。アプリケーションの API は発行された ID トークンとアクセストークンを検証して認可を行い、利用者に AWS リソースへの直接アクセスは許可しません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Cognito ユーザープールで登録・サインイン・MFA・外部 IdP 連携を構成し、発行されるトークンを API で検証する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS IAM Identity Center で顧客をユーザーとして登録し、各顧客に AWS アカウントへのアクセス権を割り当てる。"
+      },
+      {
+        "id": "C",
+        "text": "IAM ユーザーを顧客ごとに作成し、パスワードと MFA を管理してアプリのログインに使用する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Secrets Manager に顧客のパスワードを保存し、ログイン時にアプリが比較する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Cognito ユーザープールで登録・サインイン・MFA・外部 IdP 連携（Google などのソーシャルログイン）を構成し、発行されるトークンを API で検証する方法です。SAML 連携は外部 IdP とフェデレーションする方式であり、この要件では Cognito ユーザープール自体が利用者ディレクトリと認証機能を提供します。IAM Identity Center は社内 Workforce の AWS アクセス管理用、IAM ユーザーは AWS API の操作主体、Secrets Manager は秘匿情報の保管用で、顧客の認証フローや MFA・ソーシャルログインを代替しません。セキュリティと運用負荷の観点でマネージドのユーザープールが適切です。",
+    "optionExplanations": {
+      "A": "正解です。Cognito ユーザープールはアプリ利用者の認証、MFA、ソーシャルログイン、トークン発行を一元的に提供します。",
+      "B": "不正解です。IAM Identity Center は従業員向けに AWS アカウントやアプリへのアクセスを管理するサービスであり、一般顧客向けのアプリ認証基盤ではありません。",
+      "C": "不正解です。IAM ユーザーは AWS リソースを操作する主体であり、大量の顧客アカウント管理やアプリのログイン体験には適しません。",
+      "D": "不正解です。Secrets Manager はアプリケーションの秘匿情報を保存するサービスであり、顧客の認証フローや MFA・ソーシャルログインは提供しません。"
+    },
+    "keyPoints": [
+      "顧客向けアプリのサインアップ・サインイン・MFA・ソーシャルログインは Cognito ユーザープールで構築する。",
+      "SAML 連携は外部 IdP とフェデレーションする方式であり、Cognito ユーザープールは自ら利用者ディレクトリと認証機能を提供する。",
+      "Cognito のトークンを API 側で検証すれば、AWS 資格情報を利用者へ渡さずに認可できる。"
+    ],
+    "relatedServices": [
+      "amazon-cognito",
+      "aws-iam-identity-center"
+    ],
+    "tags": [
+      "identity-design",
+      "cognito-user-pool",
+      "authentication",
+      "mfa"
+    ],
+    "references": [
+      {
+        "title": "Amazon Cognito デベロッパーガイド: Amazon Cognito ユーザープール",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html"
+      },
+      {
+        "title": "AWS IAM Identity Center ユーザーガイド: AWS IAM Identity Center とは",
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-011",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "社内ディレクトリの資格情報で単一の AWS アカウントのマネジメントコンソールへログインさせる方法として最も適切なものはどれか。",
+    "scenario": "ある企業はオンプレミスの Active Directory と既存の SAML 対応 IdP を運用しています。従業員は既存の会社アカウントで 1 つの AWS アカウントのマネジメントコンソールへアクセスし、グループに応じて読み取り専用や管理者の権限を得る必要があります。AWS 側に独自の IAM ユーザーやパスワードは作成したくありません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "アカウントに SAML 2.0 ID プロバイダーを登録し、信頼ポリシーを持つ IAM ロールをグループごとに作成して、AssumeRoleWithSAML で一時認証情報を発行する。"
+      },
+      {
+        "id": "B",
+        "text": "従業員分の IAM ユーザーを自動作成し、Active Directory のパスワードを共有してコンソールログインに使う。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Cognito ID プールを作成し、従業員のコンソールログイン用に IAM ロールを引き受けさせる。"
+      },
+      {
+        "id": "D",
+        "text": "IAM ユーザーのアクセスキーを発行し、コンソールのアクセスポータルからキーでログインさせる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、アカウントに SAML 2.0 ID プロバイダーを登録し、グループごとに信頼ポリシーを持つ IAM ロールを作成して AssumeRoleWithSAML で一時認証情報を発行する方法です。既存の SAML 対応 IdP と IAM ロールを連携すれば、従業員は会社の資格情報でマネジメントコンソールへログインでき、IAM ユーザーやパスワードを複製する必要がありません。IAM ユーザーの自動作成やパスワード共有は管理と漏えいのリスクが残り、Cognito ID プールはアプリ利用者へ AWS 資格情報を渡す用途でコンソール SSO には使わず、アクセスキーはコンソールサインイン用の資格情報ではありません。セキュリティと運用負荷の観点で SAML フェデレーションが適切です。",
+    "optionExplanations": {
+      "A": "正解です。SAML フェデレーションと IAM ロールにより、既存 IdP の認証を信頼して一時認証情報を取得できます。",
+      "B": "不正解です。IAM ユーザーを複製しパスワードを共有すると、パスワード管理と退職時の削除が複雑になり、認証情報漏えいのリスクも高まります。",
+      "C": "不正解です。Cognito ID プールはアプリケーションから AWS リソースへアクセスするための資格情報を提供するもので、AWS マネジメントコンソールのログインには使用しません。",
+      "D": "不正解です。アクセスキーはプログラムからの API 呼び出し用で、マネジメントコンソールのサインインには利用できません。"
+    },
+    "keyPoints": [
+      "既存の SAML 対応 IdP からのコンソールログインは、SAML 2.0 フェデレーションと IAM ロールで構成する。",
+      "IdP のグループと IAM ロールを対応付けて権限を最小化し、長期の IAM ユーザーを作らない。",
+      "AssumeRoleWithSAML は一時認証情報を返し、AWS 資格情報を社内パスワードと分離できる。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "saml-federation",
+      "sts",
+      "console-access"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: フェデレーションされたユーザーの一般的なシナリオ",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_federated-users.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: IAM ロール",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-012",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "アカウント A の EC2 からアカウント B の S3 バケットへ最小権限で読み取るために必要な設定を2つ選択してください。",
+    "scenario": "ある企業は、本番アカウント（アカウント A）の EC2 インスタンスで動作するアプリから、別のデータアカウント（アカウント B）の Amazon S3 バケットにある参照データを読み取る必要があります。両アカウントは同じ AWS Organizations に所属していますが、S3 バケット以外のリソースへのアクセスは許可しません。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "アカウント B のバケットポリシーで、アカウント A の EC2 が使用するロールの ARN と読み取り操作だけを許可する。"
+      },
+      {
+        "id": "B",
+        "text": "アカウント A の EC2 ロールの ID ベースポリシーで、対象バケット ARN に対する s3:GetObject だけを許可する。"
+      },
+      {
+        "id": "C",
+        "text": "アカウント B の S3 バケットをパブリック読み取り可能に設定する。"
+      },
+      {
+        "id": "D",
+        "text": "アカウント A の EC2 ロールに AdministratorAccess をアタッチする。"
+      },
+      {
+        "id": "E",
+        "text": "アカウント B に IAM ユーザーを作成してアクセスキーを発行し、アカウント A の EC2 インスタンスへ保存する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、アカウント B のバケットポリシーでアカウント A の EC2 ロール ARN と読み取り操作だけを許可し、アカウント A のロールの ID ベースポリシーでも対象バケットの s3:GetObject を許可する組み合わせです。クロスアカウントの S3 読み取りでは、リソース所有者側と利用側の両方で最小権限を定義する必要があります。バケットをパブリック読み取りにすると第三者まで取得でき、AdministratorAccess は権限が過大で、IAM ユーザーのアクセスキーを保存する案は長期認証情報を残します。セキュリティ（最小権限）と運用負荷の観点から、バケットポリシーとロールの ID ベースポリシーを両方設定し、EC2 はインスタンスプロファイルの一時認証情報を使います。",
+    "optionExplanations": {
+      "A": "正解です。クロスアカウントのリソースアクセスには、リソースを所有する側のバケットポリシーで利用プリンシパルを指定して許可します。",
+      "B": "正解です。利用する側のロールの権限ポリシーでも対象バケットと操作を明示的に許可する必要があります。",
+      "C": "不正解です。パブリック読み取りは、アカウント外の誰でも参照データを取得できるようにし、機密性と最小権限を満たしません。",
+      "D": "不正解です。AdministratorAccess は S3 読み取り以外の全権限を含み、要件を大きく超えます。",
+      "E": "不正解です。アクセスキーの発行とインスタンスへの保存は長期的な認証情報を残し、ロールによる一時認証情報の利点を失います。"
+    },
+    "keyPoints": [
+      "クロスアカウントの S3 アクセスは、バケットポリシーと利用側ロールの ID ベースポリシーの両方で最小権限を定義する。",
+      "対象バケット ARN と必要なアクションだけを許可し、AdministratorAccess やパブリック読み取りを避ける。",
+      "EC2 からはインスタンスプロファイルの一時認証情報を使い、IAM ユーザーのキーを保存しない。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-ec2",
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "cross-account",
+      "s3-bucket-policy",
+      "least-privilege"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: バケットポリシー",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: 別の AWS アカウントの IAM ロールにアクセスする",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-013",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "第三者サービスが別顧客の権限を誤って利用する「混乱した代理」問題を防ぐ条件として最も適切なものはどれか。",
+    "scenario": "ある企業は、SaaS ベンダーの AWS アカウントから自社の S3 バケットへアクセスさせるため、ベンダーが引き受ける IAM ロールを提供します。同じベンダーは多数の顧客へ同じ種類のロール提供を行っており、外部の攻撃者が別の顧客になりすまして自社ロール ARN を指定する呼び出しを試みる可能性があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "ロールの信頼ポリシーで sts:AssumeRole を許可する条件に、ベンダーが自社向けに生成した一意の external ID を sts:ExternalId として一致させる。"
+      },
+      {
+        "id": "B",
+        "text": "S3 バケット名を推測しにくいランダムな名前へ変更し、その名前をアクセス制御の秘密として扱う。"
+      },
+      {
+        "id": "C",
+        "text": "バケットポリシーで Principal を \"*\" に設定し、ベンダー側のロールだけがアクセスすると信頼する。"
+      },
+      {
+        "id": "D",
+        "text": "ベンダー用に IAM ユーザーを作成してアクセスキーをメールで共有し、ロールは使用しない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、ロールの信頼ポリシーで sts:AssumeRole を許可する条件に、ベンダーが顧客ごとに生成して顧客へ渡した一意の external ID を sts:ExternalId として一致させる方法です。external ID はベンダーが顧客ごとに生成して顧客へ渡す値で、顧客は自分のロールの信頼ポリシーに設定して検証します。これにより、ベンダーが他の顧客の呼び出しに同じロール ARN を使っても external ID が一致せず、混乱した代理問題を防げます。バケット名の秘匿やワイルドカード Principal は認可の統制にならず、アクセスキーのメール共有は長期認証情報の漏えい経路になります。セキュリティと運用負荷の観点で external ID 条件が適切です。",
+    "optionExplanations": {
+      "A": "正解です。external ID は顧客ごとに一意な値を信頼ポリシーの sts:ExternalId 条件で検証し、混乱した代理攻撃を防ぎます。",
+      "B": "不正解です。バケット名は秘密情報として管理されるものではなく、URL やログから判明する可能性があるため、アクセス制御の代わりになりません。",
+      "C": "不正解です。Principal をワイルドカードにすると、意図しない任意の AWS アカウントからアクセスされる恐れがあります。",
+      "D": "不正解です。アクセスキーのメール共有は長期的な資格情報の漏えい経路となり、ロールと比べて監査・取り消しが難しい方法です。"
+    },
+    "keyPoints": [
+      "第三者 SaaS へ IAM ロールを提供する場合は、信頼ポリシーの sts:ExternalId 条件で混乱した代理問題を防ぐ。",
+      "external ID はベンダーが顧客ごとに生成して顧客へ渡す一意の値で、顧客側の信頼ポリシーに設定して検証する。",
+      "バケット名の秘匿やワイルドカード Principal、アクセスキー共有は認可の統制にならない。"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "amazon-s3"
+    ],
+    "tags": [
+      "identity-design",
+      "external-id",
+      "confused-deputy",
+      "iam-role"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: IAM ポリシーの条件要素",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: 別の AWS アカウントの IAM ロールにアクセスする",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 3,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-014",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "新規 AWS アカウントを量産する組織に、セキュリティのベースライン設定とログ集約を自動適用する仕組みとして最も適切なものはどれか。",
+    "scenario": "ある企業は M&A や新規事業のたびに新しい AWS アカウントを作成しており、年間で数十アカウントが増加します。セキュリティチームは、新規アカウントにも CloudTrail の組織証跡、AWS Config による設定記録、ガードレール（コントロール）によるベースラインを初期状態で自動適用し、設定逸脱を検出したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Control Tower のランディングゾーンと Account Factory でアカウントを発行し、予防的コントロールと検出的コントロールを適用する。"
+      },
+      {
+        "id": "B",
+        "text": "アカウント作成後に担当者がチェックリストを見ながら各サービスを手動で設定する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Artifact からコンプライアンスレポートをダウンロードし、新規アカウントの設定に利用する。"
+      },
+      {
+        "id": "D",
+        "text": "新規アカウントのルートユーザーで IAM パスワードポリシーだけを設定し、監査ログは各アカウントの担当者に任せる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Control Tower のランディングゾーンと Account Factory でアカウントを発行し、予防的コントロールと検出的コントロールを適用する方法です。Control Tower の標準ベースラインは組織証跡や AWS Config などのガードレールを新規アカウントへ一貫して適用し、設定逸脱を検出します。GuardDuty の組織全体での自動有効化は Control Tower の標準範囲に含まれないため、必要なら AWS Organizations の委任管理者による自動有効化や CfCT/AFC の組み合わせで構成します。手動チェックリストは属人化し、AWS Artifact は監査資料の取得サービスで設定を適用せず、ルートユーザーでのパスワードポリシー設定だけではガバナンスが不足します。セキュリティと運用負荷の観点からランディングゾーンと Account Factory が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Control Tower のランディングゾーンと Account Factory、コントロールにより、標準ベースラインを新規アカウントへ自動適用できます。GuardDuty の組織全体での自動有効化は Organizations の委任管理者設定や CfCT/AFC を別途組み合わせます。",
+      "B": "不正解です。手動チェックリストはアカウント増加に追いつかず、設定漏れと属人化を招きます。",
+      "C": "不正解です。AWS Artifact は AWS のコンプライアンスレポートや契約文書を取得するサービスで、アカウント設定を自動化しません。",
+      "D": "不正解です。パスワードポリシーだけでは監査ログや検知サービスの有効化、構成統制が担保されません。"
+    },
+    "keyPoints": [
+      "AWS Control Tower はランディングゾーンと Account Factory でマルチアカウント環境の標準ベースラインを自動構築する。",
+      "コントロール（ガードレール）は SCP や AWS Config ルールなどと連携して予防・検出的統制を提供する。",
+      "GuardDuty の組織全体での自動有効化など標準範囲外の要件は、Organizations の委任管理者や CfCT/AFC を組み合わせて設計する。"
+    ],
+    "relatedServices": [
+      "aws-control-tower",
+      "aws-organizations",
+      "aws-config"
+    ],
+    "tags": [
+      "identity-design",
+      "control-tower",
+      "landing-zone",
+      "guardrails"
+    ],
+    "references": [
+      {
+        "title": "AWS Control Tower ユーザーガイド: AWS Control Tower とは",
+        "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      },
+      {
+        "title": "AWS Organizations ユーザーガイド: サービスコントロールポリシー（SCP）",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 3,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-015",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS アカウントのルートユーザーを保護するために適切な対策を2つ選択してください。",
+    "scenario": "ある企業のセキュリティ監査で、AWS アカウントのルートユーザーの利用状況を点検することになりました。監査人は、ルートユーザーの悪用によるアカウント全体の侵害を防ぐため、日常運用作業を IAM ロールや IAM ユーザーへ移し、ルートユーザーの保護を強化するよう求めています。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "ルートユーザーに MFA を有効化する。"
+      },
+      {
+        "id": "B",
+        "text": "ルートユーザーのアクセスキーを削除し、日常的なプログラムアクセスや運用作業には使用しない。"
+      },
+      {
+        "id": "C",
+        "text": "自動デプロイのためにルートユーザーのアクセスキーを発行し、CI/CD のシークレットストアへ保存する。"
+      },
+      {
+        "id": "D",
+        "text": "複数の管理者が同じルートユーザーのパスワードを共有し、操作を効率化する。"
+      },
+      {
+        "id": "E",
+        "text": "アカウントごとに複数のルートユーザーを作成して、担当者を分ける。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、ルートユーザーに MFA を有効化することと、ルートユーザーのアクセスキーを削除して日常的なプログラムアクセスや運用作業に使わないことの2点です。ルートユーザーはアカウント全体の権限を持つため、MFA で認証を強化し、長期のアクセスキーを削除して日常業務から切り離します。日常業務は最小権限の IAM ロールの一時認証情報やフェデレーションへ委任し、IAM ユーザーを使う場合も長期認証情報（パスワード・アクセスキー）とルートユーザーを区別して管理します。ルートのアクセスキーを CI/CD に保存する案やパスワード共有は侵害時の影響を広げ、1 アカウントにルートユーザーを複数作成することはできません。セキュリティと運用負荷の観点で MFA とアクセスキー削除が基本です。",
+    "optionExplanations": {
+      "A": "正解です。ルートユーザーに MFA を設定することで、パスワードが漏えいしてもログインを防ぎやすくなります。",
+      "B": "正解です。ルートユーザーのアクセスキーは削除し、日常業務では IAM ロールの一時認証情報やフェデレーションを使用します。IAM ユーザーを使う場合も長期認証情報（パスワード・アクセスキー）をルートユーザーと同列に扱わず、MFA と最小権限で管理します。",
+      "C": "不正解です。ルートユーザーのアクセスキーはアカウント全体の権限を持ち、CI/CD や保管先が侵害された場合の影響が極めて大きくなります。",
+      "D": "不正解です。ルートユーザーのパスワードを共有すると監査ログで誰が操作したか追跡できず、共有体制自体が漏えいリスクを高めます。",
+      "E": "不正解です。AWS アカウントごとにルートユーザーは 1 つだけであり、複数作成することはできません。"
+    },
+    "keyPoints": [
+      "ルートユーザーには MFA を設定し、アクセスキーは削除して日常利用しない。",
+      "日常の運用作業は最小権限の IAM ロールや IAM ユーザーへ委任し、CloudTrail で監査する。",
+      "ルートユーザーの長期キーを CI/CD や共有アカウント運用へ使うことは重大なリスクとなる。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "root-user",
+      "mfa",
+      "account-security"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: AWS アカウントのルートユーザー",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: IAM のベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-016",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "identity-design",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "開発アカウントから本番アカウントのデプロイ用ロールを引き受ける際に、MFA を必須にする設定はどれか。",
+    "scenario": "ある企業は、開発アカウントの IAM プリンシパルから本番アカウントの IAM ロールを引き受けてアプリケーションをデプロイしています。セキュリティ要件により、本番ロールの引き受けには MFA で認証されたセッションからの操作だけを許可し、MFA 未使用のアクセスキーによる自動操作を拒否したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "本番ロールの信頼ポリシーで、sts:AssumeRole を許可する条件に aws:MultiFactorAuthPresent が true であることを追加する。"
+      },
+      {
+        "id": "B",
+        "text": "開発アカウントの IAM ユーザーに MFA デバイスを割り当てるだけで、本番ロールの信頼ポリシーは変更しない。"
+      },
+      {
+        "id": "C",
+        "text": "開発アカウントの OU に、すべての API 操作を拒否する SCP をアタッチする。"
+      },
+      {
+        "id": "D",
+        "text": "本番アカウントの S3 バケットポリシーに aws:MultiFactorAuthPresent 条件を追加する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、本番ロールの信頼ポリシーで sts:AssumeRole を許可する条件に aws:MultiFactorAuthPresent が true であることを追加する方法です。AssumeRole 時の MFA を強制するには引き受け先ロールの信頼ポリシーに条件を設定し、MFA なしの呼び出しを拒否します。MFA デバイスを割り当てるだけでは強制力がなく、全 API 拒否の SCP は開発アカウントの正当な作業まで止め、S3 バケットポリシーの条件は S3 操作にしか適用されずロールの引き受けを制御できません。セキュリティ（多要素認証の強制）と運用負荷の観点で信頼ポリシーの条件が適切です。",
+    "optionExplanations": {
+      "A": "正解です。信頼ポリシーの Condition で aws:MultiFactorAuthPresent を true に限定することで、MFA 認証済みの AssumeRole だけを許可します。",
+      "B": "不正解です。MFA デバイスの割り当てだけでは、MFA を使用しないアクセスキーからのロール引き受けを防げません。",
+      "C": "不正解です。全 API を拒否する SCP は開発アカウントの正当な作業まで停止し、要件に対する過剰な統制です。",
+      "D": "不正解です。S3 バケットポリシーの条件は S3 操作の認可に使うもので、本番ロールの AssumeRole を制御するには適用されません。"
+    },
+    "keyPoints": [
+      "ロールの引き受けに MFA を必須化するには、信頼ポリシーの Condition で aws:MultiFactorAuthPresent を true に設定する。",
+      "MFA デバイスの割り当てだけでは強制にならず、ポリシー側の条件が必要。",
+      "AssumeRole の制御は信頼ポリシー、S3 操作の制御はバケットポリシーという適用箇所の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity-design",
+      "mfa",
+      "trust-policy",
+      "cross-account"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: IAM ポリシーの条件要素",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: MFA デバイスを使用した安全な API アクセス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-017",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "プライベートサブネットのアプリケーションから外部ベンダー API へ HTTPS で送信するための最も適切な構成はどれか。",
+    "scenario": "ある企業は、Web アプリケーションのバックエンドをプライベートサブネットの EC2 インスタンスで運用しています。インスタンスはパッチやライセンス確認のため外部ベンダーの API へ HTTPS で接続する必要がありますが、インターネットからインスタンスへの直接アクセスは許可してはいけません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "パブリックサブネットに NAT ゲートウェイを配置し、プライベートサブネットのルートテーブルで 0.0.0.0/0 を NAT ゲートウェイへ向け、セキュリティグループのアウトバウンドを 443 番ポートに限定する。"
+      },
+      {
+        "id": "B",
+        "text": "プライベートサブネットのインスタンスにパブリック IPv4 アドレスを割り当て、インターネットゲートウェイ経由で直接通信させる。"
+      },
+      {
+        "id": "C",
+        "text": "プライベートサブネットのルートテーブルに 0.0.0.0/0 をインターネットゲートウェイへ向けるルートを追加し、パブリック IP は割り当てない。"
+      },
+      {
+        "id": "D",
+        "text": "外部ベンダー API 用のインターフェイス VPC エンドポイントを作成し、インターネットを経由せずに接続する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、パブリックサブネットに NAT ゲートウェイを配置し、プライベートサブネットのルートテーブルで 0.0.0.0/0 を NAT ゲートウェイへ向け、セキュリティグループのアウトバウンドを 443 番に限定する構成です。プライベートインスタンスはパブリック IP を持たずに外部 API へ送信でき、受信は許可されません。パブリック IPv4 の付与は直接公開に近づき、インターネットゲートウェイへのルートだけではパブリック IP のないインスタンスは通信できず、VPC エンドポイントは AWS サービスや PrivateLink 公開サービス向けで一般の外部 API には使えません。セキュリティと運用負荷、コスト（NAT ゲートウェイの維持費）を踏まえても NAT ゲートウェイが適切です。",
+    "optionExplanations": {
+      "A": "正解です。NAT ゲートウェイにより、プライベートインスタンスは公開されずに外部へアウトバウンド接続できます。",
+      "B": "不正解です。パブリック IPv4 を割り当てるとインスタンスがインターネットから到達可能になり、プライベートサブネットとしての隔離が失われます。",
+      "C": "不正解です。パブリック IP を持たないインスタンスはインターネットゲートウェイを経由しても外部通信できず、ルート設定だけでは不足です。",
+      "D": "不正解です。VPC エンドポイントは AWS サービスや PrivateLink で公開されたサービスへ接続するもので、インターネット上の任意のベンダー API には使用できません。"
+    },
+    "keyPoints": [
+      "プライベートサブネットから外部インターネットへの送信は NAT ゲートウェイを使い、パブリック IP を付与しない。",
+      "アウトバウンドはセキュリティグループで必要なプロトコルとポートに絞る。",
+      "インターフェイス VPC エンドポイントは任意のインターネット API ではなく AWS サービスや PrivateLink 向け。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "network-boundaries",
+      "private-subnet",
+      "nat-gateway",
+      "egress"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: NAT ゲートウェイ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: セキュリティグループ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-018",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "セキュリティグループとネットワーク ACL の違いについて正しい説明を2つ選択してください。",
+    "scenario": "ある企業のネットワークチームは、VPC 内の Web サーバーとデータベースサーバーの間の通信を制御するために、セキュリティグループとネットワーク ACL を組み合わせて使っています。設計レビューで、どちらの仕組みがステートフルで、どちらがステートレスかを確認することになりました。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "セキュリティグループはステートフルであり、許可したインバウンド通信の戻りトラフィックは自動的に許可される。"
+      },
+      {
+        "id": "B",
+        "text": "ネットワーク ACL はステートレスであり、許可した通信の戻りトラフィックにはエフェメラルポート向けのルールを別途設定する必要がある。"
+      },
+      {
+        "id": "C",
+        "text": "セキュリティグループには拒否ルールを設定して、特定の送信元 IP アドレスからの通信を明示的に遮断できる。"
+      },
+      {
+        "id": "D",
+        "text": "ネットワーク ACL は EC2 インスタンスのネットワークインターフェイス単位で適用される。"
+      },
+      {
+        "id": "E",
+        "text": "セキュリティグループはサブネット単位で適用され、サブネット内のすべてのインスタンスで共通のルールが使われる。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、セキュリティグループがステートフルで許可した通信の戻りトラフィックが自動許可されること、ネットワーク ACL がステートレスで戻り通信のエフェメラルポートも別途許可する必要があることの2点です。セキュリティグループは許可ルールのみで拒否ルールは設定できず、ENI（インスタンス）単位で適用されます。ネットワーク ACL はサブネット単位で適用され、許可と拒否の両方のルールを持ちます。セキュリティと運用負荷の観点で、ステートフルなセキュリティグループとステートレスなネットワーク ACL の適用単位と戻り通信の扱いを混同しないことが重要です。",
+    "optionExplanations": {
+      "A": "正解です。セキュリティグループはステートフルで、許可された通信の戻りトラフィックを自動的に許可します。",
+      "B": "正解です。ネットワーク ACL はステートレスで、戻り通信に必要なエフェメラルポートを明示的に許可する必要があります。",
+      "C": "不正解です。セキュリティグループは許可ルールのみをサポートし、明示的な拒否ルールは設定できません。",
+      "D": "不正解です。ネットワーク ACL はサブネットの境界で適用され、ENI 単位ではありません。",
+      "E": "不正解です。セキュリティグループは ENI（インスタンス）単位で関連付けられ、サブネット内の全インスタンスで自動共有されるものではありません。"
+    },
+    "keyPoints": [
+      "セキュリティグループはステートフルで許可ルールのみ、ネットワーク ACL はステートレスで許可と拒否の両方を設定する。",
+      "ネットワーク ACL では戻り通信のエフェメラルポートをアウトバウンド/インバウンドで許可する。",
+      "適用単位はセキュリティグループが ENI、ネットワーク ACL がサブネット。"
+    ],
+    "relatedServices": [
+      "amazon-vpc"
+    ],
+    "tags": [
+      "network-boundaries",
+      "security-group",
+      "network-acl",
+      "stateful-stateless"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: セキュリティグループ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: ネットワーク ACL",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-019",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon Cognito ユーザープールでサインインした利用者のトークンを API Gateway で検証し、未認証のリクエストを拒否する最も運用負荷の低い設定はどれか。",
+    "scenario": "ある企業は、Amazon API Gateway の REST API と AWS Lambda でモバイルアプリ向けのバックエンドを公開しています。利用者は Amazon Cognito ユーザープールでサインインし、API 呼び出し時には ID トークンを送信します。Lambda 関数内へトークン検証コードを書かず、API Gateway の入口で未認証リクエストを拒否したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "API Gateway に Cognito ユーザープールオーソライザーを作成し、保護するメソッドに関連付けて ID トークンを検証させる。"
+      },
+      {
+        "id": "B",
+        "text": "API Gateway のメソッドごとに Lambda オーソライザーを実装し、Lambda 内で署名検証を含むトークン解析コードを毎回管理する。"
+      },
+      {
+        "id": "C",
+        "text": "API キーを必須化し、アプリに配布した API キーを持つリクエストだけを許可する。"
+      },
+      {
+        "id": "D",
+        "text": "API Gateway のリソースポリシーで、社内ネットワークの IP 範囲からのアクセスだけを許可する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、API Gateway に Cognito ユーザープールオーソライザーを作成し、保護するメソッドに関連付けて ID トークンを検証させる方法です。Cognito が発行したトークンを API Gateway の入口で検証するため、Lambda 側にトークン検証コードを持たず、設定ベースで運用負荷を低く保てます。Lambda オーソライザーは独自ロジックが必要な場合には柔軟ですが実装と保守の負荷がかかり、API キーは利用者の認証ではなく利用管理の仕組みで、リソースポリシーは送信元ネットワークの制限に向きます。セキュリティと運用負荷の観点で標準オーソライザーが最適です。",
+    "optionExplanations": {
+      "A": "正解です。Cognito ユーザープールオーソライザーをメソッドへ関連付けるだけで、API Gateway が ID トークンを検証します。",
+      "B": "不正解です。Lambda オーソライザーは独自の認証・認可ロジックが必要な場合に使うもので、Cognito トークンの標準検証には実装と保守の負荷がかかります。",
+      "C": "不正解です。API キーは利用者の認証ではなく API の利用管理のための仕組みで、キーを入手した第三者は誰でも呼び出せます。",
+      "D": "不正解です。リソースポリシーは送信元 IP や VPC エンドポイントによるアクセス制御向けで、個々の利用者のトークン検証は行いません。"
+    },
+    "keyPoints": [
+      "API Gateway で Cognito の ID トークンを検証する場合は、Cognito ユーザープールオーソライザーを関連付ける。",
+      "API キーは認証ではなく利用管理、リソースポリシーは送信元ネットワーク制御という役割の違いを押さえる。",
+      "標準のオーソライザーを使うことで、Lambda 側の認証実装を省略できる。"
+    ],
+    "relatedServices": [
+      "amazon-api-gateway",
+      "amazon-cognito",
+      "aws-lambda"
+    ],
+    "tags": [
+      "network-boundaries",
+      "api-gateway",
+      "authorizer",
+      "cognito"
+    ],
+    "references": [
+      {
+        "title": "Amazon API Gateway デベロッパーガイド: API Gateway へのアクセスの制御",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-to-api.html"
+      },
+      {
+        "title": "Amazon API Gateway デベロッパーガイド: API Gateway のリソースポリシー",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-resource-policies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-020",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "インターネット接続を持たないプライベートサブネットの EC2 から S3 へ、最もコスト効率よくプライベートにアクセスする方法はどれか。",
+    "scenario": "ある企業は、インターネットゲートウェイも NAT ゲートウェイも持たない隔離された VPC 内の EC2 インスタンスから、Amazon S3 のバケットへログを書き込みます。監査要件により、通信は AWS のネットワーク内に閉じる必要があり、インスタンスにパブリック IP は割り当てられていません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 用のゲートウェイ型 VPC エンドポイントを作成し、サブネットのルートテーブルにルートを追加して、エンドポイント経由でアクセスする。"
+      },
+      {
+        "id": "B",
+        "text": "パブリックサブネットに NAT ゲートウェイを作成し、隔離されたサブネットのルートを NAT ゲートウェイへ向けてインターネット経由で S3 へアクセスする。"
+      },
+      {
+        "id": "C",
+        "text": "S3 用のインターフェイス型 VPC エンドポイントのみを作成し、ゲートウェイ型エンドポイントは使用せずにアクセスする。"
+      },
+      {
+        "id": "D",
+        "text": "プライベートサブネットのインスタンスにパブリック IP を割り当て、S3 のパブリックエンドポイントへ直接アクセスする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、S3 用のゲートウェイ型 VPC エンドポイントを作成し、サブネットのルートテーブルにルートを追加してエンドポイント経由でアクセスする方法です。S3 と DynamoDB はゲートウェイ型エンドポイントに対応し、ルートテーブルにプレフィックスリストのルートを追加するだけで、インターネットゲートウェイも NAT ゲートウェイも置けない隔離された VPC からプライベートに利用できます。ゲートウェイ型エンドポイントには追加の時間課金やデータ処理料金がありません。NAT ゲートウェイは隔離 VPC に IGW/NAT を置けないため構成できず、維持費とデータ処理費も発生し、インターフェイス型エンドポイントは時間課金とデータ処理料金がかかり、パブリック IP の付与は隔離要件に反します。コストとセキュリティの観点でゲートウェイ型が最適です。",
+    "optionExplanations": {
+      "A": "正解です。S3 のゲートウェイ型 VPC エンドポイントはルートテーブル経由で動作し、追加のエンドポイント時間課金なしでプライベート接続を提供します。",
+      "B": "不正解です。インターネットゲートウェイも NAT ゲートウェイも置けない隔離 VPC では NAT ゲートウェイを構成できず、構成できた場合も維持費とデータ処理料金が発生します。",
+      "C": "不正解です。インターフェイス型 VPC エンドポイントは動作しますが、時間課金とデータ処理料金がかかり、S3 ではゲートウェイ型がよりコスト効率に優れます。",
+      "D": "不正解です。パブリック IP の付与はインターネット到達性を持たせ、AWS 内に閉じるという監査要件に反します。"
+    },
+    "keyPoints": [
+      "S3 と DynamoDB はゲートウェイ型 VPC エンドポイントでルートテーブル経由のプライベート接続ができ、追加のエンドポイント課金がない。",
+      "インターフェイス型エンドポイントは時間課金とデータ処理料金が発生し、用途に応じて使い分ける。",
+      "IGW や NAT ゲートウェイを置けない隔離 VPC ではゲートウェイ型エンドポイントが適し、NAT ゲートウェイは維持費とデータ処理費の面でも不利になる。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-s3",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "network-boundaries",
+      "vpc-endpoint",
+      "gateway-endpoint",
+      "private-connectivity"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド: Amazon S3 用のゲートウェイエンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+      },
+      {
+        "title": "AWS PrivateLink ユーザーガイド: AWS PrivateLink とは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-021",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "VPC エンドポイント経由でアクセスできる S3 バケットを、VPC 全体の境界で特定の 1 つに限定する設定はどれか。",
+    "scenario": "ある企業は、プライベートサブネットの EC2 から S3 へゲートウェイ型 VPC エンドポイント経由でアクセスしています。セキュリティ部門は、インスタンスに付与された IAM 権限が誤って広がった場合でも、この VPC からエンドポイントを通じて社外の任意の S3 バケットへアクセスできないよう、ネットワーク境界側でも制限したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "ゲートウェイ型 VPC エンドポイントにエンドポイントポリシーをアタッチし、許可する S3 バケットの ARN と必要なアクションだけを記述する。"
+      },
+      {
+        "id": "B",
+        "text": "対象の S3 バケットにのみバケットポリシーを設定し、VPC エンドポイント側のポリシーは設定しない。"
+      },
+      {
+        "id": "C",
+        "text": "サブネットのセキュリティグループで、S3 のプレフィックスリストへのアウトバウンドを許可する。"
+      },
+      {
+        "id": "D",
+        "text": "サブネットのネットワーク ACL で、S3 のプレフィックスリスト宛ての通信を許可する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、ゲートウェイ型 VPC エンドポイントにエンドポイントポリシーをアタッチし、許可する S3 バケットの ARN と必要なアクションだけを記述する方法です。エンドポイントポリシーはエンドポイント経由でアクセス可能なリソースと操作を IAM ポリシーと同様の構文で制限し、インスタンス側の IAM 権限が誤って広がっても他のバケットへのアクセスを防ぎます。バケット側のポリシーだけでは他のバケットへのアクセス経路を制限できず、セキュリティグループやネットワーク ACL は IP とポート単位の通信制御でバケット ARN 単位の制限はできません。セキュリティ（多層防御）と運用負荷の観点でエンドポイントポリシーが適切です。",
+    "optionExplanations": {
+      "A": "正解です。VPC エンドポイントポリシーで、エンドポイントから許可するバケット ARN と S3 アクションを限定できます。",
+      "B": "不正解です。対象バケットのバケットポリシーだけでは、VPC 内から他の S3 バケットへアクセスする経路を制限できません。",
+      "C": "不正解です。セキュリティグループは IP アドレスやプレフィックスリスト単位の通信を制御しますが、S3 バケット ARN を指定した制限はできません。",
+      "D": "不正解です。ネットワーク ACL も IP とポートのフィルタであり、S3 バケット単位のアクセス制御には使えません。"
+    },
+    "keyPoints": [
+      "VPC エンドポイントポリシーはエンドポイント経由でアクセスできるリソースと操作を制限する。",
+      "IAM 権限とは独立した防御層として機能し、最小権限を多層化できる。",
+      "セキュリティグループやネットワーク ACL は L3/L4 の通信制御で、S3 バケット ARN 単位の制御はできない。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-s3",
+      "aws-privatelink"
+    ],
+    "tags": [
+      "network-boundaries",
+      "vpc-endpoint",
+      "endpoint-policy",
+      "least-privilege"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド: VPC エンドポイントによるアクセスの制御",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html"
+      },
+      {
+        "title": "AWS PrivateLink ユーザーガイド: Amazon S3 用のゲートウェイエンドポイント",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-022",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "インターネット接続のないプライベートサブネットから AWS の管理サービスへプライベートに接続する方法として最も適切なものはどれか。",
+    "scenario": "ある企業は、NAT ゲートウェイやインターネットゲートウェイを持たない隔離された VPC でアプリケーションを運用しています。アプリケーションは Secrets Manager から秘匿情報を取得し、AWS KMS で復号し、CloudWatch Logs へログを出力する必要がありますが、通信はすべて AWS のプライベートネットワーク内に閉じる必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "対象サービス用のインターフェイス型 VPC エンドポイントを作成し、各サービス用のプライベート DNS 名とセキュリティグループを設定する。"
+      },
+      {
+        "id": "B",
+        "text": "Secrets Manager、KMS、CloudWatch Logs 用のゲートウェイ型 VPC エンドポイントを作成し、ルートテーブルにルートを追加する。"
+      },
+      {
+        "id": "C",
+        "text": "パブリックサブネットに NAT インスタンスを構築し、プライベートサブネットのデフォルトルートをそのインスタンスへ向ける。"
+      },
+      {
+        "id": "D",
+        "text": "各インスタンスに Elastic IP アドレスを割り当て、各サービスのパブリックエンドポイントへ HTTPS で接続する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、対象サービス用のインターフェイス型 VPC エンドポイントを作成し、各サービス用のプライベート DNS 名とセキュリティグループを設定する方法です。Secrets Manager、KMS、CloudWatch Logs などの AWS サービスへプライベートに接続するには、AWS PrivateLink を利用したインターフェイス型 VPC エンドポイントを各サービスについて作成し、サブネットに配置される ENI をセキュリティグループで制御します。ゲートウェイ型エンドポイントは S3 と DynamoDB のみに対応します。NAT インスタンスはインターネット接続と IGW/NAT が必要で隔離 VPC には置けず、EC2 インスタンスの料金に加えて OS のパッチ適用や冗長化の運用負荷が発生します。Elastic IP はパブリック到達性を持たせるためプライベート通信の要件に反します。セキュリティと運用負荷の観点でインターフェイス型エンドポイントが適切です。",
+    "optionExplanations": {
+      "A": "正解です。インターフェイス型 VPC エンドポイントで各サービスへ PrivateLink 経由のプライベート接続を確立し、セキュリティグループで制御します。",
+      "B": "不正解です。ゲートウェイ型エンドポイントは S3 と DynamoDB のみが対象であり、Secrets Manager や KMS、CloudWatch Logs には対応しません。",
+      "C": "不正解です。NAT インスタンスはインターネット接続と IGW/NAT が必要で隔離 VPC には置けず、EC2 インスタンスの料金と OS のパッチ適用・冗長化の運用負荷が発生します。",
+      "D": "不正解です。Elastic IP はインターネットからの到達性を持たせ、通信が AWS プライベートネットワーク内に閉じる要件に反します。"
+    },
+    "keyPoints": [
+      "Secrets Manager、KMS、CloudWatch Logs へプライベート接続するにはインターフェイス型 VPC エンドポイントを使う。",
+      "ゲートウェイ型エンドポイントの対象は S3 と DynamoDB のみ。",
+      "インターフェイス型エンドポイントはサブネットに ENI を配置し、セキュリティグループで通信を制御する。"
+    ],
+    "relatedServices": [
+      "aws-privatelink",
+      "amazon-vpc",
+      "aws-secrets-manager",
+      "aws-kms"
+    ],
+    "tags": [
+      "network-boundaries",
+      "interface-endpoint",
+      "privatelink",
+      "isolated-subnet"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド: AWS PrivateLink とは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      },
+      {
+        "title": "AWS PrivateLink ユーザーガイド: VPC エンドポイントによるアクセスの制御",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 3,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-023",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "多数の顧客へ自社サービスをプライベートに公開する方法として、CIDR 重複の制約を受けず最も適切なものはどれか。",
+    "scenario": "ある企業は、自社の AWS アカウントで運営する SaaS 型のデータ処理サービスを、多数の顧客の VPC から利用させたいと考えています。顧客ごとに VPC の CIDR が異なり、重複も多いため VPC ピアリングは現実的ではありません。顧客のトラフィックはインターネットを経由させず、顧客の VPC 内から AWS のプライベートネットワーク経由で接続できる必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "自社サービスを Network Load Balancer の背後に配置し、AWS PrivateLink のエンドポイントサービスとして公開して、顧客にインターフェイス型 VPC エンドポイントを作成してもらう。"
+      },
+      {
+        "id": "B",
+        "text": "顧客ごとに VPC ピアリングを設定し、CIDR が重複する場合はルートテーブルで優先順位を付け替える。"
+      },
+      {
+        "id": "C",
+        "text": "自社サービスをパブリックな Application Load Balancer で公開し、顧客にインターネット経由で接続してもらう。"
+      },
+      {
+        "id": "D",
+        "text": "顧客ごとに AWS Site-to-Site VPN 接続を作成し、顧客 VPC と自社 VPC を接続する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、自社サービスを Network Load Balancer の背後に配置し、AWS PrivateLink のエンドポイントサービスとして公開して、顧客にインターフェイス型 VPC エンドポイントを作成してもらう方法です。PrivateLink は CIDR が重複する VPC 間でも利用でき、通信は AWS のプライベートネットワーク内に閉じます。VPC ピアリングは重複 CIDR では設定できず多数顧客との管理も現実的ではなく、パブリック ALB はインターネット経由になり、顧客ごとの Site-to-Site VPN は設定と運用が膨大になります。セキュリティと運用負荷の観点で PrivateLink エンドポイントサービスが最もスケールします。",
+    "optionExplanations": {
+      "A": "正解です。PrivateLink エンドポイントサービスと顧客側インターフェイスエンドポイントの組み合わせで、CIDR 重複やインターネット公開を避けつつ多数の顧客へ接続を提供できます。",
+      "B": "不正解です。VPC ピアリングは CIDR が重複する VPC 間では設定できず、ルートテーブルで回避することはできません。",
+      "C": "不正解です。パブリック ALB はインターネット経由の接続となり、顧客トラフィックを AWS 内に閉じる要件を満たしません。",
+      "D": "不正解です。Site-to-Site VPN を顧客ごとに構築すると、多数の顧客に対する構成と運用が煩雑になり、スケーラビリティに欠けます。"
+    },
+    "keyPoints": [
+      "多数の顧客へプライベートにサービス提供する場合は、AWS PrivateLink のエンドポイントサービスとインターフェイス型 VPC エンドポイントを使う。",
+      "PrivateLink は VPC ピアリングと異なり CIDR の重複を許容し、インターネットを経由しない。",
+      "エンドポイントサービスの背後には NLB を配置する。"
+    ],
+    "relatedServices": [
+      "aws-privatelink",
+      "elastic-load-balancing",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "network-boundaries",
+      "privatelink",
+      "endpoint-service",
+      "multi-tenant"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド: AWS PrivateLink とは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      },
+      {
+        "title": "AWS PrivateLink ユーザーガイド: VPC エンドポイントによるアクセスの制御",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-024",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "VPC から外部への送信トラフィックを、許可したドメインのみに制限しつつ侵入防御も行う方法として最も適切なものはどれか。",
+    "scenario": "ある企業のセキュリティ要件では、社内 VPC のアプリケーションが外部へアクセスできるドメインを承認済みリストに限定し、既知の悪意ある通信パターンも検知・遮断する必要があります。プロキシサーバーの群を自前で運用・パッチ管理することは避け、AWS のマネージドサービスで実現したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "検査用サブネットに AWS Network Firewall を配置し、ステートフルなドメイン許可リストルールと侵入防止ルールグループを設定して、通信をファイアウォールのエンドポイント経由へルーティングする。"
+      },
+      {
+        "id": "B",
+        "text": "セキュリティグループのアウトバウンドルールで送信先ドメイン名を指定して許可し、他の通信を拒否する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS WAF を VPC に直接関連付けて、アウトバウンド通信のドメインを検査する。"
+      },
+      {
+        "id": "D",
+        "text": "サブネットのネットワーク ACL に送信先ドメイン名のルールを追加し、未知のドメインへの通信を拒否する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、検査用サブネットに AWS Network Firewall を配置し、ステートフルなドメイン許可リストルールと侵入防止ルールグループを設定して、通信をファイアウォールのエンドポイント経由へルーティングする方法です。AWS Network Firewall は VPC 向けのマネージドファイアウォールで、ドメイン名ベースの送信制御と IPS のシグネチャ検査を提供し、プロキシサーバーの管理なしに要件を満たせます。セキュリティグループは IP とポートで制御しドメイン名を指定できず、AWS WAF は HTTP/HTTPS の受信リクエスト保護が中心で VPC のアウトバウンド境界には使えず、ネットワーク ACL は IP とポートのフィルタでドメインやペイロードを検査できません。セキュリティと運用負荷の観点で Network Firewall が適切です。",
+    "optionExplanations": {
+      "A": "正解です。AWS Network Firewall のドメイン許可リストと侵入防止ルールにより、マネージドかつ多層に送信通信を検査できます。",
+      "B": "不正解です。セキュリティグループの送信先は IP アドレスやプレフィックスリストで指定するもので、ドメイン名による制御はできません。",
+      "C": "不正解です。AWS WAF は Application Load Balancer や CloudFront などの前段で HTTP/HTTPS リクエストを保護するサービスであり、VPC のアウトバウンドトラフィックを検査するファイアウォールではありません。",
+      "D": "不正解です。ネットワーク ACL はステートレスな IP とポートのフィルタリングを行い、ドメイン名の解決や L7 の侵入検知には対応しません。"
+    },
+    "keyPoints": [
+      "AWS Network Firewall は VPC の境界でステートフルなドメイン制御と侵入防止（IDS/IPS）を提供する。",
+      "セキュリティグループとネットワーク ACL はドメイン名やペイロードの検査には使えない。",
+      "AWS WAF は受信 HTTP/HTTPS の保護が中心で、VPC のアウトバウンドファイアウォールとは役割が異なる。"
+    ],
+    "relatedServices": [
+      "aws-network-firewall",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "network-boundaries",
+      "network-firewall",
+      "egress-filtering",
+      "ips"
+    ],
+    "references": [
+      {
+        "title": "AWS Network Firewall デベロッパーガイド: AWS Network Firewall とは",
+        "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: セキュリティグループ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-025",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "多数の VPC で本番環境と開発環境の通信を分離しつつ、共有サービスだけを両方から利用させる構成として最も適切なものはどれか。",
+    "scenario": "ある企業は 4 つの VPC（本番アプリ、本番データ、開発アプリ、共有サービス）を運用しています。本番アプリと開発アプリはどちらも共有サービスへアクセスする必要がありますが、本番環境と開発環境の間の直接通信は禁止しなければなりません。今後 VPC の追加も見込まれており、運用負荷を抑えて中央集約的に経路を制御したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Transit Gateway を作成し、セグメントごとに別のルートテーブルを関連付けて、共有サービスへの経路だけを本番・開発の両方へ伝播させ、両者間の経路は伝播させない。"
+      },
+      {
+        "id": "B",
+        "text": "すべての VPC 間にフルメッシュの VPC ピアリングを作成し、セキュリティグループですべての通信を拒否する。"
+      },
+      {
+        "id": "C",
+        "text": "Transit Gateway にすべての VPC を関連付け、単一のルートテーブルで全 VPC の経路を伝播させる。"
+      },
+      {
+        "id": "D",
+        "text": "各 VPC のインターネットゲートウェイを経由して、パブリック IP で VPC 間の通信を行う。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Transit Gateway を作成し、セグメントごとに別のルートテーブルを関連付けて、共有サービスへの経路だけを本番・開発の両方へ伝播させ、両者間の経路は伝播させない構成です。Transit Gateway は VPC 接続をハブに集約し、ルートテーブルの関連付けと伝播で環境分離と共有サービス利用を両立します。フルメッシュの VPC ピアリングは VPC 増加で管理が破綻し、単一ルートテーブルでは本番と開発が直接通信可能になり、インターネットゲートウェイ経由はプライベートな経路制御の要件に反します。セキュリティと運用負荷、拡張性の観点で Transit Gateway のルート分離が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Transit Gateway のルートテーブルを分離し、共有サービスの経路のみを両環境へ伝播させることで、環境分離と共有サービス利用を両立します。",
+      "B": "不正解です。フルメッシュのピアリングは VPC 増加で設定数が急増し、経路分離をセキュリティグループに依存するため多層防御になりません。",
+      "C": "不正解です。単一のルートテーブルでは本番 VPC と開発 VPC の間に経路ができ、直接通信を禁止する要件を満たしません。",
+      "D": "不正解です。インターネットゲートウェイとパブリック IP を使うと通信が外部を経由し、プライベートな経路制御という要件に反します。"
+    },
+    "keyPoints": [
+      "Transit Gateway は VPC 間接続をハブ集約し、ルートテーブルのアソシエーションとプロパゲーションでセグメント分離を実現する。",
+      "本番と開発のルートテーブルを分け、共有サービスの経路だけを双方へ伝播させる。",
+      "フルメッシュの VPC ピアリングは VPC 増加に弱く、セキュリティグループ頼みの分離は多層防御にならない。"
+    ],
+    "relatedServices": [
+      "aws-transit-gateway",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "network-boundaries",
+      "transit-gateway",
+      "segmentation",
+      "route-tables"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: AWS Transit Gateway とは",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: セキュリティグループ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-026",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "Direct Connect でオンプレミスと AWS を接続しつつ、通信を暗号化する要件を満たす方法として最も適切なものはどれか。",
+    "scenario": "ある企業は、オンプレミスのデータセンターと AWS の VPC を AWS Direct Connect で接続しています。監査要件により、両拠点間で流れるすべてのデータを転送中に暗号化する必要があります。Direct Connect 回線自体は専用線ですが、IPsec 等の暗号化は行われていません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Direct Connect 上に AWS Site-to-Site VPN 接続を構成し、IPsec トンネルで通信を暗号化する。"
+      },
+      {
+        "id": "B",
+        "text": "Direct Connect のみを利用し、アプリケーション層の通信を可能な限り HTTPS にする。"
+      },
+      {
+        "id": "C",
+        "text": "インターネット経由の AWS Site-to-Site VPN だけを追加し、Direct Connect は監視用途にのみ残す。"
+      },
+      {
+        "id": "D",
+        "text": "VPC 内に踏み台インスタンスを立てて SSH ポートフォワーディング経由で通信する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Direct Connect 上に AWS Site-to-Site VPN 接続を構成し、IPsec トンネルで通信を暗号化する方法です。Direct Connect は専用線ですが転送データを既定では暗号化しないため、Site-to-Site VPN を重ねて IPsec による暗号化を追加します。対応する接続では MACsec によるレイヤー 2 暗号化も選択肢になります。アプリケーション層を HTTPS にするだけでは TLS 非対応の通信や管理トラフィックが平文で残り、インターネット経由の VPN だけでは Direct Connect を使う目的を失い、SSH ポートフォワーディングは拠点間の全業務トラフィック向けではありません。セキュリティと運用負荷の観点で Direct Connect 上の Site-to-Site VPN が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Direct Connect 上の Site-to-Site VPN で IPsec 暗号化を追加でき、専用線の経路と暗号化の両方を満たせます。接続の種類によっては MACsec による暗号化も選択できます。",
+      "B": "不正解です。HTTPS はアプリケーションによって実装されない通信もあり、拠点間の全データを暗号化する保証にはなりません。",
+      "C": "不正解です。インターネット経由の VPN に切り替えると Direct Connect の安定した専用経路を使わず、通信経路も公衆網となります。",
+      "D": "不正解です。SSH ポートフォワーディングは特定の管理アクセス向けであり、拠点間のすべての業務トラフィックを暗号化する構成には向きません。"
+    },
+    "keyPoints": [
+      "Direct Connect 単体は通信を暗号化しないため、IPsec が必要なら Site-to-Site VPN を重ねる。",
+      "Direct Connect 上の VPN により、専用線の安定性と転送時の暗号化を両立できる。対応接続では MACsec も選択肢になる。",
+      "アプリケーション層の TLS だけでは、暗号化されない通信が残る可能性がある。"
+    ],
+    "relatedServices": [
+      "aws-direct-connect",
+      "aws-site-to-site-vpn",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "network-boundaries",
+      "direct-connect",
+      "site-to-site-vpn",
+      "encryption-in-transit"
+    ],
+    "references": [
+      {
+        "title": "AWS Direct Connect ユーザーガイド: AWS Direct Connect とは",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      },
+      {
+        "title": "AWS Site-to-Site VPN ユーザーガイド: AWS Site-to-Site VPN とは",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-027",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "EC2 上のアプリから RDS へパスワードを保存せずに接続する方法として、最も適切なものはどれか。",
+    "scenario": "ある企業は、EC2 インスタンス上のアプリケーションから Amazon RDS for PostgreSQL へ接続しています。セキュリティ規程により、データベースのパスワードをコードや設定ファイルに保存したくなく、IAM ロールの一時認証情報から短時間有効な認証トークンを生成して接続する方式を採用したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "RDS インスタンスで IAM データベース認証を有効化し、EC2 のインスタンスプロファイルのロールに rds-db:connect を許可して、認証トークンを生成して接続する。"
+      },
+      {
+        "id": "B",
+        "text": "RDS のマスターパスワードを Secrets Manager で自動ローテーションし、EC2 のアプリがパスワードを取得して接続する。"
+      },
+      {
+        "id": "C",
+        "text": "EC2 のロールに rds:DescribeDBInstances だけを許可すれば、追加設定なしでパスワード不要で接続できる。"
+      },
+      {
+        "id": "D",
+        "text": "RDS のセキュリティグループで EC2 のセキュリティグループを許可すれば、データベース認証は不要になる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、RDS で IAM データベース認証を有効化し、EC2 のインスタンスプロファイルのロールに rds-db:connect を許可して、認証トークンを生成して接続する方法です。IAM データベース認証では IAM の一時認証情報から短時間有効な認証トークンを生成するため、データベースのパスワードをコードや設定ファイルに保存せずに済みます。Secrets Manager でパスワードをローテーションする案はパスワード認証のままで、トークン認証の要件に一致しません。rds:DescribeDBInstances はインスタンス情報の参照権限であり接続には rds-db:connect が必要で、セキュリティグループはネットワーク許可であり認証を省略できません。セキュリティと運用負荷の観点で IAM データベース認証が適切です。",
+    "optionExplanations": {
+      "A": "正解です。IAM データベース認証と rds-db:connect 権限により、一時認証トークンでパスワードレスに接続できます。",
+      "B": "不正解です。Secrets Manager のローテーションはパスワード管理を改善しますが、アプリはパスワードを取得して接続するため「パスワードを保存しない・トークン認証」の要件には一致しません。",
+      "C": "不正解です。DescribeDBInstances はリソース情報の参照権限であり、データベースへの接続には rds-db:connect の許可と RDS 側の IAM 認証有効化が必要です。",
+      "D": "不正解です。セキュリティグループはネットワークレベルの許可制御であり、データベースユーザーの認証を不要にすることはできません。"
+    },
+    "keyPoints": [
+      "RDS の IAM データベース認証は、IAM ロールから短時間有効な認証トークンを生成して接続する。",
+      "EC2 のロールには rds-db:connect を許可し、RDS 側で IAM データベース認証を有効にする。",
+      "セキュリティグループはネットワーク許可であり、認証方式の代わりにはならない。"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "aws-iam",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "data-security",
+      "rds-iam-authentication",
+      "passwordless",
+      "rds"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド: IAM データベース認証",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド: IAM データベース認証の有効化と使用",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.Enabling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-028",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "大規模な DDoS 攻撃への拡張された防御と、攻撃中に増加した AWS 利用料金の保護を受けたい場合、最も適切なサービスはどれか。",
+    "scenario": "ある企業は、オンラインゲームの配信基盤を CloudFront、Application Load Balancer、Route 53 で公開しています。大規模な DDoS 攻撃を受けた際に、常時監視と攻撃時の支援を受けたいと考えており、攻撃によるスケーリングで発生した AWS の利用料金についても保護の対象としたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Shield Advanced を有効化し、対象リソースを保護して Shield Response Team（SRT）の支援とコスト保護を利用する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Shield Standard のみを利用する。これは全 AWS 顧客に自動適用される基本的な DDoS 保護であり、追加の契約なしで利用できる。"
+      },
+      {
+        "id": "C",
+        "text": "AWS WAF のレートベースルールのみを設定し、DDoS 攻撃の自動検知とコスト保護を任せる。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon GuardDuty を有効化し、DDoS 攻撃時のスケーリング料金を補償させる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Shield Advanced を有効化し、対象リソースを保護して Shield Response Team（SRT）の支援とコスト保護を利用する方法です。Shield Advanced は CloudFront、Route 53、Application Load Balancer などに対する拡張された DDoS 保護に加え、SRT による支援と攻撃時の利用料金増加に対するコスト保護を提供します。SRT の支援には Business Support または Enterprise Support の契約が前提となるため、サポートプランも確認します。Shield Standard は全顧客に自動適用される基本的な保護で SRT 支援やコスト保護は含まれず、WAF のレートベースルールはレイヤー 7 の頻度制御、GuardDuty は脅威検知であり、DDoS のコスト保護は行いません。セキュリティと可用性、コストの観点で Shield Advanced が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Shield Advanced は対象リソースの拡張 DDoS 保護、Shield Response Team（SRT）の支援、コスト保護を提供します。SRT の支援には Business Support または Enterprise Support の契約が前提です。",
+      "B": "不正解です。Shield Standard は基本的なネットワーク層の保護を自動提供しますが、SRT による支援や攻撃時のコスト保護は含まれません。",
+      "C": "不正解です。AWS WAF のレートベースルールは HTTP リクエストの頻度制御には有効ですが、DDoS の総合的な防御体制やコスト保護は提供しません。",
+      "D": "不正解です。Amazon GuardDuty はログから悪意ある活動を検知するサービスであり、DDoS 緩和やスケーリング費用の保護は行いません。"
+    },
+    "keyPoints": [
+      "Shield Advanced は拡張 DDoS 保護、Shield Response Team（SRT）の支援、攻撃時のコスト保護を提供する。",
+      "SRT の支援には Business Support または Enterprise Support の契約が前提となる。",
+      "Shield Standard は全顧客に自動適用される基本的保護で、SRT やコスト保護は含まれない。WAF は L7 のアプリケーション攻撃対策、GuardDuty は脅威検知という役割の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "aws-shield",
+      "aws-waf",
+      "amazon-cloudfront",
+      "amazon-route-53"
+    ],
+    "tags": [
+      "network-boundaries",
+      "shield-advanced",
+      "ddos",
+      "cost-protection"
+    ],
+    "references": [
+      {
+        "title": "AWS WAF デベロッパーガイド: AWS Shield による DDoS 保護",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+      },
+      {
+        "title": "AWS WAF デベロッパーガイド: DDoS 攻撃の概要",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-029",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "S3 の静的サイトを CloudFront 経由でのみ公開し、S3 バケットへの直接アクセスを禁止する設計として最も適切なものはどれか。",
+    "scenario": "ある企業は、Amazon CloudFront と Amazon S3 を使って静的なマーケティングサイトを公開しています。S3 バケットは非公開のまま保ち、利用者が CloudFront の URL ではなく S3 の URL へ直接アクセスしても拒否されるようにしたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 バケットでブロックパブリックアクセスを有効にし、CloudFront の Origin Access Control（OAC）を作成して、配信ディストリビューションの ARN 条件付きで CloudFront サービスプリンシパルに s3:GetObject を許可するバケットポリシーを設定する。"
+      },
+      {
+        "id": "B",
+        "text": "S3 バケットをパブリック読み取り可能にし、CloudFront のキャッシュ設定で直接アクセスを禁止する。"
+      },
+      {
+        "id": "C",
+        "text": "CloudFront を使わず、S3 のバケットポリシーですべてのアクセスを拒否して利用者にオブジェクトを配布する。"
+      },
+      {
+        "id": "D",
+        "text": "S3 バケットポリシーで Principal を \"*\" に設定し、CloudFront のディストリビューションからのリクエストだけを Referer ヘッダーで判別する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、S3 バケットでブロックパブリックアクセスを有効にし、CloudFront の Origin Access Control（OAC）を作成して、配信ディストリビューションの ARN 条件付きで CloudFront サービスプリンシパルに s3:GetObject を許可するバケットポリシーを設定する方法です。OAC により CloudFront は S3 へ署名付きリクエストを送り、指定ディストリビューションだけが読み取れるため、S3 の直接アクセスを拒否しつつ非公開を維持できます。バケットをパブリック読み取りにすると S3 URL から直接取得でき、全拒否では配信自体ができず、Referer ヘッダーは偽装可能でワイルドカード Principal は公開を招きます。セキュリティと運用負荷の観点で OAC と限定バケットポリシーが適切です。",
+    "optionExplanations": {
+      "A": "正解です。OAC とディストリビューション ARN に限定したバケットポリシーにより、非公開バケットを CloudFront 経由だけで安全に配信できます。",
+      "B": "不正解です。パブリック読み取りを許可すると S3 の URL から直接オブジェクトを取得でき、CloudFront 側の設定では防げません。",
+      "C": "不正解です。すべてのアクセスを拒否すると CloudFront からの取得も失敗し、サイトを配信できません。",
+      "D": "不正解です。Referer ヘッダーはクライアントが自由に設定できるためアクセス制御になりません。Principal ワイルドカードも公開を招きます。"
+    },
+    "keyPoints": [
+      "CloudFront から非公開 S3 へアクセスする場合は OAC と、ディストリビューション ARN 条件付きのバケットポリシーを設定する。",
+      "S3 のブロックパブリックアクセスを有効にしたまま、直接アクセスを拒否できる。",
+      "Referer ヘッダーやパブリックバケットでは直接アクセスを防止できない。"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "amazon-s3"
+    ],
+    "tags": [
+      "network-boundaries",
+      "cloudfront",
+      "oac",
+      "s3-private"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: 署名付きリクエストで Amazon S3 オリジンへのアクセスを制限する",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: ブロックパブリックアクセス",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-030",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "有料動画配信で、認証済み利用者以外に多数の動画セグメントへのアクセスを制限する方法として最も適切なものはどれか。",
+    "scenario": "ある企業は Amazon CloudFront で有料のオンデマンド動画配信サービスを提供しています。動画は HLS 形式で分割されており、再生時にはプレイヤーが多数のセグメントファイルを連続して要求します。有料会員だけが視聴でき、URL の共有による無料視聴を防ぐ必要があります。プレイヤー内の各セグメント URL を個別に変換する実装は避けたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "認証後に CloudFront の署名付き Cookie を発行し、プレイヤーのセグメント要求をまとめて認可する。"
+      },
+      {
+        "id": "B",
+        "text": "すべての動画セグメントについて、利用者ごとに CloudFront の署名付き URL を個別生成してプレイリストを書き換える。"
+      },
+      {
+        "id": "C",
+        "text": "S3 バケットをパブリック読み取り可能にし、再生ページの URL を知っている利用者だけが視聴できるようにする。"
+      },
+      {
+        "id": "D",
+        "text": "CloudFront の OAC を有効化するだけで、有料会員以外のアクセスを拒否する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、認証後に CloudFront の署名付き Cookie を発行し、プレイヤーのセグメント要求をまとめて認可する方法です。署名付き Cookie は Cookie を保持するクライアントからの複数オブジェクトへのリクエストを一括で認可するため、HLS のように多数のセグメントを要求する配信で URL を個別に署名・書き換えずにアクセス制御を実装できます。署名付き URL は単一オブジェクト向けで各セグメント URL の生成と書き換えが必要になり、パブリック読み取りでは有料会員以外も視聴でき、OAC は CloudFront から S3 へのアクセスを保護する機能で視聴者の認証は行いません。セキュリティと運用負荷の観点で署名付き Cookie が適切です。",
+    "optionExplanations": {
+      "A": "正解です。署名付き Cookie は複数のオブジェクトへの要求を一括で認可し、HLS のセグメント配信に適しています。",
+      "B": "不正解です。署名付き URL は単一オブジェクト向けで、多数のセグメントごとに URL を生成・書き換える実装負荷が大きくなります。",
+      "C": "不正解です。パブリック読み取りでは認証がなく、URL を知る誰でも有料コンテンツを視聴できます。",
+      "D": "不正解です。OAC は CloudFront と S3 の間のオリジンアクセスを保護する仕組みで、エンドユーザーの会員認証やアクセス制限は行いません。"
+    },
+    "keyPoints": [
+      "CloudFront の署名付き Cookie は複数ファイルへのリクエストをまとめて認可する。",
+      "HLS など多数のセグメントを配信する有料コンテンツには署名付き Cookie が適する。",
+      "OAC はオリジン保護、署名付き URL/Cookie は利用者認可という役割の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "amazon-s3"
+    ],
+    "tags": [
+      "network-boundaries",
+      "cloudfront",
+      "signed-cookie",
+      "content-protection"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: 署名付き Cookie でプライベートコンテンツを提供する",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-cookies.html"
+      },
+      {
+        "title": "Amazon CloudFront デベロッパーガイド: 署名付き URL でプライベートコンテンツを提供する",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-signed-urls.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-031",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "network-boundaries",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "公開 ALB の Web アプリケーションに対する SQL インジェクションと大量リクエストを、独自ルールを書かずに緩和するために有効なものを2つ選択してください。",
+    "scenario": "ある企業は Application Load Balancer の背後で Web アプリケーションを公開しています。最近、SQL インジェクションを試みるリクエストと、特定の送信元からの短時間に集中する大量リクエストが増加しました。セキュリティチームは、シグネチャを自作せずに一般的な攻撃をブロックし、異常なリクエスト頻度も抑制したいと考えています。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS WAF を ALB に関連付け、SQL インジェクションなどに対応する AWS マネージドルールグループを適用する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS WAF にレートベースのルールを設定し、送信元 IP ごとのリクエスト頻度がしきい値を超えた通信をブロックする。"
+      },
+      {
+        "id": "C",
+        "text": "ALB のセキュリティグループで HTTP リクエストのボディを検査し、SQL 文を含む通信を拒否する。"
+      },
+      {
+        "id": "D",
+        "text": "パブリックサブネットのネットワーク ACL で、送信元 IP ごとの HTTP リクエスト数を制限する。"
+      },
+      {
+        "id": "E",
+        "text": "AWS Shield Advanced を有効化すると、SQL インジェクションのシグネチャ検査が自動で行われる。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、AWS WAF を ALB に関連付けて SQL インジェクションなどに対応する AWS マネージドルールグループを適用することと、AWS WAF にレートベースのルールを設定して送信元 IP ごとのリクエスト頻度がしきい値を超えた通信をブロックすることの2点です。マネージドルールグループは AWS が維持管理する一般的な攻撃パターンのルールを提供し、レートベースルールはリクエスト頻度を監視して大量リクエストを抑えます。セキュリティグループとネットワーク ACL は IP とポートの通信制御で HTTP ボディの検査やリクエスト数の集計はできず、Shield Advanced は DDoS 対策で SQL インジェクションのシグネチャ検査は行いません。セキュリティと運用負荷の観点で WAF のマネージドルールとレートベースルールが適切です。",
+    "optionExplanations": {
+      "A": "正解です。AWS マネージドルールグループを ALB の WAF に関連付けることで、一般的な攻撃シグネチャを自前で作らずに適用できます。",
+      "B": "正解です。レートベースルールは送信元 IP ごとのリクエスト頻度を制限し、大量リクエストを緩和します。",
+      "C": "不正解です。セキュリティグループはレイヤー 3/4 の IP・ポート制御しかできず、HTTP ボディの内容を検査できません。",
+      "D": "不正解です。ネットワーク ACL はステートレスな IP/ポートフィルタであり、HTTP リクエスト数を集計して制限する機能はありません。",
+      "E": "不正解です。Shield Advanced は DDoS 攻撃への拡張保護を提供しますが、SQL インジェクションの検知・遮断は WAF の役割です。"
+    },
+    "keyPoints": [
+      "AWS WAF のマネージドルールグループで、一般的なアプリケーション攻撃を独自シグネチャなしにブロックできる。",
+      "レートベースルールは送信元 IP などの集計単位でリクエスト頻度を制限する。",
+      "セキュリティグループやネットワーク ACL は L7 ペイロード検査ができず、Shield は主に DDoS 対策。"
+    ],
+    "relatedServices": [
+      "aws-waf",
+      "elastic-load-balancing",
+      "aws-shield"
+    ],
+    "tags": [
+      "network-boundaries",
+      "aws-waf",
+      "managed-rules",
+      "rate-based-rule"
+    ],
+    "references": [
+      {
+        "title": "AWS WAF デベロッパーガイド: AWS マネージドルールグループ",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-rule-groups.html"
+      },
+      {
+        "title": "AWS WAF デベロッパーガイド: レートベースのルールステートメント",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-rate-based.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-032",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "別アカウントの IAM ロールから KMS 暗号化された S3 オブジェクトを読み取る際、KMS AccessDenied を解消するために追加すべき設定はどれか。",
+    "scenario": "アカウント A の S3 バケットは、アカウント A のカスタマーマネージド KMS キーで暗号化されています。アカウント B の IAM ロールにバケットポリシーとロールの権限ポリシーで s3:GetObject を許可しましたが、オブジェクトを取得すると KMS の AccessDenied エラーになります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "アカウント A の KMS キーポリシーで、アカウント B のロールが kms:Decrypt を実行できるよう許可し、アカウント B 側のロール権限でも kms:Decrypt を許可する。"
+      },
+      {
+        "id": "B",
+        "text": "アカウント B の SCP に kms:Decrypt の拒否を追加する。"
+      },
+      {
+        "id": "C",
+        "text": "S3 バケットの暗号化方式を SSE-S3 へ変更すれば、既存オブジェクトも自動で復号される。"
+      },
+      {
+        "id": "D",
+        "text": "アカウント B の IAM ロールに AdministratorAccess を付与するだけで、アカウント A のキーポリシーを変更せずに復号できる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、アカウント A の KMS キーポリシーでアカウント B のロールに kms:Decrypt を許可し、アカウント B 側のロール権限でも kms:Decrypt を許可する設定です。S3 の GetObject で SSE-KMS オブジェクトを復号するには kms:Decrypt が必要で、kms:DescribeKey はキー情報の参照用であり GetObject 自体の復号には必須ではありません。クロスアカウントの KMS 利用では、キー所有者側のキーポリシーと利用側の IAM ポリシーの両方で許可する必要があります。SCP で kms:Decrypt を拒否するとさらにアクセスを妨げ、既存オブジェクトの暗号化方式は SSE-S3 へ変更しても自動で書き換わらず、AdministratorAccess を付与してもキーポリシーで許可されていなければ復号できません。セキュリティと運用負荷の観点でキーポリシーと IAM ポリシーの両方の許可が適切です。",
+    "optionExplanations": {
+      "A": "正解です。クロスアカウントの KMS 利用には、キーポリシー側の許可と利用側 IAM ポリシーの許可の両方が必要です。",
+      "B": "不正解です。SCP で kms:Decrypt を拒否すると、権限がさらに制限されて復号できなくなります。",
+      "C": "不正解です。既存オブジェクトの暗号化方式は変更されず、SSE-S3 への変更が既存データに自動適用されるわけでもありません。",
+      "D": "不正解です。KMS キーポリシーでアカウント B が許可されていなければ、AdministratorAccess を持つロールでもキーを復号できません。"
+    },
+    "keyPoints": [
+      "KMS カスタマーマネージドキーの利用はキーポリシーが最優先のアクセス制御であり、クロスアカウントではキー所有者側の許可が必要。",
+      "S3 の GetObject で SSE-KMS オブジェクトを復号するには kms:Decrypt が必要で、kms:DescribeKey は必須ではない。クロスアカウント利用ではキーポリシーと利用側 IAM ポリシーの両方の許可が要る。",
+      "SSE-S3 への変更は既存オブジェクトの暗号化を自動で書き換えない。"
+    ],
+    "relatedServices": [
+      "aws-kms",
+      "amazon-s3",
+      "aws-iam"
+    ],
+    "tags": [
+      "data-security",
+      "kms-key-policy",
+      "cross-account",
+      "sse-kms"
+    ],
+    "references": [
+      {
+        "title": "AWS KMS デベロッパーガイド: キーポリシー",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+      },
+      {
+        "title": "AWS KMS デベロッパーガイド: キーポリシーの作成",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-033",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "カスタマーマネージド KMS キーの年次ローテーション要件を、運用負荷を最小にして満たす方法はどれか。",
+    "scenario": "ある企業の規制要件では、機密データの暗号化に使う KMS キーを定期的にローテーションし、その実施を記録する必要があります。暗号化された既存データを手動で再暗号化する作業は避け、キー管理の運用負荷を最小にしたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "カスタマーマネージドキーで自動キーローテーションを有効化し、ローテーション期間を要件に合わせて設定する。"
+      },
+      {
+        "id": "B",
+        "text": "毎年新しい KMS キーを作成し、既存のすべてのデータを新しいキーで再暗号化するバッチを手動で実行する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS マネージドキーを使用し、ローテーションを AWS に任せる。"
+      },
+      {
+        "id": "D",
+        "text": "カスタマーマネージドキーを毎年削除して再作成し、同じエイリアスを付け替える。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、カスタマーマネージドキーで自動キーローテーションを有効化し、ローテーション期間を要件に合わせて設定する方法です。AWS KMS のカスタマーマネージド対称暗号化キーでは自動キーローテーションを有効化でき、設定した期間ごとに新しいキーマテリアルが生成されます。古いキーマテリアルは復号用に保持されるため、既存データを再暗号化する必要がなく、運用負荷を最小にできます。毎年新しいキーで手動再暗号化する案は運用負荷と障害リスクが大きく、AWS マネージドキーはキーポリシーやローテーション設定を利用者が制御できず、キーの削除は復号不能を招きます。セキュリティと運用負荷の観点で自動キーローテーションが適切です。",
+    "optionExplanations": {
+      "A": "正解です。自動キーローテーションは新しいキーマテリアルを生成し、既存データの再暗号化なしで要件を満たします。",
+      "B": "不正解です。新しいキーでの再暗号化を毎年手動で行うと、対象データの特定、実行、検証の運用負荷と障害リスクが大きくなります。",
+      "C": "不正解です。AWS マネージドキーは定期的に自動ローテーションされますが、利用者がローテーションの有効化や期間を制御する仕組みではなく、クロスアカウント利用にも制約があります。",
+      "D": "不正解です。KMS キーを削除するとそのキーで暗号化されたデータは復号できなくなり、削除は取り消せません。"
+    },
+    "keyPoints": [
+      "カスタマーマネージド KMS キーは自動キーローテーションを有効化でき、既存データの再暗号化は不要。",
+      "AWS マネージドキーは利用者がキーポリシーやローテーションを制御できない。",
+      "KMS キーの削除は復号不能を招くため、ローテーション手段にはならない。"
+    ],
+    "relatedServices": [
+      "aws-kms"
+    ],
+    "tags": [
+      "data-security",
+      "kms-rotation",
+      "customer-managed-key"
+    ],
+    "references": [
+      {
+        "title": "AWS KMS デベロッパーガイド: キーのローテーション",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+      },
+      {
+        "title": "AWS KMS デベロッパーガイド: AWS KMS の概念",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-034",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "大容量ファイルをクライアント側で暗号化して S3 へ保存する際、KMS の呼び出し回数を抑える方法として最も適切なものはどれか。",
+    "scenario": "ある企業のアプリケーションは、1 ファイル数 GB になる機密データをアップロード前にクライアント側で暗号化し、Amazon S3 へ保存します。暗号化キーは AWS KMS のカスタマーマネージドキーで保護する必要がありますが、アプリケーションから KMS へファイル全体を送ることはできず、ファイルごとの KMS 呼び出し回数も最小限に抑えたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "KMS の GenerateDataKey で平文のデータキーと暗号化されたデータキーを取得し、平文データキーでファイルをローカル暗号化して、暗号化データキーをファイルと一緒に保存する。"
+      },
+      {
+        "id": "B",
+        "text": "KMS の Encrypt API にファイル全体を渡して暗号文を取得し、その結果を S3 へ保存する。"
+      },
+      {
+        "id": "C",
+        "text": "KMS のカスタマーマネージドキーの平文キーマテリアルをアプリケーションに埋め込み、そのキーで直接ファイルを暗号化する。"
+      },
+      {
+        "id": "D",
+        "text": "S3 の SSE-S3 を有効化すれば、クライアント側の暗号化処理は不要になる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、KMS の GenerateDataKey で平文のデータキーと暗号化されたデータキーを取得し、平文データキーでファイルをローカル暗号化して、暗号化データキーをファイルと一緒に保存する方法です。これはエンベロープ暗号化の標準設計で、ファイルごとの KMS 呼び出しを 1 回に抑えつつ大容量データをクライアント側で暗号化できます。KMS の Encrypt API は扱える平文サイズに上限があり数 GB のファイルを直接渡せず、平文キーマテリアルをアプリへ埋め込むのは重大な漏えいリスクで、SSE-S3 はサーバー側暗号化でありクライアント側暗号化の要件を満たしません。セキュリティと性能、運用負荷の観点でエンベロープ暗号化が適切です。",
+    "optionExplanations": {
+      "A": "正解です。GenerateDataKey によるエンベロープ暗号化で、ファイルごとの KMS 呼び出しを 1 回に抑えつつ大容量データを暗号化できます。",
+      "B": "不正解です。KMS の Encrypt API が受け付ける平文サイズには上限があり、数 GB のファイルを直接暗号化することはできません。",
+      "C": "不正解です。平文のキーマテリアルをアプリケーションに埋め込むとキーが漏えいしやすく、KMS で保護する設計の意味を失います。",
+      "D": "不正解です。SSE-S3 は S3 側で暗号化する方式であり、アップロード前にクライアント側で暗号化する要件を満たしません。"
+    },
+    "keyPoints": [
+      "大容量データの暗号化は、KMS の GenerateDataKey を使ったエンベロープ暗号化で行う。",
+      "平文データキーはローカルで使い、暗号化データキーをデータと一緒に保存する。",
+      "KMS の暗号化 API にはサイズ上限があり、ファイル全体を直接暗号化できない。"
+    ],
+    "relatedServices": [
+      "aws-kms",
+      "amazon-s3"
+    ],
+    "tags": [
+      "data-security",
+      "envelope-encryption",
+      "generate-data-key",
+      "client-side"
+    ],
+    "references": [
+      {
+        "title": "AWS KMS デベロッパーガイド: AWS KMS の概念",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      },
+      {
+        "title": "AWS KMS デベロッパーガイド: キーのローテーション",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-035",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "S3 の保存時暗号化で、キー使用状況の監査と部門別のキーアクセス制御を要件とする場合、最も適切な方式はどれか。",
+    "scenario": "ある企業のコンプライアンス部門は、部門ごとに保存する顧客データの暗号化キーを分離し、キーの利用履歴を監査でき、キーのアクセス許可を部門単位で変更できることを求めています。データは Amazon S3 に保存でき、可能であればアプリケーション側の暗号化処理は変更したくありません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 のサーバー側暗号化に SSE-KMS を選択し、部門ごとのカスタマーマネージド KMS キーを使用する。"
+      },
+      {
+        "id": "B",
+        "text": "S3 のサーバー側暗号化に SSE-S3 を使用し、部門ごとに S3 バケットを分ける。"
+      },
+      {
+        "id": "C",
+        "text": "S3 のサーバー側暗号化に SSE-C を使用し、各部門がアップロードのたびに独自のキーを送信する。"
+      },
+      {
+        "id": "D",
+        "text": "アプリケーション側で暗号化してからアップロードし、S3 の暗号化設定は無効にする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、S3 のサーバー側暗号化に SSE-KMS を選択し、部門ごとのカスタマーマネージド KMS キーを使用する方法です。SSE-KMS では S3 がオブジェクトを暗号化しつつ、キーポリシーで部門ごとに利用者を分離し、CloudTrail で KMS のキー利用 API 呼び出しを監査できます。アプリケーションの暗号化処理を変更せずに要件を満たせます。SSE-S3 は AWS 管理キーで部門別のキーポリシー制御や個別監査ができず、SSE-C はリクエストごとにキーを送信する必要がありキー管理と監査の負荷が高く、アプリ側暗号化は変更が必要で S3 のアクセス制御や監査との統合も弱くなります。セキュリティと運用負荷の観点で SSE-KMS が適切です。",
+    "optionExplanations": {
+      "A": "正解です。SSE-KMS とカスタマーマネージドキーにより、キーポリシーによる部門分離と CloudTrail によるキー使用監査を実現できます。",
+      "B": "不正解です。SSE-S3 のキーは AWS が管理し、部門別のキーポリシーやキー利用の個別監査には向きません。",
+      "C": "不正解です。SSE-C はキーをリクエストごとに渡す必要があり、キーの保管・管理・監査を自前で行う負荷が高くなります。",
+      "D": "不正解です。アプリケーション側の暗号化変更が必須となり、要件にある可能な限り変更を避ける方針に沿いません。"
+    },
+    "keyPoints": [
+      "S3 でキーポリシーによる分離とキー利用監査が必要な場合は、SSE-KMS とカスタマーマネージドキーを選ぶ。",
+      "SSE-S3 は AWS 管理キーで、SSE-C は顧客がリクエストごとにキーを渡す方式。",
+      "SSE-KMS は S3 側の暗号化を活かしつつ、KMS の権限と監査機能を組み合わせられる。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "aws-kms"
+    ],
+    "tags": [
+      "data-security",
+      "sse-kms",
+      "s3-encryption",
+      "audit"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: サーバー側でのデータの暗号化",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+      },
+      {
+        "title": "AWS KMS デベロッパーガイド: キーポリシー",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-036",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "S3 への大量の小容量オブジェクト書き込みで SSE-KMS の KMS リクエストが急増している場合、SSE-KMS を維持しつつ KMS 呼び出しを削減する方法はどれか。",
+    "scenario": "ある企業は、多数の小さなログファイルを毎秒大量に Amazon S3 へ書き込んでいます。バケットは SSE-KMS でカスタマーマネージドキーを使用していますが、KMS へのリクエスト数と料金が増加し、スロットリングの懸念も出てきました。暗号化方式は SSE-KMS を維持し、KMS の権限管理も継続したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "バケットで S3 バケットキーを有効化し、バケットレベルの一時キーを使い回してオブジェクトごとの KMS 呼び出しを減らす。"
+      },
+      {
+        "id": "B",
+        "text": "暗号化方式を SSE-S3 に変更して、KMS へのリクエストをゼロにする。"
+      },
+      {
+        "id": "C",
+        "text": "オブジェクトごとに異なる KMS キーを作成し、リクエストを分散させる。"
+      },
+      {
+        "id": "D",
+        "text": "SSE-C に変更し、クライアント側でデータキーを生成してリクエストごとに送信する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、バケットで S3 バケットキーを有効化し、バケットレベルの一時キーを使い回してオブジェクトごとの KMS 呼び出しを減らす方法です。バケットキーを有効にすると、S3 はバケットレベルの一時キーを一定期間再利用し、そのキーからオブジェクトごとのデータキーを導出するため、SSE-KMS の権限管理や監査特性を維持したまま KMS リクエスト数とコストを削減できます。ただしバケットキー有効時は CloudTrail の KMS イベントがバケット ARN 単位で記録されるようになり、オブジェクト単位の記録と比べて件数が減る点に注意します。SSE-S3 への変更は要件に反し、オブジェクトごとに異なるキーを作る案は呼び出し回数を減らさず、SSE-C は KMS の権限管理を失います。セキュリティとコスト、運用負荷の観点でバケットキーが適切です。",
+    "optionExplanations": {
+      "A": "正解です。S3 バケットキーはオブジェクト単位の KMS 呼び出しをバケット単位に集約し、SSE-KMS を維持したままリクエストを削減します。CloudTrail の KMS イベントはバケット ARN 単位で記録され、件数が減ります。",
+      "B": "不正解です。SSE-S3 へ変更するとカスタマーマネージドキーによる権限管理ができなくなり、SSE-KMS 維持の要件を満たしません。",
+      "C": "不正解です。オブジェクトごとに KMS キーを増やしても各書き込みで暗号化操作が必要となり、呼び出し回数は減らず管理負荷も増えます。",
+      "D": "不正解です。SSE-C は顧客がリクエストごとにキーを送信する必要があり、KMS による権限管理も使えなくなります。"
+    },
+    "keyPoints": [
+      "S3 バケットキーはバケットレベルの一時キーを再利用し、SSE-KMS の KMS 呼び出しとコストを削減する。",
+      "SSE-KMS の権限管理や監査特性を維持したまま大量の小容量オブジェクトを扱うときに有効。",
+      "バケットキー有効時は CloudTrail への記録がバケット ARN 単位になり、オブジェクト単位の記録より件数が減る点に注意する。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "aws-kms"
+    ],
+    "tags": [
+      "data-security",
+      "s3-bucket-key",
+      "sse-kms",
+      "cost-optimization"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: S3 バケットキーによる SSE-KMS の効率化",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: サーバー側でのデータの暗号化",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-037",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "S3 がサーバー側で暗号化するが、暗号化キーを AWS 側に保存させたくない場合に適した暗号化方式はどれか。",
+    "scenario": "ある企業は、Amazon S3 のサーバー側暗号化を利用しつつ、データ暗号化キーを AWS に保存させないことを内部規程で求めています。アプリケーションはアップロードおよびダウンロードのたびにキーをリクエストへ含めることができ、キー自体は社内のキー管理システムで保管します。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "バケット設定で SSE-C を明示的に許可したうえで、SSE-C（顧客提供キーによるサーバー側暗号化）を使用する。"
+      },
+      {
+        "id": "B",
+        "text": "SSE-S3（Amazon S3 マネージドキー）を使用する。"
+      },
+      {
+        "id": "C",
+        "text": "SSE-KMS でカスタマーマネージドキーを使用する。"
+      },
+      {
+        "id": "D",
+        "text": "S3 のオブジェクトロックを有効化する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、SSE-C（顧客提供キーによるサーバー側暗号化）を使用する方法です。SSE-C では顧客がリクエストごとに暗号化キーを提供し、S3 はそのキーでサーバー側暗号化・復号を行い、キー自体は AWS 側に保存しません。2026 年 4 月以降に作成する汎用バケットでは SSE-C が既定で無効になっているため、バケット設定で SSE-C を明示的に許可したうえで使用します。SSE-S3 は S3 が管理するキーを AWS 側で保持し、SSE-KMS は KMS にキーが保存され、オブジェクトロックは WORM 保護の機能で暗号化方式ではありません。セキュリティと運用負荷の観点で、キーを AWS に保存しない SSE-C が要件に一致します。",
+    "optionExplanations": {
+      "A": "正解です。SSE-C は顧客提供キーで S3 がサーバー側暗号化を行い、キーを AWS に保存しません。2026 年 4 月以降の新規汎用バケットでは既定で無効のため、バケット設定で明示的に許可します。",
+      "B": "不正解です。SSE-S3 は AWS が管理する対称キーを保存し、顧客がキーを管理する要件を満たしません。",
+      "C": "不正解です。SSE-KMS はキーマテリアルを KMS に保存するため、キーを AWS に保存させない要件に反します。",
+      "D": "不正解です。オブジェクトロックはオブジェクトの削除や上書きを防ぐ保持機能であり、暗号化キーの管理方式ではありません。"
+    },
+    "keyPoints": [
+      "SSE-C は顧客がリクエストごとにキーを渡し、S3 はキーを保存せずサーバー側で暗号化・復号する。",
+      "2026 年 4 月以降に作成する新規汎用バケットでは SSE-C が既定で無効なため、バケット設定で明示的に許可する必要がある。",
+      "SSE-S3 と SSE-KMS はキーを AWS 側で管理・保存する。オブジェクトロックは WORM 保護であり暗号化方式ではない。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "data-security",
+      "sse-c",
+      "s3-encryption",
+      "customer-provided-key"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: 顧客提供キーによるサーバー側暗号化（SSE-C）",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/ServerSideEncryptionCustomerKeys.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: サーバー側でのデータの暗号化",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-038",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "新規 S3 バケットの機密データを、意図しない公開と不正なキー利用から守る設定として適切なものを2つ選択してください。",
+    "scenario": "ある企業は、顧客の機密データを保存する新しい Amazon S3 バケットを作成します。セキュリティ要件では、バケットやオブジェクトが誤ってパブリックに公開されないこと、データが保存時に暗号化され、キーの利用権限を企業が管理・監査できることが求められています。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "アカウントレベルとバケットレベルのブロックパブリックアクセスを有効化し、パブリックアクセスを一括で禁止する。"
+      },
+      {
+        "id": "B",
+        "text": "バケットのデフォルト暗号化を SSE-KMS に設定し、企業が管理するカスタマーマネージドキーを使用する。"
+      },
+      {
+        "id": "C",
+        "text": "バケット ACL を public-read に設定し、CloudFront 経由の場合だけ読み取りを許可する。"
+      },
+      {
+        "id": "D",
+        "text": "デフォルト暗号化を SSE-C に設定し、すべてのアップロード元が同じキーをリクエストごとに渡す。"
+      },
+      {
+        "id": "E",
+        "text": "S3 の静的 Web サイトホスティングを有効化して、バケットを公開エンドポイントとして運用する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、アカウントレベルとバケットレベルのブロックパブリックアクセスを有効化することと、バケットのデフォルト暗号化を SSE-KMS に設定して企業が管理するカスタマーマネージドキーを使用することの2点です。ブロックパブリックアクセスを二層で有効にすると誤ったポリシーや ACL による公開を防げ、SSE-KMS とカスタマーマネージドキーならキーポリシーで利用者を制御し CloudTrail でキー利用を監査できます。public-read ACL や静的 Web サイトホスティングはバケットを公開します。SSE-C はリクエストごとにキーを指定する必要があり、バケットのデフォルト暗号化には設定できないため、デフォルト暗号化と監査・権限管理の要件に合いません。セキュリティと運用負荷の観点でブロックパブリックアクセスと SSE-KMS の組み合わせが適切です。",
+    "optionExplanations": {
+      "A": "正解です。アカウントとバケットの両レベルでブロックパブリックアクセスを有効にし、誤公開を防止します。",
+      "B": "正解です。SSE-KMS とカスタマーマネージドキーで保存時暗号化とキーの権限管理・監査を実現します。",
+      "C": "不正解です。public-read ACL はバケットを誰でも読める状態にし、機密データの非公開要件に反します。",
+      "D": "不正解です。SSE-C は各リクエストでキーを渡す必要があり、バケットのデフォルト暗号化に設定できないため、企業管理の KMS キーによるアクセス制御や監査の要件に適しません。",
+      "E": "不正解です。静的 Web サイトホスティングを有効にするとバケットが公開され、機密データの保存先として不適切です。"
+    },
+    "keyPoints": [
+      "S3 の非公開化はアカウントレベルとバケットレベルのブロックパブリックアクセスで多層に防ぐ。",
+      "保存時暗号化とキー権限管理・監査を両立するには SSE-KMS のカスタマーマネージドキーを使う。",
+      "SSE-C はバケットのデフォルト暗号化に設定できず、デフォルト暗号化でのキー管理・監査の要件には向かない。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "aws-kms"
+    ],
+    "tags": [
+      "data-security",
+      "block-public-access",
+      "sse-kms",
+      "s3-encryption"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: ブロックパブリックアクセス",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: サーバー側でのデータの暗号化",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-039",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "S3 の財務記録を 7 年間、管理者を含め誰も削除・改変できないようにするための設定として最も適切なものはどれか。",
+    "scenario": "ある金融機関は、取引記録を Amazon S3 に 7 年間保存し、規制要件として保存期間中はオブジェクトの削除や上書きを防止する WORM（Write Once Read Many）を求めており、特権を持つ管理者であっても保存期間の短縮や削除ができない必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 バージョニングを有効にし、オブジェクトロックをコンプライアンスモードで 7 年間の保持期間を設定する。"
+      },
+      {
+        "id": "B",
+        "text": "オブジェクトロックをガバナンスモードで 7 年間に設定する。"
+      },
+      {
+        "id": "C",
+        "text": "ライフサイクルポリシーで 7 年後にオブジェクトを削除するルールを設定する。"
+      },
+      {
+        "id": "D",
+        "text": "S3 の MFA Delete を有効化する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、S3 バージョニングを有効にし、オブジェクトロックをコンプライアンスモードで 7 年間の保持期間を設定する方法です。コンプライアンスモードでは保持期間中、ルートユーザーを含むどの利用者もオブジェクトのバージョンを削除・上書きできず、保持期間の短縮もできません。Object Lock を利用するにはバケットでバージョニングを有効にする必要があります。ガバナンスモードは s3:BypassGovernanceRetention 権限を持つ管理者が保持を解除でき、ライフサイクルポリシーは削除を自動化する機能で WORM 保護ではなく、MFA Delete はバージョン削除に MFA を要求する仕組みで保持期間中の削除を完全には禁止しません。セキュリティとコンプライアンスの観点でコンプライアンスモードが適切です。",
+    "optionExplanations": {
+      "A": "正解です。コンプライアンスモードは保持期間中の削除・変更・保持期間の短縮を特権ユーザーにも許可しない WORM 保護です。",
+      "B": "不正解です。ガバナンスモードは適切な権限を持つ利用者が保持を解除できるため、管理者を含む禁止要件を満たしません。",
+      "C": "不正解です。ライフサイクルポリシーは保持期間後の削除を自動化する機能で、保存期間中の改変・削除を防ぐ WORM 保護ではありません。",
+      "D": "不正解です。MFA Delete はバージョンの恒久削除やバージョニング設定の変更に MFA を要求しますが、保持期間中の削除を禁止するものではありません。"
+    },
+    "keyPoints": [
+      "S3 Object Lock のコンプライアンスモードは特権ユーザーにも保持期間中の削除・変更を許さない WORM 保護を提供する。",
+      "Object Lock を使うにはバケットのバージョニングが必要。",
+      "ガバナンスモードは権限で保持を解除でき、ライフサイクルや MFA Delete は WORM の代替にならない。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "data-security",
+      "s3-object-lock",
+      "worm",
+      "compliance"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: S3 Object Lock によるオブジェクトの保護",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: バケットポリシー",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-040",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "各チームが起動する新規 EBS ボリュームを、個別設定に頼らずリージョン全体で確実に暗号化する方法はどれか。",
+    "scenario": "ある企業は、多数の開発チームが EC2 インスタンスと EBS ボリュームを自由に作成しています。セキュリティ監査で、新規に作成されるすべての EBS ボリュームとスナップショットが保存時に暗号化されていることを保証するよう指摘されました。個々のチームが暗号化チェックボックスを忘れても対策が効く必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "各リージョンで EBS のデフォルト暗号化を有効化し、使用する KMS キーを指定する。"
+      },
+      {
+        "id": "B",
+        "text": "暗号化済みの AMI から起動するよう各チームへ周知し、追加のボリュームは手動で暗号化してもらう。"
+      },
+      {
+        "id": "C",
+        "text": "S3 のデフォルト暗号化を有効化し、EBS スナップショットを S3 バケットへ直接コピーする。"
+      },
+      {
+        "id": "D",
+        "text": "EBS スナップショットの作成を禁止し、暗号化されていないボリュームの利用を止める。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、各リージョンで EBS のデフォルト暗号化を有効化し、使用する KMS キーを指定する方法です。EBS のデフォルト暗号化により、そのリージョンで新規に作成される EBS ボリュームと、暗号化されたボリュームから作成するスナップショットが自動的に暗号化されます。KMS のカスタマーマネージドキーを指定すればキーの権限管理も行えます。暗号化済み AMI から起動しても追加のデータボリュームは個別に暗号化が必要で人為的ミスが残り、S3 のデフォルト暗号化は EBS には適用されず、スナップショット作成の禁止は新規ボリュームの暗号化を保証せずバックアップ要件も損ないます。セキュリティと運用負荷の観点でリージョン単位のデフォルト暗号化が適切です。",
+    "optionExplanations": {
+      "A": "正解です。EBS のデフォルト暗号化により、リージョン内の新規ボリュームと関連スナップショットを自動的に暗号化できます。",
+      "B": "不正解です。暗号化済み AMI を使っても追加ボリュームの暗号化は自動化されず、周知だけでは設定漏れを防げません。",
+      "C": "不正解です。S3 のデフォルト暗号化は S3 オブジェクト向けであり、EBS ボリュームの暗号化には影響しません。",
+      "D": "不正解です。スナップショット作成を禁止しても、新規 EBS ボリュームの暗号化は保証されず、バックアップ要件も損なわれます。"
+    },
+    "keyPoints": [
+      "EBS のデフォルト暗号化をリージョン単位で有効にすると、新規ボリュームとスナップショットが自動で暗号化される。",
+      "デフォルト暗号化キーとして KMS のカスタマーマネージドキーを指定できる。",
+      "暗号化済み AMI やチームへの周知だけでは、追加ボリュームの暗号化漏れを防げない。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-ec2",
+      "aws-kms"
+    ],
+    "tags": [
+      "data-security",
+      "ebs-encryption",
+      "default-encryption",
+      "kms"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: Amazon EBS 暗号化",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html"
+      },
+      {
+        "title": "AWS KMS デベロッパーガイド: AWS KMS の概念",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-041",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "すでに運用中の未暗号化 RDS DB インスタンスを、最小のダウンタイムで保存時暗号化された状態へ移行する方法として最も適切なものはどれか。",
+    "scenario": "ある企業の RDS for MySQL 本番インスタンスは、保存時の暗号化を無効のまま運用されてきました。新しい規制要件により、データベースの保存時暗号化を KMS のカスタマーマネージドキーで有効化する必要がありますが、既存の未暗号化 DB インスタンスの暗号化設定を直接変更することはできません。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "RDS Blue/Green Deployment を作成し、暗号化を有効にしたグリーン環境へレプリケーションしてから短時間で切り替える。"
+      },
+      {
+        "id": "B",
+        "text": "対象の DB インスタンスのストレージ設定を変更し、暗号化オプションを有効にする。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon S3 のデフォルト暗号化を有効にすれば、RDS の保存データも自動で暗号化される。"
+      },
+      {
+        "id": "D",
+        "text": "DB インスタンスのスナップショットを作成し、そのスナップショットを KMS キーで暗号化して復元した新しい DB インスタンスへ切り替える。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、RDS Blue/Green Deployment を作成し、暗号化を有効にしたグリーン環境へレプリケーションしてから短時間で切り替える方法です。Blue/Green Deployment は既存のブルー環境を稼働させたまま暗号化済みのグリーン環境を構築し、レプリケーション遅延を抑えて切り替えるため、保存時暗号化への移行でもダウンタイムを最小にできます。最新の RDS では未暗号化の DB インスタンスから暗号化されたリードレプリカを作成して昇格する方法も可能ですが、昇格に伴う切り替え時間と接続先変更が発生します。スナップショットを暗号化して復元する方法は復元に時間がかかり、取得後の更新差分も失われるため停止時間とデータ整合性の面で劣ります。既存インスタンスの暗号化設定を直接変更する案や S3 の暗号化設定で代替する案は要件を満たしません。可用性（最小ダウンタイム）とセキュリティの観点で Blue/Green Deployment が最適です。",
+    "optionExplanations": {
+      "A": "正解です。Blue/Green Deployment はブルー環境を稼働させたまま暗号化済みのグリーン環境を構築して短時間で切り替えるため、最小のダウンタイムで保存時暗号化へ移行できます。",
+      "B": "不正解です。RDS の DB インスタンスは、作成後に既存の未暗号化ストレージを直接暗号化する変更をサポートしていません。",
+      "C": "不正解です。Amazon S3 のデフォルト暗号化は S3 オブジェクトに適用されるもので、RDS のデータベースストレージには影響しません。",
+      "D": "不正解です。暗号化スナップショットからの復元は復元時間が必要で、取得後の更新差分も失われるため、停止時間とデータ整合性の面で Blue/Green Deployment より劣ります。"
+    },
+    "keyPoints": [
+      "既存の未暗号化 RDS を最小ダウンタイムで暗号化するには、RDS Blue/Green Deployment で暗号化済みグリーン環境へ切り替える。",
+      "未暗号化インスタンスから暗号化リードレプリカを作成して昇格する方法もあるが、昇格に伴う切り替え時間と接続先変更が発生する。",
+      "スナップショットの復元は停止時間が長く差分も失われるため、最小ダウンタイムの要件では劣る。"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "aws-kms",
+      "amazon-s3"
+    ],
+    "tags": [
+      "data-security",
+      "rds-encryption",
+      "kms",
+      "migration"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド: 保存時の暗号化",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html"
+      },
+      {
+        "title": "AWS KMS デベロッパーガイド: AWS KMS の概念",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-042",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "DynamoDB テーブルに保存する顧客データを保護するための設計として適切なものを2つ選択してください。",
+    "scenario": "ある企業は、顧客情報を Amazon DynamoDB のテーブルとグローバルセカンダリインデックスに保存しています。コンプライアンス要件により、保存時の暗号化キーを企業が管理し、テーブルとインデックスへのアクセスは業務に必要な操作だけに限定する必要があります。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "テーブルの保存時暗号化にカスタマーマネージドの KMS キーを指定し、キーポリシーで利用者を制限する。"
+      },
+      {
+        "id": "B",
+        "text": "テーブルとインデックスに対して、必要なアクションとリソース ARN だけを許可する最小限の IAM ポリシーを付与する。"
+      },
+      {
+        "id": "C",
+        "text": "DynamoDB は保存時暗号化に対応していないため、すべてのデータをクライアント側で暗号化するしか方法がない。"
+      },
+      {
+        "id": "D",
+        "text": "保存時暗号化を有効にするには、ポイントインタイムリカバリを無効化する必要がある。"
+      },
+      {
+        "id": "E",
+        "text": "DynamoDB の暗号化キーは S3 バケットの SSE-S3 設定で一律に管理する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、DynamoDB テーブルの保存時暗号化にカスタマーマネージドの KMS キーを指定してキーポリシーで利用者を制限することと、テーブルとインデックスに対して必要なアクションとリソース ARN だけを許可する最小限の IAM ポリシーを付与することの2点です。DynamoDB は既定で AWS 所有キーによる保存時暗号化が有効ですが、カスタマーマネージドの KMS キーを選択してキーの利用者を制御できます。テーブルとグローバルセカンダリインデックスの ARN 単位で必要な操作だけを許可すれば最小権限を満たします。DynamoDB が暗号化に対応していないという説明は誤りで、ポイントインタイムリカバリは暗号化と両立し、S3 の暗号化設定は DynamoDB には適用されません。セキュリティと運用負荷の観点でカスタマーマネージドキーと最小権限の IAM ポリシーが適切です。",
+    "optionExplanations": {
+      "A": "正解です。DynamoDB のテーブルではカスタマーマネージド KMS キーを選び、キーポリシーでキー利用を統制できます。",
+      "B": "正解です。テーブルとインデックスの ARN を指定し、必要なアクションだけを許可する IAM ポリシーで最小権限を実現します。",
+      "C": "不正解です。DynamoDB はデフォルトで保存時暗号化が有効であり、カスタマーマネージドキーも選択できます。",
+      "D": "不正解です。ポイントインタイムリカバリと暗号化は両立でき、暗号化のために無効化する必要はありません。",
+      "E": "不正解です。S3 バケットの暗号化設定は S3 オブジェクト向けであり、DynamoDB の暗号化キーには適用されません。"
+    },
+    "keyPoints": [
+      "DynamoDB はデフォルトで AWS 所有キーにより暗号化され、カスタマーマネージド KMS キーも選択できる。",
+      "テーブル・インデックス ARN 単位で最小限の IAM アクションを許可する。",
+      "S3 の暗号化設定や PITR の設定は DynamoDB の暗号化要件とは独立している。"
+    ],
+    "relatedServices": [
+      "amazon-dynamodb",
+      "aws-kms",
+      "aws-iam"
+    ],
+    "tags": [
+      "data-security",
+      "dynamodb-encryption",
+      "kms",
+      "least-privilege"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド: 保存時の暗号化",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/EncryptionAtRest.html"
+      },
+      {
+        "title": "AWS KMS デベロッパーガイド: キーポリシー",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-043",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Application Load Balancer で HTTPS を終端し、証明書の更新を自動化する方法として最も適切なものはどれか。",
+    "scenario": "ある企業は、Application Load Balancer の背後で公開 Web アプリケーションを運用しています。利用者との通信を HTTPS に限定し、年に数回ある TLS 証明書の手動更新作業をなくしたいと考えています。証明書はパブリックな認証局が発行するものとし、ドメインの DNS は Route 53 で管理しています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Certificate Manager でパブリック証明書をリクエストし、DNS 検証で発行して ALB の HTTPS リスナーに関連付ける。"
+      },
+      {
+        "id": "B",
+        "text": "自己署名証明書を作成して ALB にインポートし、有効期限が切れるたびに手動で差し替える。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon S3 に証明書ファイルを保存し、ALB が S3 から自動で読み込んで更新する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Secrets Manager に証明書を保存し、ALB のリスナーがシークレットを直接参照して TLS を終端する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Certificate Manager（ACM）でパブリック証明書をリクエストし、DNS 検証で発行して ALB の HTTPS リスナーに関連付ける方法です。ACM が発行したパブリック証明書は自動で更新されるため、ALB の HTTPS リスナーに関連付けておけば手動更新が不要になります。Route 53 を DNS 検証に使えば所有権確認も自動化できます。自己署名証明書はパブリックな信頼を得られず、インポート証明書は自動更新の対象になりません。ALB は S3 から証明書を読み込む機能を持たず、Secrets Manager のシークレットを TLS 証明書として直接参照できません。セキュリティと運用負荷の観点で ACM のマネージド証明書が適切です。",
+    "optionExplanations": {
+      "A": "正解です。ACM のパブリック証明書を ALB の HTTPS リスナーに関連付けると、証明書の更新を ACM が自動で行います。",
+      "B": "不正解です。自己署名証明書は利用者に警告を表示させ、手動更新も必要なため要件に合いません。",
+      "C": "不正解です。ALB は S3 バケットから TLS 証明書を直接読み込む仕組みを持っていません。",
+      "D": "不正解です。ALB のリスナーは ACM またはインポートした証明書を使用し、Secrets Manager のシークレットを直接 TLS 証明書として参照することはできません。"
+    },
+    "keyPoints": [
+      "ACM が発行するパブリック証明書は自動更新され、ALB や CloudFront などの TLS 終端と組み合わせやすい。",
+      "DNS 検証は Route 53 と連携しやすく、証明書の所有権確認と更新を自動化できる。",
+      "自己署名証明書やインポート証明書は自動更新されず、ALB は Secrets Manager のシークレットを証明書として直接使えない。"
+    ],
+    "relatedServices": [
+      "aws-certificate-manager",
+      "elastic-load-balancing",
+      "amazon-route-53"
+    ],
+    "tags": [
+      "data-security",
+      "acm",
+      "tls",
+      "certificate-automation"
+    ],
+    "references": [
+      {
+        "title": "AWS Certificate Manager ユーザーガイド: AWS Certificate Manager とは",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      },
+      {
+        "title": "AWS Certificate Manager ユーザーガイド: マネージド証明書の更新",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-044",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "EC2 上のアプリが RDS のデータベース認証情報を 30 日ごとに安全にローテーションする仕組みとして最も適切なものはどれか。",
+    "scenario": "ある企業は、EC2 インスタンス上のアプリケーションから Amazon RDS for MySQL へ接続しています。セキュリティ規程により、データベースのパスワードは 30 日ごとに自動更新し、アプリケーションはパスワードを設定ファイルやコードに保存せず、IAM ロールを使って実行時に取得する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Secrets Manager にデータベースの認証情報を保存し、組み込みの RDS ローテーションを 30 日用に設定して、EC2 のインスタンスプロファイルから取得する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Systems Manager Parameter Store の標準パラメータにパスワードを保存し、30 日ごとに Lambda で手動更新する。"
+      },
+      {
+        "id": "C",
+        "text": "データベースのパスワードを暗号化した上で EC2 のユーザーデータに埋め込み、30 日ごとに AMI を作り直す。"
+      },
+      {
+        "id": "D",
+        "text": "RDS のマスターパスワードを S3 バケットに保存し、バケットポリシーで EC2 のロールだけに読み取りを許可する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Secrets Manager にデータベースの認証情報を保存し、組み込みの RDS ローテーションを 30 日用に設定して、EC2 のインスタンスプロファイルから取得する方法です。Secrets Manager はシークレットの自動ローテーション機能を持ち、アプリは IAM ロールの権限で実行時に最新の認証情報を取得するため、コードや設定ファイルにパスワードを持たずに済みます。Parameter Store の SecureString は暗号化保存に使えますが RDS 資格情報の自動ローテーションは組み込みで提供せず独自の更新処理が必要です。パスワードをユーザーデータや AMI に埋め込む案、S3 に保存する案は長期のパスワード保存と手動運用が残り、要件を満たしません。セキュリティと運用負荷の観点で Secrets Manager が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Secrets Manager の自動ローテーションと IAM ロールによる取得を組み合わせ、パスワードをアプリから切り離せます。",
+      "B": "不正解です。Parameter Store の SecureString は暗号化保存に使えますが、RDS 資格情報の自動ローテーションを標準機能では行いません。",
+      "C": "不正解です。ユーザーデータへのパスワード埋め込みと AMI 再作成は運用負荷が高く、長期的な秘密情報の保存にもなります。",
+      "D": "不正解です。S3 にパスワードを保存する自前設計はローテーションや監査の実装が必要で、Secrets Manager の専用機能より運用負荷が高くなります。"
+    },
+    "keyPoints": [
+      "データベース認証情報の定期的な自動ローテーションには Secrets Manager の組み込み機能を使う。",
+      "アプリケーションは IAM ロールの権限で実行時にシークレットを取得し、コードや設定へ保存しない。",
+      "Parameter Store の SecureString は暗号化保存向けで、自動ローテーションの仕組みは別途必要。"
+    ],
+    "relatedServices": [
+      "aws-secrets-manager",
+      "amazon-rds",
+      "amazon-ec2",
+      "aws-iam"
+    ],
+    "tags": [
+      "data-security",
+      "secrets-manager",
+      "rotation",
+      "rds"
+    ],
+    "references": [
+      {
+        "title": "AWS Secrets Manager ユーザーガイド: AWS Secrets Manager ユーザーガイドの概要",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "title": "AWS Secrets Manager ユーザーガイド: シークレットのローテーション",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-045",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS Secrets Manager と Systems Manager Parameter Store の説明として正しいものを2つ選択してください。",
+    "scenario": "ある企業は、データベースのパスワードや API キーなどの秘匿情報と、アプリケーションの一般設定値を安全に管理する方法を検討しています。両サービスを比較し、要件に応じて使い分ける方針です。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Secrets Manager は、シークレットの自動ローテーションを組み込み機能として提供する。"
+      },
+      {
+        "id": "B",
+        "text": "Systems Manager Parameter Store の SecureString は、KMS キーを使って値を暗号化して保存できる。"
+      },
+      {
+        "id": "C",
+        "text": "Systems Manager Parameter Store の SecureString は、RDS 資格情報を Lambda なしで定期的に自動ローテーションする。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Secrets Manager はシークレットを暗号化せずに保存し、アクセス制御は IAM のみに依存する。"
+      },
+      {
+        "id": "E",
+        "text": "Systems Manager Parameter Store は階層構造でパラメータを整理できず、環境別の設定管理には使えない。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、Secrets Manager がシークレットの自動ローテーションを組み込み機能として提供することと、Parameter Store の SecureString が KMS キーを使って値を暗号化して保存できることの2点です。Secrets Manager は RDS などの認証情報の定期更新に適し、Parameter Store の SecureString は設定値や秘匿情報の暗号化保存に利用できます。Parameter Store には組み込みの自動ローテーションがなく独自の仕組みが必要で、Secrets Manager もシークレットを暗号化して保存し IAM と KMS キーポリシーで制御します。Parameter Store は階層形式のパラメータ名をサポートし環境別の設定管理に使えます。セキュリティと運用負荷の観点で両サービスの役割を分けて使い分けます。",
+    "optionExplanations": {
+      "A": "正解です。Secrets Manager はシークレットの自動ローテーションと関連する Lambda ローテーションを組み込みでサポートします。",
+      "B": "正解です。Parameter Store の SecureString は KMS キーを指定して暗号化保存できます。",
+      "C": "不正解です。Parameter Store は自動ローテーションを標準機能として提供せず、別途 Lambda 等で更新する必要があります。",
+      "D": "不正解です。Secrets Manager のシークレットは暗号化して保存され、KMS キーポリシーと IAM の両方でアクセスが制御されます。",
+      "E": "不正解です。Parameter Store は階層形式のパラメータ名をサポートし、環境やアプリごとの設定管理に利用できます。"
+    },
+    "keyPoints": [
+      "Secrets Manager は自動ローテーションが組み込みで、データベース資格情報などの定期的な更新に強い。",
+      "Parameter Store の SecureString は KMS で暗号化でき、階層による設定整理にも向く。",
+      "Parameter Store には組み込みの自動ローテーションがなく、独自の更新処理が必要。"
+    ],
+    "relatedServices": [
+      "aws-secrets-manager",
+      "aws-systems-manager",
+      "aws-kms"
+    ],
+    "tags": [
+      "data-security",
+      "secrets-manager",
+      "parameter-store",
+      "comparison"
+    ],
+    "references": [
+      {
+        "title": "AWS Systems Manager ユーザーガイド: AWS Systems Manager Parameter Store",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      },
+      {
+        "title": "AWS Secrets Manager ユーザーガイド: シークレットのローテーション",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-046",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "data-security",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "S3 バケットへの HTTP による平文リクエストを拒否し、HTTPS 通信だけを許可する方法として最も適切なものはどれか。",
+    "scenario": "ある企業のセキュリティ方針では、Amazon S3 に保存するデータとの通信をすべて TLS で暗号化する必要があります。現状、一部の古い社内ツールが HTTPS ではなく HTTP でバケットへアクセスしている可能性があり、S3 側で平文のリクエストを確実に拒否したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "バケットポリシーで、aws:SecureTransport が false のリクエストをすべて拒否する Deny ステートメントを設定する。"
+      },
+      {
+        "id": "B",
+        "text": "バケットのデフォルト暗号化を SSE-S3 に設定する。"
+      },
+      {
+        "id": "C",
+        "text": "S3 のブロックパブリックアクセスを有効化する。"
+      },
+      {
+        "id": "D",
+        "text": "S3 Object Lock をガバナンスモードで有効化する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、バケットポリシーで aws:SecureTransport が false のリクエストをすべて拒否する Deny ステートメントを設定する方法です。aws:SecureTransport 条件キーが false のリクエストを明示的に拒否すると、TLS を使用しない HTTP リクエストはすべて拒否され、HTTPS のみが許可されます。SSE-S3 は保存時の暗号化であり転送中の暗号化を強制せず、ブロックパブリックアクセスは公開範囲の制限で HTTPS の強制とは別、Object Lock はオブジェクトの保持・改変防止であり通信の暗号化とは関係ありません。セキュリティと運用負荷の観点でバケットポリシーの SecureTransport 条件が適切です。",
+    "optionExplanations": {
+      "A": "正解です。aws:SecureTransport が false のリクエストを拒否するバケットポリシーは、S3 への平文 HTTP アクセスを遮断します。",
+      "B": "不正解です。SSE-S3 は保存時の暗号化を提供しますが、HTTP による平文リクエストの受信自体は拒否しません。",
+      "C": "不正解です。ブロックパブリックアクセスはパブリック公開を防ぐ機能で、転送中の TLS を強制するものではありません。",
+      "D": "不正解です。Object Lock はオブジェクトの削除・上書きを防ぐ機能であり、転送時の暗号化を制御しません。"
+    },
+    "keyPoints": [
+      "S3 への平文 HTTP を拒否するには、バケットポリシーで aws:SecureTransport が false のリクエストを Deny する。",
+      "保存時の暗号化（SSE）と転送時の暗号化（TLS）は別の要件であり、それぞれ別の制御で対応する。",
+      "ブロックパブリックアクセスや Object Lock は転送時の暗号化を強制しない。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "data-security",
+      "s3-bucket-policy",
+      "tls",
+      "secure-transport"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: バケットポリシー",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: サーバー側でのデータの暗号化",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryption.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-047",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "AWS Organizations 配下の全アカウント・全リージョンで API 操作を監査し、ログの改ざんを検知できる設定として適切なものを2つ選択してください。",
+    "scenario": "ある企業は AWS Organizations で 40 個のアカウントを管理しています。監査要件により、管理アカウントとメンバーアカウントのすべてのリージョンで API 操作を記録し、専用のログアーカイブアカウントへ集約して、ログファイルが改ざんされていないことを検証できる必要があります。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "管理アカウントで全リージョンを対象とする組織トレイルを作成し、ログを専用のログアーカイブアカウントの S3 バケットへ集約する。"
+      },
+      {
+        "id": "B",
+        "text": "トレイルでログファイルの整合性検証を有効化し、ダイジェストファイルを生成してログの改ざん検知を可能にする。"
+      },
+      {
+        "id": "C",
+        "text": "各メンバーアカウントのルートユーザーで CloudTrail の記録を個別に停止し、必要なログだけを保存する。"
+      },
+      {
+        "id": "D",
+        "text": "CloudTrail を利用するためには、すべてのメンバーアカウントに専用の IAM ユーザーを作成しアクセスキーを配布する必要がある。"
+      },
+      {
+        "id": "E",
+        "text": "組織トレイルは管理アカウントの操作だけを記録し、メンバーアカウントのログは自動的には収集しない。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、管理アカウントで全リージョンを対象とする組織トレイルを作成しログを専用のログアーカイブアカウントの S3 バケットへ集約することと、トレイルでログファイルの整合性検証を有効化してダイジェストファイルを生成することの2点です。組織トレイルは管理アカウントとメンバーアカウントの API 活動を全リージョンで記録し、中央バケットへ集約できます。整合性検証を有効にするとハッシュを含むダイジェストファイルが生成され、改ざんや削除の検証に使えます。メンバーアカウントの記録停止は監査証跡を失わせ、CloudTrail の証跡作成に IAM ユーザーのアクセスキー配布は不要で、組織トレイルはメンバーアカウントも記録対象にできます。セキュリティと運用負荷の観点で組織トレイルと整合性検証が適切です。",
+    "optionExplanations": {
+      "A": "正解です。組織トレイルを全リージョンで有効にすると、組織内のアカウントの API 活動を中央の S3 バケットへ集約できます。",
+      "B": "正解です。ログファイルの整合性検証はダイジェストファイルを生成し、ログ改ざんの有無を検証可能にします。",
+      "C": "不正解です。メンバーアカウントの記録を停止すると監査証跡が欠落し、コンプライアンス要件に反します。",
+      "D": "不正解です。CloudTrail の証跡はサービス権限や S3 バケットポリシーで配信でき、各アカウントに IAM ユーザーのキーを配布する必要はありません。",
+      "E": "不正解です。組織トレイルはメンバーアカウントも含めて記録するように設定でき、管理アカウントだけに限定されるものではありません。"
+    },
+    "keyPoints": [
+      "全アカウント・全リージョンの API 監査は、管理アカウントで全リージョン対象の組織トレイルを作成し中央バケットへ集約する。",
+      "ログファイルの整合性検証を有効にするとダイジェストファイルで改ざん検知ができる。",
+      "組織トレイルはメンバーアカウントも記録対象にでき、IAM ユーザーのキー配布は不要。"
+    ],
+    "relatedServices": [
+      "aws-cloudtrail",
+      "aws-organizations",
+      "amazon-s3"
+    ],
+    "tags": [
+      "security-monitoring",
+      "cloudtrail",
+      "organization-trail",
+      "integrity-validation"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudTrail ユーザーガイド: 組織の証跡の作成",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html"
+      },
+      {
+        "title": "AWS CloudTrail ユーザーガイド: CloudTrail ログファイルの整合性の検証",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-048",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "CloudTrail で S3 オブジェクトの取得やアップロードを個別に監査するために追加で必要な設定はどれか。",
+    "scenario": "ある企業は CloudTrail の証跡を作成し、全リージョンで管理イベントを記録しています。監査部門から、特定の S3 バケットに対する GetObject や PutObject などのオブジェクトレベルの操作も、誰がいつ実行したか記録するよう追加の要望がありました。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "証跡の設定で、対象 S3 バケットのデータイベントを記録するように追加する。"
+      },
+      {
+        "id": "B",
+        "text": "証跡で管理イベントの読み取り・書き込みを有効にすれば、オブジェクト操作も記録される。"
+      },
+      {
+        "id": "C",
+        "text": "S3 バケットのデフォルト暗号化を有効にすると、オブジェクト操作の監査ログが生成される。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Config のルールを追加すれば、S3 の GetObject と PutObject が CloudTrail に記録される。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、証跡の設定で対象 S3 バケットのデータイベントを記録するように追加する方法です。CloudTrail の管理イベントはバケット作成やポリシー変更などのコントロールプレーン操作を記録しますが、S3 の GetObject や PutObject などのオブジェクトレベルの操作はデータイベントに分類され、既定では記録されません。対象バケットのデータイベントを有効にすると、誰がいつ実行したかが記録されます。管理イベントの読み取り・書き込みを広げてもデータイベントは記録されず、デフォルト暗号化は監査ログを生成せず、AWS Config はリソース設定の評価を行うサービスで API 呼び出しの監査は CloudTrail が担当します。セキュリティと運用負荷の観点でデータイベントの有効化が適切です。",
+    "optionExplanations": {
+      "A": "正解です。S3 のオブジェクトレベル操作はデータイベントとして、証跡で対象バケットを指定して記録します。",
+      "B": "不正解です。管理イベントを読み取り・書き込みに広げても、S3 の GetObject などのデータイベントは含まれません。",
+      "C": "不正解です。デフォルト暗号化はデータを保護する機能であり、操作の監査ログを生成するものではありません。",
+      "D": "不正解です。AWS Config はリソースの設定変更を記録・評価しますが、S3 のオブジェクト操作を CloudTrail に記録する設定は行いません。"
+    },
+    "keyPoints": [
+      "CloudTrail の管理イベントとデータイベントの違いを理解し、S3 オブジェクト操作にはデータイベントを有効にする。",
+      "管理イベントはバケットの作成やポリシー変更などのコントロールプレーン操作を記録する。",
+      "AWS Config は設定評価、CloudTrail は API 呼び出しの監査が主な役割。"
+    ],
+    "relatedServices": [
+      "aws-cloudtrail",
+      "amazon-s3"
+    ],
+    "tags": [
+      "security-monitoring",
+      "cloudtrail",
+      "data-events",
+      "s3-audit"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudTrail ユーザーガイド: CloudTrail データイベントのログ記録",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html"
+      },
+      {
+        "title": "AWS CloudTrail ユーザーガイド: AWS CloudTrail とは",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-049",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "ルートユーザーがマネジメントコンソールへサインインした際に、速やかにセキュリティチームへ通知する仕組みとして最も適切なものはどれか。",
+    "scenario": "ある企業は、通常はルートユーザーを使用しない運用体制を敷いています。監査要件により、ルートユーザーがマネジメントコンソールへサインインしたことを検知し、可能な限り短時間でセキュリティチームへ通知する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "CloudTrail の証跡ログを CloudWatch Logs へ配信し、ルートユーザーのサインインイベントを検知するメトリクスフィルターとアラームを作成して Amazon SNS で通知する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Config のルールでルートユーザーのサインインを検出し、コンプライアンス違反として記録する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon GuardDuty のみを有効にすれば、ルートユーザーのサインインが必ず即時に通知される。"
+      },
+      {
+        "id": "D",
+        "text": "CloudTrail のイベント履歴画面を毎朝担当者が確認し、ルートユーザーのログイン記録を目視で探す。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、CloudTrail の証跡ログを CloudWatch Logs へ配信し、ルートユーザーのサインインイベントを検知するメトリクスフィルターとアラームを作成して Amazon SNS で通知する方法です。検知時に SNS などでセキュリティチームへ速やかに通知できます。AWS Config はリソース設定の評価が中心でサインインイベントの即時通知には適さず、GuardDuty は脅威検知サービスでルートサインインの即時通知を単独で保証せず、イベント履歴の目視確認は遅延と見落としが大きくなります。セキュリティと運用負荷の観点で CloudTrail と CloudWatch Logs、SNS を組み合わせた通知が適切です。",
+    "optionExplanations": {
+      "A": "正解です。CloudTrail のログを CloudWatch Logs のメトリクスフィルターとアラームで監視し、SNS 通知につなげる構成が標準的です。",
+      "B": "不正解です。AWS Config はリソース設定の変更履歴と準拠評価を扱い、サインインイベントのリアルタイム通知には使いません。",
+      "C": "不正解です。GuardDuty は悪意ある活動の検知に有用ですが、ルートサインインの即時通知を単独で保証するものではありません。",
+      "D": "不正解です。イベント履歴の目視確認は検知までに時間がかかり、見落としも起きやすい運用です。"
+    },
+    "keyPoints": [
+      "CloudTrail ログを CloudWatch Logs へ配信し、メトリクスフィルターとアラームで特定 API イベントを監視できる。",
+      "ルートサインインの検知には CloudTrail のイベントを基準にした通知設計を使う。",
+      "AWS Config は設定評価、GuardDuty は脅威検知という役割で、確実なイベント通知とは区別する。"
+    ],
+    "relatedServices": [
+      "aws-cloudtrail",
+      "amazon-cloudwatch",
+      "amazon-sns",
+      "aws-config"
+    ],
+    "tags": [
+      "security-monitoring",
+      "cloudtrail",
+      "cloudwatch-alarm",
+      "root-login"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudTrail ユーザーガイド: CloudWatch Logs で CloudTrail ログを監視するアラームの作成",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail.html"
+      },
+      {
+        "title": "AWS CloudTrail ユーザーガイド: AWS CloudTrail とは",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-050",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "暗号化されていない EBS ボリュームやパブリックな S3 バケットを継続的に検出し、準拠状況を評価するために最も適切なサービスはどれか。",
+    "scenario": "ある企業のセキュリティチームは、AWS アカウント内のリソースがセキュリティ基準に準拠しているかを継続的に確認したいと考えています。具体的には、暗号化されていない EBS ボリューム、パブリックアクセスが許可された S3 バケット、設定が逸脱したセキュリティグループを検出し、リソースの設定スナップショットと履歴を残す必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Config でマネージドルールを有効化し、リソースの設定を評価して準拠状況を記録する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS CloudTrail で API 呼び出しを記録し、リソースの暗号化設定を評価する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon GuardDuty を有効化し、設定の逸脱を検出する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Macie を有効化し、EBS ボリュームの暗号化状態を評価する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Config でマネージドルールを有効化し、リソースの設定を評価して準拠状況を記録する方法です。AWS Config は AWS リソースの設定を継続的に記録し、暗号化されていない EBS ボリュームやパブリックな S3 バケット、逸脱したセキュリティグループを検出するマネージドルールを提供し、設定履歴とスナップショットを保持します。CloudTrail は API 呼び出しの監査ログで設定の準拠評価は行わず、GuardDuty は脅威検知、Macie は S3 の機密データ検出が主な役割で EBS の暗号化評価には適しません。セキュリティと運用負荷の観点で AWS Config のマネージドルールが適切です。",
+    "optionExplanations": {
+      "A": "正解です。AWS Config のマネージドルールでリソース設定の準拠を継続的に評価し、設定履歴を保持できます。",
+      "B": "不正解です。CloudTrail は誰がどの API を呼び出したかを記録しますが、リソースの設定状態を評価するルール機能は提供しません。",
+      "C": "不正解です。GuardDuty は悪意ある活動や異常な振る舞いを検知するサービスで、設定準拠の評価は行いません。",
+      "D": "不正解です。Macie は S3 の機密データの検出と保護に特化しており、EBS ボリュームの暗号化状態は評価しません。"
+    },
+    "keyPoints": [
+      "AWS Config はリソースの設定履歴を記録し、ルールで準拠状況を継続評価する。",
+      "暗号化されていない EBS やパブリックな S3 の検出には Config のマネージドルールが定番。",
+      "CloudTrail は API 監査、GuardDuty は脅威検知、Macie は S3 の機密データ検出という役割の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "aws-config",
+      "amazon-ebs",
+      "amazon-s3"
+    ],
+    "tags": [
+      "security-monitoring",
+      "aws-config",
+      "compliance",
+      "config-rule"
+    ],
+    "references": [
+      {
+        "title": "AWS Config デベロッパーガイド: AWS Config ルールによるリソースの評価",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html"
+      },
+      {
+        "title": "AWS Config デベロッパーガイド: AWS Config による準拠の修復",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/remediation.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-051",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "AWS Config で検出した S3 バケットのパブリックアクセス設定違反を、人手を介さずに自動修復する方法として最も適切なものはどれか。",
+    "scenario": "ある企業のセキュリティチームは、AWS Config のルールで S3 バケットのパブリックアクセス許可を検出しています。検出されたバケットについては、チケット起票や手動作業を待たずに、公開設定を無効化する修復アクションを自動で実行したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Config ルールに修復アクションを設定し、AWS Systems Manager Automation のランブックを自動実行してブロックパブリックアクセスを有効化する。"
+      },
+      {
+        "id": "B",
+        "text": "CloudTrail のログを CloudWatch Logs へ送り、アラームが発火したら担当者が手動でバケット設定を変更する。"
+      },
+      {
+        "id": "C",
+        "text": "GuardDuty の検出結果を毎日エクスポートし、翌営業日にまとめて修復する。"
+      },
+      {
+        "id": "D",
+        "text": "Organizations の SCP で S3 バケットの作成をすべて拒否する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Config ルールに修復アクションを設定し、AWS Systems Manager Automation のランブックを自動実行してブロックパブリックアクセスを有効化する方法です。AWS Config では非準拠のリソースに修復アクションを関連付けて SSM Automation のランブックを自動実行できるため、検出から修復までを人手を介さず完結できます。CloudWatch アラームから手動でバケット設定を変更する案や日次の GuardDuty エクスポートをまとめて修復する案は自動修復にならず、SCP でバケット作成をすべて拒否すると業務に必要なバケットも作れず既存リソースの修復も行いません。セキュリティと運用負荷の観点で Config の自動修復が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Config の自動修復アクションから SSM Automation を呼び出し、非準拠リソースを自動で修正します。",
+      "B": "不正解です。アラーム通知後に担当者が手動で修復する方式は自動化されておらず、対応遅延も生じます。",
+      "C": "不正解です。GuardDuty は設定違反の修復サービスではなく、日次エクスポートと翌営業日の手動対応では自動修復要件を満たしません。",
+      "D": "不正解です。SCP は全アカウントで S3 バケット作成自体を拒否するため、業務に必要なバケットも作成できなくなり、既存リソースの修復も行いません。"
+    },
+    "keyPoints": [
+      "AWS Config の修復アクションと SSM Automation ランブックで非準拠リソースを自動修復できる。",
+      "検出と修復を同じガバナンスの仕組みでつなぐことで、手動作業と対応遅延を減らす。",
+      "SCP は予防的な統制であり、既存リソースの修復には使わない。"
+    ],
+    "relatedServices": [
+      "aws-config",
+      "aws-systems-manager",
+      "amazon-s3"
+    ],
+    "tags": [
+      "security-monitoring",
+      "aws-config",
+      "auto-remediation",
+      "ssm-automation"
+    ],
+    "references": [
+      {
+        "title": "AWS Config デベロッパーガイド: AWS Config による準拠の修復",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/remediation.html"
+      },
+      {
+        "title": "AWS Config デベロッパーガイド: AWS Config ルールによるリソースの評価",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-052",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS Config の機能として正しいものを2つ選択してください。",
+    "scenario": "ある企業は、AWS 環境のガバナンス強化のために AWS Config の導入を検討しています。導入前に、AWS Config が提供する機能と、CloudTrail や GuardDuty など他サービスとの役割の違いを整理することになりました。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS リソースの設定変更を記録し、設定履歴をタイムラインで確認できる。"
+      },
+      {
+        "id": "B",
+        "text": "Config ルールを使って、リソースが組織の設定基準に準拠しているかを評価できる。"
+      },
+      {
+        "id": "C",
+        "text": "すべての AWS API 呼び出しを記録し、誰がいつ操作したかを詳細に監査できる。"
+      },
+      {
+        "id": "D",
+        "text": "EC2 インスタンスへのマルウェア感染を検知し、自動でインスタンスを隔離できる。"
+      },
+      {
+        "id": "E",
+        "text": "SQL インジェクション攻撃を検査して、Web アプリケーションへの通信をブロックできる。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、AWS Config が AWS リソースの設定変更を記録し設定履歴をタイムラインで確認できることと、Config ルールでリソースが組織の設定基準に準拠しているかを評価できることの2点です。すべての API 呼び出しの記録は CloudTrail、マルウェア感染の検知は GuardDuty、SQL インジェクションなどの Web 攻撃の遮断は AWS WAF の役割であり、AWS Config の機能ではありません。セキュリティと運用負荷の観点で構成管理と準拠評価のサービスとしての役割を理解します。",
+    "optionExplanations": {
+      "A": "正解です。AWS Config はリソースの設定履歴とスナップショットを記録し、変更の経緯を追跡できます。",
+      "B": "正解です。Config ルールはリソースの設定がルールに準拠しているかを継続的に評価します。",
+      "C": "不正解です。API 呼び出しの監査ログは AWS CloudTrail が記録します。",
+      "D": "不正解です。マルウェアや侵害されたインスタンスの検知は Amazon GuardDuty の役割です。",
+      "E": "不正解です。SQL インジェクションなどのアプリケーション攻撃の遮断は AWS WAF の役割です。"
+    },
+    "keyPoints": [
+      "AWS Config はリソース設定の記録・履歴確認とルールによる準拠評価を担当する。",
+      "API 監査は CloudTrail、脅威検知は GuardDuty、L7 攻撃防御は WAF と役割を分けて覚える。"
+    ],
+    "relatedServices": [
+      "aws-config",
+      "aws-cloudtrail",
+      "amazon-guardduty",
+      "aws-waf"
+    ],
+    "tags": [
+      "security-monitoring",
+      "aws-config",
+      "configuration-history",
+      "compliance"
+    ],
+    "references": [
+      {
+        "title": "AWS Config デベロッパーガイド: AWS Config ルールによるリソースの評価",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html"
+      },
+      {
+        "title": "AWS CloudTrail ユーザーガイド: AWS CloudTrail とは",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-053",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "複数アカウント・複数リージョンの AWS Config 準拠状況を、1 か所で集約して確認するために最も適切な機能はどれか。",
+    "scenario": "ある企業は AWS Organizations で 30 個のアカウントを管理し、各アカウントで複数リージョンを利用しています。セキュリティチームは、全アカウント・全リージョンの AWS Config ルールの準拠状況を 1 つのダッシュボードで確認したいと考えていますが、各アカウントで個別にレポートを集める運用は避けたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "管理アカウントまたは委任された管理者アカウントで AWS Config の集約者（Aggregator）を作成し、組織内のアカウントとリージョンのデータを収集する。"
+      },
+      {
+        "id": "B",
+        "text": "各アカウントの AWS Config スナップショットを S3 へエクスポートし、毎月手動で結合したレポートを作る。"
+      },
+      {
+        "id": "C",
+        "text": "すべてのアカウントで CloudTrail を有効にし、CloudTrail のイベント履歴から Config の準拠状況を集計する。"
+      },
+      {
+        "id": "D",
+        "text": "全アカウントに 1 つの IAM ユーザーを共有し、各アカウントのマネジメントコンソールへ順番にログインして確認する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、管理アカウントまたは委任された管理者アカウントで AWS Config の集約者（Aggregator）を作成し、組織内のアカウントとリージョンのデータを収集する方法です。AWS Organizations と連携すると組織内のアカウントを自動的に収集対象にでき、複数アカウント・複数リージョンの準拠状況を 1 か所で確認できます。手動エクスポートと結合は運用負荷が高く最新状況を一元的に把握できず、CloudTrail は Config の準拠データを集計せず、IAM ユーザーの共有は最小権限と監査性を損ないます。セキュリティと運用負荷の観点で Config 集約者が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Config 集約者を使うと、組織内の複数アカウント・リージョンのリソース設定と準拠状況を中央で収集・確認できます。",
+      "B": "不正解です。手動エクスポートと結合は運用負荷が高く、常に最新の準拠状況を一元的に把握できません。",
+      "C": "不正解です。CloudTrail は API 操作の記録であり、AWS Config のルール準拠データを保持・集計する機能はありません。",
+      "D": "不正解です。IAM ユーザーの共有は認証情報管理と監査の観点から不適切で、多数アカウントの確認作業も非効率です。"
+    },
+    "keyPoints": [
+      "AWS Config 集約者を使うと、複数アカウント・リージョンの Config データを 1 か所に集約できる。",
+      "Organizations と連携して組織内のアカウントを自動収集できる。",
+      "CloudTrail は API 監査ログであり Config の準拠状況集計には使わない。"
+    ],
+    "relatedServices": [
+      "aws-config",
+      "aws-organizations"
+    ],
+    "tags": [
+      "security-monitoring",
+      "aws-config",
+      "aggregator",
+      "multi-account"
+    ],
+    "references": [
+      {
+        "title": "AWS Config デベロッパーガイド: 複数のアカウントおよびリージョンからの AWS Config データの集約",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html"
+      },
+      {
+        "title": "AWS Config デベロッパーガイド: AWS Config ルールによるリソースの評価",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-054",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "EC2 インスタンスが仮想通貨マイニングの通信先へ接続している疑いを、エージェントを導入せずに検知するサービスとして最も適切なものはどれか。",
+    "scenario": "ある企業の運用チームは、EC2 インスタンスが侵害されて仮想通貨マイニングや外部のコマンドアンドコントロールサーバーへ接続するなどの異常な活動を行っていないか監視したいと考えています。各インスタンスへ追加のエージェントをインストールする運用負荷は避け、AWS の管理するログを活用したいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon GuardDuty を有効化し、CloudTrail、VPC フローログ、DNS ログなどのデータから悪意ある活動を検知する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Inspector を有効化し、EC2 インスタンスのソフトウェア脆弱性を検査する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Macie を有効化し、S3 バケット内の機密データを検出する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Shield Advanced を有効化し、仮想通貨マイニングの通信を検知する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon GuardDuty を有効化し、CloudTrail、VPC フローログ、DNS ログなどのデータから悪意ある活動を検知する方法です。GuardDuty はマネージドの脅威検知サービスで、インスタンスへエージェントを導入せずに仮想通貨マイニングやコマンドアンドコントロール通信、認証情報の悪用などの兆候を検知します。Inspector はソフトウェア脆弱性の評価、Macie は S3 の機密データ検出、Shield Advanced は DDoS 保護が主な役割であり、異常なネットワーク通信の脅威検知は GuardDuty が担当します。セキュリティと運用負荷の観点で GuardDuty が適切です。",
+    "optionExplanations": {
+      "A": "正解です。GuardDuty は AWS のログを継続的に分析し、エージェントなしで悪意ある活動を検知します。",
+      "B": "不正解です。Amazon Inspector は EC2 やコンテナイメージの脆弱性をスキャンするサービスで、仮想通貨マイニングの通信検知は担当しません。",
+      "C": "不正解です。Amazon Macie は S3 バケットの機密データを検出・分類するサービスです。",
+      "D": "不正解です。AWS Shield Advanced は DDoS 攻撃に対する保護を提供し、マイニング通信の検知は行いません。"
+    },
+    "keyPoints": [
+      "GuardDuty はマネージドの脅威検知サービスで、エージェントなしで CloudTrail・VPC Flow Logs・DNS ログを分析する。",
+      "Inspector は脆弱性評価、Macie は S3 の機密データ検出、Shield は DDoS 保護と役割が異なる。"
+    ],
+    "relatedServices": [
+      "amazon-guardduty",
+      "aws-cloudtrail",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "security-monitoring",
+      "guardduty",
+      "threat-detection",
+      "cryptomining"
+    ],
+    "references": [
+      {
+        "title": "Amazon GuardDuty ユーザーガイド: Amazon GuardDuty とは",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      },
+      {
+        "title": "Amazon Inspector ユーザーガイド: Amazon Inspector とは",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-055",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "GuardDuty が侵害された EC2 インスタンスを検知した際に、自動で隔離・証拠保全を行う最小構成として最も適切なものはどれか。",
+    "scenario": "ある企業は Amazon GuardDuty を有効化し、EC2 インスタンスの侵害を示す検出結果を監視しています。インシデント対応方針では、侵害が疑われるインスタンスを検知後すぐに外部通信から隔離し、フォレンジック用に EBS スナップショットを取得した上で、セキュリティチームへ通知する必要があります。夜間や休日でも同様に動作させたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon EventBridge のルールで GuardDuty の検出結果をトリガーにし、AWS Systems Manager Automation のランブックを実行してセキュリティグループの付け替えとスナップショット取得を行い、Amazon SNS でセキュリティチームへ通知する。"
+      },
+      {
+        "id": "B",
+        "text": "CloudTrail の証跡で侵害されたインスタンスの API 呼び出しを検索し、翌営業日に管理者が手動で隔離する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Config のルールで GuardDuty の検出結果を自動的に修復し、インスタンスを終了させる。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Macie の検出結果を CloudWatch アラームで通知し、セキュリティチームが手動でスナップショットを取得する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon EventBridge のルールで GuardDuty の検出結果をトリガーにし、AWS Systems Manager Automation のランブックを実行してセキュリティグループの付け替えと EBS スナップショットの取得を行い、Amazon SNS でセキュリティチームへ通知する構成です。EventBridge は GuardDuty の検出結果を配信し、SSM Automation で隔離と証拠保全を自動化できるため、夜間や休日でも即時に動作します。翌営業日の手動対応は侵害の拡大を防げず、AWS Config の修復は構成ルールの非準拠対応で GuardDuty の検出結果を直接隔離のトリガーにはせず、Macie は S3 の機密データ検出サービスで EC2 の侵害には使いません。セキュリティと運用負荷の観点で EventBridge と SSM Automation、SNS の自動化が適切です。",
+    "optionExplanations": {
+      "A": "正解です。EventBridge で GuardDuty の検出結果をルーティングし、SSM Automation で隔離と証拠保全を自動化し、SNS でセキュリティチームへ通知する構成が標準的です。",
+      "B": "不正解です。翌営業日の手動対応では侵害の拡大を防げず、自動化の要件を満たしません。",
+      "C": "不正解です。AWS Config の自動修復は構成ルールの非準拠状態を直すもので、GuardDuty の脅威検出結果を直接トリガーにしてインスタンスを終了する仕組みではありません。",
+      "D": "不正解です。Macie は S3 の機密データ検出サービスであり、EC2 の侵害検知やインスタンス隔離には使えません。"
+    },
+    "keyPoints": [
+      "GuardDuty の検出結果を EventBridge と組み合わせ、Systems Manager Automation などで自動修復・隔離を行う。",
+      "侵害対応では隔離だけでなく、EBS スナップショットによる証拠保全も組み合わせる。",
+      "AWS Config の修復は構成の非準拠対応、Macie は S3 の機密データ検出という役割の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "amazon-guardduty",
+      "amazon-eventbridge",
+      "aws-systems-manager",
+      "aws-lambda"
+    ],
+    "tags": [
+      "security-monitoring",
+      "guardduty",
+      "eventbridge",
+      "incident-response"
+    ],
+    "references": [
+      {
+        "title": "Amazon GuardDuty ユーザーガイド: Amazon GuardDuty とは",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      },
+      {
+        "title": "Amazon EventBridge ユーザーガイド: Amazon EventBridge とは",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-056",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "本番運用する EC2 インスタンスと ECR のコンテナイメージに含まれる既知のソフトウェア脆弱性を継続的に評価するサービスはどれか。",
+    "scenario": "ある企業の運用チームは、本番環境で動作する EC2 インスタンスの OS パッケージと Amazon ECR に保存したコンテナイメージについて、既知の脆弱性（CVE）の有無を定期的に確認したいと考えています。重大度や修正の優先度を把握し、リリース前に脆弱性を解消する運用へつなげる必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Inspector を有効化し、EC2 インスタンスと ECR イメージのソフトウェア脆弱性を継続的にスキャンする。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon GuardDuty を有効化し、EC2 と ECR の脆弱性をスキャンする。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Config のルールで、EC2 インスタンスの OS パッケージの CVE を検査する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Macie を有効化し、コンテナイメージ内の脆弱性を検出する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon Inspector を有効化し、EC2 インスタンスと ECR イメージのソフトウェア脆弱性を継続的にスキャンする方法です。Amazon Inspector は EC2 インスタンス、ECR のコンテナイメージ、Lambda 関数などを対象に、ソフトウェアの脆弱性や意図しないネットワーク到達性を継続的に評価し、重大度や修復の優先度付きで結果を提供します。GuardDuty は脅威検知、AWS Config はリソース設定の準拠評価、Macie は S3 の機密データ検出が役割であり、脆弱性スキャンは行いません。セキュリティと運用負荷の観点で Inspector が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Inspector は EC2 と ECR イメージなどの脆弱性を継続的にスキャンし、重大度別に結果を提供します。",
+      "B": "不正解です。GuardDuty は悪意ある活動の検知サービスであり、ソフトウェア脆弱性のスキャンは行いません。",
+      "C": "不正解です。AWS Config はリソース設定の準拠を評価するもので、OS パッケージの CVE 検査機能はありません。",
+      "D": "不正解です。Macie は S3 バケット内の機密データの検出に特化しています。"
+    },
+    "keyPoints": [
+      "Amazon Inspector は EC2、ECR イメージ、Lambda の脆弱性を継続的に評価する。",
+      "GuardDuty は脅威検知、Config は設定準拠、Macie は S3 の機密データ検出と区別する。"
+    ],
+    "relatedServices": [
+      "amazon-inspector",
+      "amazon-ec2",
+      "amazon-ecs"
+    ],
+    "tags": [
+      "security-monitoring",
+      "inspector",
+      "vulnerability",
+      "ecr"
+    ],
+    "references": [
+      {
+        "title": "Amazon Inspector ユーザーガイド: Amazon Inspector とは",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      },
+      {
+        "title": "Amazon GuardDuty ユーザーガイド: Amazon GuardDuty とは",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-057",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "S3 のデータレイク内に保存された個人情報やクレジットカード番号などの機密データを自動で検出・分類するサービスはどれか。",
+    "scenario": "ある企業は、複数の部門が書き込む Amazon S3 のデータレイクを運用しています。法務・監査部門は、データレイク内に意図せず保存されている個人情報や機密データを自動で発見し、その分布とリスクを把握したいと考えています。データを外部へ持ち出して手作業で調査する方法は避けたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Macie を有効化し、S3 バケット内のオブジェクトを分類して機密データの存在を検出する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon GuardDuty を有効化し、S3 バケットのオブジェクト内容から個人情報を検出する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Inspector を有効化し、S3 オブジェクトの個人情報を検出する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Config のルールで、S3 オブジェクトの中身を走査して個人情報を検出する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon Macie を有効化し、S3 バケット内のオブジェクトを分類して機密データの存在を検出する方法です。Macie は S3 に保存されたデータを自動的にサンプリング・分類し、個人情報や認証情報、財務情報などの機密データの存在と分布を検出します。GuardDuty は S3 への不審なアクセスや悪意ある活動を検知しますがオブジェクト内容の分類は行わず、Inspector はソフトウェア脆弱性の評価、AWS Config はリソース設定の準拠評価であり、オブジェクト内容の分類には使えません。セキュリティと運用負荷の観点で Macie が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Macie は S3 のデータを分類し、機密データの種類と保存場所を検出します。",
+      "B": "不正解です。GuardDuty は S3 への不審なアクセスや悪意ある活動を検知するサービスで、オブジェクト内容の機密データ分類は行いません。",
+      "C": "不正解です。Inspector はコンピュートやコンテナの脆弱性評価を行うサービスです。",
+      "D": "不正解です。AWS Config はリソース設定の評価サービスであり、S3 オブジェクトの中身を走査して個人情報を検出することはありません。"
+    },
+    "keyPoints": [
+      "Amazon Macie は S3 内の機密データを検出・分類し、個人情報の分布を可視化する。",
+      "GuardDuty は脅威検知、Inspector は脆弱性評価、Config は設定準拠という役割の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "amazon-macie",
+      "amazon-s3"
+    ],
+    "tags": [
+      "security-monitoring",
+      "macie",
+      "sensitive-data",
+      "s3"
+    ],
+    "references": [
+      {
+        "title": "Amazon Macie ユーザーガイド: Amazon Macie とは",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      },
+      {
+        "title": "Amazon GuardDuty ユーザーガイド: Amazon GuardDuty とは",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-058",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "practical",
+    "type": "multiple",
+    "question": "マルチアカウント環境で、各種セキュリティ検出結果を一元管理しつつ S3 の機密データを発見するために導入すべきサービスを2つ選択してください。",
+    "scenario": "ある企業は複数の AWS アカウントで GuardDuty や Inspector を利用しています。セキュリティチームは、各アカウント・各サービスから出力される検出結果を 1 か所に集めて重大度別に優先対応したいと考えています。また、別チームが管理する S3 データレイク内の個人情報を検出・分類する要件もあります。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Security Hub CSPM（従来の Security Hub）を組織全体で有効化し、GuardDuty や Inspector などの検出結果を集約して優先順位付けする。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Macie を有効化し、S3 データレイク内の個人情報などの機密データを検出・分類する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS CloudTrail を有効化すれば、S3 オブジェクト内の個人情報の内容を自動的に分類できる。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Config ルールのみで GuardDuty と Inspector の検出結果を集約して重大度別に表示できる。"
+      },
+      {
+        "id": "E",
+        "text": "AWS WAF を有効化して、S3 バケット内の個人情報を検出する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、AWS Security Hub CSPM（従来の Security Hub）を組織全体で有効化して GuardDuty や Inspector などの検出結果を集約して優先順位付けすることと、Amazon Macie を有効化して S3 データレイク内の個人情報などの機密データを検出・分類することの2点です。Security Hub CSPM は各種セキュリティサービスの検出結果を標準化して重大度別に一元表示し、新しい統合エクスペリエンスの AWS Security Hub とは機能範囲が異なるため用語を区別します。CloudTrail は API 操作の監査ログでオブジェクト内容の分類は行わず、AWS Config はリソース設定の準拠評価で検出結果を集約せず、AWS WAF は HTTP リクエストの保護で S3 内のデータ検出には使いません。セキュリティと運用負荷の観点で Security Hub CSPM と Macie が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Security Hub CSPM（従来の Security Hub）は複数アカウント・複数サービスのセキュリティ検出結果を集約し、重大度や基準で優先順位付けできます。",
+      "B": "正解です。Macie は S3 内の機密データを検出・分類するサービスです。",
+      "C": "不正解です。CloudTrail は API 呼び出しを記録する監査サービスであり、S3 オブジェクトの内容を分類しません。",
+      "D": "不正解です。AWS Config はリソース設定の準拠を評価するサービスで、GuardDuty や Inspector の検出結果を集約・表示しません。",
+      "E": "不正解です。AWS WAF は Web リクエストを保護するサービスであり、S3 バケット内のデータを検査しません。"
+    },
+    "keyPoints": [
+      "Security Hub CSPM（従来の Security Hub）は GuardDuty・Inspector・Macie などの検出結果を複数アカウントで集約する。",
+      "Macie は S3 内の機密データを検出・分類する。",
+      "CloudTrail は API 監査、Config は構成評価、WAF は HTTP 保護という役割の違いを押さえ、Security Hub と Security Hub CSPM の用語も区別する。"
+    ],
+    "relatedServices": [
+      "aws-security-hub",
+      "amazon-macie",
+      "amazon-guardduty",
+      "amazon-inspector"
+    ],
+    "tags": [
+      "security-monitoring",
+      "security-hub",
+      "macie",
+      "centralized-findings"
+    ],
+    "references": [
+      {
+        "title": "AWS Security Hub ユーザーガイド: AWS Security Hub とは",
+        "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+      },
+      {
+        "title": "Amazon Macie ユーザーガイド: Amazon Macie とは",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-059",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "S3 バケットや IAM ロールが組織外のエンティティへ共有されていないかを、ポリシー評価によって特定するサービスはどれか。",
+    "scenario": "ある企業のセキュリティチームは、AWS アカウント内の Amazon S3 バケットや IAM ロール、KMS キーなどのリソースが、意図せず外部の AWS アカウントや匿名ユーザーへ公開されていないかを定期的に確認したいと考えています。リソースベースのポリシーを静的に評価し、信頼ゾーン外からのアクセスが可能なリソースを特定する必要があります。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "IAM Access Analyzer を有効化し、リソースベースポリシーを評価して外部アクセスの検出結果を確認する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon GuardDuty を有効化し、S3 バケットのポリシー内容から外部公開を検出する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Inspector を有効化し、S3 と IAM ロールのポリシーを評価する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Config のルールを有効化すれば、すべてのサービスで外部共有リソースを自動的に一覧化できる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、IAM Access Analyzer を有効化し、リソースベースポリシーを評価して外部アクセスの検出結果を確認する方法です。IAM Access Analyzer は S3 バケット、IAM ロール、KMS キー、Lambda 関数などのリソースベースポリシーを評価し、アカウントまたは組織の信頼ゾーン外からアクセス可能なリソースを検出します。GuardDuty はアクセスログや振る舞いから脅威を検知するサービスでポリシーの静的外部公開評価は行わず、Inspector は脆弱性評価、AWS Config は設定ルールによる準拠評価であり、Access Analyzer の外部アクセス分析を標準では代替しません。セキュリティと運用負荷の観点で IAM Access Analyzer が適切です。",
+    "optionExplanations": {
+      "A": "正解です。IAM Access Analyzer はリソースベースポリシーを分析し、外部からアクセス可能なリソースを検出します。",
+      "B": "不正解です。GuardDuty は異常なアクセスや悪意ある活動をログから検知しますが、ポリシー評価による外部公開リソースの一覧化は行いません。",
+      "C": "不正解です。Amazon Inspector はソフトウェア脆弱性の評価サービスであり、IAM や S3 のポリシー評価は担当しません。",
+      "D": "不正解です。AWS Config でも関連ルールはありますが、IAM Access Analyzer のようにリソースベースポリシーを論理的に分析して外部アクセスを検出する用途とは異なります。"
+    },
+    "keyPoints": [
+      "IAM Access Analyzer はリソースベースポリシーを評価し、信頼ゾーン外からのアクセス可能性を検出する。",
+      "外部公開の検出にはポリシー解析が得意な Access Analyzer、実行時の脅威検知には GuardDuty と使い分ける。",
+      "Inspector は脆弱性、Config は構成準拠の評価サービスという役割の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "amazon-s3"
+    ],
+    "tags": [
+      "security-monitoring",
+      "iam-access-analyzer",
+      "external-access",
+      "least-privilege"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド: IAM Access Analyzer とは",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+      },
+      {
+        "title": "IAM ユーザーガイド: IAM のベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-060",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "security-monitoring",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "セキュリティグループとネットワーク ACL の調整後に発生した通信拒否の原因を、パケットキャプチャやエージェントなしで調べる方法として最も適切なものはどれか。",
+    "scenario": "ある企業は、アプリケーションサーバーとデータベース間の通信を絞り込むためにセキュリティグループとネットワーク ACL を変更しました。その後、特定の AZ のアプリケーションからデータベースへの接続が断続的に失敗しています。送信元・宛先の IP アドレス、ポート番号、通信が許可されたか拒否されたかを確認し、原因を切り分けたいと考えています。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "対象の VPC またはサブネットで VPC フローログを有効化し、CloudWatch Logs などで ACCEPT と REJECT のレコードを分析する。"
+      },
+      {
+        "id": "B",
+        "text": "CloudTrail を有効化し、アプリケーションとデータベース間の TCP 通信ログを確認する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Config を有効化し、通信が拒否されたパケットの送信元と宛先を確認する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon GuardDuty を有効化し、通信拒否の原因となったネットワーク ACL ルールを特定する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、対象の VPC またはサブネットで VPC フローログを有効化し、CloudWatch Logs などで ACCEPT と REJECT のレコードを分析する方法です。VPC フローログはパケットキャプチャやエージェントなしで、送信元・宛先 IP、ポート、通信が許可されたか拒否されたかを記録し、セキュリティグループとネットワーク ACL のどちらで拒否されたかの切り分けに使えます。CloudTrail は API 操作の監査ログで TCP 通信を記録せず、AWS Config は設定評価、GuardDuty は脅威検知が主な役割です。セキュリティと運用負荷の観点で VPC フローログが適切です。",
+    "optionExplanations": {
+      "A": "正解です。VPC フローログは ACCEPT/REJECT や送信元・宛先 IP、ポートを記録し、通信拒否の切り分けに適しています。",
+      "B": "不正解です。CloudTrail は AWS API の呼び出しを記録するもので、インスタンス間の TCP パケットの送受信は記録しません。",
+      "C": "不正解です。AWS Config はリソース設定の履歴と準拠を評価するサービスであり、パケットレベルの通信ログは提供しません。",
+      "D": "不正解です。GuardDuty は悪意ある活動の検知サービスで、通信拒否を起こしたネットワーク ACL ルールを特定する機能はありません。"
+    },
+    "keyPoints": [
+      "VPC フローログは送信元・宛先 IP、ポート、ACCEPT/REJECT を記録し、通信拒否の原因調査に使う。",
+      "VPC、サブネット、ENI 単位で有効化でき、CloudWatch Logs や S3 へ配信できる。",
+      "CloudTrail は API 監査、Config は設定評価、GuardDuty は脅威検知であり、パケットログの代替にはならない。"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-cloudwatch"
+    ],
+    "tags": [
+      "security-monitoring",
+      "vpc-flow-logs",
+      "network-troubleshooting",
+      "nacl"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: VPC フローログ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: ネットワーク ACL",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  }
+]

@@ -1,0 +1,68 @@
+/* 色・影・長さの唯一の定義元。値を変えるときは docs/DESIGN.md も直す。 */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-subtle: #eef2f8;
+  --text: #172033;
+  --text-muted: #475569;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --on-solid: #ffffff;
+  --secondary: #4f46e5;
+  --success: #15803d;
+  --success-text: #166534;
+  --success-bg: #dcfce7;
+  --warning: #b45309;
+  --warning-text: #92400e;
+  --warning-bg: #fef3c7;
+  --error: #dc2626;
+  --error-text: #b91c1c;
+  --error-bg: #fee2e2;
+  --line: #e2e8f0;
+  --line-strong: #7c8ba1;
+  --scrim: rgb(11 17 32 / 0.5);
+  --shadow-overlay: 0 12px 32px rgb(23 32 51 / 0.16), 0 2px 8px rgb(23 32 51 / 0.08);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111c30;
+  --surface-subtle: #182640;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --on-solid: #ffffff;
+  --secondary: #818cf8;
+  --success: #4ade80;
+  --success-text: #4ade80;
+  --success-bg: #052e16;
+  --warning: #fbbf24;
+  --warning-text: #fbbf24;
+  --warning-bg: #451a03;
+  --error: #f87171;
+  --error-text: #f87171;
+  --error-bg: #450a0a;
+  --line: #273449;
+  --line-strong: #64748b;
+  --scrim: rgb(2 6 23 / 0.7);
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.48), 0 0 0 1px var(--line);
+}
+
+:root {
+  --duration-press: 100ms;
+  --duration-overlay: 220ms;
+  --duration-page: 250ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --topbar-height: 56px;
+  --bottomnav-height: 64px;
+  --sidebar-width: 240px;
+}

@@ -1,0 +1,2832 @@
+[
+  {
+    "id": "lesson-saa-01",
+    "examId": "saa-c03",
+    "domain": "saa-d3",
+    "stageId": "saa-compute-performance",
+    "title": "サーバーレスとは何か",
+    "estimatedMinutes": 5,
+    "difficulty": "standard",
+    "objectives": [
+      "サーバーレスの定義と特徴を説明できる",
+      "AWS Lambda の実行モデルと制約を理解する",
+      "サーバーレスアーキテクチャを構成する代表的なサービスを選べる",
+      "Lambda が適する処理と適さない処理をトレードオフから判断できる"
+    ],
+    "sections": [
+      {
+        "heading": "サーバーレスの考え方",
+        "body": "サーバーレスとは、サーバーのプロビジョニングや管理を利用者から隠し、イベントやリクエストに応じてコードを実行し、使った分だけ課金するモデルです。サーバーが物理的に存在しないわけではなく、OS の管理、キャパシティ計画、スケーリング、障害時の入れ替えを AWS が担います。\n利用者が管理するのは主にコード、設定、IAM 権限、データです。負荷に応じて自動でスケールし、アイドル時のコンピューティング費用が発生しない点が大きな特徴です。",
+        "glossary": [
+          {
+            "term": "FaaS（Function as a Service）",
+            "meaning": "関数単位でコードを実行するサーバーレスコンピューティング。AWS Lambda が代表例。"
+          },
+          {
+            "term": "イベント駆動",
+            "meaning": "リクエスト、ファイル作成、メッセージ到着などのイベントを契機に処理が動く方式。"
+          },
+          {
+            "term": "ステートレス",
+            "meaning": "処理が前回の実行状態に依存せず、状態を外部サービスに保存する設計。"
+          }
+        ]
+      },
+      {
+        "heading": "代表的なサーバーレスサービス",
+        "body": "サーバーレスは単一サービスではなく、組み合わせで構成します。\n・AWS Lambda：イベントに応じて関数を実行するコンピューティング。\n・Amazon API Gateway：REST / HTTP / WebSocket API の入口。認証、スロットリング、ルーティングを担う。\n・Amazon DynamoDB / Amazon S3：サーバーレスのデータベースとオブジェクトストレージ。\n・Amazon SQS / Amazon SNS / Amazon EventBridge：非同期メッセージングとイベントルーティング。\n・AWS Step Functions：複数ステップのワークフローを状態機械としてオーケストレーションする。\n・Amazon Cognito：ユーザー認証と ID 管理。\nこれらはマネージドで高可用性を備え、利用者がサーバー台数を管理する必要がありません。"
+      },
+      {
+        "heading": "AWS Lambda の実行モデルと制約",
+        "body": "Lambda は関数コードをアップロードし、トリガーとなるイベントソースを設定して使います。同期呼び出し（API Gateway など）と非同期呼び出し（S3 イベント、SNS など）があり、非同期では失敗時の再試行やデッドレターキュー（DLQ）を設計します。\n実行環境は一時的で、実行間で状態を共有しません。永続化が必要なデータは DynamoDB や S3 に保存します。一時領域は実行環境ごとに用意されますが、永続ストレージとしては使えません。実行時間には上限があり、最大 15 分です（最新のクォータは公式ドキュメントを確認してください）。\nメモリ割り当てを増やすと CPU 性能も上がる傾向があります。同時実行数にはアカウント全体の上限があり、必要に応じて予約済み同時実行やプロビジョニング済み同時実行を設定します。初回起動やスケール時の遅延はコールドスタートと呼ばれます。"
+      },
+      {
+        "heading": "設計上のトレードオフ",
+        "body": "サーバーレスは運用負荷とアイドルコストを下げますが、すべての処理に最適とは限りません。\n・短時間・イベント駆動・負荷変動が大きい処理：Lambda が適する。\n・15 分を超える長時間処理や大きなバイナリを常時処理する場合：AWS Fargate や Amazon EC2、AWS Batch を検討する。\n・常時高い負荷が安定して続く処理：従量課金の Lambda より、リザーブドや Savings Plans を適用した EC2 / Fargate の方が安くなる場合がある。\n・コールドスタートが問題になる対話型 API：プロビジョニング済み同時実行や関数の軽量化、初期化処理の見直しを検討する。\n・状態やトランザクションが必要な処理：Step Functions で処理を分割・調整し、DynamoDB の条件付き更新などで整合性を保つ。"
+      },
+      {
+        "heading": "SAA 5 観点とよくある誤解",
+        "body": "SAA の 5 観点では、サーバーレスは「運用・管理」の負荷を下げ、「性能・拡張性」では自動スケールが強みになります。一方、「セキュリティ」では実行ロールの最小権限と依存ライブラリの管理が、「コスト最適化」ではリクエスト数と実行時間、ログ保存量の監視が重要です。「可用性・耐障害性」では非同期処理の再試行、DLQ、冪等性を設計します。\nよくある誤解として「サーバーレスならサーバーが存在しない」「Lambda はどんな処理でも動く」「ローカルの一時ファイルに状態を置けば次回も使える」があります。サーバーは AWS が管理する形で存在し、長時間処理や永続状態の扱いには制約があります。"
+      }
+    ],
+    "diagram": {
+      "title": "代表的なサーバーレス構成",
+      "altText": "クライアントが API Gateway を呼び出し、Lambda が DynamoDB を読み書きする。別のトリガーとして S3 イベントと、イベントソースマッピングで Lambda が SQS をポーリングする経路があり、Lambda のログとメトリクスが CloudWatch に集約される図。",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "クライアント",
+          "x": 5,
+          "y": 50,
+          "kind": "actor"
+        },
+        {
+          "id": "apigw",
+          "label": "Amazon API Gateway",
+          "sublabel": "API の入口・認証",
+          "x": 25,
+          "y": 50,
+          "kind": "service"
+        },
+        {
+          "id": "lambda",
+          "label": "AWS Lambda",
+          "sublabel": "関数を実行",
+          "x": 50,
+          "y": 50,
+          "kind": "compute"
+        },
+        {
+          "id": "ddb",
+          "label": "Amazon DynamoDB",
+          "sublabel": "状態を保存",
+          "x": 78,
+          "y": 25,
+          "kind": "database"
+        },
+        {
+          "id": "s3",
+          "label": "Amazon S3",
+          "sublabel": "イベントトリガー",
+          "x": 25,
+          "y": 82,
+          "kind": "storage"
+        },
+        {
+          "id": "sqs",
+          "label": "Amazon SQS",
+          "sublabel": "非同期キュー",
+          "x": 50,
+          "y": 82,
+          "kind": "integration"
+        },
+        {
+          "id": "cw",
+          "label": "Amazon CloudWatch",
+          "sublabel": "ログとメトリクス",
+          "x": 78,
+          "y": 70,
+          "kind": "monitoring"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "apigw",
+          "label": "HTTPS"
+        },
+        {
+          "from": "apigw",
+          "to": "lambda",
+          "label": "同期呼び出し"
+        },
+        {
+          "from": "lambda",
+          "to": "ddb",
+          "label": "読み書き"
+        },
+        {
+          "from": "s3",
+          "to": "lambda",
+          "label": "イベント"
+        },
+        {
+          "from": "sqs",
+          "to": "lambda",
+          "label": "イベントソースマッピング（ポーリング）"
+        },
+        {
+          "from": "lambda",
+          "to": "cw",
+          "label": "ログ・メトリクス"
+        }
+      ]
+    },
+    "useCases": [
+      "API Gateway と Lambda で、アクセス変動が大きい REST API をサーバー管理なしで提供する",
+      "S3 に画像がアップロードされたら Lambda でサムネイルを生成し、DynamoDB にメタデータを保存する",
+      "SQS に溜まったジョブを Lambda が非同期に処理し、失敗時は DLQ で再処理する",
+      "Step Functions で注文処理や承認ワークフローを複数ステップに分けて管理する"
+    ],
+    "similarServiceNotes": [
+      "Lambda は短時間のイベント処理向け、Fargate はコンテナをサーバーレスに実行、EC2 は OS から自由に構成できる仮想サーバー。",
+      "API Gateway は API の入口で認証やルーティングを担うが、ビジネスロジックの実行基盤ではない。ロジックは Lambda などが担う。",
+      "Step Functions は処理のオーケストレーション、SQS / SNS / EventBridge はサービス間の連携やイベント配信を担う。",
+      "DynamoDB はサーバーレス NoSQL、Aurora Serverless v2 はリレーショナル DB をサーバーレスにスケールさせる選択肢。用途のデータモデルで選ぶ。"
+    ],
+    "examTips": [
+      "「サーバー管理なし」「イベント駆動」「従量課金」「自動スケール」は Lambda のキーワード。",
+      "Lambda の 15 分上限、ステートレス、コールドスタート、非同期の再試行と DLQ は設計判断の材料になる。",
+      "「長時間処理」「常時高負荷」「大きなコンテナ」は Lambda ではなく Fargate / EC2 / Batch を検討する。",
+      "SAA 5 観点では、可用性（マネージド＋リトライ）、性能（自動スケール）、コスト（実行時間とリクエスト）、運用（監視と IaC）をセットで考える。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-01-q1",
+        "question": "サーバーレスの説明として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "サーバーが物理的に存在せず、OS もハードウェアも不要になる"
+          },
+          {
+            "id": "b",
+            "text": "常に同じ台数の仮想サーバーを稼働させ、固定料金を支払う"
+          },
+          {
+            "id": "c",
+            "text": "サーバーの管理を AWS に任せ、イベントやリクエストに応じて自動スケールし、利用量に応じて課金される"
+          },
+          {
+            "id": "d",
+            "text": "データベースやストレージを使わず、メモリ内だけで処理を完結させる"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "サーバーレスは基盤管理を AWS に任せ、イベント駆動で自動スケールし従量課金となります。サーバーは存在し、状態は外部サービスに保存します。"
+      },
+      {
+        "id": "lesson-saa-01-q2",
+        "question": "AWS Lambda での実装が最も適さない処理はどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "S3 への画像アップロードを契機に数秒でサムネイルを生成する処理"
+          },
+          {
+            "id": "b",
+            "text": "API Gateway 経由で注文データを DynamoDB に保存する処理"
+          },
+          {
+            "id": "c",
+            "text": "実行に 2 時間かかる大規模な動画エンコード処理"
+          },
+          {
+            "id": "d",
+            "text": "SQS のメッセージを受けてメール通知を送る処理"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "Lambda の実行時間には上限があり、最大でも 15 分です。長時間処理は Fargate や EC2、AWS Batch を検討します。短時間のイベント処理であれば Lambda が適しています。"
+      },
+      {
+        "id": "lesson-saa-01-q3",
+        "question": "Lambda 関数をステートレスに設計する理由として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lambda はデータベースに接続できないため"
+          },
+          {
+            "id": "b",
+            "text": "Lambda は同時に 1 つのリクエストしか処理できないため"
+          },
+          {
+            "id": "c",
+            "text": "実行環境が複数作成・破棄され、前回の実行環境が再利用される保証がないため"
+          },
+          {
+            "id": "d",
+            "text": "ローカルディスクが無制限に永続化されるため"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "Lambda の実行環境は一時的で、同じ環境が次回も使われるとは限りません。状態は DynamoDB や S3 などの外部サービスに保存します。"
+      },
+      {
+        "id": "lesson-saa-01-q4",
+        "question": "Lambda を非同期で呼び出し、処理が失敗した場合の設計として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "失敗は無視し、利用者が手動で再実行するまで待つ"
+          },
+          {
+            "id": "b",
+            "text": "関数内のローカルファイルに失敗を記録し、次回の実行で読み取る"
+          },
+          {
+            "id": "c",
+            "text": "同期呼び出しに変更すれば失敗は起きなくなる"
+          },
+          {
+            "id": "d",
+            "text": "再試行とデッドレターキュー（DLQ）を設定し、処理を冪等にする"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "非同期呼び出しでは再試行が行われ、失敗が続くと DLQ などへ送られます。再試行で同じ処理が複数回実行されうるため、冪等性の確保が重要です。"
+      }
+    ],
+    "summary": [
+      "サーバーレスは基盤管理を AWS に任せ、イベント駆動で自動スケールし、利用量に応じて課金されるモデル。",
+      "Lambda、API Gateway、DynamoDB、S3、SQS / SNS / EventBridge、Step Functions を組み合わせて構成する。",
+      "Lambda はステートレスで実行時間に上限があり、コールドスタートや同時実行、非同期失敗を設計で対処する。",
+      "長時間処理・常時高負荷・大容量コンテナは Fargate や EC2 / Batch と比較する。"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-api-gateway",
+      "amazon-dynamodb",
+      "amazon-sqs",
+      "amazon-sns",
+      "aws-step-functions"
+    ],
+    "references": [
+      {
+        "title": "What is AWS Lambda? - AWS Lambda Developer Guide",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      },
+      {
+        "title": "What is Amazon API Gateway? - Amazon API Gateway Developer Guide",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+      },
+      {
+        "title": "Serverless Architectures - AWS Whitepapers",
+        "url": "https://aws.amazon.com/lambda/serverless-architectures-learn-more/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "lesson-saa-02",
+    "examId": "saa-c03",
+    "domain": "saa-d2",
+    "stageId": "saa-fault-isolation",
+    "title": "高可用性とは何か",
+    "estimatedMinutes": 5,
+    "difficulty": "standard",
+    "objectives": [
+      "可用性と信頼性の違い、単一障害点の考え方を説明できる",
+      "マルチ AZ とマルチリージョンによる障害分離を理解する",
+      "ヘルスチェックと自動復旧の仕組みを説明できる",
+      "可用性向上とコストのトレードオフを判断できる"
+    ],
+    "sections": [
+      {
+        "heading": "可用性と信頼性",
+        "body": "可用性（Availability）は、システムが正常に利用できる時間の割合です。「99.9% の可用性」は、一定期間のうちどこまで停止を許容するかを表します。信頼性（Reliability）は、障害が起きても正しく動作を続け、復旧できる能力です。\n高可用性を設計するときは、単一障害点（SPOF）をなくすことが基本です。SPOF とは、そこが壊れるとシステム全体が停止してしまう部品や経路のことです。サーバー 1 台、AZ 1 つ、単一のデータベースインスタンスなどが代表例です。",
+        "glossary": [
+          {
+            "term": "可用性",
+            "meaning": "システムが利用可能である時間の割合。ダウンタイムの許容度に関係する。"
+          },
+          {
+            "term": "信頼性",
+            "meaning": "障害が発生してもサービスを維持し、正しく復旧できる能力。"
+          },
+          {
+            "term": "単一障害点（SPOF）",
+            "meaning": "故障するとシステム全体が停止してしまう単一の要素。"
+          }
+        ]
+      },
+      {
+        "heading": "障害ドメインと冗長化",
+        "body": "AWS では、AZ は独立した障害境界です。1 つの AZ に障害が起きても他の AZ に影響しにくいため、アプリケーションを複数 AZ に分散します。\n・アクティブ / アクティブ：複数の AZ で同時にリクエストを処理する。片方が故障しても残りで処理を続ける。\n・アクティブ / パッシブ：通常は片方で処理し、障害時に待機系へ切り替える。RDS の Multi-AZ はこの考え方に近い。\nデータ層も重要です。EC2 上のアプリを分散しても、データベースが単一 AZ の 1 インスタンスならそこが SPOF になります。RDS の Multi-AZ、Aurora の複数 AZ 構成、DynamoDB や S3 のマネージドな複製など、データ層の冗長化を合わせて設計します。"
+      },
+      {
+        "heading": "ヘルスチェックと自動復旧",
+        "body": "冗長化しただけでは、異常なインスタンスへ通信が送られ続ける可能性があります。Elastic Load Balancing のヘルスチェックで異常なターゲットを振り分け対象から外し、Auto Scaling で異常なインスタンスを置き換えます。\nRoute 53 のヘルスチェックとフェイルオーバールーティングを使えば、リージョンやエンドポイント単位で正常な方向へトラフィックを切り替えられます。\nアプリケーション側では、一時的な障害に対する指数バックオフ付きの再試行、サーキットブレーカー、タイムアウト、グレースフルデグラデーションを組み合わせます。ただし再試行は障害時に負荷を増やすことがあるため、上限とジッターを設定します。"
+      },
+      {
+        "heading": "可用性とコストのトレードオフ",
+        "body": "可用性を上げるほど、冗長なリソース、複数 AZ / リージョンのデータ転送、運用の複雑さが増え、コストも上がります。すべてのシステムをマルチリージョンにするのではなく、業務影響度に応じて目標を決めます。\nまた、高可用性と災害復旧（DR）は目的が異なります。高可用性は AZ 障害やインスタンス故障への耐性、DR はリージョン障害や大規模災害からの復旧を扱います。バックアップはデータを守りますが、サービスを自動で継続させる高可用性の仕組みではありません。\nSAA 5 観点では、可用性要件を満たす最小構成を選び、コストと運用負荷のバランスを取ることが求められます。"
+      },
+      {
+        "heading": "よくある誤解",
+        "body": "「サーバーを 2 台にすれば高可用になる」「RDS の Multi-AZ は読み取り性能も上げてくれる」「Auto Scaling があればダウンタイムはゼロになる」は誤りです。\n2 台が同じ AZ にあれば AZ 障害で両方止まります。RDS の Multi-AZ 待機系は通常読み取りには使えず、読み取り拡張はリードレプリカの役割です。Auto Scaling も、ヘルスチェックや接続の切り離し、アプリの起動時間が適切でなければ切り替え中にエラーが発生します。"
+      }
+    ],
+    "diagram": {
+      "title": "マルチ AZ 構成による高可用性",
+      "altText": "Route 53 から Application Load Balancer を経由し、AZ A と AZ B の EC2 インスタンスに振り分ける。RDS は AZ A のプライマリと AZ B のスタンバイで同期レプリケーションされる図。",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "クライアント",
+          "x": 5,
+          "y": 50,
+          "kind": "actor"
+        },
+        {
+          "id": "r53",
+          "label": "Amazon Route 53",
+          "sublabel": "ヘルスチェック・DNS",
+          "x": 22,
+          "y": 50,
+          "kind": "network"
+        },
+        {
+          "id": "alb",
+          "label": "Application Load Balancer",
+          "x": 42,
+          "y": 50,
+          "kind": "network"
+        },
+        {
+          "id": "azA",
+          "label": "AZ A",
+          "sublabel": "EC2 × 2",
+          "x": 65,
+          "y": 25,
+          "kind": "az"
+        },
+        {
+          "id": "azB",
+          "label": "AZ B",
+          "sublabel": "EC2 × 2",
+          "x": 65,
+          "y": 75,
+          "kind": "az"
+        },
+        {
+          "id": "rdsA",
+          "label": "RDS プライマリ",
+          "x": 88,
+          "y": 25,
+          "kind": "database"
+        },
+        {
+          "id": "rdsB",
+          "label": "RDS スタンバイ",
+          "sublabel": "同期レプリケーション",
+          "x": 88,
+          "y": 75,
+          "kind": "database"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "r53"
+        },
+        {
+          "from": "r53",
+          "to": "alb"
+        },
+        {
+          "from": "alb",
+          "to": "azA",
+          "label": "ヘルスチェック"
+        },
+        {
+          "from": "alb",
+          "to": "azB",
+          "label": "ヘルスチェック"
+        },
+        {
+          "from": "azA",
+          "to": "rdsA",
+          "label": "書き込み"
+        },
+        {
+          "from": "rdsA",
+          "to": "rdsB",
+          "label": "同期複製"
+        }
+      ]
+    },
+    "useCases": [
+      "Web サーバーを 2 つの AZ に配置し、ALB のヘルスチェックで異常なインスタンスを切り離す",
+      "RDS の Multi-AZ 構成で、AZ 障害時にデータベースを自動フェイルオーバーする",
+      "Route 53 のフェイルオーバールーティングで、正常なリージョンへトラフィックを切り替える",
+      "Auto Scaling で異常なインスタンスを新しいインスタンスに置き換える"
+    ],
+    "similarServiceNotes": [
+      "高可用性は同一リージョン内の AZ 障害への耐性、災害復旧はリージョン障害など大規模障害からの復旧。目的と構成が異なる。",
+      "RDS の Multi-AZ は可用性のための待機系、リードレプリカは読み取り性能の拡張。同じ「レプリカ」でも役割が違う。",
+      "バックアップはデータの復元手段であり、サービスを継続する高可用性の仕組みではない。",
+      "Elastic Load Balancing は複数 AZ のサブネットを指定して構成し、単一 AZ に固定しない。"
+    ],
+    "examTips": [
+      "「単一障害点をなくす」「AZ 障害でも継続」のキーワードからマルチ AZ 構成を選ぶ。",
+      "RDS の Multi-AZ とリードレプリカ、高可用性と DR を混同しない。",
+      "ALB / NLB のヘルスチェック、Auto Scaling の置き換え、Route 53 のフェイルオーバーを自動復旧の部品として押さえる。",
+      "SAA 5 観点では、可用性を上げる構成がコストと運用負荷に与える影響も説明できるようにする。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-02-q1",
+        "question": "単一障害点（SPOF）の説明として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "複数の AZ に分散した冗長化された要素"
+          },
+          {
+            "id": "b",
+            "text": "障害時に自動で切り替わる待機系"
+          },
+          {
+            "id": "c",
+            "text": "故障するとシステム全体が停止してしまう単一の要素"
+          },
+          {
+            "id": "d",
+            "text": "バックアップから復元するための手順"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "SPOF はそこが故障すると全体が停止する要素です。冗長化や自動フェイルオーバーによって SPOF を減らします。"
+      },
+      {
+        "id": "lesson-saa-02-q2",
+        "question": "EC2 上の Web アプリを複数 AZ で高可用にする構成として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "同じ AZ に EC2 を 2 台置き、それぞれに Elastic IP を付与する"
+          },
+          {
+            "id": "b",
+            "text": "複数 AZ のサブネットに EC2 を配置し、ALB と Auto Scaling を組み合わせる"
+          },
+          {
+            "id": "c",
+            "text": "単一の EC2 インスタンスを毎日スナップショットでバックアップする"
+          },
+          {
+            "id": "d",
+            "text": "単一 AZ の RDS を Multi-AZ にする"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "複数 AZ に EC2 を分散し、ALB のヘルスチェックと Auto Scaling で異常なインスタンスを切り離し・置き換えします。同じ AZ の 2 台では AZ 障害に対応できません。"
+      },
+      {
+        "id": "lesson-saa-02-q3",
+        "question": "Amazon RDS の Multi-AZ 配置の説明として正しいものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "読み取り専用のレプリカを増やし、読み取り負荷を分散する"
+          },
+          {
+            "id": "b",
+            "text": "データベースのスナップショットを毎日別リージョンへ複製する"
+          },
+          {
+            "id": "c",
+            "text": "別 AZ に待機インスタンスを置き、障害時に自動フェイルオーバーして可用性を高める"
+          },
+          {
+            "id": "d",
+            "text": "クロスリージョンのアクティブ / アクティブ構成を自動で作る"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "Multi-AZ は別 AZ の待機系による高可用性の構成です。読み取り分散はリードレプリカ、リージョン間の複製は別の機能です。"
+      },
+      {
+        "id": "lesson-saa-02-q4",
+        "question": "高可用性を高める設計のコストに関する説明として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "冗長化や複数 AZ の利用によりコストと運用負荷は増えるため、要件に応じて目標を決める"
+          },
+          {
+            "id": "b",
+            "text": "高可用性の構成にするとコストは必ず下がる"
+          },
+          {
+            "id": "c",
+            "text": "すべてのシステムをマルチリージョンにするのが常に最適である"
+          },
+          {
+            "id": "d",
+            "text": "バックアップを取れば高可用性は自動的に達成される"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "高可用性には冗長リソースやデータ転送、運用の複雑さが伴いコストが増えます。業務影響度に応じて適切な水準を選びます。バックアップは復元手段であり高可用性そのものではありません。"
+      }
+    ],
+    "summary": [
+      "可用性は利用可能な時間の割合、信頼性は障害時の継続・復旧能力。SPOF をなくすことが基本。",
+      "AZ は独立した障害境界であり、アプリとデータを複数 AZ に分散して冗長化する。",
+      "ELB のヘルスチェック、Auto Scaling、Route 53 フェイルオーバーで異常を検知して切り替える。",
+      "高可用性と DR、Multi-AZ とリードレプリカを区別し、コストとのトレードオフで設計する。"
+    ],
+    "relatedServices": [
+      "amazon-route-53",
+      "elastic-load-balancing",
+      "aws-auto-scaling",
+      "amazon-rds"
+    ],
+    "references": [
+      {
+        "title": "Multi-AZ deployments for high availability - Amazon RDS User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      },
+      {
+        "title": "Reliability Pillar - AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "lesson-saa-03",
+    "examId": "saa-c03",
+    "domain": "saa-d2",
+    "stageId": "saa-scaling",
+    "title": "スケーリング戦略（Auto Scaling / ELB）",
+    "estimatedMinutes": 6,
+    "difficulty": "standard",
+    "objectives": [
+      "垂直スケーリングと水平スケーリングの違いを説明できる",
+      "ALB と NLB の特徴を使い分けられる",
+      "EC2 Auto Scaling の構成要素とスケーリングポリシーを理解する",
+      "ステートレス設計と負荷分散を組み合わせた拡張方法を判断できる"
+    ],
+    "sections": [
+      {
+        "heading": "垂直と水平スケーリング",
+        "body": "スケーリングは大きく 2 つに分かれます。\n・垂直スケーリング（スケールアップ / ダウン）：インスタンスのサイズを大きくしたり小さくしたりする方法。アプリを大きく変更せずに済みますが、インスタンスタイプの上限があり、切り替え時に停止が伴うことがあります。\n・水平スケーリング（スケールアウト / イン）：インスタンスの台数を増減する方法。複数 AZ に分散でき、可用性と拡張性を高められます。そのためにはアプリケーションをステートレスにし、セッションなどの状態を外部に保存する必要があります。",
+        "glossary": [
+          {
+            "term": "スケールアウト",
+            "meaning": "インスタンスの台数を増やして処理能力を高める水平スケーリング。"
+          },
+          {
+            "term": "スケールアップ",
+            "meaning": "インスタンスのサイズを大きくして処理能力を高める垂直スケーリング。"
+          },
+          {
+            "term": "ステートレス",
+            "meaning": "リクエスト間でサーバー内に状態を保持しない設計。どのインスタンスでも同じ処理ができる。"
+          }
+        ]
+      },
+      {
+        "heading": "Elastic Load Balancing の種類",
+        "body": "Elastic Load Balancing は、複数のターゲットにトラフィックを分散し、ヘルスチェックで異常なターゲットを除外します。\n・Application Load Balancer（ALB）：OSI 参照モデルの第 7 層（HTTP / HTTPS）で動作する。URL パスやホスト名に基づくルーティング、WebSocket、HTTP/2 に対応する。Web アプリケーションの入口に適する。\n・Network Load Balancer（NLB）：第 4 層（TCP / UDP / TLS）で動作する。非常に高い性能と低レイテンシーを提供し、静的な IP アドレスを持てる。TCP/UDP 通信や固定 IP が必要な場面に向く。\n・Gateway Load Balancer（GWLB）：第 3 層 / 第 4 層で、ファイアウォールなどの仮想アプライアンスへトラフィックを振り分ける。\nALB / NLB は複数 AZ のサブネットを指定し、クロスゾーン負荷分散や登録解除遅延（接続ドレイン）を設定できます。"
+      },
+      {
+        "heading": "EC2 Auto Scaling の仕組み",
+        "body": "EC2 Auto Scaling は、Auto Scaling グループで EC2 インスタンスの台数を管理します。起動テンプレートで AMI、インスタンスタイプ、セキュリティグループなどを定義し、最小台数・最大台数・希望台数を設定します。\nスケーリングポリシーには次のような種類があります。\n・ターゲット追跡スケーリング：CPU 使用率 50% などの目標値を維持するように台数を調整する。設定が簡単でよく使われる。\n・ステップスケーリング：アラームの超過量に応じて段階的に台数を増減する。\n・スケジュールベース：イベント開催など予測可能な負荷変動に合わせて事前に台数を変更する。\n・予測スケーリング：過去の使用パターンから将来の負荷を予測して台数を計画する。\nまた、ライフサイクルフックでインスタンス起動時・終了時の処理を挟んだり、複数のインスタンスタイプや Spot を混在させる設定もできます。"
+      },
+      {
+        "heading": "スケーリング設計の実践",
+        "body": "Web 層を水平スケーリングするときは、セッションを ElastiCache や DynamoDB に外部化し、どのインスタンスでも同じデータを参照できるようにします。スティッキーセッションは便宜上使える場合がありますが、負荷が偏りやすくスケールインの妨げになるため、外部化を優先します。\nワーカー層では、SQS のキューに溜まったメッセージ数（ApproximateNumberOfMessagesVisible）を CloudWatch メトリクスとして監視し、滞留が増えたら Auto Scaling でワーカーを増やす構成が定番です。\nスケールイン時は処理中のリクエストを中断しないよう、登録解除遅延やライフサイクルフックで接続の終了を待ちます。データベースは直接スケールアウトしにくいため、読み取りをリードレプリカへ逃がす、ElastiCache でキャッシュする、Aurora の自動スケールを使うなどの対策を検討します。"
+      },
+      {
+        "heading": "SAA 5 観点とよくある誤解",
+        "body": "SAA 5 観点では、スケーリングは「性能・拡張性」と「可用性・耐障害性」に直結し、「コスト最適化」では使っていない時間の台数を減らす効果があります。一方で「運用・管理」ではメトリクス設計やスケールイン時の挙動を考慮する必要があります。\nよくある誤解として「ELB が Auto Scaling の役割も担う」「Auto Scaling は増やすことだけを行う」「NLB は HTTP のパスルーティングができる」「スティッキーセッションを使えばステートレス設計は不要になる」があります。ロードバランサーは配信、Auto Scaling は台数管理、という役割の違いを押さえます。"
+      }
+    ],
+    "diagram": {
+      "title": "ELB と Auto Scaling によるスケーリング構成",
+      "altText": "クライアントから Application Load Balancer を経由し、2 つの AZ にまたがる Auto Scaling グループの EC2 インスタンスへ振り分ける。CloudWatch の CPU メトリクスに基づいて Auto Scaling が台数を調整し、セッションは ElastiCache に保存する図。",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "クライアント",
+          "x": 5,
+          "y": 50,
+          "kind": "actor"
+        },
+        {
+          "id": "alb",
+          "label": "Application Load Balancer",
+          "sublabel": "HTTP / HTTPS を分散",
+          "x": 25,
+          "y": 50,
+          "kind": "network"
+        },
+        {
+          "id": "asg",
+          "label": "Auto Scaling グループ",
+          "sublabel": "最小・最大・希望台数",
+          "x": 52,
+          "y": 20,
+          "kind": "compute"
+        },
+        {
+          "id": "azA",
+          "label": "AZ A の EC2",
+          "x": 48,
+          "y": 55,
+          "kind": "compute"
+        },
+        {
+          "id": "azB",
+          "label": "AZ B の EC2",
+          "x": 68,
+          "y": 55,
+          "kind": "compute"
+        },
+        {
+          "id": "cw",
+          "label": "Amazon CloudWatch",
+          "sublabel": "CPU・キュー深度",
+          "x": 52,
+          "y": 85,
+          "kind": "monitoring"
+        },
+        {
+          "id": "cache",
+          "label": "Amazon ElastiCache",
+          "sublabel": "セッション保存",
+          "x": 88,
+          "y": 30,
+          "kind": "database"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "alb"
+        },
+        {
+          "from": "alb",
+          "to": "azA",
+          "label": "ヘルスチェック"
+        },
+        {
+          "from": "alb",
+          "to": "azB",
+          "label": "ヘルスチェック"
+        },
+        {
+          "from": "asg",
+          "to": "azA",
+          "label": "台数を管理"
+        },
+        {
+          "from": "asg",
+          "to": "azB"
+        },
+        {
+          "from": "cw",
+          "to": "asg",
+          "label": "ポリシー評価"
+        },
+        {
+          "from": "azA",
+          "to": "cache",
+          "label": "状態を外部化"
+        }
+      ]
+    },
+    "useCases": [
+      "アクセス量が日中と夜間で大きく変わる Web サイトを、CPU 使用率に応じて自動で増減する",
+      "TCP ベースのリアルタイム通信サービスで、固定 IP と低レイテンシーが必要なため NLB を使う",
+      "SQS に溜まった注文メッセージ数に応じてワーカーを増やし、処理遅延を抑える",
+      "キャンペーン開始時刻に合わせて、スケジュールベースのスケーリングで事前に台数を増やす"
+    ],
+    "similarServiceNotes": [
+      "ALB は HTTP / HTTPS のパス・ホストルーティング、NLB は TCP / UDP の高性能配信と固定 IP が特徴。",
+      "ELB はトラフィックを分散し、Auto Scaling はインスタンス台数を管理する。両者を組み合わせて使う。",
+      "ターゲット追跡は目標値追従、ステップスケーリングは段階的な反応、スケジュールは予測可能な変動、予測スケーリングは過去パターンに基づく計画。",
+      "EC2 Auto Scaling はオンデマンドだけでなく Spot や複数インスタンスタイプの混在も扱える。"
+    ],
+    "examTips": [
+      "HTTP のパスルーティングなら ALB、TCP/UDP や固定 IP が必要なら NLB を選ぶ。",
+      "「CPU 使用率を一定に保つ」→ ターゲット追跡スケーリング、「決まった時刻に増やす」→ スケジュールスケーリング。",
+      "水平スケーリングの前提として、セッションの外部化とステートレス設計を確認する。",
+      "SQS のバックログに応じたワーカーの Auto Scaling は SAA 頻出パターン。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-03-q1",
+        "question": "HTTP の URL パスに基づいてリクエストを複数のターゲットグループへ振り分けたい。最も適切なロードバランサーはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Network Load Balancer（NLB）"
+          },
+          {
+            "id": "b",
+            "text": "Application Load Balancer（ALB）"
+          },
+          {
+            "id": "c",
+            "text": "Gateway Load Balancer（GWLB）"
+          },
+          {
+            "id": "d",
+            "text": "Amazon Route 53"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "ALB は第 7 層で動作し、HTTP のパスやホスト名に基づくルーティングを行えます。NLB は第 4 層、GWLB はアプライアンス向け、Route 53 は DNS です。"
+      },
+      {
+        "id": "lesson-saa-03-q2",
+        "question": "EC2 インスタンスの平均 CPU 使用率を 50% 前後に保つように、台数を自動で調整したい。最も適切なスケーリングポリシーはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "スケジュールベースのスケーリング"
+          },
+          {
+            "id": "b",
+            "text": "ターゲット追跡スケーリング"
+          },
+          {
+            "id": "c",
+            "text": "手動で毎日台数を変更する"
+          },
+          {
+            "id": "d",
+            "text": "インスタンスタイプを大きくする垂直スケーリング"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "ターゲット追跡スケーリングは、CPU 使用率などのメトリクスを指定した目標値に維持するよう台数を調整します。"
+      },
+      {
+        "id": "lesson-saa-03-q3",
+        "question": "Web アプリを複数の EC2 インスタンスに水平スケーリングするために、まず行うべき設計はどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "各インスタンスのローカルディスクにセッションを保存する"
+          },
+          {
+            "id": "b",
+            "text": "セッションなどの状態を ElastiCache や DynamoDB に外部化し、アプリをステートレスにする"
+          },
+          {
+            "id": "c",
+            "text": "すべてのリクエストを 1 台のインスタンスに固定する"
+          },
+          {
+            "id": "d",
+            "text": "インスタンスの台数を常に 1 台に制限する"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "どのインスタンスでも同じ処理ができるよう、状態を外部サービスに保存してステートレスにします。ローカル保存や固定配信はスケーリングと可用性の妨げになります。"
+      },
+      {
+        "id": "lesson-saa-03-q4",
+        "question": "SQS に未処理メッセージが増えたときにワーカーを増やし、減ったら減らしたい。監視すべき指標として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "ワーカーの AMI のサイズ"
+          },
+          {
+            "id": "b",
+            "text": "SQS のキューに溜まっているメッセージ数（バックログ）"
+          },
+          {
+            "id": "c",
+            "text": "VPC の CIDR ブロック数"
+          },
+          {
+            "id": "d",
+            "text": "IAM ポリシーの文字数"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "キュー深度を CloudWatch で監視し、Auto Scaling のポリシーでワーカー台数を調整するのが定番です。キュー深度は処理需要を直接反映します。"
+      }
+    ],
+    "summary": [
+      "水平スケーリングは台数を増減し、可用性と拡張性を高める。ステートレス設計が前提。",
+      "ALB は HTTP / HTTPS の振り分け、NLB は TCP / UDP の高性能配信と固定 IP に向く。",
+      "EC2 Auto Scaling は起動テンプレートとグループで台数を管理し、ターゲット追跡やスケジュールなどのポリシーを使う。",
+      "セッション外部化、ヘルスチェック、スケールイン時の接続終了、キュー深度によるワーカー拡張を組み合わせる。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "elastic-load-balancing",
+      "amazon-cloudwatch",
+      "amazon-elasticache",
+      "amazon-sqs"
+    ],
+    "references": [
+      {
+        "title": "What is Amazon EC2 Auto Scaling? - Amazon EC2 Auto Scaling User Guide",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      },
+      {
+        "title": "What is Elastic Load Balancing? - Elastic Load Balancing User Guide",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "lesson-saa-04",
+    "examId": "saa-c03",
+    "domain": "saa-d2",
+    "stageId": "saa-recovery",
+    "title": "障害復旧（RPO / RTO と 4 つの DR 戦略）",
+    "estimatedMinutes": 6,
+    "difficulty": "standard",
+    "objectives": [
+      "RPO と RTO の意味を説明できる",
+      "4 つの災害復旧（DR）戦略の特徴とコストを比較できる",
+      "RPO / RTO と予算から適切な DR 戦略を選択できる",
+      "DR を実現する代表的な AWS サービスを挙げられる"
+    ],
+    "sections": [
+      {
+        "heading": "RPO と RTO",
+        "body": "災害復旧（Disaster Recovery：DR）を設計するときは、まず目標を数値で決めます。\n・RPO（Recovery Point Objective）：どの時点までのデータを失っても許容できるか。データ消失の許容時間を表す。RPO が 5 分なら、障害発生時に最大 5 分分のデータが失われる可能性を許容する。\n・RTO（Recovery Time Objective）：障害発生からどれだけの時間でサービスを復旧させるか。停止の許容時間を表す。\nRPO を小さくするには頻繁なバックアップやレプリケーションが必要で、RTO を小さくするには待機環境を常時起動しておく必要があります。どちらも厳しくするとコストが増えます。",
+        "glossary": [
+          {
+            "term": "RPO",
+            "meaning": "Recovery Point Objective。許容できるデータ損失の時間。小さいほど復旧時のデータ消失が少ない。"
+          },
+          {
+            "term": "RTO",
+            "meaning": "Recovery Time Objective。許容できるサービス停止時間。小さいほど迅速な復旧が必要。"
+          },
+          {
+            "term": "DR（Disaster Recovery）",
+            "meaning": "災害や大規模障害の発生後に、システムとデータを復旧させる計画と仕組み。"
+          }
+        ]
+      },
+      {
+        "heading": "4 つの DR 戦略",
+        "body": "AWS はコストと復旧速度のバランスが異なる 4 つの代表的な戦略を示しています。\n1. バックアップと復元（Backup and restore）：バックアップだけを別リージョンや別アカウントに保存し、障害時にインフラを構築して復元する。最も低コストだが、RPO・RTO は最も大きくなる。\n2. パイロットライト（Pilot light）：データベースのレプリケーションなど最小限のコア要素だけを AWS の DR リージョンで常時稼働させ、障害時に残りのコンポーネントを起動・拡張する。\n3. ウォームスタンバイ（Warm standby）：AWS の DR リージョンに本番と同等の機能を持つスタックを縮小規模で常時稼働させ、障害時に本番規模へ拡張して切り替える。パイロットライトより迅速だがコストは高い。\n4. マルチサイトアクティブ / アクティブ（Multi-site active/active）：複数リージョンで本番規模の環境を同時に稼働させ、日常からトラフィックを分散する。RPO・RTO は最も小さく、コストと複雑さは最大。"
+      },
+      {
+        "heading": "実現する AWS サービス",
+        "body": "・AWS Backup：複数サービスのバックアップを一元管理し、別リージョン・別アカウントへコピーできる。\n・Amazon S3 のクロスリージョンレプリケーション：オブジェクトを別リージョンへ複製する。\n・Amazon RDS のクロスリージョンリードレプリカ / Amazon Aurora Global Database：リージョン間でデータを複製する。\n・Amazon DynamoDB Global Tables：複数リージョンで読み書きできるテーブルを提供する。\n・Amazon Route 53 のフェイルオーバールーティングとヘルスチェック：正常なリージョンへトラフィックを切り替える。\n・AWS Elastic Disaster Recovery：オンプレミスやクラウドのサーバーを別リージョンへ継続的に複製し、復旧起動を支援する。\n・AWS CloudFormation や AMI：復旧時にインフラを再現するために使う。"
+      },
+      {
+        "heading": "戦略の選び方とテスト",
+        "body": "まず業務影響分析で、各システムに許容される RPO と RTO を決めます。次に、その目標を満たす中で最もコストの低い戦略を選びます。たとえば、数時間の停止を許容でき、データ消失も数時間までならバックアップと復元で足ります。数分以内の復旧が必要ならウォームスタンバイ、ほぼ無停止が求められるならアクティブ / アクティブを検討します。\nDR は構築して終わりではありません。定期的にフェイルオーバー訓練を実施し、バックアップから実際に復元できること、切り替え手順が自動化されていること、レプリケーション遅延が目標内に収まっていることを確認します。AWS Step Functions や AWS Systems Manager で復旧手順を自動化すると、RTO の短縮と人的ミスの削減につながります。"
+      },
+      {
+        "heading": "SAA 5 観点とよくある誤解",
+        "body": "SAA 5 観点では、DR は「可用性・耐障害性」の中心テーマであり、「コスト最適化」とのトレードオフが必ず問われます。「運用・管理」では復旧手順の自動化と訓練、「セキュリティ」ではバックアップの暗号化と別アカウントでの保護が重要です。\nよくある誤解として「Multi-AZ 構成があればリージョン災害にも対応できる」「バックアップがあれば RTO は自動的に短くなる」「パイロットライトとウォームスタンバイは同じもの」があります。Multi-AZ は同一リージョン内の対策、バックアップは復元の出発点であり、復元時間は構築手順の自動化などで決まります。パイロットライトは最小コアのみ、ウォームスタンバイは縮小版でも全体が動いている点が違いです。"
+      }
+    ],
+    "diagram": {
+      "title": "4 つの DR 戦略とコスト・復旧目標の関係",
+      "altText": "バックアップと復元からパイロットライト、ウォームスタンバイ、マルチサイトアクティブ / アクティブへ進むにつれて、コストと複雑さが増し、RPO と RTO が小さくなる関係を示す図。",
+      "nodes": [
+        {
+          "id": "backup",
+          "label": "バックアップと復元",
+          "sublabel": "低コスト・RPO/RTO 大",
+          "x": 12,
+          "y": 50,
+          "kind": "strategy"
+        },
+        {
+          "id": "pilot",
+          "label": "パイロットライト",
+          "sublabel": "最小コアのみ常時稼働",
+          "x": 37,
+          "y": 50,
+          "kind": "strategy"
+        },
+        {
+          "id": "warm",
+          "label": "ウォームスタンバイ",
+          "sublabel": "縮小版の全体を常時稼働",
+          "x": 62,
+          "y": 50,
+          "kind": "strategy"
+        },
+        {
+          "id": "active",
+          "label": "マルチサイト Active/Active",
+          "sublabel": "高コスト・RPO/RTO 最小",
+          "x": 88,
+          "y": 50,
+          "kind": "strategy"
+        }
+      ],
+      "edges": [
+        {
+          "from": "backup",
+          "to": "pilot",
+          "label": "コスト増・復旧高速化"
+        },
+        {
+          "from": "pilot",
+          "to": "warm",
+          "label": "コスト増・復旧高速化"
+        },
+        {
+          "from": "warm",
+          "to": "active",
+          "label": "コスト増・復旧高速化"
+        }
+      ]
+    },
+    "useCases": [
+      "社内システムは夜間バックアップを別リージョンへ保存し、障害時は数時間で復元する",
+      "EC サイトは DR リージョンに縮小構成を常時稼働させ、障害時に本番規模へ拡張する",
+      "金融取引システムは複数リージョンで同時稼働し、リージョン障害時もほぼ無停止で処理を続ける",
+      "オンプレミスの基幹サーバーを AWS Elastic Disaster Recovery で AWS の別リージョンへ複製する"
+    ],
+    "similarServiceNotes": [
+      "バックアップと復元は最も低コストだが復旧に時間がかかる。アクティブ / アクティブは最も速いがコストと複雑さが最大。",
+      "パイロットライトは最小限のコア（DB レプリケーションなど）だけ常時稼働し、ウォームスタンバイは縮小版でも全体のスタックを常時稼働させる。",
+      "Multi-AZ はリージョン内の AZ 障害対策、DR 戦略はリージョン障害を中心とした広域災害への備え。",
+      "レプリケーションはデータを継続的に複製するが、誤操作や論理破損も複製しうるため、世代を持つバックアップと組み合わせる。"
+    ],
+    "examTips": [
+      "RPO はデータ損失の許容時間、RTO は停止の許容時間。問題文の数値目標がどちらを指すか読む。",
+      "「最小コストで RPO/RTO は最大」→ バックアップと復元、「最小限のコアを常時稼働」→ パイロットライト、「縮小版の全体を常時稼働」→ ウォームスタンバイ、「複数リージョン同時稼働」→ アクティブ / アクティブ。",
+      "リージョン間の DB 複製にはクロスリージョンリードレプリカや Aurora Global Database、DynamoDB Global Tables を使う。",
+      "復旧手順の自動化と定期的な訓練が RTO を現実的にする。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-04-q1",
+        "question": "RPO の説明として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "障害発生からサービス復旧までに許容できる停止時間"
+          },
+          {
+            "id": "b",
+            "text": "障害発生時に許容できるデータ損失の時間"
+          },
+          {
+            "id": "c",
+            "text": "バックアップの暗号化方式"
+          },
+          {
+            "id": "d",
+            "text": "リージョン間のデータ転送料金"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "RPO は Recovery Point Objective で、どの時点までデータを失ってよいかを表します。障害発生からサービス復旧までに許容できる停止時間は RTO の説明です。"
+      },
+      {
+        "id": "lesson-saa-04-q2",
+        "question": "パイロットライト戦略とウォームスタンバイ戦略の違いとして正しいものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "パイロットライトは複数リージョンで同時に本番トラフィックを処理し、ウォームスタンバイはバックアップだけを保存する"
+          },
+          {
+            "id": "b",
+            "text": "パイロットライトはバックアップのみで、ウォームスタンバイは何も起動しない"
+          },
+          {
+            "id": "c",
+            "text": "両者はまったく同じ構成である"
+          },
+          {
+            "id": "d",
+            "text": "パイロットライトは最小限のコア要素のみ常時稼働し、ウォームスタンバイは縮小版の全体スタックを常時稼働させる"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "パイロットライトは DB レプリケーションなど最小限のコアのみ常時稼働させます。ウォームスタンバイは縮小規模でも本番と同等の機能一式を常時稼働させます。"
+      },
+      {
+        "id": "lesson-saa-04-q3",
+        "question": "コストを最小に抑えたいが、数時間の停止と数時間分のデータ損失は許容できる。最も適切な DR 戦略はどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "パイロットライト"
+          },
+          {
+            "id": "b",
+            "text": "ウォームスタンバイ"
+          },
+          {
+            "id": "c",
+            "text": "マルチサイトアクティブ / アクティブ"
+          },
+          {
+            "id": "d",
+            "text": "バックアップと復元"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "バックアップと復元は最も低コストですが RPO / RTO は大きくなります。数時間の停止とデータ損失を許容できる要件に合致します。"
+      },
+      {
+        "id": "lesson-saa-04-q4",
+        "question": "複数リージョンで本番規模の環境を同時に稼働させ、リージョン障害時もほぼ無停止・データ損失ゼロに近い復旧を目指す。最も適切な戦略はどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "バックアップと復元"
+          },
+          {
+            "id": "b",
+            "text": "パイロットライト"
+          },
+          {
+            "id": "c",
+            "text": "単一 AZ でのバックアップ"
+          },
+          {
+            "id": "d",
+            "text": "マルチサイトアクティブ / アクティブ"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "アクティブ / アクティブは複数リージョンで本番規模を同時稼働させるため、RPO / RTO を最小にできます。その分コストと複雑さは最大になります。"
+      }
+    ],
+    "summary": [
+      "RPO は許容できるデータ損失時間、RTO は許容できる停止時間。要件から戦略を選ぶ。",
+      "4 戦略はバックアップと復元、パイロットライト、ウォームスタンバイ、アクティブ / アクティブ。コストと復旧速度はトレードオフ。",
+      "AWS Backup、S3 CRR、Aurora Global Database、DynamoDB Global Tables、Route 53 フェイルオーバー、AWS DRS などを組み合わせる。",
+      "定期的な復旧訓練と手順の自動化で、目標とする RTO を現実に達成する。"
+    ],
+    "relatedServices": [
+      "aws-backup",
+      "aws-elastic-disaster-recovery",
+      "amazon-route-53",
+      "amazon-rds",
+      "amazon-dynamodb",
+      "amazon-s3"
+    ],
+    "references": [
+      {
+        "title": "Disaster Recovery Workloads on AWS - AWS Whitepaper",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"
+      },
+      {
+        "title": "AWS Elastic Disaster Recovery - User Guide",
+        "url": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "lesson-saa-05",
+    "examId": "saa-c03",
+    "domain": "saa-d2",
+    "stageId": "saa-recovery",
+    "title": "バックアップ設計（AWS Backup / スナップショット）",
+    "estimatedMinutes": 5,
+    "difficulty": "standard",
+    "objectives": [
+      "バックアップとレプリケーションの役割の違いを説明できる",
+      "AWS Backup の基本機能と一元管理の利点を理解する",
+      "EBS / RDS / DynamoDB などのスナップショットと保護機能を説明できる",
+      "3-2-1 ルールを踏まえたバックアップ設計とリストア検証を判断できる"
+    ],
+    "sections": [
+      {
+        "heading": "バックアップとレプリケーションの違い",
+        "body": "バックアップは、ある時点のデータのコピーを保存し、誤削除やデータ破損、ランサムウェアなどから復元するための仕組みです。レプリケーションは、データを別の場所へほぼリアルタイムに複製し、可用性やレイテンシーを高める仕組みです。\nレプリケーションは便利ですが、誤って削除したデータやランサムウェアによる暗号化もそのまま複製される可能性があります。そのため「レプリケーションがあるからバックアップ不要」とは言えません。複数の世代を保持し、障害時に戻せるバックアップを別に設計します。",
+        "glossary": [
+          {
+            "term": "バックアップ",
+            "meaning": "復元のためにデータのコピーを時点単位で保存すること。世代管理や隔離が重要。"
+          },
+          {
+            "term": "スナップショット",
+            "meaning": "ある時点のストレージやデータベースの状態を保存したもの。増分で保存されることが多い。"
+          },
+          {
+            "term": "レプリケーション",
+            "meaning": "データを別のリージョンやアカウントへ継続的に複製すること。"
+          }
+        ]
+      },
+      {
+        "heading": "AWS Backup による一元管理",
+        "body": "AWS Backup は、EBS、RDS、Aurora、DynamoDB、EFS、FSx、S3 など複数サービスのバックアップを 1 つの管理プレーンで扱うサービスです（対応サービスは拡大しているため、公式ドキュメントで最新の対応状況を確認してください）。\nバックアッププランでスケジュール、保持期間、ライフサイクル、コピー先を定義し、タグやリソース ID で対象を指定します。バックアップはバックアップボールトに保存され、ボールトロック（WORM）で変更・削除を防げます。\nクロスリージョンバックアップで別リージョンへ、クロスアカウントバックアップで別アカウントへコピーできます。AWS Organizations のバックアップポリシーを使えば、組織全体のアカウントに同じバックアップ基準を適用できます。監査ログは CloudTrail に記録され、AWS Config でコンプライアンス確認もできます。"
+      },
+      {
+        "heading": "スナップショットと各サービスのバックアップ",
+        "body": "・Amazon EBS：スナップショットは初回に全体を保存し、以降は変更されたブロックだけを増分で保存する。スナップショットから新しい EBS ボリュームを作成して復元する。\n・Amazon RDS：自動バックアップ（保持期間内のポイントインタイムリカバリ）と手動スナップショットがある。自動バックアップは削除時に保持期間分残る場合があるが、手動スナップショットは明示的に削除するまで保持される。\n・Amazon DynamoDB：ポイントインタイムリカバリ（PITR）とオンデマンドバックアップで復元できる。\n・Amazon S3：バージョニングで旧バージョンを保持し、S3 Object Lock でオブジェクトの変更・削除を防止できる。MFA Delete で誤削除を防ぐ構成もある。\n暗号化されたリソースのスナップショットは暗号化され、別アカウント・別リージョンへコピーする際は KMS キーの権限設計も必要になります。\nスナップショットを削除するときは、増分スナップショット間の依存関係を AWS が処理するため、利用者が個別に依存関係を管理する必要はありません。"
+      },
+      {
+        "heading": "バックアップ設計のベストプラクティス",
+        "body": "3-2-1 ルールは「3 つのコピー、2 種類の媒体、1 つはオフサイト」を推奨する考え方です。AWS では、本番データに加えて別リージョンと別アカウント（隔離されたバックアップアカウント）にコピーを保持する構成が代表的です。\nさらに、バックアップを取るアカウントと管理するアカウントを分け、本番アカウントの管理者でもバックアップを削除できないようにします。ボールトロックや保持ポリシー、最小権限の IAM、KMS 鍵のアクセス制御を組み合わせます。\n最も重要なのは「復元できることを検証する」ことです。定期的にリストアテストを実施し、目標 RPO / RTO を満たすか確認します。バックアップの成功通知や失敗アラームも CloudWatch で監視します。"
+      },
+      {
+        "heading": "SAA 5 観点とよくある誤解",
+        "body": "SAA 5 観点では、「可用性・耐障害性」でバックアップと復元を設計し、「セキュリティ」で暗号化・別アカウント隔離・最小権限、「コスト最適化」で保持期間とライフサイクル、「運用・管理」で自動化とリストア訓練を考えます。\nよくある誤解として「Multi-AZ にしていればバックアップは不要」「スナップショットは毎回全体を保存するので高額になる」「削除保護を有効にすればバックアップと同じ効果がある」があります。Multi-AZ は AZ 障害には強いですが、誤削除や論理破損には別途バックアップが必要です。EBS スナップショットは増分保存であり、削除保護は誤削除を防ぐ機能であって復元ポイントではありません。"
+      }
+    ],
+    "diagram": {
+      "title": "AWS Backup による隔離バックアップ構成",
+      "altText": "本番アカウントの EBS・RDS・DynamoDB から AWS Backup がバックアップを取得し、プライマリリージョンのバックアップボールトに保存する。さらに別リージョンと別アカウントのバックアップボールトへコピーし、ボールトロックで保護する図。",
+      "nodes": [
+        {
+          "id": "prod",
+          "label": "本番アカウント",
+          "sublabel": "EBS・RDS・DynamoDB",
+          "x": 8,
+          "y": 50,
+          "kind": "account"
+        },
+        {
+          "id": "backup",
+          "label": "AWS Backup",
+          "sublabel": "バックアッププラン",
+          "x": 32,
+          "y": 50,
+          "kind": "service"
+        },
+        {
+          "id": "vault",
+          "label": "プライマリリージョンのボールト",
+          "x": 57,
+          "y": 25,
+          "kind": "storage"
+        },
+        {
+          "id": "crossRegion",
+          "label": "別リージョンのボールト",
+          "x": 85,
+          "y": 25,
+          "kind": "storage"
+        },
+        {
+          "id": "crossAccount",
+          "label": "隔離アカウントのボールト",
+          "sublabel": "ボールトロックで保護",
+          "x": 60,
+          "y": 80,
+          "kind": "storage"
+        }
+      ],
+      "edges": [
+        {
+          "from": "prod",
+          "to": "backup",
+          "label": "バックアップ対象"
+        },
+        {
+          "from": "backup",
+          "to": "vault",
+          "label": "保存"
+        },
+        {
+          "from": "vault",
+          "to": "crossRegion",
+          "label": "クロスリージョンコピー"
+        },
+        {
+          "from": "vault",
+          "to": "crossAccount",
+          "label": "クロスアカウントコピー"
+        }
+      ]
+    },
+    "useCases": [
+      "EBS・RDS・DynamoDB のバックアップを AWS Backup の 1 つのプランで一元管理し、保持期間を管理する",
+      "本番アカウントと隔離したバックアップアカウントへコピーし、管理者による誤削除を防ぐ",
+      "RDS のポイントインタイムリカバリで、誤った更新の直前の状態へ復元する",
+      "S3 バケットでバージョニングと Object Lock を有効にし、重要文書の改ざん・削除を防ぐ"
+    ],
+    "similarServiceNotes": [
+      "Multi-AZ は AZ 障害への高可用性、バックアップは誤削除・データ破損からの復元手段。役割が異なる。",
+      "レプリケーションは継続的な複製で RPO を小さくできるが、誤操作も複製されうるため、世代を持つバックアップと併用する。",
+      "EBS スナップショットは初回が全体、2 回目以降が増分。増分スナップショット削除時の依存関係は AWS が処理するため、利用者が個別に管理する必要はない。",
+      "削除保護はリソースの誤削除を防ぐ設定であり、データの復元ポイントを保持するバックアップそのものではない。"
+    ],
+    "examTips": [
+      "「一元管理」「クロスリージョン / クロスアカウントコピー」「ボールトロック」のキーワードは AWS Backup。",
+      "Multi-AZ とバックアップ、レプリケーションとバックアップを区別する問題が頻出。",
+      "EBS スナップショットは増分、RDS は自動バックアップと手動スナップショット、DynamoDB は PITR とオンデマンドバックアップを押さえる。",
+      "バックアップは別アカウント・別リージョンへ隔離し、暗号化とリストア訓練まで含めて設計する。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-05-q1",
+        "question": "RDS を Multi-AZ 構成にしている。誤ってテーブルを削除した場合の備えとして正しい説明はどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Multi-AZ であれば誤削除したデータも自動的に復元される"
+          },
+          {
+            "id": "b",
+            "text": "Multi-AZ はバックアップの一種なので、追加のバックアップは不要である"
+          },
+          {
+            "id": "c",
+            "text": "Multi-AZ はオブジェクトストレージに自動でエクスポートする"
+          },
+          {
+            "id": "d",
+            "text": "Multi-AZ は待機系へのフェイルオーバーであり、誤削除からの復元には別途バックアップが必要"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "Multi-AZ は AZ 障害時の高可用性を高める仕組みで、誤った DELETE 文も待機系に複製されます。誤削除や論理破損には自動バックアップやスナップショットからの復元が必要です。"
+      },
+      {
+        "id": "lesson-saa-05-q2",
+        "question": "AWS Backup の説明として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "EC2 インスタンスの CPU 使用率を監視して自動スケールする"
+          },
+          {
+            "id": "b",
+            "text": "複数サービスのバックアップを一元管理し、別リージョン・別アカウントへコピーできる"
+          },
+          {
+            "id": "c",
+            "text": "データベースへのクエリをキャッシュして高速化する"
+          },
+          {
+            "id": "d",
+            "text": "リージョン間のネットワークを専用線で接続する"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "AWS Backup は複数サービスのバックアップをバックアッププランで一元管理し、クロスリージョン・クロスアカウントコピーやボールトロックを提供します。"
+      },
+      {
+        "id": "lesson-saa-05-q3",
+        "question": "Amazon EBS スナップショットの保存方式として正しいものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "毎回必ずボリューム全体を重複して保存する"
+          },
+          {
+            "id": "b",
+            "text": "スナップショットは別リージョンにしか保存できない"
+          },
+          {
+            "id": "c",
+            "text": "スナップショットから新しいボリュームは作成できない"
+          },
+          {
+            "id": "d",
+            "text": "初回は全体を保存し、以降は前回のスナップショットからの変更ブロックを増分で保存する"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "EBS スナップショットは初回に全データを保存し、その後は変更されたブロックのみを増分で保存します。スナップショットから新しい EBS ボリュームを作成できます。"
+      },
+      {
+        "id": "lesson-saa-05-q4",
+        "question": "ランサムウェアや管理者の誤操作からバックアップを守る構成として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "バックアップを別アカウントのボールトへコピーし、ボールトロックと最小権限で保護する"
+          },
+          {
+            "id": "b",
+            "text": "本番アカウントの管理者全員にバックアップ削除権限を付与する"
+          },
+          {
+            "id": "c",
+            "text": "バックアップを本番と同じアカウント内にのみ保存する"
+          },
+          {
+            "id": "d",
+            "text": "バックアップの暗号化を無効にして復元しやすくする"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "別アカウントへの隔離コピー、ボールトロックによる変更・削除防止、最小権限の IAM を組み合わせることで、本番アカウントの侵害や誤操作からバックアップを守ります。"
+      }
+    ],
+    "summary": [
+      "バックアップは復元ポイントの保存、レプリケーションは継続的な複製。両者は役割が異なり併用する。",
+      "AWS Backup で複数サービスのバックアップを一元管理し、クロスリージョン・クロスアカウントコピーとボールトロックを使う。",
+      "EBS は増分スナップショット、RDS は自動バックアップと手動スナップショット、DynamoDB は PITR とオンデマンドバックアップ。",
+      "別アカウントへの隔離、暗号化、保持設計、定期的なリストア検証までを含めてバックアップ設計とする。"
+    ],
+    "relatedServices": [
+      "aws-backup",
+      "amazon-ebs",
+      "amazon-rds",
+      "amazon-dynamodb",
+      "amazon-s3",
+      "aws-kms"
+    ],
+    "references": [
+      {
+        "title": "What is AWS Backup? - AWS Backup Developer Guide",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      },
+      {
+        "title": "AWS Backup vaults - AWS Backup Developer Guide",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vaults.html"
+      },
+      {
+        "title": "Amazon EBS snapshots - Amazon EBS User Guide",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:37:00+09:00",
+    "version": 2
+  },
+  {
+    "id": "lesson-saa-06",
+    "examId": "saa-c03",
+    "domain": "saa-d2",
+    "stageId": "saa-asynchronous",
+    "title": "疎結合なシステム設計",
+    "estimatedMinutes": 5,
+    "difficulty": "standard",
+    "objectives": [
+      "密結合なシステムが抱える問題を説明できる",
+      "キューやイベントを使った疎結合設計の原則を理解する",
+      "SQS・SNS・EventBridge・Step Functions の役割を比較できる",
+      "再試行・冪等性・DLQ を含む信頼性設計を判断できる"
+    ],
+    "sections": [
+      {
+        "heading": "密結合の問題点",
+        "body": "密結合とは、複数のコンポーネントが直接かつ強く依存している状態です。たとえば注文サービスが在庫サービスを同期で呼び出し、在庫サービスが決済サービスを同期で呼び出す構成では、決済サービスの遅延が在庫サービスと注文サービスの応答遅延に波及します。\nこのように障害が連鎖する現象をカスケード障害と呼びます。また、密結合だと片方のデプロイやスキーマ変更がもう片方に影響し、スケーリングも全体を同じペースで考える必要があり、変更と拡張が難しくなります。",
+        "glossary": [
+          {
+            "term": "疎結合",
+            "meaning": "コンポーネント同士が直接依存せず、メッセージやイベントなどの明確なインターフェイスを通じて連携する設計。"
+          },
+          {
+            "term": "カスケード障害",
+            "meaning": "1 つのコンポーネントの障害や遅延が、依存する他のコンポーネントへ連鎖的に広がる現象。"
+          },
+          {
+            "term": "同期呼び出し",
+            "meaning": "呼び出し元が処理結果を受け取るまで待機する通信方式。"
+          }
+        ]
+      },
+      {
+        "heading": "疎結合設計の原則",
+        "body": "疎結合にする基本は、呼び出し元と呼び出し先の間を非同期のメッセージやイベントでつなぎ、一時的な障害や負荷の差を吸収できるようにすることです。\n・非同期処理：キューにメッセージを入れてすぐに応答を返し、後続処理はワーカーが自分のペースで行う。\n・タイムアウトと再試行：待ち続けずにタイムアウトを設定し、一時的な失敗は指数バックオフとジッター付きで再試行する。\n・冪等性：同じメッセージが複数回処理されても結果が変わらないようにする。\n・サーキットブレーカーとバルクヘッド：障害が起きた依存先への呼び出しを一時的に止め、リソースを機能ごとに分離して影響範囲を限定する。"
+      },
+      {
+        "heading": "AWS サービスによる実現手段",
+        "body": "・Amazon SQS：キューにメッセージを蓄積し、コンシューマーが取り出して処理する。負荷の急増を吸収し、処理側の障害時にもメッセージを保持できる。\n・Amazon SNS：トピックへの発行を複数のサブスクライバーへ配信する pub/sub。通知のファンアウトに向く。\n・Amazon EventBridge：イベントバスでイベントを受信し、ルールでフィルタリングして複数のターゲットへルーティングする。SaaS や AWS サービスのイベント連携に強い。\n・AWS Step Functions：複数ステップのワークフローを状態機械として管理し、分岐・並列・待機・再試行を定義できる。\n・Amazon API Gateway：API の入口でスロットリングや認証を担い、バックエンドの保護に使う。"
+      },
+      {
+        "heading": "信頼性のためのパターン",
+        "body": "メッセージングを使うだけでは疎結合になりません。SQS の Standard キューは少なくとも 1 回の配信（at-least-once）であり、同じメッセージが複数回届く可能性があります。そのため、コンシューマーはメッセージ ID や注文 ID を使った冪等性を実装します。\n処理に失敗したメッセージは、設定した回数だけ再試行した後、デッドレターキュー（DLQ）へ移動させて後で調査・再処理できるようにします。SQS の可視性タイムアウトは、処理中のメッセージが他のコンシューマーに見えない時間であり、処理時間に合わせて設定します。\n複数サービスにまたがるトランザクションが必要な場合は、Saga パターンや補償処理を検討します。分散システムでは「必ず 1 回だけ処理する」ことを前提にせず、再処理に耐える設計が重要です。"
+      },
+      {
+        "heading": "SAA 5 観点とよくある誤解",
+        "body": "SAA 5 観点では、疎結合は「可用性・耐障害性」で障害の局所化を、「性能・拡張性」で負荷の平準化を、「運用・管理」で監視と再処理を、「セキュリティ」でメッセージの暗号化と権限を、「コスト最適化」で過剰な待機やアイドルを抑える効果があります。\nよくある誤解として「キューを挟めば自動的に疎結合になる」「SNS もメッセージを長期保存して後から取り出せる」「同期 API を非同期にすればクライアント側の変更は不要」があります。キューには冪等性・DLQ・監視が必要で、SNS は配信の仕組みでありキューではないため、保存とバッファリングが必要なら SQS を組み合わせます。非同期化すると、クライアントはポーリングやコールバック、結果整合性を扱う必要があります。"
+      }
+    ],
+    "diagram": {
+      "title": "SQS と SNS を使った疎結合構成",
+      "altText": "注文サービスが SNS トピックへ注文イベントを発行し、2 つの SQS キューへ配信される。各キューのワーカーが処理し、失敗したメッセージはデッドレターキューへ送られる図。",
+      "nodes": [
+        {
+          "id": "producer",
+          "label": "注文サービス",
+          "x": 5,
+          "y": 50,
+          "kind": "compute"
+        },
+        {
+          "id": "topic",
+          "label": "Amazon SNS トピック",
+          "sublabel": "注文イベントを発行",
+          "x": 28,
+          "y": 50,
+          "kind": "integration"
+        },
+        {
+          "id": "q1",
+          "label": "SQS キュー A",
+          "sublabel": "在庫処理",
+          "x": 55,
+          "y": 25,
+          "kind": "queue"
+        },
+        {
+          "id": "q2",
+          "label": "SQS キュー B",
+          "sublabel": "通知処理",
+          "x": 55,
+          "y": 75,
+          "kind": "queue"
+        },
+        {
+          "id": "w1",
+          "label": "ワーカー A",
+          "x": 80,
+          "y": 25,
+          "kind": "compute"
+        },
+        {
+          "id": "w2",
+          "label": "ワーカー B",
+          "x": 80,
+          "y": 75,
+          "kind": "compute"
+        },
+        {
+          "id": "dlq",
+          "label": "デッドレターキュー",
+          "sublabel": "失敗メッセージを隔離",
+          "x": 55,
+          "y": 50,
+          "kind": "queue"
+        }
+      ],
+      "edges": [
+        {
+          "from": "producer",
+          "to": "topic",
+          "label": "発行"
+        },
+        {
+          "from": "topic",
+          "to": "q1",
+          "label": "配信"
+        },
+        {
+          "from": "topic",
+          "to": "q2",
+          "label": "配信"
+        },
+        {
+          "from": "q1",
+          "to": "w1",
+          "label": "ポーリング"
+        },
+        {
+          "from": "q2",
+          "to": "w2",
+          "label": "ポーリング"
+        },
+        {
+          "from": "q1",
+          "to": "dlq",
+          "label": "再試行後"
+        }
+      ]
+    },
+    "useCases": [
+      "注文サービスの応答を在庫処理の完了待ちに依存させず、SQS に注文メッセージを入れて非同期処理する",
+      "注文確定イベントを SNS で在庫・通知・分析の各キューへファンアウトする",
+      "AWS のリソース変更イベントを EventBridge でフィルタリングし、該当する処理だけを起動する",
+      "複数ステップの決済処理を Step Functions でオーケストレーションし、失敗時の補償処理を組み込む"
+    ],
+    "similarServiceNotes": [
+      "SQS はメッセージを保存してコンシューマーが取り出すキュー、SNS は発行したメッセージを複数のサブスクライバーへ配信する pub/sub。",
+      "SNS と SQS を組み合わせると、ファンアウトしつつ各コンシューマー側でバッファリングできる。",
+      "EventBridge はイベントのフィルタリング、ルーティング、SaaS 連携、アーカイブとリプレイに強い。単純なタスクキューには SQS が向く。",
+      "Step Functions は処理の流れを一箇所で管理するオーケストレーション、SQS / SNS / EventBridge はサービス間の連携を担う。"
+    ],
+    "examTips": [
+      "「結合を弱めたい」「急増する負荷を吸収したい」→ キュー（SQS）を挟んで非同期化する。",
+      "「同じメッセージが複数回処理されても大丈夫か」→ 冪等性の実装が必須。SQS Standard は at-least-once。",
+      "「失敗したメッセージを後で調査」→ デッドレターキュー（DLQ）。",
+      "「1 つのイベントを複数サービスへ配信」→ SNS や EventBridge。SNS はファンアウト、EventBridge はルーティングとフィルタリングに強み。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-06-q1",
+        "question": "密結合な同期呼び出しの連鎖が引き起こす問題として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 つのサービスの遅延や障害が、呼び出し元のサービスへ連鎖的に波及する"
+          },
+          {
+            "id": "b",
+            "text": "データ転送料金が必ずゼロになる"
+          },
+          {
+            "id": "c",
+            "text": "すべてのサービスが自動的に独立してスケールする"
+          },
+          {
+            "id": "d",
+            "text": "AWS の IAM 権限が不要になる"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "同期呼び出しの連鎖では、下流の遅延や障害が上流へ伝播しカスケード障害になります。非同期メッセージングやタイムアウト・サーキットブレーカーで影響を限定します。"
+      },
+      {
+        "id": "lesson-saa-06-q2",
+        "question": "注文サービスと在庫サービスを疎結合にし、在庫サービスの一時停止中も注文を受け付けたい。最も適切な構成はどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "注文サービスから SQS キューへメッセージを入れ、在庫サービスのワーカーが非同期で処理する"
+          },
+          {
+            "id": "b",
+            "text": "注文サービスから在庫サービスの API を同期呼び出しし、タイムアウトを無限にする"
+          },
+          {
+            "id": "c",
+            "text": "注文サービスと在庫サービスを同じ EC2 インスタンスで動かす"
+          },
+          {
+            "id": "d",
+            "text": "在庫サービスが停止している間は注文を受け付けない"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "キューを挟んで非同期化すると、在庫サービスの一時停止中もメッセージを蓄積できます。同期呼び出しのままにすると障害の影響が広がり、キューを外すと障害分離が弱まり、要件を満たしません。"
+      },
+      {
+        "id": "lesson-saa-06-q3",
+        "question": "SQS の Standard キューを使う際、同じメッセージが複数回配信される可能性への対策として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "メッセージを削除せず、すべての重複を別のキューへ送る"
+          },
+          {
+            "id": "b",
+            "text": "可視性タイムアウトを 0 秒に設定する"
+          },
+          {
+            "id": "c",
+            "text": "コンシューマーを 1 台に制限する"
+          },
+          {
+            "id": "d",
+            "text": "メッセージや注文の一意 ID を使い、コンシューマーを冪等にする"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "Standard キューは at-least-once 配信のため、同じメッセージが複数回届くことがあります。一意 ID や重複チェックで冪等に処理することが基本です。"
+      },
+      {
+        "id": "lesson-saa-06-q4",
+        "question": "1 つのイベントを在庫サービス、通知サービス、分析サービスのすべてへ配信したい。最も適切なサービスはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Amazon S3 バケットにイベントを保存する"
+          },
+          {
+            "id": "b",
+            "text": "Amazon CloudWatch アラームを作成する"
+          },
+          {
+            "id": "c",
+            "text": "単一の SQS キューを 3 つのサービスが共有し、削除せずに読み取る"
+          },
+          {
+            "id": "d",
+            "text": "Amazon SNS トピックに複数のサブスクリプションを設定する"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "SNS は 1 つのトピックへの発行を複数のサブスクライバーへファンアウトできます。各サブスクライバーに SQS キューを紐付ければ、配信先ごとにバッファリングできます。"
+      }
+    ],
+    "summary": [
+      "密結合は障害の連鎖、デプロイの相互依存、スケーリングの制約を生む。",
+      "疎結合は非同期メッセージ、イベント、タイムアウト、再試行、冪等性、サーキットブレーカーで実現する。",
+      "SQS はキュー、SNS はファンアウト、EventBridge はイベントルーティング、Step Functions はワークフローを担う。",
+      "at-least-once 配信を前提に、冪等性と DLQ を設計に含める。"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-sns",
+      "amazon-eventbridge",
+      "aws-step-functions",
+      "aws-lambda"
+    ],
+    "references": [
+      {
+        "title": "What is Amazon SQS? - Amazon SQS Developer Guide",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      },
+      {
+        "title": "What is Amazon SNS? - Amazon SNS Developer Guide",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      },
+      {
+        "title": "What is Amazon EventBridge? - Amazon EventBridge User Guide",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "lesson-saa-07",
+    "examId": "saa-c03",
+    "domain": "saa-d2",
+    "stageId": "saa-asynchronous",
+    "title": "メッセージング（SQS / SNS / EventBridge）",
+    "estimatedMinutes": 6,
+    "difficulty": "standard",
+    "objectives": [
+      "SQS、SNS、EventBridge の役割の違いを説明できる",
+      "SQS の Standard と FIFO、可視性タイムアウト、DLQ の使い方を理解する",
+      "SNS のファンアウトとメッセージフィルタリングを説明できる",
+      "要件に応じて 3 サービスを使い分けられる"
+    ],
+    "sections": [
+      {
+        "heading": "3 サービスの役割",
+        "body": "メッセージングは、サービス同士を直接呼び出さずにデータやイベントをやり取りする仕組みです。\n・Amazon SQS：メッセージキュー。送信者はキューにメッセージを入れ、受信側（コンシューマー）がポーリングして取り出す。処理のバッファリングと負荷平準化に向く。\n・Amazon SNS：パブリッシュ / サブスクライブ（pub/sub）。トピックへ発行したメッセージを、複数のサブスクライバーへ配信する。通知のファンアウトに向く。\n・Amazon EventBridge：イベントバス。AWS サービス、SaaS、カスタムアプリからのイベントをルールでフィルタリングし、複数のターゲットへルーティングする。イベント駆動の連携に向く。",
+        "glossary": [
+          {
+            "term": "メッセージキュー",
+            "meaning": "送信者と受信者を時間的に分離し、メッセージを蓄積して後から取り出せるようにする仕組み。"
+          },
+          {
+            "term": "pub/sub（パブリッシュ / サブスクライブ）",
+            "meaning": "発行者がトピックへメッセージを送り、購読者が受け取る方式。1 対多の配信に適する。"
+          },
+          {
+            "term": "イベントバス",
+            "meaning": "イベントを受信し、ルールに従ってターゲットへルーティングする中継の仕組み。"
+          }
+        ]
+      },
+      {
+        "heading": "Amazon SQS",
+        "body": "SQS には Standard キューと FIFO キューがあります。\n・Standard キュー：高いスループットで、少なくとも 1 回の配信（at-least-once）を保証する。順序はベストエフォートで、重複が発生することがある。\n・FIFO キュー：メッセージグループ単位で厳密な順序を保ち、重複排除 ID により重複処理を防ぐ。順序保証や重複排除が必要な処理に向く。\nメッセージを取り出したコンシューマーは、処理中は可視性タイムアウトの間メッセージを他のコンシューマーから見えなくします。処理が完了したらメッセージを削除します。処理に失敗してタイムアウトすると、メッセージは再び見えるようになります。\n長ポーリングを使うと空のレスポンスを減らしてコストと遅延を抑えられます。処理に失敗し続けるメッセージは、再試行回数を超えたらデッドレターキュー（DLQ）へ移動させます。"
+      },
+      {
+        "heading": "Amazon SNS",
+        "body": "SNS ではトピックを作成し、そこへサブスクリプションを設定します。サブスクライバーには SQS キュー、Lambda、HTTP/HTTPS エンドポイント、メール、SMS、モバイルプッシュなどを指定できます。\n1 つのメッセージを複数のサブスクライバーへ配信するファンアウトが代表的な用途です。SNS 単体ではメッセージを後から取り出すキューとしての役割はなく、受信側が停止していると配信できない場合があります。そのため、信頼性の高いファンアウトでは SNS トピックに複数の SQS キューをサブスクライブさせ、各キューでバッファリングします。\nメッセージフィルタリングポリシーを使うと、サブスクライバーごとに必要な属性のメッセージだけを受け取らせられます。順序保証が必要な場合は SNS の FIFO トピックも利用できます。"
+      },
+      {
+        "heading": "Amazon EventBridge",
+        "body": "EventBridge はイベントバスを中心に、イベント駆動アプリケーションを構築するサービスです。独自のイベントバスを作成してアプリからイベントを発行したり、AWS サービスのイベントや SaaS パートナーのイベントを受信したりできます。\nルールではイベントの内容をパターンでフィルタリングし、Lambda、SQS、SNS、Step Functions などのターゲットへルーティングします。定期的なスケジュールで処理を起動する EventBridge Scheduler や、イベントを保存して後から再生できるアーカイブとリプレイ、スキーマレジストリなどの機能もあります。\nSNS も複数配信はできますが、EventBridge は「イベントの種類や属性で振り分け、多数のサービスや SaaS と連携する」用途に強みがあります。"
+      },
+      {
+        "heading": "使い分けとよくある誤解",
+        "body": "・タスクをワーカーに処理させたい、負荷を吸収したい：SQS。\n・通知を多数の購読者へファンアウトしたい：SNS（必要なら SQS と組み合わせる）。\n・複数サービスのイベントを属性でフィルタリングしてルーティングしたい、SaaS と連携したい：EventBridge。\n・複数ステップの業務フローをまとめて管理したい：Step Functions。\nよくある誤解として「SNS はメッセージを保存してワーカーが取り出せる」「Standard キューは必ず 1 回だけ処理される」「FIFO キューはすべてのメッセージを単一順序で処理する」があります。SNS は配信、SQS は保存と取り出し、FIFO の順序保証はメッセージグループ単位です。SAA 5 観点では、可用性と性能のためのバッファリング、運用のための DLQ と監視、セキュリティのための暗号化とアクセス制御を確認します。"
+      }
+    ],
+    "diagram": {
+      "title": "SQS・SNS・EventBridge の使い分け",
+      "altText": "注文アプリが SQS キューにタスクを入れてワーカーが処理し、失敗は DLQ へ送る。イベントは EventBridge のルールでフィルタリングされ Lambda を起動し、SNS トピックは通知を複数のサブスクライバーへファンアウトする図。",
+      "nodes": [
+        {
+          "id": "app",
+          "label": "注文アプリ",
+          "x": 8,
+          "y": 50,
+          "kind": "compute"
+        },
+        {
+          "id": "sqs",
+          "label": "Amazon SQS キュー",
+          "sublabel": "タスクをバッファリング",
+          "x": 32,
+          "y": 20,
+          "kind": "queue"
+        },
+        {
+          "id": "worker",
+          "label": "ワーカー",
+          "x": 58,
+          "y": 20,
+          "kind": "compute"
+        },
+        {
+          "id": "dlq",
+          "label": "DLQ",
+          "x": 82,
+          "y": 20,
+          "kind": "queue"
+        },
+        {
+          "id": "eb",
+          "label": "Amazon EventBridge",
+          "sublabel": "ルールでフィルタリング",
+          "x": 32,
+          "y": 55,
+          "kind": "integration"
+        },
+        {
+          "id": "lambda",
+          "label": "AWS Lambda",
+          "x": 58,
+          "y": 55,
+          "kind": "compute"
+        },
+        {
+          "id": "sns",
+          "label": "Amazon SNS トピック",
+          "sublabel": "ファンアウト通知",
+          "x": 32,
+          "y": 88,
+          "kind": "integration"
+        },
+        {
+          "id": "subs",
+          "label": "複数の購読者",
+          "sublabel": "メール・SQS・Lambda",
+          "x": 65,
+          "y": 88,
+          "kind": "subscriber"
+        }
+      ],
+      "edges": [
+        {
+          "from": "app",
+          "to": "sqs",
+          "label": "タスク投入"
+        },
+        {
+          "from": "sqs",
+          "to": "worker",
+          "label": "ポーリング"
+        },
+        {
+          "from": "sqs",
+          "to": "dlq",
+          "label": "再試行後"
+        },
+        {
+          "from": "app",
+          "to": "eb",
+          "label": "イベント発行"
+        },
+        {
+          "from": "eb",
+          "to": "lambda",
+          "label": "ルールで起動"
+        },
+        {
+          "from": "app",
+          "to": "sns",
+          "label": "通知発行"
+        },
+        {
+          "from": "sns",
+          "to": "subs",
+          "label": "ファンアウト"
+        }
+      ]
+    },
+    "useCases": [
+      "画像変換タスクを SQS に積み、ワーカーを必要な台数だけ動かして処理する",
+      "注文確定イベントを SNS で在庫・請求・通知の各キューへ配信する",
+      "S3 のオブジェクト作成イベントを EventBridge でフィルタリングし、特定の拡張子だけ Lambda で処理する",
+      "SaaS のイベントを EventBridge で受信し、社内の複数サービスへルーティングする"
+    ],
+    "similarServiceNotes": [
+      "SQS はキューからの取り出し（pull）、SNS は購読者への配信（push）、EventBridge はイベントのルーティング。",
+      "SNS トピックに SQS キューをサブスクライブさせると、fanout とバッファリングを両立できる。",
+      "EventBridge はフィルタリング、多数のターゲット、SaaS 連携、アーカイブ / リプレイに強い。",
+      "SQS Standard は高スループットで at-least-once、FIFO は順序と重複排除を提供するが、順序はメッセージグループ単位。"
+    ],
+    "examTips": [
+      "「ワーカーが自分のペースで処理」→ SQS、「1 対多の通知」→ SNS、「イベントのフィルタリングとルーティング」→ EventBridge。",
+      "Standard と FIFO の違い、可視性タイムアウト、長ポーリング、DLQ は SQS の重要ポイント。",
+      "SNS から SQS への fanout 構成は頻出。SNS だけではキューとしてのバッファリングはできない。",
+      "SQS のメッセージ削除は処理成功後に行い、失敗時は可視性タイムアウト後に再配信されることを理解する。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-07-q1",
+        "question": "画像変換タスクをキューに蓄積し、ワーカーが自分のペースで取り出して処理したい。最も適切なサービスはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Amazon SQS"
+          },
+          {
+            "id": "b",
+            "text": "Amazon SNS"
+          },
+          {
+            "id": "c",
+            "text": "Amazon EventBridge"
+          },
+          {
+            "id": "d",
+            "text": "Amazon CloudWatch"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "SQS はメッセージを保存し、ワーカーがポーリングして処理するキューです。負荷のバッファリングと非同期処理に適します。"
+      },
+      {
+        "id": "lesson-saa-07-q2",
+        "question": "1 つのイベントを複数のサブスクライバーへ同時に配信し、さらに各サブスクライバー側でメッセージを蓄積したい。最も適切な組み合わせはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "1 つの SQS キューを複数サービスが共有し、削除せずにポーリングする"
+          },
+          {
+            "id": "b",
+            "text": "SNS トピックだけを使い、各サービスが後からメッセージを取り出す"
+          },
+          {
+            "id": "c",
+            "text": "EventBridge を使わずに API Gateway から直接各サービスを同期呼び出しする"
+          },
+          {
+            "id": "d",
+            "text": "SNS トピックに複数の SQS キューをサブスクライブさせる"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "SNS でファンアウトし、各サブスクライバーに SQS キューを置くことで、配信先ごとにバッファリングできます。SNS 単体は後から取り出すキューではありません。"
+      },
+      {
+        "id": "lesson-saa-07-q3",
+        "question": "SaaS サービスから届くイベントを属性でフィルタリングし、条件に合うものだけを複数の AWS ターゲットへルーティングしたい。最も適切なサービスはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Amazon SQS（Standard）"
+          },
+          {
+            "id": "b",
+            "text": "Amazon EventBridge"
+          },
+          {
+            "id": "c",
+            "text": "Amazon CloudFront"
+          },
+          {
+            "id": "d",
+            "text": "AWS CloudTrail"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "EventBridge はイベントバスとルールでイベントをフィルタリングし、複数ターゲットへルーティングします。SaaS イベントの連携にも適しています。"
+      },
+      {
+        "id": "lesson-saa-07-q4",
+        "question": "決済処理で同じ顧客のメッセージを発生順に処理し、重複処理も防ぎたい。最も適切な SQS の選択はどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Standard キューを使い、順序は保証されないまま受け入れる"
+          },
+          {
+            "id": "b",
+            "text": "SQS を使わずに SNS だけを使う"
+          },
+          {
+            "id": "c",
+            "text": "FIFO キューを使い、メッセージグループと重複排除 ID を設定する"
+          },
+          {
+            "id": "d",
+            "text": "可視性タイムアウトを 0 秒に設定した Standard キューを使う"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "FIFO キューはメッセージグループ単位で順序を保ち、重複排除 ID で重複を防ぎます。Standard キューは順序保証と重複排除を提供しません。"
+      }
+    ],
+    "summary": [
+      "SQS はキュー、SNS は pub/sub ファンアウト、EventBridge はイベントのルーティングを担う。",
+      "SQS は Standard（高スループット・at-least-once）と FIFO（順序・重複排除）を使い分ける。",
+      "可視性タイムアウト、長ポーリング、DLQ を設定して信頼性を高める。",
+      "SNS と SQS を組み合わせたファンアウト、EventBridge によるフィルタリングと SaaS 連携が定番パターン。"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-sns",
+      "amazon-eventbridge",
+      "aws-step-functions",
+      "aws-lambda"
+    ],
+    "references": [
+      {
+        "title": "What is Amazon SQS? - Amazon SQS Developer Guide",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      },
+      {
+        "title": "What is Amazon SNS? - Amazon SNS Developer Guide",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      },
+      {
+        "title": "What is Amazon EventBridge? - Amazon EventBridge User Guide",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "lesson-saa-08",
+    "examId": "saa-c03",
+    "domain": "saa-d3",
+    "stageId": "saa-database-performance",
+    "title": "キャッシュ設計（CloudFront / ElastiCache / DAX）",
+    "estimatedMinutes": 6,
+    "difficulty": "standard",
+    "objectives": [
+      "キャッシュの目的とトレードオフ（TTL、整合性、無効化）を説明できる",
+      "CloudFront、ElastiCache、DAX の適用レイヤーを理解する",
+      "要件に応じてどのキャッシュサービスを選ぶか判断できる",
+      "キャッシュを正本のデータストアと混同しない設計を理解する"
+    ],
+    "sections": [
+      {
+        "heading": "キャッシュの基本",
+        "body": "キャッシュは、頻繁に参照されるデータのコピーを高速な場所に置き、バックエンドへの問い合わせ回数とレイテンシーを減らす仕組みです。\n代表的なパターンはキャッシュアサイド（lazy loading）で、アプリはまずキャッシュを確認し、なければアプリがデータベースから取得してキャッシュに保存します。書き込み時にはキャッシュを更新または削除します。TTL（有効期限）を過ぎたデータは期限切れとして扱い、再度取得します。\nキャッシュは正本ではなく、消えても再取得できるデータを置くのが原則です。TTL が長いほどバックエンド負荷は下がりますが、データが古くなる期間が長くなります。更新が多いデータでは、TTL と無効化の方法を要件に合わせて設計します。",
+        "glossary": [
+          {
+            "term": "TTL（Time To Live）",
+            "meaning": "キャッシュに保存したデータが有効とされる期間。過ぎると再取得や更新の対象になる。"
+          },
+          {
+            "term": "キャッシュヒット率",
+            "meaning": "リクエストのうちキャッシュから応答できた割合。高いほどバックエンド負荷が減る。"
+          },
+          {
+            "term": "無効化（Invalidation）",
+            "meaning": "キャッシュに保存されたデータを削除し、次回に最新データを取得させること。"
+          }
+        ]
+      },
+      {
+        "heading": "Amazon CloudFront",
+        "body": "CloudFront は CDN（コンテンツ配信ネットワーク）で、エッジロケーションからコンテンツを配信します。オリジンには S3 バケット、ALB、API Gateway、外部の Web サーバーなどを指定できます。\n静的ファイルのキャッシュはもちろん、動的コンテンツや API 応答もキャッシュポリシーとキャッシュキーで制御できます。TTL はオリジンのヘッダーやキャッシュポリシーで設定し、更新時はパス指定で無効化できます。頻繁に無効化すると効果が薄れるため、ファイル名にバージョンやハッシュを含める設計も有効です。\nプライベートなコンテンツは署名付き URL や署名付き Cookie で認証し、S3 オリジンへは Origin Access Control（OAC）で安全にアクセスします。HTTPS には AWS Certificate Manager（ACM）の証明書を使い、必要に応じて AWS WAF で保護します。"
+      },
+      {
+        "heading": "Amazon ElastiCache",
+        "body": "ElastiCache はマネージド型のインメモリキャッシュサービスで、Valkey、Redis OSS、Memcached などのエンジンを利用できます。サブミリ秒レベルの低レイテンシーでデータを読み書きでき、データベースの負荷軽減や高速な応答に使います。\n代表的な用途は、データベースのクエリ結果のキャッシュ、Web セッションの保存、ランキングやカウンタ、リアルタイム性が必要な処理です。Redis OSS / Valkey はデータ構造や pub/sub、永続化オプションを持ち、Multi-AZ と自動フェイルオーバーで可用性を高められます。Memcached はシンプルな分散キャッシュで、レプリケーションや永続化はありません。\nセッションを外部化すれば、EC2 インスタンスをステートレスにでき、Auto Scaling と組み合わせやすくなります。"
+      },
+      {
+        "heading": "Amazon DynamoDB Accelerator（DAX）",
+        "body": "DAX は DynamoDB 専用のインメモリキャッシュで、DynamoDB の読み取りをマイクロ秒レベルに高速化し、読み取りキャパシティの消費を抑えます。アプリは DAX クライアントを通じて DynamoDB と同じ API 操作を行い、DAX が読み取りをキャッシュします。\nDAX は読み取りが多いワークロード、特に同じ項目を繰り返し取得する用途に向きます。一方で、強い整合性が必須の読み取りや、キャッシュに載らないほど頻繁に更新されるデータには向きません。強整合性が必要な場合は DAX をバイパスして DynamoDB に直接アクセスする設計を検討します。\nDAX は DynamoDB 専用であり、RDS や ElastiCache の代替にはなりません。"
+      },
+      {
+        "heading": "選び方と SAA 5 観点",
+        "body": "・世界中のユーザーへ静的・動的コンテンツを低遅延で配信：CloudFront。\n・アプリケーションのデータベース結果やセッションをインメモリでキャッシュ：ElastiCache。\n・DynamoDB の読み取りが多い：DAX。\nSAA 5 観点では、「性能・拡張性」でレイテンシーとバックエンド負荷を下げ、「コスト最適化」で過剰なキャパシティ購入を抑え、「可用性・耐障害性」でキャッシュ障害時にバックエンドへフォールバックできるようにします。「セキュリティ」ではキャッシュするデータの機密性とアクセス制御、「運用・管理」ではヒット率と TTL の監視が重要です。\nよくある誤解として「キャッシュは永続的な正本データストアである」「CloudFront はオリジンの設定なしにすべてをキャッシュする」「DAX は DynamoDB の強整合性を保ったままキャッシュできる」「ElastiCache はデータベースの代わりとして単独で使える」があります。キャッシュ障害時の劣化動作と、古いデータを許容できる範囲を要件で確認します。"
+      }
+    ],
+    "diagram": {
+      "title": "3 層のキャッシュ配置",
+      "altText": "ユーザーが CloudFront を経由して ALB と EC2 にアクセスし、EC2 はまず ElastiCache を参照し、キャッシュミス時は EC2 から RDS を参照する。別の経路で EC2 は DAX を経由して DynamoDB を読み取り、CloudFront は S3 のコンテンツも配信する図。",
+      "nodes": [
+        {
+          "id": "user",
+          "label": "ユーザー",
+          "x": 5,
+          "y": 50,
+          "kind": "actor"
+        },
+        {
+          "id": "cf",
+          "label": "Amazon CloudFront",
+          "sublabel": "エッジでキャッシュ",
+          "x": 25,
+          "y": 50,
+          "kind": "network"
+        },
+        {
+          "id": "alb",
+          "label": "Application Load Balancer",
+          "x": 45,
+          "y": 30,
+          "kind": "network"
+        },
+        {
+          "id": "ec2",
+          "label": "アプリ（EC2）",
+          "x": 65,
+          "y": 30,
+          "kind": "compute"
+        },
+        {
+          "id": "ec",
+          "label": "Amazon ElastiCache",
+          "sublabel": "DB・セッションキャッシュ",
+          "x": 50,
+          "y": 65,
+          "kind": "database"
+        },
+        {
+          "id": "rds",
+          "label": "Amazon RDS",
+          "x": 88,
+          "y": 65,
+          "kind": "database"
+        },
+        {
+          "id": "dax",
+          "label": "DAX",
+          "sublabel": "DynamoDB 専用キャッシュ",
+          "x": 70,
+          "y": 88,
+          "kind": "database"
+        },
+        {
+          "id": "ddb",
+          "label": "Amazon DynamoDB",
+          "x": 92,
+          "y": 88,
+          "kind": "database"
+        }
+      ],
+      "edges": [
+        {
+          "from": "user",
+          "to": "cf",
+          "label": "HTTPS"
+        },
+        {
+          "from": "cf",
+          "to": "alb",
+          "label": "オリジン"
+        },
+        {
+          "from": "alb",
+          "to": "ec2"
+        },
+        {
+          "from": "ec2",
+          "to": "ec",
+          "label": "キャッシュ参照"
+        },
+        {
+          "from": "ec2",
+          "to": "rds",
+          "label": "キャッシュミス時に取得"
+        },
+        {
+          "from": "ec2",
+          "to": "dax",
+          "label": "読み取り"
+        },
+        {
+          "from": "dax",
+          "to": "ddb",
+          "label": "キャッシュミス"
+        }
+      ]
+    },
+    "useCases": [
+      "世界各地のユーザーへ画像や JavaScript を配信し、オリジンへの負荷を減らす",
+      "Web アプリのセッションを ElastiCache に保存し、EC2 をステートレスにして Auto Scaling する",
+      "DynamoDB の商品カタログを頻繁に読み取る API に DAX を導入し、マイクロ秒の応答を得る",
+      "頻繁に更新されない集計結果を ElastiCache に TTL 付きで保存し、RDS の負荷を抑える"
+    ],
+    "similarServiceNotes": [
+      "CloudFront はエッジでのコンテンツ配信、ElastiCache はアプリ内のインメモリキャッシュ、DAX は DynamoDB 専用キャッシュ。適用場所が異なる。",
+      "ElastiCache の Redis OSS / Valkey はレプリケーションや高可用性構成を組める。Memcached はシンプルな分散キャッシュ向け。",
+      "DAX は DynamoDB の読み取り高速化専用。RDS や他のデータベースのキャッシュには使えない。",
+      "キャッシュは正本ではなく、キャッシュ障害時にバックエンドへフォールバックする設計が必要。"
+    ],
+    "examTips": [
+      "「世界各地に静的コンテンツを低遅延配信」→ CloudFront、「セッション保存や DB キャッシュ」→ ElastiCache、「DynamoDB の読み取りをマイクロ秒に」→ DAX。",
+      "CloudFront のキャッシュキー、TTL、無効化、署名付き URL、OAC を押さえる。",
+      "ElastiCache の Redis / Valkey と Memcached の違い（レプリケーション・データ構造・高可用性）を確認する。",
+      "キャッシュの一貫性と障害時フォールバックは SAA の設計問題で問われやすい。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-08-q1",
+        "question": "世界各地のユーザーに画像や静的ファイルを低遅延で配信し、オリジンの負荷を減らしたい。最も適切なサービスはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Amazon ElastiCache"
+          },
+          {
+            "id": "b",
+            "text": "Amazon DynamoDB Accelerator（DAX）"
+          },
+          {
+            "id": "c",
+            "text": "Amazon CloudFront"
+          },
+          {
+            "id": "d",
+            "text": "Amazon RDS"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "CloudFront はエッジロケーションからコンテンツをキャッシュ配信する CDN です。ElastiCache はアプリ内キャッシュ、DAX は DynamoDB 専用です。"
+      },
+      {
+        "id": "lesson-saa-08-q2",
+        "question": "水平スケーリングする Web アプリのセッションを、複数インスタンスから共有できるようにしたい。最も適切なサービスはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Amazon S3 Glacier"
+          },
+          {
+            "id": "b",
+            "text": "Amazon ElastiCache"
+          },
+          {
+            "id": "c",
+            "text": "Amazon Route 53"
+          },
+          {
+            "id": "d",
+            "text": "AWS CloudTrail"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "ElastiCache はインメモリで高速なデータ共有に適し、セッションストアとして使えます。これにより EC2 をステートレスにできます。"
+      },
+      {
+        "id": "lesson-saa-08-q3",
+        "question": "DynamoDB の商品テーブルに対する読み取りが多く、マイクロ秒レベルの応答と読み取りキャパシティの削減を実現したい。最も適切なサービスはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Amazon DynamoDB Accelerator（DAX）"
+          },
+          {
+            "id": "b",
+            "text": "Amazon CloudFront"
+          },
+          {
+            "id": "c",
+            "text": "Amazon Redshift"
+          },
+          {
+            "id": "d",
+            "text": "Amazon S3"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "DAX は DynamoDB 専用のインメモリキャッシュで、読み取りを高速化しキャパシティ消費を抑えます。CloudFront は CDN、Redshift は分析用です。"
+      },
+      {
+        "id": "lesson-saa-08-q4",
+        "question": "キャッシュ設計の説明として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "キャッシュは正本ではなく、TTL や無効化を設計し、キャッシュ障害時はバックエンドへフォールバックする"
+          },
+          {
+            "id": "b",
+            "text": "キャッシュに入れたデータは永続的に保持されるため、バックアップは不要である"
+          },
+          {
+            "id": "c",
+            "text": "TTL を無限にすれば整合性の問題は起きない"
+          },
+          {
+            "id": "d",
+            "text": "キャッシュを導入するとバックエンドのデータベースは不要になる"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "キャッシュは消えても再取得できるデータを置く場所です。TTL や無効化で鮮度を管理し、障害時はバックエンドへフォールバックする設計が必要です。"
+      }
+    ],
+    "summary": [
+      "キャッシュはレイテンシーとバックエンド負荷を下げるが、鮮度と障害時のフォールバックを設計する必要がある。",
+      "CloudFront はエッジ配信、ElastiCache はアプリのインメモリキャッシュ、DAX は DynamoDB 専用キャッシュ。",
+      "TTL、キャッシュキー、無効化、署名付き URL、OAC などの機能を要件に合わせて使う。",
+      "キャッシュは正本ではないため、データの永続性と整合性要件はバックエンドのサービスで担保する。"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "amazon-elasticache",
+      "amazon-dynamodb",
+      "amazon-rds",
+      "amazon-s3"
+    ],
+    "references": [
+      {
+        "title": "What is Amazon CloudFront? - Amazon CloudFront Developer Guide",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      },
+      {
+        "title": "What is Amazon ElastiCache? - Amazon ElastiCache User Guide",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      },
+      {
+        "title": "Amazon DynamoDB Accelerator (DAX) - Amazon DynamoDB Developer Guide",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "lesson-saa-09",
+    "examId": "saa-c03",
+    "domain": "saa-d1",
+    "stageId": "saa-data-security",
+    "title": "暗号化サービスの使い分け（KMS / Secrets Manager / ACM）",
+    "estimatedMinutes": 5,
+    "difficulty": "standard",
+    "objectives": [
+      "KMS、Secrets Manager、ACM の目的の違いを説明できる",
+      "KMS の鍵管理とエンベロープ暗号化の考え方を理解する",
+      "Secrets Manager によるシークレット管理とローテーションを説明できる",
+      "ACM の証明書管理と AWS サービスとの統合を理解する"
+    ],
+    "sections": [
+      {
+        "heading": "3 サービスの役割",
+        "body": "暗号化や認証情報の管理では、目的の異なる 3 つのサービスがよく登場します。\n・AWS KMS：暗号化キーを作成・管理し、データの暗号化と復号を統合するサービス。\n・AWS Secrets Manager：データベースのパスワードや API キーなどのシークレットを安全に保存し、ローテーションを支援するサービス。\n・AWS Certificate Manager（ACM）：Web サイトや API で使う TLS 証明書を発行・管理するサービス。\n「鍵を管理する KMS」「秘密の値を管理する Secrets Manager」「HTTPS 証明書を管理する ACM」と役割を分けて覚えます。",
+        "glossary": [
+          {
+            "term": "エンベロープ暗号化",
+            "meaning": "データをデータキーで暗号化し、そのデータキーを KMS のキーで暗号化して保存する方式。"
+          },
+          {
+            "term": "シークレット",
+            "meaning": "データベースの認証情報や API キーなど、漏えいすると悪用される秘密の値。"
+          },
+          {
+            "term": "TLS 証明書",
+            "meaning": "HTTPS 通信でサーバーの身元を証明し、通信を暗号化するための電子証明書。"
+          }
+        ]
+      },
+      {
+        "heading": "AWS KMS",
+        "body": "AWS Key Management Service（AWS KMS）は、暗号化キーの作成、保管、ローテーション、アクセス制御を行うマネージドサービスです。KMS キーは鍵ポリシーや IAM ポリシー、グラントで誰が使えるかを制御し、使用履歴は CloudTrail に記録されます。\nKMS はエンベロープ暗号化を支えます。大量のデータはまずデータキーで暗号化し、そのデータキーを KMS キーで暗号化して保存します。S3、EBS、RDS、DynamoDB などのサービスは KMS と統合されており、保存時の暗号化に KMS キーを指定できます。\n用途に応じて、AWS が管理するキーと、利用者が作成・管理するカスタマーマネージドキーを選びます。厳格なコンプライアンスで専有ハードウェアが必要な場合は AWS CloudHSM も検討します。\nKMS キーを削除する場合は、誤削除を防ぐため 7〜30 日の削除待機期間が設けられ、期間中は削除をキャンセルできます。"
+      },
+      {
+        "heading": "AWS Secrets Manager",
+        "body": "Secrets Manager は、データベースの認証情報、API キー、OAuth トークンなどのシークレットを暗号化して保存し、アプリケーションから安全に取得できるようにするサービスです。シークレットは KMS キーで暗号化され、IAM ポリシーで取得できる主体を制限します。\n大きな特徴は、シークレットの自動ローテーションです。たとえば Amazon RDS の認証情報を一定間隔で自動的に新しい値へ変更し、アプリは Secrets Manager から最新値を取得できます。Lambda 関数を使ってカスタムのローテーション処理を実装することもできます。\n複数リージョンへのレプリケーションにも対応しており、アプリの設定値を保存する Systems Manager Parameter Store と比較されます。Parameter Store でも SecureString を保存できますが、Secrets Manager はローテーションやレプリケーションなど、シークレット管理に特化した機能を提供します。"
+      },
+      {
+        "heading": "AWS Certificate Manager（ACM）",
+        "body": "ACM は、HTTPS / TLS 通信に使うサーバー証明書を発行、管理、更新するサービスです。パブリック証明書と、AWS Private CA を使ったプライベート証明書を扱えます。\nACM が発行したパブリック証明書は、DNS 検証またはメール検証でドメインの所有を確認し、期限切れ前に自動更新されます。Application Load Balancer、CloudFront、API Gateway などの AWS サービスに関連付けて使用します。CloudFront で使う証明書は米国東部（バージニア北部）リージョンで発行する必要があるなど、サービスのリージョン要件を確認します。\nACM にインポートした証明書は自動更新の対象外となるため、期限管理を利用者が行う必要があります。内部サービス向けには AWS Private CA でプライベート証明書を発行できます。"
+      },
+      {
+        "heading": "使い分けと SAA 5 観点",
+        "body": "・S3 や EBS のデータを暗号化する鍵、アプリがデータを暗号化・復号する鍵：KMS。\n・データベースのパスワードや外部 API キーを保存し、ローテーションしたい：Secrets Manager。\n・ALB や CloudFront で HTTPS を終端し、証明書を発行・自動更新したい：ACM。\nこれらは代替関係ではなく、組み合わせて使います。たとえば Secrets Manager は内部で KMS キーを使ってシークレットを暗号化し、ALB は ACM の証明書で TLS を終端します。\nSAA 5 観点では、いずれも「セキュリティ」の柱に直結します。最小権限の IAM、シークレットをコードや環境変数に直書きしないこと、KMS キーの削除保護とローテーション、CloudTrail による利用監査が重要です。\nよくある誤解として「KMS にパスワードを保存する」「Secrets Manager が TLS 証明書を発行する」「ACM に保存したデータが自動で暗号化される」があります。鍵、シークレット、証明書の対象を混同しないようにします。"
+      }
+    ],
+    "diagram": {
+      "title": "KMS・Secrets Manager・ACM の連携",
+      "altText": "クライアントが ALB の ACM 証明書で HTTPS 接続し、アプリが Secrets Manager から DB 資格情報を取得し、Secrets Manager は KMS で暗号化される。アプリは KMS を使って S3 や EBS のデータを暗号化・復号し、RDS に接続する図。",
+      "nodes": [
+        {
+          "id": "client",
+          "label": "クライアント",
+          "x": 5,
+          "y": 30,
+          "kind": "actor"
+        },
+        {
+          "id": "alb",
+          "label": "Application Load Balancer",
+          "sublabel": "TLS 終端",
+          "x": 25,
+          "y": 30,
+          "kind": "network"
+        },
+        {
+          "id": "acm",
+          "label": "AWS Certificate Manager",
+          "sublabel": "TLS 証明書",
+          "x": 25,
+          "y": 65,
+          "kind": "security"
+        },
+        {
+          "id": "app",
+          "label": "アプリケーション",
+          "x": 50,
+          "y": 30,
+          "kind": "compute"
+        },
+        {
+          "id": "secrets",
+          "label": "AWS Secrets Manager",
+          "sublabel": "DB 資格情報・ローテーション",
+          "x": 48,
+          "y": 70,
+          "kind": "security"
+        },
+        {
+          "id": "kms",
+          "label": "AWS KMS",
+          "sublabel": "暗号化キー",
+          "x": 75,
+          "y": 50,
+          "kind": "security"
+        },
+        {
+          "id": "data",
+          "label": "S3 / EBS / RDS",
+          "sublabel": "暗号化されたデータ",
+          "x": 92,
+          "y": 30,
+          "kind": "storage"
+        }
+      ],
+      "edges": [
+        {
+          "from": "client",
+          "to": "alb",
+          "label": "HTTPS"
+        },
+        {
+          "from": "acm",
+          "to": "alb",
+          "label": "証明書を関連付け"
+        },
+        {
+          "from": "alb",
+          "to": "app"
+        },
+        {
+          "from": "app",
+          "to": "secrets",
+          "label": "認証情報を取得"
+        },
+        {
+          "from": "secrets",
+          "to": "kms",
+          "label": "KMS で暗号化"
+        },
+        {
+          "from": "app",
+          "to": "kms",
+          "label": "データキーを復号"
+        },
+        {
+          "from": "kms",
+          "to": "data",
+          "label": "保存時暗号化"
+        }
+      ]
+    },
+    "useCases": [
+      "RDS のパスワードを Secrets Manager に保存し、定期的に自動ローテーションする",
+      "ALB で HTTPS を提供するため、ACM でパブリック証明書を発行して自動更新する",
+      "S3 バケットと EBS ボリュームの保存時暗号化にカスタマーマネージドの KMS キーを使う",
+      "CloudFront で配信する静的サイトに ACM の証明書を関連付ける"
+    ],
+    "similarServiceNotes": [
+      "KMS は暗号化キーの管理、Secrets Manager はシークレットの保存とローテーション、ACM は TLS 証明書の管理。対象が異なる。",
+      "Secrets Manager は内部で KMS キーを使ってシークレットを暗号化する。KMS はシークレットそのものを保存するサービスではない。",
+      "Systems Manager Parameter Store は設定値や SecureString の保存に向く。Secrets Manager は自動ローテーションやクロスリージョンレプリケーションなどシークレット特化機能を持つ。",
+      "ACM のパブリック証明書は自動更新されるが、インポートした証明書は利用者が更新する。"
+    ],
+    "examTips": [
+      "「暗号化キーの管理」「エンベロープ暗号化」→ KMS、「DB パスワードの自動ローテーション」→ Secrets Manager、「HTTPS 証明書の自動更新」→ ACM。",
+      "KMS キーのポリシーと IAM、CloudTrail による鍵利用の監査、KMS キーの削除保護を押さえる。",
+      "ACM 証明書は ALB / CloudFront / API Gateway と統合でき、CloudFront 用はバージニア北部リージョンで発行する。",
+      "シークレットをコードや環境変数に直書きしないこと、アプリは IAM ロールで Secrets Manager にアクセスすることが基本。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-09-q1",
+        "question": "Amazon RDS のデータベースパスワードを安全に保存し、定期的に自動ローテーションしたい。最も適切なサービスはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "AWS Certificate Manager（ACM）"
+          },
+          {
+            "id": "b",
+            "text": "Amazon S3"
+          },
+          {
+            "id": "c",
+            "text": "AWS Secrets Manager"
+          },
+          {
+            "id": "d",
+            "text": "AWS CloudTrail"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "Secrets Manager はシークレットを暗号化して保存し、RDS 認証情報の自動ローテーションを支援します。ACM は TLS 証明書、S3 はオブジェクト保存、CloudTrail は監査ログです。"
+      },
+      {
+        "id": "lesson-saa-09-q2",
+        "question": "Application Load Balancer で HTTPS 通信を提供するために、TLS 証明書を発行して自動更新したい。最も適切なサービスはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "AWS KMS"
+          },
+          {
+            "id": "b",
+            "text": "AWS Secrets Manager"
+          },
+          {
+            "id": "c",
+            "text": "AWS Certificate Manager（ACM）"
+          },
+          {
+            "id": "d",
+            "text": "Amazon CloudWatch"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "ACM はパブリック TLS 証明書を発行し、DNS 検証などを通じて自動更新します。ALB や CloudFront と関連付けて HTTPS を提供します。"
+      },
+      {
+        "id": "lesson-saa-09-q3",
+        "question": "Amazon S3 に保存するデータを、カスタマーマネージドキーを使って暗号化したい。使用するサービスはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "AWS Certificate Manager（ACM）"
+          },
+          {
+            "id": "b",
+            "text": "AWS CloudTrail"
+          },
+          {
+            "id": "c",
+            "text": "AWS KMS"
+          },
+          {
+            "id": "d",
+            "text": "Amazon GuardDuty"
+          }
+        ],
+        "correctAnswer": "c",
+        "explanation": "S3 の SSE-KMS 暗号化は AWS KMS のキーを使います。ACM は TLS 証明書、CloudTrail は監査、GuardDuty は脅威検知です。"
+      },
+      {
+        "id": "lesson-saa-09-q4",
+        "question": "AWS KMS の説明として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "暗号化キーを作成・管理し、データの暗号化と復号を統合するサービス"
+          },
+          {
+            "id": "b",
+            "text": "データベースのパスワードを保存して自動ローテーションするサービス"
+          },
+          {
+            "id": "c",
+            "text": "HTTPS 用のサーバー証明書を発行するサービス"
+          },
+          {
+            "id": "d",
+            "text": "S3 バケットのオブジェクトを Glacier へ移行するサービス"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "KMS は暗号化キーの管理と暗号化・復号の統合を担います。Secrets Manager はシークレットの保存とローテーション、ACM は TLS 証明書の発行・管理、S3 ライフサイクルはオブジェクトの移行や削除を担います。"
+      }
+    ],
+    "summary": [
+      "KMS は暗号化キー、Secrets Manager はシークレットの保存とローテーション、ACM は TLS 証明書を管理する。",
+      "KMS はエンベロープ暗号化で S3・EBS・RDS などの保存時暗号化を支える。",
+      "Secrets Manager は RDS 認証情報などを安全に保存し、IAM とローテーションで保護する。",
+      "ACM のパブリック証明書は自動更新され、ALB・CloudFront・API Gateway と統合できる。"
+    ],
+    "relatedServices": [
+      "aws-kms",
+      "aws-secrets-manager",
+      "aws-certificate-manager",
+      "aws-iam",
+      "aws-systems-manager"
+    ],
+    "references": [
+      {
+        "title": "AWS Key Management Service - Overview",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      },
+      {
+        "title": "What is AWS Secrets Manager? - AWS Secrets Manager User Guide",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "title": "AWS Certificate Manager - User Guide",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "lesson-saa-10",
+    "examId": "saa-c03",
+    "domain": "saa-d4",
+    "stageId": "saa-cost-governance",
+    "title": "Well-Architected Framework と実践コスト最適化",
+    "estimatedMinutes": 6,
+    "difficulty": "standard",
+    "objectives": [
+      "AWS Well-Architected Framework の 6 つの柱を説明できる",
+      "Well-Architected Tool の目的と使い方を理解する",
+      "コスト最適化の設計原則と実践手順を説明できる",
+      "コスト最適化と信頼性・性能・セキュリティのトレードオフを判断できる"
+    ],
+    "sections": [
+      {
+        "heading": "6 つの柱",
+        "body": "AWS Well-Architected Framework は、クラウドでシステムを設計・運用する際のベストプラクティスをまとめた指針です。次の 6 つの柱で構成されます。\n1. 運用の優秀性（Operational Excellence）：運用プロセスと自動化、継続的改善。\n2. セキュリティ（Security）：データ保護、権限管理、検出と対応。\n3. 信頼性（Reliability）：障害からの復旧、スケーリング、変更管理。\n4. パフォーマンス効率（Performance Efficiency）：要件に合ったリソースの選定と効率的な利用。\n5. コスト最適化（Cost Optimization）：無駄を避け、価値に見合うコストで運用する。\n6. 持続可能性（Sustainability）：環境への影響を減らす設計と運用。\n柱はどれか 1 つを最大化するのではなく、要件に応じてトレードオフを調整します。",
+        "glossary": [
+          {
+            "term": "Well-Architected Framework",
+            "meaning": "AWS がクラウドアーキテクチャ設計のベストプラクティスを 6 つの柱でまとめた指針。"
+          },
+          {
+            "term": "レンズ",
+            "meaning": "特定の技術領域や業界向けに柱のベストプラクティスを拡張したもの。例：サーバーレスレンズ。"
+          },
+          {
+            "term": "ハイリスク項目（HRI）",
+            "meaning": "Well-Architected レビューで、ビジネスに大きな影響を与える可能性があると特定された問題。"
+          }
+        ]
+      },
+      {
+        "heading": "Well-Architected Tool",
+        "body": "AWS Well-Architected Tool は、ワークロードを 6 つの柱と選択したレンズに照らして自己評価し、ハイリスク項目（HRI）や改善項目を洗い出すサービスです。\n質問に答えると、リスクレベルと改善推奨が表示されます。レビュー結果はマイルストーンとして保存でき、時間経過による改善状況を比較できます。\nツールは評価と記録を支援しますが、構成を自動で修正したり、準拠やコスト削減を保証したりするものではありません。定期的なレビューと、特定した項目への優先順位付け・実装が重要です。"
+      },
+      {
+        "heading": "コスト最適化の設計原則",
+        "body": "コスト最適化の柱では、次のような原則が示されています。\n・クラウド財務管理を実装する：予算、コスト配分、責任の明確化。\n・消費モデルを採用する：使った分だけ支払い、需要に応じてリソースを調整する。\n・全体的な効率を測定する：単価だけでなく、ビジネス成果あたりのコストを把握する。\n・差別化されない重労働への支出をやめる：データセンター運用など、価値を生まない作業をマネージドサービスに任せる。\n・支出を分析し、帰属させる：タグやアカウントでコストを部門・プロジェクト・機能に紐付ける。\nコスト最適化は、単に料金を削るのではなく、リソースを適正化し、価値を生む使い方に投資することです。"
+      },
+      {
+        "heading": "実践的なコスト最適化の進め方",
+        "body": "1. 可視化：AWS Cost Explorer でサービス別・リージョン別・タグ別にコストを分析し、AWS Cost and Usage Report（CUR）で詳細な明細を確認します。コスト配分タグを有効にして、部門やプロジェクトへコストを帰属させます。\n2. 予算と統制：AWS Budgets で予算とアラートを設定し、AWS Organizations の一括請求で複数アカウントの利用量を集約します。\n3. リソースの適正化：AWS Compute Optimizer や AWS Trusted Advisor の推奨を確認し、過剰なサイジングやアイドルリソースを解消します。使っていない EBS ボリューム、古いスナップショット、未使用の Elastic IP などを整理します。\n4. 料金モデル：安定して常時稼働する負荷には Savings Plans やリザーブド、中断を許容できる処理には Spot、予測しにくい短期負荷にはオンデマンドを使います。\n5. ストレージとデータ転送：S3 のライフサイクルでアクセス頻度に合ったクラスへ移行し、不要なリージョン間転送やインターネット向け転送を減らします。CloudFront や VPC エンドポイントの活用も検討します。\n6. 継続的改善：タグ付け、予算、レビューを定期的に回し、コストと使用状況の変化を追います。"
+      },
+      {
+        "heading": "トレードオフとよくある誤解",
+        "body": "コストを下げる判断が、信頼性・セキュリティ・性能を損なうことがあります。たとえば Spot インスタンスは安価ですが中断の可能性があり、バックアップを削れば復旧能力が下がり、暗号化や監査を省略すればセキュリティリスクが上がります。問題文の優先要件（可用性、性能、コスト、運用負荷）を確認し、要件を満たす中でコストを最適化します。\nよくある誤解として「Well-Architected Tool を使えば自動的に最適化される」「最も安いインスタンスタイプを選べば総コストは最小になる」「Savings Plans はどんな負荷にも有効である」「サポートプランはコスト最適化と無関係である」があります。コストはコンピューティング、ストレージ、データ転送、運用の合計で評価し、負荷特性に合わない割引契約は使わないことが重要です。SAA 5 観点では、コスト最適化の判断が他の 4 観点にどう影響するかを必ず確認します。"
+      }
+    ],
+    "diagram": {
+      "title": "Well-Architected Framework の 6 つの柱",
+      "altText": "中央の Well-Architected Framework の周囲に、運用の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性の 6 つの柱が配置された関係図。",
+      "nodes": [
+        {
+          "id": "framework",
+          "label": "Well-Architected Framework",
+          "x": 50,
+          "y": 50,
+          "kind": "framework"
+        },
+        {
+          "id": "ops",
+          "label": "運用の優秀性",
+          "x": 50,
+          "y": 12,
+          "kind": "pillar"
+        },
+        {
+          "id": "sec",
+          "label": "セキュリティ",
+          "x": 82,
+          "y": 30,
+          "kind": "pillar"
+        },
+        {
+          "id": "rel",
+          "label": "信頼性",
+          "x": 82,
+          "y": 70,
+          "kind": "pillar"
+        },
+        {
+          "id": "cost",
+          "label": "コスト最適化",
+          "x": 50,
+          "y": 88,
+          "kind": "pillar"
+        },
+        {
+          "id": "perf",
+          "label": "パフォーマンス効率",
+          "x": 18,
+          "y": 70,
+          "kind": "pillar"
+        },
+        {
+          "id": "sustain",
+          "label": "持続可能性",
+          "x": 18,
+          "y": 30,
+          "kind": "pillar"
+        }
+      ],
+      "edges": [
+        {
+          "from": "framework",
+          "to": "ops"
+        },
+        {
+          "from": "framework",
+          "to": "sec"
+        },
+        {
+          "from": "framework",
+          "to": "rel"
+        },
+        {
+          "from": "framework",
+          "to": "cost"
+        },
+        {
+          "from": "framework",
+          "to": "perf"
+        },
+        {
+          "from": "framework",
+          "to": "sustain"
+        }
+      ]
+    },
+    "useCases": [
+      "新サービスの設計前に Well-Architected Tool でレビューし、信頼性とコストのリスクを洗い出す",
+      "コスト配分タグを全リソースに付け、Cost Explorer で部門別のコストを可視化する",
+      "安定稼働する本番環境に Savings Plans を適用し、中断許容できるバッチには Spot を使う",
+      "Budgets で月次予算と予測超過アラートを設定し、コスト増加を早期に検知する"
+    ],
+    "similarServiceNotes": [
+      "Well-Architected Tool は設計レビューと改善管理、Cost Explorer はコスト分析、Budgets は予算通知、Compute Optimizer はリソースサイジングの推奨を担う。",
+      "Savings Plans / リザーブドは安定した利用の割引、Spot は中断を許容できる処理の低コスト化、オンデマンドは柔軟性重視。",
+      "コスト配分タグはコストの帰属と分析に使い、Organizations の一括請求は複数アカウントの利用量集約と請求管理に使う。",
+      "持続可能性の柱は二酸化炭素排出などを意識した設計・運用を扱い、コスト最適化とは関連するが同じ目的ではない。"
+    ],
+    "examTips": [
+      "6 つの柱（運用の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性）を正確に覚える。",
+      "Well-Architected Tool は自己評価・リスク特定・改善追跡のツールであり、自動修復や準拠保証ではない。",
+      "コスト最適化の実践は「可視化 → 帰属 → 適正化 → 料金モデル選択 → 継続改善」の流れで考える。",
+      "コスト削減策が可用性・性能・セキュリティを損なわないか、問題文の優先要件と照らして判断する。"
+    ],
+    "checkQuestions": [
+      {
+        "id": "lesson-saa-10-q1",
+        "question": "AWS Well-Architected Framework の 6 つの柱に含まれないものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "運用の優秀性"
+          },
+          {
+            "id": "b",
+            "text": "ネットワーク帯域の最大化"
+          },
+          {
+            "id": "c",
+            "text": "持続可能性"
+          },
+          {
+            "id": "d",
+            "text": "コスト最適化"
+          }
+        ],
+        "correctAnswer": "b",
+        "explanation": "6 つの柱は運用の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性です。ネットワーク帯域の最大化は柱ではありません。"
+      },
+      {
+        "id": "lesson-saa-10-q2",
+        "question": "AWS Well-Architected Tool の主な目的として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "ワークロードをベストプラクティスに照らして自己評価し、ハイリスク項目と改善案を特定する"
+          },
+          {
+            "id": "b",
+            "text": "AWS リソースの設定を自動で修正して準拠させる"
+          },
+          {
+            "id": "c",
+            "text": "コストを自動的に半減させる契約を購入する"
+          },
+          {
+            "id": "d",
+            "text": "すべてのリージョンにリソースを自動で複製する"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "Well-Architected Tool は質問への回答を通じてリスクと改善項目を洗い出し、マイルストーンで改善を追跡します。自動修正やコスト保証を行うツールではありません。"
+      },
+      {
+        "id": "lesson-saa-10-q3",
+        "question": "コスト配分タグの主な用途として最も適切なものはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "EC2 インスタンスの CPU 使用率を下げる"
+          },
+          {
+            "id": "b",
+            "text": "S3 バケットの暗号化を自動で有効にする"
+          },
+          {
+            "id": "c",
+            "text": "Auto Scaling の台数を自動で決定する"
+          },
+          {
+            "id": "d",
+            "text": "コストを部門やプロジェクトに帰属させ、Cost Explorer などで分析できるようにする"
+          }
+        ],
+        "correctAnswer": "d",
+        "explanation": "コスト配分タグをリソースに付けると、コストをタグの値ごとに集計・分析できます。性能改善や暗号化、Auto Scaling の制御を行う機能ではありません。"
+      },
+      {
+        "id": "lesson-saa-10-q4",
+        "question": "開始時刻の遅れや中断を許容できる、数時間で終わるバッチ処理のコストを抑えたい。最も適切な料金モデルはどれか。",
+        "options": [
+          {
+            "id": "a",
+            "text": "Spot インスタンスを利用する"
+          },
+          {
+            "id": "b",
+            "text": "3 年間のリザーブドインスタンスを購入する"
+          },
+          {
+            "id": "c",
+            "text": "常時稼働の専有ホストを用意する"
+          },
+          {
+            "id": "d",
+            "text": "オンデマンドで最大サイズのインスタンスを常時起動する"
+          }
+        ],
+        "correctAnswer": "a",
+        "explanation": "中断を許容できるバッチ処理には、低価格な Spot インスタンスが適しています。長期契約や常時専有は、安定稼働が前提のワークロード向けです。"
+      }
+    ],
+    "summary": [
+      "Well-Architected Framework は 6 つの柱でクラウド設計のベストプラクティスを示す。",
+      "Well-Architected Tool は自己評価と改善項目の追跡を支援し、自動修正は行わない。",
+      "コスト最適化は可視化、コスト帰属、予算管理、適正化、料金モデル選択、継続改善のサイクルで進める。",
+      "コスト削減は可用性・性能・セキュリティとのトレードオフを確認し、要件を満たす範囲で行う。"
+    ],
+    "relatedServices": [
+      "aws-well-architected-tool",
+      "aws-cost-explorer",
+      "aws-budgets",
+      "aws-compute-optimizer",
+      "aws-trusted-advisor",
+      "aws-organizations"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework - Overview",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      },
+      {
+        "title": "Cost Optimization Pillar - AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/cost-optimization.html"
+      },
+      {
+        "title": "AWS Well-Architected Tool - User Guide",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  }
+]

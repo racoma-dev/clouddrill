@@ -1,0 +1,1840 @@
+[
+  {
+    "id": "fc-clf-001",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "front": "クラウドコンピューティング",
+    "questionPrompt": "インターネット経由でITリソースをオンデマンドに利用し、使った分だけ支払う提供モデルは？",
+    "back": "クラウドコンピューティング。自社で設備を所有せず利用し、需要に応じて迅速に拡張・縮小できる提供モデル。",
+    "primaryUseCase": "初期投資を抑えて迅速にシステムを構築・拡張したいあらゆるワークロード",
+    "keyPoints": [
+      "固定費を変動費へ転換できる",
+      "弾力性により需要に合わせて拡張・縮小できる",
+      "グローバルなリージョン網で低レイテンシに展開できる"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "オンプレミス（自社設備を所有・運用する形態）",
+      "ハイブリッドクラウド（オンプレミスとクラウドの併用）"
+    ],
+    "tags": [
+      "cloud-concepts",
+      "basics"
+    ],
+    "references": [
+      {
+        "title": "AWS クラウドの概要 (AWS Overview)",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-002",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "front": "AWS リージョン",
+    "questionPrompt": "地理的に離れた場所に独立して配置された、AWSのインフラ拠点の単位は？",
+    "back": "AWSリージョン。複数のアベイラビリティーゾーンを含み、他のリージョンから独立して運用される（例: 東京リージョン）。",
+    "primaryUseCase": "データ所在国の規制対応、災害対策、ユーザー近接配置の選択",
+    "keyPoints": [
+      "各リージョンは複数のAZで構成される",
+      "リージョン間は独立した障害ドメインとなる",
+      "多くのサービスはリージョン単位で提供・課金される"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "アベイラビリティーゾーン（リージョン内の分離されたデータセンター群）",
+      "エッジロケーション（CloudFrontのコンテンツ配信拠点）"
+    ],
+    "tags": [
+      "global-infrastructure",
+      "region"
+    ],
+    "references": [
+      {
+        "title": "AWS グローバルインフラストラクチャ",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-003",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "abbreviation": "AZ",
+    "front": "アベイラビリティーゾーン (AZ)",
+    "questionPrompt": "1つまたは複数のデータセンターから成り、リージョン内で分離された可用性設計の単位は？",
+    "back": "アベイラビリティーゾーン（AZ）。リージョン内で電源・冷却・ネットワークが分離され、AZ間は低レイテンシの専用線で接続される。",
+    "primaryUseCase": "マルチAZ構成で単一データセンター障害に備える",
+    "keyPoints": [
+      "1リージョンに複数のAZが配置される",
+      "AZ間通信は低レイテンシ・高帯域",
+      "AZ単位で障害が分離される"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-rds"
+    ],
+    "confusableTerms": [
+      "リージョン（AZの集合）",
+      "エッジロケーション（エンドユーザーに近い配信拠点）"
+    ],
+    "tags": [
+      "global-infrastructure",
+      "availability"
+    ],
+    "references": [
+      {
+        "title": "AWS グローバルインフラストラクチャ",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/global-infrastructure.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-004",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "front": "エッジロケーション",
+    "questionPrompt": "CloudFront がキャッシュを配置し、ユーザーに近い場所からコンテンツを配信する拠点は？",
+    "back": "エッジロケーション。AWSの大都市圏ネットワーク拠点などに配置され、低レイテンシ配信やDNS応答に使われる。",
+    "primaryUseCase": "CloudFrontによる静的・動的コンテンツの低レイテンシ配信",
+    "keyPoints": [
+      "世界中に多数の拠点が配置される",
+      "リージョンよりエンドユーザーに近い",
+      "リージョン内にもリージョナルエッジキャッシュが置かれる"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "amazon-route-53"
+    ],
+    "confusableTerms": [
+      "リージョン（AZの集合）",
+      "アベイラビリティーゾーン（リージョン内の分離拠点）"
+    ],
+    "tags": [
+      "global-infrastructure",
+      "edge"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-005",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "front": "弾力性（Elasticity）",
+    "questionPrompt": "需要の変化に合わせてリソースを自動的に拡張・縮小し、使った分だけ支払う性質は？",
+    "back": "弾力性。負荷が高いときはリソースを増やし、不要になれば減らして性能とコストのバランスを保つ。",
+    "primaryUseCase": "ピーク時と閑散時の負荷差が大きいWebアプリ",
+    "keyPoints": [
+      "需要に応じた伸縮を重視する概念",
+      "水平スケーリング（台数）と垂直スケーリング（サイズ）がある",
+      "Auto Scalingで自動化できる"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-auto-scaling"
+    ],
+    "confusableTerms": [
+      "スケーラビリティ（需要増に対応して規模を拡大できる能力）",
+      "可用性（障害時にもサービスを継続できる能力）"
+    ],
+    "tags": [
+      "cloud-concepts",
+      "elasticity"
+    ],
+    "references": [
+      {
+        "title": "AWS クラウドの概要 (AWS Overview)",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-006",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "front": "スケーラビリティ",
+    "questionPrompt": "負荷の増加に合わせてシステム全体の処理能力を拡張できる性質は？",
+    "back": "スケーラビリティ。水平スケーリング（台数を増やす）と垂直スケーリング（インスタンス性能を上げる）の2方式がある。",
+    "primaryUseCase": "アクセス増加に備えたシステム拡張設計",
+    "keyPoints": [
+      "水平と垂直の2方式がある",
+      "クラウドでは需要に応じて弾力的に拡張できる",
+      "ボトルネックとなる層（DB等）も合わせて検討する"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "elastic-load-balancing"
+    ],
+    "confusableTerms": [
+      "弾力性（需要に応じて自動的に伸縮する性質）",
+      "パフォーマンス（処理速度や応答時間）"
+    ],
+    "tags": [
+      "cloud-concepts",
+      "scalability"
+    ],
+    "references": [
+      {
+        "title": "AWS クラウドの概要 (AWS Overview)",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-007",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "front": "CapEx と OpEx",
+    "questionPrompt": "設備投資（CapEx）を使用量に応じた運用費（OpEx）へ転換する、クラウドの経済的利点は？",
+    "back": "CapExはサーバー購入などの初期設備投資、OpExは利用量に応じた運用費。クラウドは固定費を変動費へ転換できる。",
+    "primaryUseCase": "初期投資を抑えて事業の資金繰りを改善したい場合",
+    "keyPoints": [
+      "クラウドは使った分だけ支払う",
+      "設備の過剰調達や減価償却の負担を減らせる",
+      "財務上の費用区分の変化として問われる"
+    ],
+    "relatedServices": [
+      "aws-pricing-calculator"
+    ],
+    "confusableTerms": [
+      "TCO（所有コストの総額）",
+      "Savings Plans（一定使用量をコミットする割引料金）"
+    ],
+    "tags": [
+      "cloud-concepts",
+      "economics"
+    ],
+    "references": [
+      {
+        "title": "AWS 料金",
+        "url": "https://aws.amazon.com/pricing/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-008",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "abbreviation": "TCO",
+    "front": "総所有コスト (TCO)",
+    "questionPrompt": "オンプレミスとクラウドの費用比較で、設備・運用・電力・施設などを含む総コストを表す指標は？",
+    "back": "総所有コスト（TCO）。初期費用だけでなく、運用・保守・施設・人件費などライフサイクル全体の費用で比較する。",
+    "primaryUseCase": "クラウド移行のビジネスケース作成",
+    "keyPoints": [
+      "ライフサイクル全体の費用を対象とする",
+      "オンプレミスの隠れた運用費も含める",
+      "AWS Pricing Calculatorで試算できる"
+    ],
+    "relatedServices": [
+      "aws-pricing-calculator"
+    ],
+    "confusableTerms": [
+      "CapEx / OpEx（会計上の費用区分）",
+      "料金単価（1時間あたりの利用料）"
+    ],
+    "tags": [
+      "cloud-concepts",
+      "cost"
+    ],
+    "references": [
+      {
+        "title": "AWS Pricing Calculator",
+        "url": "https://calculator.aws/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-009",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "front": "AWS Well-Architected Framework",
+    "questionPrompt": "AWSが推奨する設計原則とベストプラクティスを6つの柱で整理した枠組みは？",
+    "back": "AWS Well-Architected Framework。運用・セキュリティ・信頼性・性能・コスト・持続可能性の6つの柱で設計を評価する。",
+    "primaryUseCase": "設計レビューと改善点の洗い出し",
+    "keyPoints": [
+      "6つの柱: 運用、セキュリティ、信頼性、性能、コスト、持続可能性",
+      "Well-Architected Toolで自己評価できる",
+      "設計原則とベストプラクティスの質問集で構成される"
+    ],
+    "relatedServices": [
+      "aws-well-architected-tool"
+    ],
+    "confusableTerms": [
+      "AWS Cloud Adoption Framework（組織のクラウド導入を支援する枠組み）",
+      "AWS Prescriptive Guidance（実装ガイダンス集）"
+    ],
+    "tags": [
+      "cloud-concepts",
+      "well-architected"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-010",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "abbreviation": "CAF",
+    "front": "AWS Cloud Adoption Framework (CAF)",
+    "questionPrompt": "クラウド導入に伴う人・プロセス・ガバナンスの変革を、組織全体の観点から支援する枠組みは？",
+    "back": "AWS Cloud Adoption Framework（CAF）。ビジネス・人材・ガバナンス・プラットフォーム・セキュリティ・運用の6観点でクラウド導入を整理する。",
+    "primaryUseCase": "クラウド移行の組織的な戦略立案と変革管理",
+    "keyPoints": [
+      "技術だけでなく人・組織・ガバナンスを含む",
+      "6つのパースペクティブで構成される",
+      "Well-Architectedは個別システムの設計に焦点を当てる"
+    ],
+    "relatedServices": [],
+    "confusableTerms": [
+      "AWS Well-Architected Framework（ワークロード設計の枠組み）",
+      "AWS Migration Hub（移行状況の追跡サービス）"
+    ],
+    "tags": [
+      "cloud-concepts",
+      "governance"
+    ],
+    "references": [
+      {
+        "title": "AWS Cloud Adoption Framework (CAF)",
+        "url": "https://aws.amazon.com/cloud-adoption-framework/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-011",
+    "examId": "clf-c02",
+    "domain": "D1",
+    "category": "cloud-concepts",
+    "abbreviation": "7R",
+    "front": "7つの移行戦略 (7R)",
+    "questionPrompt": "オンプレミスアプリの移行方法を Rehost や Replatform など7通りに分類した戦略は？",
+    "back": "7R（7つの移行戦略）。Rehost、Replatform、Repurchase、Refactor、Retire、Retain、Relocate の7通りで移行方針を選ぶ。",
+    "primaryUseCase": "移行対象アプリごとの移行方式の選定",
+    "keyPoints": [
+      "Rehost: リフト＆シフトでそのまま移行",
+      "Replatform: 一部をマネージドサービスに置き換え",
+      "Retire: 不要化して廃止、Retain: 当面移行せず保持、Relocate: VMware仮想マシンなどを移設"
+    ],
+    "relatedServices": [
+      "aws-application-migration-service",
+      "aws-dms"
+    ],
+    "confusableTerms": [
+      "6つの柱（Well-Architected Frameworkの設計観点）",
+      "AWS Migration Hub（移行プロセスの追跡サービス）"
+    ],
+    "tags": [
+      "cloud-concepts",
+      "migration"
+    ],
+    "references": [
+      {
+        "title": "AWS クラウド移行",
+        "url": "https://aws.amazon.com/migration-and-modernization/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-012",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "serviceId": "aws-iam",
+    "abbreviation": "IAM",
+    "front": "AWS Identity and Access Management (IAM)",
+    "questionPrompt": "AWSのユーザー・グループ・ロール・ポリシーを管理し、アクセス制御を行うサービスは？",
+    "back": "AWS Identity and Access Management（IAM）。誰がどのリソースにどの操作を行えるかをきめ細かく制御する。",
+    "primaryUseCase": "AWSリソースへの認証・認可と最小権限の実現",
+    "keyPoints": [
+      "IAMはグローバルサービスでリージョンに依存しない",
+      "ユーザー、グループ、ロール、ポリシーで構成される",
+      "ルートユーザーは日常利用しない"
+    ],
+    "relatedServices": [
+      "aws-organizations",
+      "aws-iam-identity-center"
+    ],
+    "confusableTerms": [
+      "AWS Organizations（複数アカウントの管理）",
+      "Amazon Cognito（アプリユーザーの認証・認可）"
+    ],
+    "tags": [
+      "security",
+      "iam"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-013",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "front": "IAM ロール",
+    "questionPrompt": "特定のAWSサービスやユーザーに一時的な認証情報を付与し、権限を引き受ける仕組みは？",
+    "back": "IAMロール。長期のアクセスキーを配布せず、引き受け先に期限付きの一時認証情報を渡す。EC2やLambdaにも付与できる。",
+    "primaryUseCase": "EC2・Lambdaへの権限付与、クロスアカウントアクセス",
+    "keyPoints": [
+      "ロールはユーザーに直接紐付けず、必要な主体が引き受ける",
+      "一時認証情報は自動的にローテーションされる",
+      "信頼ポリシーで引き受け元を制御する"
+    ],
+    "relatedServices": [
+      "aws-iam-identity-center",
+      "amazon-ec2"
+    ],
+    "confusableTerms": [
+      "IAMユーザー（長期認証情報を持つ主体）",
+      "リソースベースポリシー（リソース側に付与するポリシー）"
+    ],
+    "tags": [
+      "security",
+      "iam"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド - IAM ロール",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-014",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "front": "IAM ポリシー",
+    "questionPrompt": "IAMの操作を許可・拒否するルールをJSON形式で記述したものは？",
+    "back": "IAMポリシー。Effect・Action・Resource・Condition などの要素で権限を定義する。Principal はリソースベースポリシーで指定する要素で、IDベースポリシーでは使わない。",
+    "primaryUseCase": "ユーザー・グループ・ロールへの権限付与",
+    "keyPoints": [
+      "明示的な拒否は許可より優先される",
+      "最小権限の実現に必須",
+      "アイデンティティベースとリソースベースがあり、Principal はリソースベースでのみ使う"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "confusableTerms": [
+      "IAMロール（権限をまとめた引き受け主体）",
+      "SCP（Organizationsでアカウント権限の上限を設定するポリシー）"
+    ],
+    "tags": [
+      "security",
+      "iam-policy"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド - ポリシー",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-015",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "abbreviation": "MFA",
+    "front": "多要素認証 (MFA)",
+    "questionPrompt": "パスワードに加えて、認証コードやハードウェアキーなど複数の要素で認証する仕組みは？",
+    "back": "多要素認証（MFA）。知識・所有・生体のうち複数の要素を組み合わせ、認証情報の漏洩による不正アクセスを防ぐ。",
+    "primaryUseCase": "ルートユーザーや強い権限を持つIAMユーザーの保護",
+    "keyPoints": [
+      "ルートユーザーと特権ユーザーへのMFAは最優先",
+      "仮想MFAやハードウェアキーに対応する",
+      "パスワード漏洩時のリスクを下げる"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "confusableTerms": [
+      "パスワードポリシー（文字種・長さのルール）",
+      "シングルサインオン（SSO）"
+    ],
+    "tags": [
+      "security",
+      "authentication"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド - MFA",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-016",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "front": "ルートユーザー",
+    "questionPrompt": "アカウント作成時に作成され、すべてのAWSリソースと請求情報に完全なアクセス権を持つ主体は？",
+    "back": "AWSアカウントのルートユーザー。日常業務には使わず、MFAを有効化し、必要な作業時のみ利用する。",
+    "primaryUseCase": "アカウント作成直後の初期設定や請求関連の限定作業",
+    "keyPoints": [
+      "ルートユーザーにはMFAを設定する",
+      "ルートユーザーのアクセスキーを作成しない",
+      "日常操作はIAMの管理ユーザーやロールを使用する"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "confusableTerms": [
+      "IAM管理者ユーザー（管理者権限を付与された通常ユーザー）",
+      "サービスロール（AWSサービスが引き受けるロール）"
+    ],
+    "tags": [
+      "security",
+      "root"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド - ルートユーザー",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-017",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "front": "最小権限の原則",
+    "questionPrompt": "ユーザーやサービスに、業務に必要な最小限の権限だけを与えるセキュリティ原則は？",
+    "back": "最小権限の原則。過剰な権限を避け、侵害時の影響範囲を抑える。IAMポリシーと定期的な棚卸しで維持する。",
+    "primaryUseCase": "IAM設計、サービスロールの権限設計",
+    "keyPoints": [
+      "必要以上のアクセス権を付与しない",
+      "デフォルト拒否を基本とし明示的に許可する",
+      "アクセスキーより一時認証情報を優先する"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "confusableTerms": [
+      "職務分離（業務ごとに権限を分ける統制）",
+      "フェデレーション（外部IDプロバイダーとの認証連携）"
+    ],
+    "tags": [
+      "security",
+      "best-practice"
+    ],
+    "references": [
+      {
+        "title": "IAM ユーザーガイド - セキュリティのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-018",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "front": "責任共有モデル",
+    "questionPrompt": "AWSとお客様の間で、クラウドのセキュリティ責任をどう分担するかを示すモデルは？",
+    "back": "責任共有モデル。AWSが「クラウドのセキュリティ」、お客様が「クラウド内のセキュリティ」を担当する。",
+    "primaryUseCase": "セキュリティ設計・監査・コンプライアンスの前提整理",
+    "keyPoints": [
+      "AWS: 物理施設、ハードウェア、基盤サービスの保護",
+      "お客様: データ、IAM設定、ゲストOS、暗号化設定",
+      "IaaS/PaaS/SaaSでお客様の負担範囲が変わる"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "confusableTerms": [
+      "多層防御（Defense in Depth）",
+      "共同責任モデル（他クラウドの表現）"
+    ],
+    "tags": [
+      "security",
+      "shared-responsibility"
+    ],
+    "references": [
+      {
+        "title": "AWS 責任共有モデル",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-019",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "serviceId": "aws-kms",
+    "abbreviation": "KMS",
+    "front": "AWS Key Management Service (KMS)",
+    "questionPrompt": "AWS上のデータの暗号化キーを作成・管理し、暗号化操作を提供するマネージドサービスは？",
+    "back": "AWS Key Management Service（KMS）。KMSキーを集中管理し、保存データの暗号化とキー利用の監査を容易にする。",
+    "primaryUseCase": "S3・EBS・RDSなどの保存データ暗号化",
+    "keyPoints": [
+      "AWSマネージドキーとカスタマーマネージドキーがある",
+      "キーポリシーとIAMポリシーで利用権限を制御する",
+      "キーの使用はCloudTrailに記録される"
+    ],
+    "relatedServices": [
+      "aws-cloudtrail",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "AWS Certificate Manager（SSL/TLS証明書の管理）",
+      "AWS Secrets Manager（認証情報の保管・ローテーション）"
+    ],
+    "tags": [
+      "security",
+      "encryption"
+    ],
+    "references": [
+      {
+        "title": "AWS KMS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-020",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "serviceId": "aws-certificate-manager",
+    "abbreviation": "ACM",
+    "front": "AWS Certificate Manager (ACM)",
+    "questionPrompt": "AWSのリソースや独自ドメイン向けに、SSL/TLS証明書を発行・管理するサービスは？",
+    "back": "AWS Certificate Manager（ACM）。パブリック証明書の発行と自動更新を提供し、ALBやCloudFrontと連携する。",
+    "primaryUseCase": "Webサイト・APIのHTTPS化（転送中データの暗号化）",
+    "keyPoints": [
+      "ACM発行のパブリック証明書は自動更新される",
+      "CloudFront用証明書は米国東部（バージニア北部）で発行する",
+      "ALBやAPI Gatewayに紐付けて使用する"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "elastic-load-balancing"
+    ],
+    "confusableTerms": [
+      "AWS KMS（保存データの暗号化キー管理）",
+      "AWS Private CA（プライベート証明書の発行）"
+    ],
+    "tags": [
+      "security",
+      "tls"
+    ],
+    "references": [
+      {
+        "title": "AWS Certificate Manager ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-021",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "serviceId": "aws-waf",
+    "abbreviation": "WAF",
+    "front": "AWS WAF",
+    "questionPrompt": "SQLインジェクションやクロスサイトスクリプティングなど、Webアプリへの一般的な攻撃をルールで遮断するサービスは？",
+    "back": "AWS WAF。CloudFront、ALB、API Gatewayなどに適用し、IP・レート・リクエスト内容の条件で通信を許可・拒否する。",
+    "primaryUseCase": "WebアプリケーションのL7層の防御",
+    "keyPoints": [
+      "WAFはHTTP/HTTPSリクエストを検査する",
+      "AWSマネージドルールグループを利用できる",
+      "CloudFrontやALBにアタッチして使う"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "elastic-load-balancing"
+    ],
+    "confusableTerms": [
+      "AWS Shield（DDoS防御）",
+      "セキュリティグループ（L3/L4の仮想ファイアウォール）"
+    ],
+    "tags": [
+      "security",
+      "web-protection"
+    ],
+    "references": [
+      {
+        "title": "AWS WAF デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-022",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "serviceId": "aws-shield",
+    "front": "AWS Shield",
+    "questionPrompt": "EC2やCloudFrontなどに対するDDoS攻撃を検知・緩和するAWSの保護サービスは？",
+    "back": "AWS Shield。Standardは基本的なDDoS保護を全AWS顧客に自動提供し、AdvancedはAWS Shield Response Team（SRT）による24時間365日の支援と高度な保護を提供する。Shield Advancedの利用にはBusiness Support+などの対象サポートプランが必要。",
+    "primaryUseCase": "DDoS攻撃への耐性確保",
+    "keyPoints": [
+      "Shield Standardは追加料金なしで自動適用される",
+      "Shield AdvancedはSRTによる24時間365日の支援と費用保護を含み、対象サポートプラン（Business Support+など）が必要",
+      "WAFと併用して多層防御を構成できる"
+    ],
+    "relatedServices": [
+      "aws-waf",
+      "amazon-cloudfront"
+    ],
+    "confusableTerms": [
+      "AWS WAF（Webリクエストのルールベース防御）",
+      "Amazon GuardDuty（脅威検知）"
+    ],
+    "tags": [
+      "security",
+      "ddos"
+    ],
+    "references": [
+      {
+        "title": "AWS Shield デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-023",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "serviceId": "amazon-guardduty",
+    "front": "Amazon GuardDuty",
+    "questionPrompt": "VPCフローログやCloudTrailなどのデータを分析し、悪意ある活動や不正アクセスを検知するサービスは？",
+    "back": "Amazon GuardDuty。AWSアカウントやワークロードの脅威を継続的に監視し、エージェント不要で検出結果を生成する。",
+    "primaryUseCase": "アカウント侵害・不審なAPI呼び出し・暗号通貨マイニングの検知",
+    "keyPoints": [
+      "エージェントレスで有効化できる",
+      "検出結果をEventBridgeやSecurity Hub CSPMへ連携できる",
+      "ログ分析基盤を自前で構築せず脅威を検知できる"
+    ],
+    "relatedServices": [
+      "aws-cloudtrail",
+      "aws-security-hub"
+    ],
+    "confusableTerms": [
+      "Amazon Inspector（脆弱性スキャン）",
+      "AWS CloudTrail（APIの監査ログ記録）"
+    ],
+    "tags": [
+      "security",
+      "threat-detection"
+    ],
+    "references": [
+      {
+        "title": "Amazon GuardDuty ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-024",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "serviceId": "aws-cloudtrail",
+    "front": "AWS CloudTrail",
+    "questionPrompt": "AWSアカウント内のAPI呼び出しと関連イベントを記録する監査サービスは？",
+    "back": "AWS CloudTrail。誰が、いつ、どのリソースに、どの操作を行ったかをイベント履歴として記録する。",
+    "primaryUseCase": "操作監査、セキュリティ分析、変更履歴の追跡",
+    "keyPoints": [
+      "管理イベントとデータイベントを記録できる",
+      "証跡をS3へ保存し長期保管できる",
+      "CloudWatch LogsやEventBridgeと連携できる"
+    ],
+    "relatedServices": [
+      "amazon-cloudwatch",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "Amazon CloudWatch（メトリクス・ログ監視）",
+      "AWS Config（リソース設定の変更履歴）"
+    ],
+    "tags": [
+      "security",
+      "audit"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudTrail ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-025",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "serviceId": "amazon-inspector",
+    "front": "Amazon Inspector",
+    "questionPrompt": "EC2インスタンスやコンテナイメージ、Lambda関数の脆弱性を継続的にスキャンするサービスは？",
+    "back": "Amazon Inspector。ソフトウェアの脆弱性と意図しないネットワーク露出を評価し、優先度付きの検出事項を提示する。",
+    "primaryUseCase": "ワークロードの脆弱性管理",
+    "keyPoints": [
+      "継続的な自動スキャンを行う",
+      "CVEに基づく脆弱性とネットワーク到達性を評価する",
+      "検出結果をSecurity Hub CSPMやEventBridgeへ連携できる"
+    ],
+    "relatedServices": [
+      "aws-security-hub",
+      "aws-lambda"
+    ],
+    "confusableTerms": [
+      "Amazon GuardDuty（脅威検知）",
+      "Amazon Macie（S3の機密データ検出）"
+    ],
+    "tags": [
+      "security",
+      "vulnerability"
+    ],
+    "references": [
+      {
+        "title": "Amazon Inspector ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-026",
+    "examId": "clf-c02",
+    "domain": "D2",
+    "category": "security",
+    "serviceId": "amazon-macie",
+    "front": "Amazon Macie",
+    "questionPrompt": "Amazon S3内の個人情報や認証情報などの機密データを検出し、データ保護を支援するサービスは？",
+    "back": "Amazon Macie。機械学習とパターンマッチングでS3バケット内の機密データを検出し、露出リスクを評価する。",
+    "primaryUseCase": "S3に保存された機密情報の棚卸しと保護",
+    "keyPoints": [
+      "S3向けのデータセキュリティサービスである",
+      "機密データの検出結果とバケット評価を提供する",
+      "GuardDutyやInspectorとは役割が異なる"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "aws-security-hub"
+    ],
+    "confusableTerms": [
+      "Amazon GuardDuty（脅威検知）",
+      "Amazon Inspector（脆弱性スキャン）"
+    ],
+    "tags": [
+      "security",
+      "data-protection"
+    ],
+    "references": [
+      {
+        "title": "Amazon Macie ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-027",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "compute",
+    "serviceId": "amazon-ec2",
+    "abbreviation": "EC2",
+    "front": "Amazon Elastic Compute Cloud (EC2)",
+    "questionPrompt": "クラウド上でサイズ変更可能な仮想サーバーを提供するAWSサービスは？",
+    "back": "Amazon Elastic Compute Cloud（EC2）。スケーラブルな仮想コンピューティング環境を提供するIaaS型サービス。",
+    "primaryUseCase": "Webアプリ、バッチ処理、OSレベルのカスタマイズが必要なワークロード",
+    "keyPoints": [
+      "オンデマンド・Savings Plans・リザーブドインスタンス・Spotの料金オプションがある",
+      "AMIを使って環境を複製できる",
+      "インスタンスタイプでCPU・メモリ・ネットワーク性能を選ぶ"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-ecs"
+    ],
+    "confusableTerms": [
+      "AWS Lambda（サーバーレス関数）",
+      "Amazon Lightsail（定額の簡易VPS）"
+    ],
+    "tags": [
+      "compute",
+      "ec2"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-028",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "compute",
+    "serviceId": "aws-lambda",
+    "front": "AWS Lambda",
+    "questionPrompt": "サーバーのプロビジョニングなしでコードを実行でき、リクエスト時のみ課金されるコンピュートサービスは？",
+    "back": "AWS Lambda。イベント駆動でコードを実行するサーバーレスコンピュート。実行時間とリクエスト数に応じて課金される。",
+    "primaryUseCase": "APIバックエンド、S3イベント処理、リアルタイムデータ変換",
+    "keyPoints": [
+      "サーバー管理が不要",
+      "最大実行時間などの制限がある",
+      "SQS・S3・EventBridgeなど多くのイベントソースに対応する"
+    ],
+    "relatedServices": [
+      "amazon-api-gateway",
+      "amazon-sqs"
+    ],
+    "confusableTerms": [
+      "Amazon ECS（コンテナオーケストレーション）",
+      "AWS Fargate（サーバーレスコンテナ実行基盤）"
+    ],
+    "tags": [
+      "compute",
+      "serverless"
+    ],
+    "references": [
+      {
+        "title": "AWS Lambda デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-029",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "containers",
+    "serviceId": "amazon-ecs",
+    "abbreviation": "ECS",
+    "front": "Amazon Elastic Container Service (ECS)",
+    "questionPrompt": "DockerコンテナをAWS上で実行・管理するためのコンテナオーケストレーションサービスは？",
+    "back": "Amazon Elastic Container Service（ECS）。コンテナの配置・スケーリング・管理を行う。EC2起動タイプとFargate起動タイプがある。",
+    "primaryUseCase": "マイクロサービスのコンテナ運用",
+    "keyPoints": [
+      "AWS Fargateを使うとサーバー管理なしで実行できる",
+      "タスク定義でコンテナ設定を記述する",
+      "Kubernetesを使う場合はAmazon EKSを選ぶ"
+    ],
+    "relatedServices": [
+      "aws-fargate",
+      "aws-lambda"
+    ],
+    "confusableTerms": [
+      "Amazon EKS（Kubernetesマネージドサービス）",
+      "AWS Lambda（関数実行基盤）"
+    ],
+    "tags": [
+      "compute",
+      "containers"
+    ],
+    "references": [
+      {
+        "title": "Amazon ECS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-030",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "storage",
+    "serviceId": "amazon-s3",
+    "abbreviation": "S3",
+    "front": "Amazon Simple Storage Service (S3)",
+    "questionPrompt": "インターネット経由でアクセスできる、無制限に拡張可能なオブジェクトストレージは？",
+    "back": "Amazon Simple Storage Service（S3）。オブジェクトをバケットに保存するストレージで、高い耐久性とスケーラビリティを持つ。",
+    "primaryUseCase": "静的コンテンツ配信、バックアップ、データレイク、ログ保存",
+    "keyPoints": [
+      "オブジェクトストレージで、階層型ディレクトリではない",
+      "バケット名はグローバルで一意",
+      "バージョニング・ライフサイクル・暗号化を設定できる"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-efs"
+    ],
+    "confusableTerms": [
+      "Amazon EBS（EC2向けブロックストレージ）",
+      "Amazon EFS（Linux向け共有ファイルストレージ）"
+    ],
+    "tags": [
+      "storage",
+      "s3"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-031",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "storage",
+    "serviceId": "amazon-ebs",
+    "abbreviation": "EBS",
+    "front": "Amazon Elastic Block Store (EBS)",
+    "questionPrompt": "EC2インスタンスにアタッチして使う、ネットワーク接続のブロックストレージは？",
+    "back": "Amazon Elastic Block Store（EBS）。AZ内でレプリケーションされるボリュームをEC2にアタッチして使う。",
+    "primaryUseCase": "EC2のOSボリュームやデータベースの永続ストレージ",
+    "keyPoints": [
+      "EC2インスタンスと同じAZに配置する",
+      "スナップショットでS3にバックアップできる",
+      "gp3・io2などボリュームタイプを選べる"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "Amazon S3（オブジェクトストレージ）",
+      "Amazon EFS（共有ファイルストレージ）"
+    ],
+    "tags": [
+      "storage",
+      "ebs"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-032",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "storage",
+    "serviceId": "amazon-efs",
+    "abbreviation": "EFS",
+    "front": "Amazon Elastic File System (EFS)",
+    "questionPrompt": "複数のLinux EC2インスタンスから同時にマウントできる、フルマネージドの共有ファイルストレージは？",
+    "back": "Amazon Elastic File System（EFS）。NFSv4をサポートし、複数AZから同時アクセスできる伸縮自在なファイルストレージ。",
+    "primaryUseCase": "共有ファイル、Webコンテンツ、コンテナの永続ストレージ",
+    "keyPoints": [
+      "複数のEC2やコンテナから同時にマウントできる",
+      "マルチAZで可用性を確保できる",
+      "Windows向けの共有ファイルにはAmazon FSxを使う"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-ecs"
+    ],
+    "confusableTerms": [
+      "Amazon FSx（Windows/SMB等のファイルストレージ）",
+      "Amazon EBS（単一AZのブロックストレージ）"
+    ],
+    "tags": [
+      "storage",
+      "efs"
+    ],
+    "references": [
+      {
+        "title": "Amazon EFS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-033",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "database",
+    "serviceId": "amazon-rds",
+    "abbreviation": "RDS",
+    "front": "Amazon Relational Database Service (RDS)",
+    "questionPrompt": "MySQL・PostgreSQL・SQL Serverなどのリレーショナルデータベースをマネージドで提供するサービスは？",
+    "back": "Amazon Relational Database Service（RDS）。バックアップやパッチ適用、マルチAZ構成をAWSが支援する。",
+    "primaryUseCase": "既存のリレーショナルDBを使う業務アプリ",
+    "keyPoints": [
+      "マルチAZ配置で高可用性を確保できる",
+      "リードレプリカで読み取り性能を拡張できる",
+      "MySQL互換の高性能版としてAuroraがある"
+    ],
+    "relatedServices": [
+      "amazon-aurora",
+      "amazon-dynamodb"
+    ],
+    "confusableTerms": [
+      "Amazon DynamoDB（NoSQLキーバリュー/ドキュメントDB）",
+      "Amazon Redshift（分析用データウェアハウス）"
+    ],
+    "tags": [
+      "database",
+      "rds"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-034",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "database",
+    "serviceId": "amazon-dynamodb",
+    "front": "Amazon DynamoDB",
+    "questionPrompt": "フルマネージドでサーバーレスの、ミリ秒台のレイテンシを提供するキーバリュー／ドキュメントデータベースは？",
+    "back": "Amazon DynamoDB。パーティションキーとソートキーでデータを管理し、水平スケーリングするNoSQLデータベース。",
+    "primaryUseCase": "高トラフィックなWebアプリ、ゲーム、IoTの状態管理",
+    "keyPoints": [
+      "サーバー管理が不要",
+      "オンデマンドとプロビジョンドのキャパシティモードがある",
+      "DynamoDB Streamsで変更をイベント連携できる"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-api-gateway"
+    ],
+    "confusableTerms": [
+      "Amazon RDS（リレーショナルDB）",
+      "Amazon ElastiCache（インメモリキャッシュ）"
+    ],
+    "tags": [
+      "database",
+      "dynamodb"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-035",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "database",
+    "serviceId": "amazon-redshift",
+    "front": "Amazon Redshift",
+    "questionPrompt": "ペタバイト規模の分析クエリを並列処理する、マネージドなデータウェアハウスは？",
+    "back": "Amazon Redshift。列指向ストレージと並列処理で大規模データの分析を高速化するデータウェアハウス。",
+    "primaryUseCase": "BI・分析基盤、データレイクとの連携分析",
+    "keyPoints": [
+      "分析向けの列指向データウェアハウス",
+      "Redshift SpectrumでS3のデータを直接クエリできる",
+      "実運用DBではなく分析ワークロードに使う"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "aws-glue"
+    ],
+    "confusableTerms": [
+      "Amazon RDS（OLTP向けリレーショナルDB）",
+      "Amazon Athena（S3上のデータへのサーバーレスSQLクエリ）"
+    ],
+    "tags": [
+      "database",
+      "analytics"
+    ],
+    "references": [
+      {
+        "title": "Amazon Redshift 管理ガイド",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-036",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "networking",
+    "serviceId": "amazon-vpc",
+    "abbreviation": "VPC",
+    "front": "Amazon Virtual Private Cloud (VPC)",
+    "questionPrompt": "AWS上に論理的に分離された仮想ネットワークを作成できるサービスは？",
+    "back": "Amazon Virtual Private Cloud（VPC）。CIDRブロックを指定し、サブネット・ルートテーブル・ゲートウェイでネットワークを設計する。",
+    "primaryUseCase": "AWSリソースのネットワーク分離と接続設計",
+    "keyPoints": [
+      "リージョン単位で作成する",
+      "パブリックサブネットとプライベートサブネットを設計できる",
+      "セキュリティグループとネットワークACLで通信を制御する"
+    ],
+    "relatedServices": [
+      "amazon-route-53",
+      "elastic-load-balancing"
+    ],
+    "confusableTerms": [
+      "AWS Direct Connect（専用線接続）",
+      "AWS Transit Gateway（複数VPCの集約接続）"
+    ],
+    "tags": [
+      "networking",
+      "vpc"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-037",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "networking",
+    "serviceId": "amazon-vpc",
+    "abbreviation": "IGW",
+    "front": "インターネットゲートウェイ (IGW)",
+    "questionPrompt": "VPCをインターネットに接続し、パブリックサブネットの通信を可能にするゲートウェイは？",
+    "back": "インターネットゲートウェイ（IGW）。VPCに1つアタッチし、パブリックIPを持つリソースとインターネット間の通信を可能にする。",
+    "primaryUseCase": "パブリックサブネットのWebサーバーをインターネット公開する",
+    "keyPoints": [
+      "VPCに1つアタッチできる",
+      "水平スケールで冗長化されている",
+      "NATゲートウェイはプライベートサブネットの送信通信に使う"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-route-53"
+    ],
+    "confusableTerms": [
+      "NATゲートウェイ（プライベートサブネットからの外向き通信）",
+      "VPCピアリング（VPC間の直接接続）"
+    ],
+    "tags": [
+      "networking",
+      "igw"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド - インターネットゲートウェイ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-038",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "networking",
+    "serviceId": "amazon-vpc",
+    "front": "NAT ゲートウェイ",
+    "questionPrompt": "プライベートサブネット内のリソースが、インターネットへ外向き通信できるようにするマネージドゲートウェイは？",
+    "back": "NATゲートウェイ。パブリックサブネットに配置し、プライベートサブネットのインスタンスの送信通信を中継する。AZを指定するゾーン型は単一AZに配置され、Regional NAT Gatewayは複数AZに対応する。",
+    "primaryUseCase": "プライベートサブネットのEC2からのソフトウェア更新や外部API呼び出し",
+    "keyPoints": [
+      "パブリックサブネットに配置する",
+      "内向きの接続は受け付けない",
+      "データ処理量に応じた課金が発生する",
+      "ゾーン型は単一AZ、Regional NAT Gatewayは複数AZに対応する"
+    ],
+    "relatedServices": [
+      "amazon-vpc",
+      "amazon-route-53"
+    ],
+    "confusableTerms": [
+      "インターネットゲートウェイ（双方向のインターネット接続）",
+      "NATインスタンス（EC2で自前構築するNAT）",
+      "Regional NAT Gateway（複数AZ対応のNATゲートウェイ）"
+    ],
+    "tags": [
+      "networking",
+      "nat"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド - NAT ゲートウェイ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-039",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "networking",
+    "serviceId": "elastic-load-balancing",
+    "abbreviation": "ALB",
+    "front": "Application Load Balancer (ALB)",
+    "questionPrompt": "HTTP/HTTPSリクエストをURLパスやホスト名で振り分ける、レイヤー7のロードバランサーは？",
+    "back": "Application Load Balancer（ALB）。HTTP/HTTPSのL7でルーティングし、複数AZのターゲットへ負荷分散する。",
+    "primaryUseCase": "Webアプリのトラフィック分散とパスベースルーティング",
+    "keyPoints": [
+      "レイヤー7（HTTP/HTTPS）で動作する",
+      "パス・ホスト・ヘッダーでルーティングできる",
+      "ターゲットグループでEC2やLambdaを登録する"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-route-53"
+    ],
+    "confusableTerms": [
+      "Network Load Balancer（L4のTCP/UDP負荷分散）",
+      "Amazon CloudFront（CDN）"
+    ],
+    "tags": [
+      "networking",
+      "load-balancing"
+    ],
+    "references": [
+      {
+        "title": "Application Load Balancer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-040",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "networking",
+    "serviceId": "amazon-cloudfront",
+    "front": "Amazon CloudFront",
+    "questionPrompt": "エッジロケーションからコンテンツをキャッシュ配信し、レイテンシを下げるCDNサービスは？",
+    "back": "Amazon CloudFront。世界中のエッジロケーションから静的・動的コンテンツを配信するCDNで、S3やALBをオリジンにできる。",
+    "primaryUseCase": "静的サイトの高速配信、動的コンテンツのエッジ処理",
+    "keyPoints": [
+      "エッジでコンテンツをキャッシュする",
+      "Origin Access Control（OAC）でS3への直接アクセスを制限できる",
+      "ACMでHTTPS証明書を設定できる"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-route-53"
+    ],
+    "confusableTerms": [
+      "AWS Global Accelerator（ネットワーク層の高速化）",
+      "Amazon Route 53（DNSサービス）"
+    ],
+    "tags": [
+      "networking",
+      "cdn"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-041",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "networking",
+    "serviceId": "amazon-route-53",
+    "front": "Amazon Route 53",
+    "questionPrompt": "ドメイン名の登録とDNSレコード管理を行い、トラフィックをルーティングするサービスは？",
+    "back": "Amazon Route 53。可用性の高いDNSサービスで、フェイルオーバーやレイテンシ、地理位置情報などのルーティングポリシーを提供する。",
+    "primaryUseCase": "ドメイン管理、DNS名前解決、可用性を高めるルーティング",
+    "keyPoints": [
+      "DNSサービスに加えドメイン登録も扱う",
+      "ヘルスチェックとフェイルオーバールーティングがある",
+      "プライベートホストゾーンでVPC内の名前解決もできる"
+    ],
+    "relatedServices": [
+      "amazon-cloudfront",
+      "elastic-load-balancing"
+    ],
+    "confusableTerms": [
+      "Amazon CloudFront（CDN）",
+      "Route 53 Resolver（ハイブリッドDNS）"
+    ],
+    "tags": [
+      "networking",
+      "dns"
+    ],
+    "references": [
+      {
+        "title": "Amazon Route 53 デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-042",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "integration",
+    "serviceId": "amazon-sqs",
+    "abbreviation": "SQS",
+    "front": "Amazon Simple Queue Service (SQS)",
+    "questionPrompt": "マイクロサービス間でメッセージを非同期にバッファリングし、疎結合化するマネージドキューサービスは？",
+    "back": "Amazon Simple Queue Service（SQS）。送信側と処理側を分離し、標準キューとFIFOキューの2種類を提供する。",
+    "primaryUseCase": "非同期処理、負荷平準化、コンポーネント間の疎結合",
+    "keyPoints": [
+      "標準キューは高いスループットと少なくとも1回の配信",
+      "FIFOキューは順序と重複排除を保証する",
+      "デッドレターキューで失敗メッセージを隔離できる"
+    ],
+    "relatedServices": [
+      "aws-lambda",
+      "amazon-sns"
+    ],
+    "confusableTerms": [
+      "Amazon SNS（pub/sub通知）",
+      "Amazon Kinesis Data Streams（リアルタイムストリーム）"
+    ],
+    "tags": [
+      "integration",
+      "sqs"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-043",
+    "examId": "clf-c02",
+    "domain": "D3",
+    "category": "management",
+    "serviceId": "aws-cloudformation",
+    "front": "AWS CloudFormation",
+    "questionPrompt": "AWSリソースをテンプレートとしてコードで定義し、一貫した方法でプロビジョニングするサービスは？",
+    "back": "AWS CloudFormation。JSONやYAMLのテンプレートでリソースを宣言し、スタックとして作成・更新・削除する。",
+    "primaryUseCase": "インフラストラクチャのコード化（IaC）と環境の再現",
+    "keyPoints": [
+      "テンプレートでインフラを再現可能にできる",
+      "スタック単位で更新・ロールバックを管理する",
+      "ドリフト検出で実際の構成との差分を確認できる"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-s3"
+    ],
+    "confusableTerms": [
+      "AWS Elastic Beanstalk（アプリ実行環境の自動構築）",
+      "AWS Systems Manager（運用管理・パッチ適用・パラメータ管理の自動化）"
+    ],
+    "tags": [
+      "management",
+      "iac"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudFormation ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-044",
+    "examId": "clf-c02",
+    "domain": "D4",
+    "category": "billing",
+    "abbreviation": "RI",
+    "front": "リザーブドインスタンス (RI)",
+    "questionPrompt": "特定のインスタンスファミリーを1年または3年契約し、オンデマンドより割引を受ける料金モデルは？",
+    "back": "リザーブドインスタンス（RI）。一定期間の利用をコミットして割引を得る。StandardとConvertibleの種類がある。",
+    "primaryUseCase": "長期間安定稼働するEC2・RDS・ElastiCacheなどのコスト削減",
+    "keyPoints": [
+      "1年または3年の契約期間を選ぶ",
+      "Standardは割引率が高く、Convertibleは柔軟性が高い",
+      "前払い・一部前払い・後払いの支払いオプションがある"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-cost-explorer"
+    ],
+    "confusableTerms": [
+      "Savings Plans（使用量をコミットする柔軟な割引モデル）",
+      "Spotインスタンス（需給に基づくスポット料金で空き容量を利用する低コスト方式）"
+    ],
+    "tags": [
+      "billing",
+      "ri"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド - リザーブドインスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-045",
+    "examId": "clf-c02",
+    "domain": "D4",
+    "category": "billing",
+    "front": "Savings Plans",
+    "questionPrompt": "1年または3年の一定使用量（$/時間）をコミットし、オンデマンドより割引を受ける柔軟な料金モデルは？",
+    "back": "Savings Plans。1年または3年の期間で$/時間の使用量をコミットする。Compute、EC2 Instance、SageMaker AIの種類がある。",
+    "primaryUseCase": "EC2・Lambda・Fargate・SageMaker AIの安定利用分のコスト削減",
+    "keyPoints": [
+      "Compute Savings Plansはリージョンやファミリーをまたいで適用できる",
+      "EC2 Instance Savings Plansは特定ファミリー・リージョンに限定される",
+      "期間は1年または3年を選び、SageMaker AI Savings Plansもある"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-lambda"
+    ],
+    "confusableTerms": [
+      "リザーブドインスタンス（特定のインスタンスに紐づく割引）",
+      "Spotインスタンス（中断可能な低コスト利用）"
+    ],
+    "tags": [
+      "billing",
+      "savings-plans"
+    ],
+    "references": [
+      {
+        "title": "Savings Plans ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-046",
+    "examId": "clf-c02",
+    "domain": "D4",
+    "category": "billing",
+    "front": "Spot インスタンス",
+    "questionPrompt": "AWSの余剰コンピュート容量をオンデマンドより低料金で利用できるが、中断される可能性があるEC2の料金方式は？",
+    "back": "Spotインスタンス。大幅な割引が得られる一方、容量不足時にAWSが2分前通知で中断する可能性がある。",
+    "primaryUseCase": "中断に強いバッチ処理、CI/CD、ステートレスな分散処理",
+    "keyPoints": [
+      "オンデマンドより大幅に割引される",
+      "中断通知を受けてチェックポイントを保存できる",
+      "長期間安定稼働が必須のシステムには向かない"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-auto-scaling"
+    ],
+    "confusableTerms": [
+      "リザーブドインスタンス（安定利用向けの割引）",
+      "Savings Plans（使用量コミット型の割引）"
+    ],
+    "tags": [
+      "billing",
+      "spot"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド - Spot インスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-047",
+    "examId": "clf-c02",
+    "domain": "D4",
+    "category": "billing",
+    "front": "AWS 無料利用枠 (Free Tier)",
+    "questionPrompt": "新規アカウント向けに、クレジットや常時無料枠でAWS利用を試せる仕組みは？",
+    "back": "AWS無料利用枠（Free Tier）。2025年7月以降は新規アカウント向け最大$200クレジット（サインアップ時$100＋学習タスク完了で最大$100）を使える6か月間のFreeプラン／Paidプラン、常時無料（Always Free、30種以上のサービス）、短期トライアルで構成される。旧12か月間無料トライアルは過去の制度。",
+    "primaryUseCase": "学習・検証・小規模アプリの初期コスト抑制",
+    "keyPoints": [
+      "新規アカウントは最大$200のクレジットを利用できる（サインアップ時$100＋学習タスクで最大$100）",
+      "Freeプランは6か月間、Always Freeは30種以上のサービスが対象",
+      "提供枠を超えた利用は通常料金が課金され、Budgetsで費用アラートを設定できる"
+    ],
+    "relatedServices": [
+      "aws-budgets"
+    ],
+    "confusableTerms": [
+      "Always Free（常時無料枠）",
+      "AWS Credits（利用クレジット）"
+    ],
+    "tags": [
+      "billing",
+      "free-tier"
+    ],
+    "references": [
+      {
+        "title": "AWS 無料利用枠",
+        "url": "https://aws.amazon.com/free/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-048",
+    "examId": "clf-c02",
+    "domain": "D4",
+    "category": "billing",
+    "serviceId": "aws-budgets",
+    "front": "AWS Budgets",
+    "questionPrompt": "コストや使用量の上限を設定し、しきい値を超えたときに通知やアクションを実行できるサービスは？",
+    "back": "AWS Budgets。月額予算や使用量のしきい値を設定し、メール通知やSystems Managerアクションなどを自動実行できる。",
+    "primaryUseCase": "予算超過の防止とコスト監視",
+    "keyPoints": [
+      "予算・使用量・ Savings Plansのカバレッジなどを監視できる",
+      "しきい値到達時にアラートを送れる",
+      "Cost Explorerの予測に基づく通知も設定できる"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer"
+    ],
+    "confusableTerms": [
+      "AWS Cost Explorer（コストの分析・可視化）",
+      "AWS Cost and Usage Report（詳細な請求データの出力）"
+    ],
+    "tags": [
+      "billing",
+      "budgets"
+    ],
+    "references": [
+      {
+        "title": "AWS Budgets",
+        "url": "https://aws.amazon.com/aws-cost-management/aws-budgets/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-049",
+    "examId": "clf-c02",
+    "domain": "D4",
+    "category": "billing",
+    "serviceId": "aws-cost-explorer",
+    "front": "AWS Cost Explorer",
+    "questionPrompt": "過去のAWS利用料金と使用量をグラフで可視化し、将来のコストを予測するサービスは？",
+    "back": "AWS Cost Explorer。サービス別・タグ別にコストを分析し、月単位や日単位で推移を確認できる。",
+    "primaryUseCase": "コストの傾向分析、予算策定、コスト最適化の優先順位付け",
+    "keyPoints": [
+      "最大13か月分の過去データや予測を表示できる",
+      "タグやサービス、アカウントでフィルタ・グループ化できる",
+      "Savings Plansの推奨事項も確認できる"
+    ],
+    "relatedServices": [
+      "aws-budgets",
+      "aws-cost-explorer"
+    ],
+    "confusableTerms": [
+      "AWS Budgets（しきい値での通知・制御）",
+      "AWS Cost and Usage Report（最も詳細な明細データ）"
+    ],
+    "tags": [
+      "billing",
+      "cost-explorer"
+    ],
+    "references": [
+      {
+        "title": "AWS Cost Explorer",
+        "url": "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "fc-clf-050",
+    "examId": "clf-c02",
+    "domain": "D4",
+    "category": "support",
+    "front": "AWS Support プラン",
+    "questionPrompt": "Basic・Business Support+・Enterprise・Unified Operations など、サポート内容と応答時間のレベルを選べる仕組みは？",
+    "back": "AWS Support プラン。現行は Basic Support、Business Support+、Enterprise Support、Unified Operations の4種類。上位プランは応答時間、TAM支援、Trusted Advisorの範囲が異なる。旧Developer / Business / Enterprise On-Rampは2027年1月1日終了予定。",
+    "primaryUseCase": "本番運用の技術支援やSLA要件に応じたサポート選択",
+    "keyPoints": [
+      "Basic Supportは無料でアカウント・請求支援を含む",
+      "Business Support+は24時間365日のクラウドサポートエンジニア、重大障害30分以内の応答、全Trusted Advisorチェックを含む",
+      "Enterprise SupportはTAMと15分以内の応答、Unified Operationsは5分以内の応答を提供する",
+      "旧Developer / Business / Enterprise On-Rampは2027年1月1日に終了予定"
+    ],
+    "relatedServices": [
+      "aws-trusted-advisor"
+    ],
+    "confusableTerms": [
+      "AWS Trusted Advisor（ベストプラクティス診断）",
+      "AWS Enterprise Support（TAMによる支援）",
+      "旧Developerサポート（2027年1月1日終了予定）"
+    ],
+    "tags": [
+      "support",
+      "plans"
+    ],
+    "references": [
+      {
+        "title": "AWS Support プラン",
+        "url": "https://aws.amazon.com/premiumsupport/plans/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  }
+]

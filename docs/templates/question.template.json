@@ -1,0 +1,124 @@
+[
+  {
+    "id": "clf-d01-9001",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d1",
+    "category": "template-example",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "クラウドコンピューティングの料金モデルの説明として最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "opt-1",
+        "text": "使った分だけ支払う従量課金の考え方を取り入れられる。"
+      },
+      {
+        "id": "opt-2",
+        "text": "サーバーの購入費用が常に固定費として発生する。"
+      },
+      {
+        "id": "opt-3",
+        "text": "利用者が物理サーバーの設置場所をすべて決める必要がある。"
+      },
+      {
+        "id": "opt-4",
+        "text": "需要に関係なく容量を事前に確保し続ける必要がある。"
+      }
+    ],
+    "correctAnswers": [
+      "opt-1"
+    ],
+    "explanation": "正解は「使った分だけ支払う従量課金の考え方を取り入れられる。」です。クラウドでは利用量に応じた料金モデルを選べるため、固定費を変動費へ置き換えやすくなります。「サーバーの購入費用が常に固定費として発生する。」はオンプレミス寄りの説明、「利用者が物理サーバーの設置場所をすべて決める必要がある。」はクラウドの利点と逆の説明、「需要に関係なく容量を事前に確保し続ける必要がある。」は容量の推測が不要になる利点と逆の説明です。",
+    "optionExplanations": {
+      "opt-1": "正解です。利用量に応じた支払いを選べる点が、クラウドの料金モデルの特徴です。",
+      "opt-2": "不正解です。クラウドでは固定費を変動費へ置き換えやすくなります。",
+      "opt-3": "不正解です。物理設備の管理はクラウド事業者が担当し、利用者はリソースを選択して使います。",
+      "opt-4": "不正解です。クラウドでは需要に合わせてリソースを増減できるため、過剰な事前確保を避けやすくなります。"
+    },
+    "keyPoints": [
+      "クラウドの料金は利用量に応じた変動費を中心に設計できる。",
+      "固定費と変動費の違いを、設備購入と従量課金の対比で理解する。",
+      "問題文の条件と選択肢の内容を対応させて判断する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "template",
+      "cloud-pricing"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Six advantages of cloud computing",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+      }
+    ],
+    "reviewStatus": "draft",
+    "lastVerifiedAt": null,
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d01-9001",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d1",
+    "category": "template-example",
+    "difficulty": "standard",
+    "type": "multiple",
+    "scenario": "テンプレート例: 保存データを暗号化し、アクセスを最小限に抑えたい。",
+    "question": "要件を満たすために実施すべき内容を2つ選びなさい。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "opt-a",
+        "text": "保存時の暗号化を有効にする。"
+      },
+      {
+        "id": "opt-b",
+        "text": "すべての利用者に管理者権限を付与する。"
+      },
+      {
+        "id": "opt-c",
+        "text": "必要な操作だけを許可する最小権限のポリシーを付与する。"
+      },
+      {
+        "id": "opt-d",
+        "text": "アクセスログの記録を無効にする。"
+      }
+    ],
+    "correctAnswers": [
+      "opt-a",
+      "opt-c"
+    ],
+    "explanation": "正解は「保存時の暗号化を有効にする。」と「必要な操作だけを許可する最小権限のポリシーを付与する。」の2つです。データ保護には保存時の暗号化が有効で、アクセス制御には最小権限の考え方が必要です。「すべての利用者に管理者権限を付与する。」は権限が過剰になり、「アクセスログの記録を無効にする。」は監査に必要な記録を失うため不適切です。",
+    "optionExplanations": {
+      "opt-a": "正解です。保存データを保護する基本的な対策です。",
+      "opt-b": "不正解です。全員へ管理者権限を付与すると、誤操作や不正利用の影響が大きくなります。",
+      "opt-c": "正解です。必要な操作だけを許可することで、権限の過剰付与を防げます。",
+      "opt-d": "不正解です。アクセスログは監査や障害調査のために記録します。"
+    },
+    "keyPoints": [
+      "複数選択では、正解数を問題文に明記し、requiredAnswers と correctAnswers の件数を一致させる。",
+      "解説は選択肢記号ではなく、選択肢の内容を引用して説明する。",
+      "誤答選択肢にも、なぜ要件を満たさないかを個別に説明する。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "template",
+      "security"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework: Security pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html"
+      }
+    ],
+    "reviewStatus": "draft",
+    "lastVerifiedAt": null,
+    "version": 1
+  }
+]

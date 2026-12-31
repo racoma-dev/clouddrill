@@ -1,0 +1,3655 @@
+[
+  {
+    "id": "saa-d02-001",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "データベースの高可用性を満たす最も適切な構成はどれか。",
+    "scenario": "ある EC2 上の業務アプリは、オンプレミスから移行した単一の Amazon RDS for MySQL インスタンスに依存している。要件は、AZ 障害時に数分以内で自動的に復旧し、RPO を最小限に抑えること、および通常時の読み取り性能拡張は不要であること。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Multi-AZ インスタンス配置を有効化し、別 AZ に同期レプリケーションされたスタンバイへ自動フェイルオーバーさせる。"
+      },
+      {
+        "id": "B",
+        "text": "同じ AZ にリードレプリカを作成し、障害時は手動でリードレプリカをプライマリに昇格させる。"
+      },
+      {
+        "id": "C",
+        "text": "単一 AZ のインスタンスのまま、毎時スナップショットを取得して障害時にリストアする。"
+      },
+      {
+        "id": "D",
+        "text": "別リージョンにリードレプリカを作成し、通常の読み取りをすべてそちらへ向ける。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、RDS の Multi-AZ インスタンス配置を有効にし、別 AZ のスタンバイへ同期レプリケーションして自動フェイルオーバーする構成です。AZ 障害時に数分以内で復旧し、RPO を最小にできます。同じ AZ のリードレプリカは AZ 障害で両方失われ手動昇格が必要で、毎時スナップショットは RPO が最大 1 時間となり復旧にも時間がかかり、別リージョンのリードレプリカは非同期で AZ 障害向けの自動フェイルオーバーを提供しません。可用性（RTO/RPO）と運用負荷の観点で Multi-AZ インスタンス配置が最も適切です。",
+    "optionExplanations": {
+      "A": "正解です。別 AZ のスタンバイへ同期複製し、自動フェイルオーバーするため RPO 最小・短時間復旧の要件に合います。",
+      "B": "不正解です。同一 AZ に置くと AZ 障害で両方失われ、手動昇格も必要になるため自動復旧になりません。",
+      "C": "不正解です。毎時スナップショットでは RPO が最大 1 時間となり、リストアにも時間がかかります。",
+      "D": "不正解です。別リージョンのリードレプリカは非同期複製で、設計上 AZ 障害時の自動フェイルオーバー用ではありません。"
+    },
+    "keyPoints": [
+      "RDS Multi-AZ インスタンス配置は同期レプリケーションと自動フェイルオーバーで AZ 障害に備える。",
+      "リードレプリカは非同期複製で読み取り拡張向け、自動フェイルオーバーは提供しない。",
+      "RPO と RTO の両方を重視する AZ 障害対策では Multi-AZ が基本になる。"
+    ],
+    "relatedServices": [
+      "amazon-rds"
+    ],
+    "tags": [
+      "rds",
+      "multi-az",
+      "failover",
+      "rpo"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド: Multi-AZ 配置",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド: リードレプリカ",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-002",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切な構成はどれか。",
+    "scenario": "e コマース企業は Amazon RDS for PostgreSQL を利用中で、プライマリ障害時の自動フェイルオーバーに加え、通常時から待機系を読み取り専用で利用してレポート処理を分散させたい。待機系は複数の AZ に分散させ、アプリケーションの変更は最小にしたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "RDS の Multi-AZ インスタンス配置（1 台のスタンバイ）を有効化し、スタンバイをレポート用に利用する。"
+      },
+      {
+        "id": "B",
+        "text": "RDS の Multi-AZ DB クラスターを選択し、異なる AZ の 2 台のリーダブルスタンバイへレポート用読み取りを分散する。"
+      },
+      {
+        "id": "C",
+        "text": "単一 AZ のプライマリに 2 台のリードレプリカを追加し、AZ 障害時は自動フェイルオーバーに任せる。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Aurora Global Database を構成し、セカンダリリージョンをレポート用に使う。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は、RDS の Multi-AZ DB クラスターを選択し、異なる AZ の 2 台のリーダブルスタンバイへレポート用の読み取りを分散する構成です。Multi-AZ DB クラスターは自動フェイルオーバーと待機系での読み取り処理を両立できます。Multi-AZ インスタンス配置のスタンバイは待機専用で読み取りに使えず、単一 AZ のリードレプリカは自動フェイルオーバーを提供せず、Aurora Global Database はリージョン間 DR 用途で要件に対して構成変更とコストが過剰です。可用性と性能、コストの観点で Multi-AZ DB クラスターが適切です。",
+    "optionExplanations": {
+      "A": "不正解です。Multi-AZ インスタンス配置のスタンバイは待機専用で、通常の読み取りトラフィックを受け付けません。",
+      "B": "正解です。Multi-AZ DB クラスターは 2 台のリーダブルスタンバイを別 AZ に配置でき、読み取り分散と自動フェイルオーバーを満たします。",
+      "C": "不正解です。RDS のリードレプリカは自動フェイルオーバーの対象ではなく、同一 AZ 構成では AZ 障害でサービスが停止します。",
+      "D": "不正解です。Aurora Global Database はリージョン間の DR と読み取り用途で、RDS for PostgreSQL の構成変更と過剰なコストを伴います。"
+    },
+    "keyPoints": [
+      "Multi-AZ インスタンス配置のスタンバイは読み取り不可、Multi-AZ DB クラスターのスタンバイはリーダブル。",
+      "Multi-AZ DB クラスターは 2 台のリーダブルスタンバイを異なる AZ に配置する。",
+      "リードレプリカは読み取り拡張向けで、自動フェイルオーバーを提供しない。"
+    ],
+    "relatedServices": [
+      "amazon-rds"
+    ],
+    "tags": [
+      "rds",
+      "multi-az-db-cluster",
+      "readable-standby"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド: Multi-AZ DB クラスター",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド: Multi-AZ 配置",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-003",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "アクセスが予測しにくく、夜間はほぼ停止し、昼間に急増するワークロード向けの Amazon Aurora MySQL 構成として、インスタンス容量を需要に応じて自動調整しつつ AZ 障害時の可用性も確保したい。最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Aurora Serverless v2 を使用し、容量範囲（ACU）を設定して需要に応じて自動スケールさせ、ライターとリーダーを別 AZ に配置して Aurora の複数 AZ ストレージとフェイルオーバー機能を利用する。"
+      },
+      {
+        "id": "B",
+        "text": "Aurora のプロビジョンドインスタンスを 1 台だけ固定サイズで起動し、夜間も同じ容量を維持する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon RDS for MySQL の単一 AZ インスタンスを夜間に停止し、昼間に手動で再起動する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon DynamoDB のグローバルテーブルを Aurora の代わりに使用し、リレーショナル結合クエリを実行する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Aurora Serverless v2 で容量範囲（ACU）を設定し、需要に応じて自動スケールさせ、ライターとリーダーを別 AZ に配置して Aurora の複数 AZ ストレージとフェイルオーバー機能を利用する構成です。Aurora Serverless v2 は負荷に応じてキャパシティを細かく調整し、夜間の低負荷時は容量を抑えられます。固定サイズの単一インスタンスは夜間も課金が続き可用性も不十分で、手動停止・起動は運用負荷と停止中の可用性低下があり、DynamoDB はリレーショナル結合クエリの主用途に合いません。性能・可用性・コストの観点で Aurora Serverless v2 が適切です。",
+    "optionExplanations": {
+      "A": "正解です。容量範囲を設定して負荷に応じて自動スケールでき、夜間の低負荷時は容量を抑えつつ AZ 障害への備えを維持できます。",
+      "B": "不正解です。固定サイズの 1 台構成は夜間も課金が続き、需要変動への自動対応も AZ 障害時の自動フェイルオーバーも不十分です。",
+      "C": "不正解です。手動での停止・起動は運用負荷が高く、停止中はサービスを提供できず、単一 AZ のため可用性要件も満たしません。",
+      "D": "不正解です。DynamoDB はキーバリュー型 NoSQL であり、Aurora MySQL のリレーショナルな結合クエリをそのまま実行する用途には適しません。"
+    },
+    "keyPoints": [
+      "Aurora Serverless v2 は ACU の範囲を設定し、負荷に応じてキャパシティを自動調整する。",
+      "Aurora のストレージは複数 AZ にまたがり、ライターとリーダーを別 AZ に配置してリーダー昇格によるフェイルオーバーを利用できる。",
+      "夜間停止・昼間急増のような変動が大きく予測しにくい負荷では、固定サイズよりサーバーレス v2 が適する。"
+    ],
+    "relatedServices": [
+      "amazon-aurora"
+    ],
+    "tags": [
+      "aurora",
+      "aurora-serverless-v2",
+      "auto-scaling",
+      "availability"
+    ],
+    "references": [
+      {
+        "title": "Amazon Aurora ユーザーガイド: Aurora Serverless v2",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html"
+      },
+      {
+        "title": "Amazon Aurora ユーザーガイド: Aurora の高可用性",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-004",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切な構成はどれか。",
+    "scenario": "国際的に展開する SaaS 企業は、東京リージョンの Amazon Aurora MySQL を本番利用している。災害時に大阪リージョンへ短時間で昇格でき、通常時は大阪で読み取りクエリを処理したい。リージョン間のデータ損失を最小限にし、アプリケーションの切り替えは比較的短時間で行いたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Aurora Global Database を構成し、大阪リージョンにセカンダリクラスターを作成して読み取りを処理し、災害時はセカンダリをプライマリへ昇格させる。"
+      },
+      {
+        "id": "B",
+        "text": "東京リージョンの Aurora で Multi-AZ を有効化し、大阪リージョンからそのリーダーエンドポイントへ接続する。"
+      },
+      {
+        "id": "C",
+        "text": "大阪リージョンに Aurora のクロスリージョンリードレプリカを 1 台作成し、東京のクラスターとは独立してバックアップを取得する。"
+      },
+      {
+        "id": "D",
+        "text": "東京の Aurora スナップショットを毎晩大阪へコピーし、障害時にそのスナップショットからクラスターを作成する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Aurora Global Database を構成し、大阪リージョンにセカンダリクラスターを作成して読み取りを処理し、災害時はセカンダリをプライマリへ昇格させる方法です。専用レプリケーションでリージョン間のデータ損失を最小にしつつ、通常は大阪で読み取りクエリを処理できます。Multi-AZ は同一リージョン内の AZ 障害対策でリージョン全体の障害には対応せず、Aurora MySQL ではクロスリージョンリードレプリカも作成可能ですが、複製遅延と昇格運用の面で Aurora Global Database に劣り、日次スナップショットのコピーは RPO と RTO が大きくなります。可用性と性能、運用負荷の観点で Aurora Global Database が最も適切です。",
+    "optionExplanations": {
+      "A": "正解です。リージョン間レプリケーションにより低い RPO を確保し、セカンダリでの読み取りと災害時の昇格を両立できます。",
+      "B": "不正解です。Multi-AZ は同一リージョン内の AZ 障害対策であり、東京リージョン全体の障害時には大阪から書き込みできません。",
+      "C": "不正解です。Aurora MySQL ではクロスリージョンリードレプリカも作成できますが、複製遅延と昇格運用の面で Aurora Global Database に劣り、通常時の大阪での読み取りと災害時の低 RPO 昇格の両立には Global Database が適します。",
+      "D": "不正解です。日次スナップショットからの復元は RPO が最大 1 日となり、RTO も長くなります。"
+    },
+    "keyPoints": [
+      "Aurora Global Database はリージョン間でデータを複製し、セカンダリの読み取りと災害時の昇格を提供する。",
+      "Multi-AZ は同一リージョン内の AZ 障害対策、Global Database はリージョン障害対策と役割が異なる。",
+      "Aurora MySQL のクロスリージョンリードレプリカも作成可能だが、複製遅延と昇格運用では Global Database に劣る。スナップショットのコピーとリストアは RPO/RTO の要件が緩い場合の復旧手段になる。"
+    ],
+    "relatedServices": [
+      "amazon-aurora"
+    ],
+    "tags": [
+      "aurora",
+      "global-database",
+      "multi-region",
+      "dr"
+    ],
+    "references": [
+      {
+        "title": "Amazon Aurora ユーザーガイド: Aurora Global Database",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+      },
+      {
+        "title": "Amazon Aurora ユーザーガイド: Aurora Global Database の災害復旧",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-005",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切な機能はどれか。",
+    "scenario": "ゲーム企業は、北米と欧州のプレイヤーが同じスコアボードを低レイテンシで読み書きできるよう、Amazon DynamoDB を両リージョンでアクティブに利用したい。各リージョンで書き込みを受け付け、変更がもう一方のリージョンへ自動的に複製される構成を求めており、単一リージョン障害でも継続したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon DynamoDB グローバルテーブル"
+      },
+      {
+        "id": "B",
+        "text": "Amazon DynamoDB Accelerator (DAX)"
+      },
+      {
+        "id": "C",
+        "text": "Amazon DynamoDB のポイントインタイムリカバリ (PITR)"
+      },
+      {
+        "id": "D",
+        "text": "Amazon DynamoDB Streams と AWS Lambda による独自のリージョン間同期"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon DynamoDB グローバルテーブルを利用する方法です。グローバルテーブルは複数リージョンにまたがるマルチアクティブなテーブルを提供し、各リージョンでの読み書きを自動的にもう一方のリージョンへ複製します。DAX は同一リージョン内の読み取りキャッシュの高速化、PITR はバックアップと過去時点への復元であり、リアルタイムのリージョン間複製ではありません。Streams と Lambda による独自同期は運用負荷と競合解決の設計が複雑になります。可用性と性能、運用負荷の観点でグローバルテーブルが適切です。",
+    "optionExplanations": {
+      "A": "正解です。グローバルテーブルは複数リージョンでアクティブに読み書きでき、変更を自動的に複製します。",
+      "B": "不正解です。DAX はリージョン内の読み取りレイテンシを下げるキャッシュであり、リージョン間の複製を行いません。",
+      "C": "不正解です。PITR は誤削除などからの復元に使うバックアップ機能で、マルチリージョンのアクティブ運用を提供しません。",
+      "D": "不正解です。Streams と Lambda で独自同期を組むことは可能でも、運用と競合解決が複雑で、グローバルテーブルの代替としては非効率です。"
+    },
+    "keyPoints": [
+      "DynamoDB グローバルテーブルは複数リージョンでのマルチアクティブな読み書きと自動複製を提供する。",
+      "DAX はリージョン内の読み取りキャッシュ、PITR はバックアップ復元であり用途が異なる。",
+      "リージョン間の独自同期は運用負荷と整合性管理のコストが大きい。"
+    ],
+    "relatedServices": [
+      "amazon-dynamodb"
+    ],
+    "tags": [
+      "dynamodb",
+      "global-tables",
+      "multi-region",
+      "active-active"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB 開発者ガイド: グローバルテーブル",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+      },
+      {
+        "title": "Amazon DynamoDB 開発者ガイド: グローバルテーブルの動作",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_HowItWorks.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-006",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な構成はどれか。",
+    "scenario": "小売企業はセッション管理に Amazon ElastiCache for Valkey / Redis OSS を使用している。単一 AZ のプライマリノードで障害が起きた際、セッションの再ログインをできるだけ避け、自動的にプライマリを引き継ぎたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "ElastiCache の Global Datastore でリージョンをまたいだレプリケーションを構成し、各リージョンに 1 台ずつノードを配置する。"
+      },
+      {
+        "id": "B",
+        "text": "マルチ AZ を有効にしたレプリケーショングループを作成し、別 AZ のレプリカを自動フェイルオーバーの対象にする。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon ElastiCache for Memcached を複数 AZ に 1 ノードずつ配置し、クライアントで再試行する。"
+      },
+      {
+        "id": "D",
+        "text": "単一ノードのスナップショットを毎時取得し、障害時に新しいクラスターを作成する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は、ElastiCache for Valkey / Redis OSS のレプリケーショングループでマルチ AZ と自動フェイルオーバーを有効にする構成です。別 AZ のレプリカがプライマリへ自動昇格し、プライマリエンドポイントを通じて継続利用できます。ElastiCache には Global Datastore によるリージョン間レプリケーションも存在しますが、リージョン間は手動昇格が必要で自動フェイルオーバーの要件に合いません。Memcached はレプリケーションと自動フェイルオーバーを提供せず、スナップショットからの再作成はサービス停止とデータ損失が発生します。可用性と運用負荷の観点でマルチ AZ と自動フェイルオーバーが適切です。",
+    "optionExplanations": {
+      "A": "不正解です。ElastiCache には Global Datastore によるリージョン間レプリケーションがありますが、リージョン間は手動昇格が必要で自動フェイルオーバーの要件を満たしません。",
+      "B": "正解です。マルチ AZ と自動フェイルオーバーにより、別 AZ のレプリカが自動的にプライマリを引き継ぎます。",
+      "C": "不正解です。Memcached はデータのレプリケーションや自動フェイルオーバーを持たず、ノード障害でデータが失われます。",
+      "D": "不正解です。スナップショットからの再作成は手動で時間がかかり、障害時点までのセッションデータを失います。"
+    },
+    "keyPoints": [
+      "ElastiCache for Valkey / Redis OSS のマルチ AZ 自動フェイルオーバーは、別 AZ のレプリカをプライマリへ昇格させる。",
+      "Global Datastore によるリージョン間レプリケーションは存在するが、リージョン間は手動昇格のため自動フェイルオーバー要件に合わない。",
+      "Memcached はレプリケーションと自動フェイルオーバーを提供しない。スナップショットからの復旧はバックアップ用途で、自動フェイルオーバーの代替にはならない。"
+    ],
+    "relatedServices": [
+      "amazon-elasticache"
+    ],
+    "tags": [
+      "elasticache",
+      "redis",
+      "multi-az",
+      "failover"
+    ],
+    "references": [
+      {
+        "title": "Amazon ElastiCache ユーザーガイド: 自動フェイルオーバー",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html"
+      },
+      {
+        "title": "Amazon ElastiCache ユーザーガイド: レプリケーション",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Replication.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-007",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "複数の EC2 インスタンスが複数の AZ から同時にマウントする共有ファイルストレージを Amazon EFS で構築する。AZ 障害時にもデータへアクセス継続でき、データが単一 AZ に閉じない構成として最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EFS One Zone ファイルシステムタイプを使用し、各 AZ のインスタンスから同じマウントターゲットへ接続する。"
+      },
+      {
+        "id": "B",
+        "text": "EFS の Regional ファイルシステムタイプ（Standard ストレージクラスなど）を使用し、各 AZ にマウントターゲットを作成する。"
+      },
+      {
+        "id": "C",
+        "text": "EBS の Multi-Attach 対応ボリュームを各 AZ のインスタンスに同時アタッチする。"
+      },
+      {
+        "id": "D",
+        "text": "EC2 インスタンスストアを共有し、NFS サーバーを 1 台だけ AZ に置く。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は、EFS の Regional ファイルシステムタイプ（Standard ストレージクラスなど）を使用し、各 AZ にマウントターゲットを作成する方法です。Regional ファイルシステムタイプはデータを複数の AZ に冗長保存し、各 AZ のマウントターゲットを通じてアクセスできるため AZ 障害時も継続利用できます。One Zone ファイルシステムタイプは単一 AZ にのみ保存するため AZ 障害で利用不能になり、EBS Multi-Attach は同一 AZ 内の同時アタッチに限られ、インスタンスストアはローカルで永続性がなく単一 AZ の NFS サーバーは単一障害点です。可用性と運用負荷の観点で Regional ファイルシステムタイプが適切です。",
+    "optionExplanations": {
+      "A": "不正解です。One Zone はデータを単一 AZ にのみ保存するため、AZ 障害時の継続利用要件を満たしません。",
+      "B": "正解です。Regional ファイルシステムタイプは複数 AZ にデータを冗長保存し、各 AZ のマウントターゲットからアクセスできます。",
+      "C": "不正解です。EBS Multi-Attach は同じ AZ 内の複数インスタンスへのアタッチに限定され、複数 AZ からの共有には使えません。",
+      "D": "不正解です。インスタンスストアはローカルディスクで共有できず、単一 AZ に置いた NFS サーバーは単一障害点になります。"
+    },
+    "keyPoints": [
+      "EFS の Regional ファイルシステムタイプは複数 AZ にまたがってデータを冗長保存する。",
+      "EFS One Zone ファイルシステムタイプは単一 AZ 専用で、AZ 障害時の可用性を求める用途には不向き。",
+      "EBS Multi-Attach は同一 AZ 内の同時アタッチに限られる。"
+    ],
+    "relatedServices": [
+      "amazon-efs",
+      "amazon-ec2",
+      "amazon-ebs"
+    ],
+    "tags": [
+      "efs",
+      "multi-az",
+      "shared-storage"
+    ],
+    "references": [
+      {
+        "title": "Amazon EFS ユーザーガイド: 機能",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+      },
+      {
+        "title": "Amazon EFS ユーザーガイド: One Zone ファイルシステムのマウント",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/mounting-one-zone.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-008",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なサービスと構成はどれか。",
+    "scenario": "製造企業は Windows ファイルサーバーを AWS へ移行し、SMB プロトコルで経理部門のファイルを共有したい。共有ファイルは 2 つの AZ にまたがる EC2 インスタンスから利用でき、AZ 障害時は自動的にファイルサーバーが切り替わってほしい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon EFS の Standard ストレージクラスを SMB 共有として利用する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon FSx for Windows File Server をマルチ AZ 配置で作成する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon FSx for Windows File Server をシングル AZ 配置で作成し、日次バックアップを別 AZ に保管する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon S3 バケットを FSx の代わりに SMB マウントして共有する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は、Amazon FSx for Windows File Server をマルチ AZ 配置で作成する方法です。FSx for Windows File Server は SMB プロトコルをサポートし、マルチ AZ 配置では別 AZ のスタンバイファイルサーバーへ自動フェイルオーバーします。EFS は NFS ベースで Windows の SMB 共有をネイティブに提供せず、シングル AZ 配置は AZ 障害で停止するため自動フェイルオーバーの要件を満たさず、S3 はオブジェクトストレージで SMB ファイル共有として直接マウントできません。可用性と運用負荷の観点で FSx for Windows File Server のマルチ AZ 配置が適切です。",
+    "optionExplanations": {
+      "A": "不正解です。EFS は NFSv4 ベースの共有ファイルシステムで、SMB 共有の要件には適しません。",
+      "B": "正解です。FSx for Windows File Server のマルチ AZ 配置は SMB を提供し、AZ 障害時に自動フェイルオーバーします。",
+      "C": "不正解です。シングル AZ 配置は AZ 障害時にファイルサーバーが停止し、バックアップからの復旧は自動切り替えではありません。",
+      "D": "不正解です。S3 はオブジェクトストレージであり、SMB ファイル共有として直接マウントできません。"
+    },
+    "keyPoints": [
+      "FSx for Windows File Server は SMB をサポートし、マルチ AZ 配置で自動フェイルオーバーする。",
+      "EFS は NFS、FSx for Windows File Server は SMB とプロトコルで使い分ける。",
+      "シングル AZ 配置は AZ 障害時の可用性要件を満たさない。"
+    ],
+    "relatedServices": [
+      "amazon-fsx",
+      "amazon-efs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "fsx",
+      "windows-file-server",
+      "multi-az",
+      "smb"
+    ],
+    "references": [
+      {
+        "title": "Amazon FSx for Windows File Server ユーザーガイド: マルチ AZ",
+        "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/high-availability-multiAZ.html"
+      },
+      {
+        "title": "Amazon EFS ユーザーガイド: 機能",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-009",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "事前の対策として最も適切なものはどれか。",
+    "scenario": "あるアプリケーションは AZ-a の EC2 インスタンスにアタッチした EBS ボリュームに業務データを保存している。AZ-a 全体の障害に備え、AZ-b でデータを復旧できる手順を準備したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EBS ボリュームの Multi-AZ レプリケーションを有効化し、AZ-b に同期コピーを常時保持する。"
+      },
+      {
+        "id": "B",
+        "text": "定期的に EBS スナップショットを作成しておき、障害時に AZ-b でスナップショットからボリュームを作成してアタッチする。"
+      },
+      {
+        "id": "C",
+        "text": "EBS ボリュームを AZ-b のインスタンスに同時アタッチしておき、平常時から両方で書き込む。"
+      },
+      {
+        "id": "D",
+        "text": "インスタンスストアを定期的にイメージ化し、AZ-b へ自動複製する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は、定期的に EBS スナップショットを作成しておき、障害時に AZ-b でスナップショットからボリュームを作成してアタッチする方法です。EBS ボリュームは単一 AZ に属しますが、EBS スナップショットはリージョン単位で保管され、同じリージョン内の別 AZ でボリュームを作成できます。EBS ボリュームには標準で複数 AZ へ同期複製する機能はなく、同時アタッチは同一 AZ 内の Multi-Attach 対応ボリュームに限られ、インスタンスストアは揮発性でスナップショットや他 AZ への複製の対象になりません。可用性と運用負荷の観点でスナップショットによる別 AZ 復旧が適切です。",
+    "optionExplanations": {
+      "A": "不正解です。EBS ボリュームは AZ にスコープされ、複数 AZ へ常時同期コピーする機能は標準では提供されません。",
+      "B": "正解です。スナップショットから別 AZ にボリュームを作成できるため、AZ 全体の障害後にデータを復旧できます。",
+      "C": "不正解です。EBS ボリュームは同一 AZ のインスタンスにしかアタッチできず、AZ-b への同時アタッチはできません。",
+      "D": "不正解です。インスタンスストアはインスタンスのライフサイクルに紐づく一時ストレージで、スナップショットによる複製はできません。"
+    },
+    "keyPoints": [
+      "EBS ボリュームは単一 AZ にスコープされ、EBS スナップショットはリージョン内の別 AZ で利用できる。",
+      "EBS Multi-Attach は同一 AZ 内の複数インスタンスへのアタッチに限られる。",
+      "インスタンスストアは揮発性でバックアップやスナップショットの対象にならない。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ebs",
+      "snapshot",
+      "az-failure",
+      "recovery"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: Amazon EBS スナップショット",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: スナップショットライフサイクル",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-010",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "要件を満たすために設定すべきものの組み合わせを2つ選択してください。",
+    "scenario": "医療データ保管サービスは、利用者がアップロードした文書をプライマリリージョンの Amazon S3 バケットに保存している。誤操作による上書き・削除から復旧できることと、リージョン全体の障害に備えて別リージョンにコピーを保持することを求められている。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "ソースバケットとコピー先バケットでバージョニングを有効化する。"
+      },
+      {
+        "id": "B",
+        "text": "ソースバケットから別リージョンのバケットへクロスリージョンレプリケーション (CRR) を設定する。"
+      },
+      {
+        "id": "C",
+        "text": "ソースバケットから同一リージョン内の別バケットへ同一リージョンレプリケーション (SRR) のみを設定する。"
+      },
+      {
+        "id": "D",
+        "text": "S3 Transfer Acceleration を有効化する。"
+      },
+      {
+        "id": "E",
+        "text": "ライフサイクルルールで全オブジェクトを 30 日後に削除する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、ソースバケットとコピー先バケットでバージョニングを有効化することと、ソースバケットから別リージョンのバケットへクロスリージョンレプリケーション（CRR）を設定することの2点です。バージョニングにより上書き・削除前のバージョンを保持でき、CRR の前提も満たします。CRR は別リージョンへオブジェクトを複製してリージョン障害に備えます。SRR は同一リージョン内のコピーにとどまりリージョン障害の要件を満たさず、Transfer Acceleration は転送速度の最適化、30 日後の削除はデータ保持と復旧の要件に反します。可用性とデータ保護の観点でバージョニングと CRR が適切です。",
+    "optionExplanations": {
+      "A": "正解です。バージョニングにより上書き・削除前のバージョンを保持でき、CRR の前提条件も満たします。",
+      "B": "正解です。CRR は別リージョンのバケットへオブジェクトを複製し、リージョン全体の障害に備えられます。",
+      "C": "不正解です。SRR のコピー先は同一リージョン内であり、リージョン障害で両方失われる可能性があります。",
+      "D": "不正解です。Transfer Acceleration は長距離アップロードの転送を高速化する機能で、データ保護や地域間コピーではありません。",
+      "E": "不正解です。30 日後に全オブジェクトを削除するルールは、データ保持と復旧要件に反します。"
+    },
+    "keyPoints": [
+      "S3 バージョニングは上書き・削除からの復旧に有効で、レプリケーションの前提になる。",
+      "CRR は別リージョンへの複製、SRR は同一リージョン内の複製で、目的が異なる。",
+      "CRR を有効にするにはソースとコピー先の両バケットでバージョニングが必要。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "s3",
+      "versioning",
+      "cross-region-replication",
+      "recovery"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: バージョニング",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: レプリケーション",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-011",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "要件に最も適合するレプリケーション設定はどれか。",
+    "scenario": "金融機関の監査部門は、プライマリリージョンの Amazon S3 に保存した取引記録について、別リージョンへのレプリケーションが一定の時間内に完了することと、レプリケーションの進捗を確認できることを SLA として求めている。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "クロスリージョンレプリケーション (CRR) のみを設定する。"
+      },
+      {
+        "id": "B",
+        "text": "クロスリージョンレプリケーションに S3 Replication Time Control (RTC) を追加する。"
+      },
+      {
+        "id": "C",
+        "text": "同一リージョンレプリケーション (SRR) のみを設定する。"
+      },
+      {
+        "id": "D",
+        "text": "S3 マルチリージョンアクセスポイントを設定する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は、クロスリージョンレプリケーション（CRR）に S3 Replication Time Control（RTC）を追加する設定です。RTC を CRR と組み合わせると、オブジェクトの大部分が 15 分以内に複製される SLA と、レプリケーションの進捗メトリクスやイベント通知が提供されます。CRR 単体では時間に関する SLA が保証されず、SRR は同一リージョン内のレプリケーションで別リージョン要件を満たさず、マルチリージョンアクセスポイントはリクエストのルーティングを最適化する機能で複製の SLA を提供しません。可用性と運用管理の観点で CRR と RTC の組み合わせが適切です。",
+    "optionExplanations": {
+      "A": "不正解です。CRR 単体は別リージョンへ複製しますが、監査部門が求める時間 SLA と進捗確認の保証がありません。",
+      "B": "正解です。RTC は 15 分以内の複製 SLA とレプリケーション監視を提供し、CRR と組み合わせて利用します。",
+      "C": "不正解です。SRR は同一リージョン内の複製であり、別リージョンへの保管という要件に合いません。",
+      "D": "不正解です。マルチリージョンアクセスポイントは複数リージョンのバケットへ低レイテンシに接続する仕組みで、レプリケーション時間の SLA ではありません。"
+    },
+    "keyPoints": [
+      "S3 Replication Time Control (RTC) は 15 分以内複製の SLA とレプリケーション進捗の可視化を提供する。",
+      "CRR は別リージョン、SRR は同一リージョンへのレプリケーション。",
+      "S3 マルチリージョンアクセスポイントはアクセス経路の最適化であり、レプリケーション機能ではない。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "s3",
+      "replication-time-control",
+      "cross-region-replication",
+      "sla"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド: S3 Replication Time Control",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html"
+      },
+      {
+        "title": "Amazon S3 ユーザーガイド: レプリケーション",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-012",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な Amazon Route 53 の設定はどれか。",
+    "scenario": "通販企業は東京リージョンの Application Load Balancer (ALB) を本番サイトとして稼働させ、大阪リージョンに待機系のサイトを用意している。東京の ALB が異常を検知した場合、DNS 名への問い合わせを自動的に大阪のエンドポイントへ向けたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "フェイルオーバールーティングポリシーでプライマリとセカンダリのレコードを作成し、プライマリにヘルスチェックを関連付ける。"
+      },
+      {
+        "id": "B",
+        "text": "シンプルルーティングで東京と大阪の 2 つの IP アドレスを 1 レコードに登録する。"
+      },
+      {
+        "id": "C",
+        "text": "レイテンシールーティングで東京と大阪のレコードを作成し、ヘルスチェックは設定しない。"
+      },
+      {
+        "id": "D",
+        "text": "加重ルーティングで東京と大阪に常に同じ重みを設定する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Route 53 のフェイルオーバールーティングポリシーでプライマリとセカンダリのレコードを作成し、プライマリにヘルスチェックを関連付ける設定です。プライマリのヘルスチェックが異常になるとセカンダリのレコードへ自動的に切り替わるアクティブ-パッシブ構成を実現します。シンプルルーティングは 1 レコードに複数の値を設定できるもののヘルス状態を考慮せず、レイテンシールーティングは一定期間のレイテンシー測定値に基づいてユーザーに近いリージョンへ振り分けるアクティブ-アクティブ向けでヘルスチェックなしの自動フェイルオーバーにはならず、加重ルーティングはトラフィック比率を制御するもので障害時の自動切替には別途設計が必要です。可用性と運用負荷の観点でフェイルオーバールーティングが適切です。",
+    "optionExplanations": {
+      "A": "正解です。プライマリのヘルスチェックが失敗すると、フェイルオーバールーティングがセカンダリへ自動的に切り替えます。",
+      "B": "不正解です。シンプルルーティングは 1 レコードに複数の値を設定できますが、東京の異常を検知して大阪へ切り替えるヘルスチェック連動の仕組みを持ちません。",
+      "C": "不正解です。レイテンシールーティングは一定期間の測定データに基づいて低遅延のリージョンへ振り分ける用途で、ヘルスチェックなしでは障害時に大阪へ切り替わりません。",
+      "D": "不正解です。加重ルーティングは指定した比率で振り分ける機能で、プライマリ障害時に待機系へ切り替えるフェイルオーバーの制御は行いません。"
+    },
+    "keyPoints": [
+      "Route 53 フェイルオーバールーティングはヘルスチェックによるアクティブ-パッシブの自動切替を実現する。",
+      "レイテンシーは一定期間の測定データに基づく低遅延リージョンへ、加重は比率で、位置情報はユーザーの地域に基づいて振り分ける。",
+      "シンプルルーティングは 1 レコードに複数値を設定できるが、ヘルスチェックに基づく自動フェイルオーバーを提供しない。"
+    ],
+    "relatedServices": [
+      "amazon-route-53",
+      "elastic-load-balancing"
+    ],
+    "tags": [
+      "route-53",
+      "failover-routing",
+      "health-check",
+      "dns"
+    ],
+    "references": [
+      {
+        "title": "Amazon Route 53 開発者ガイド: DNS フェイルオーバー",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+      },
+      {
+        "title": "Amazon Route 53 開発者ガイド: ルーティングポリシー",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-013",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "冗長性を高めるために採用すべき対策を2つ選択してください。",
+    "scenario": "企業の東京データセンターと AWS VPC 間を AWS Direct Connect で接続し、基幹システムの通信を安定運用したい。Direct Connect の障害やメンテナンス時にも本番通信を継続できるよう、冗長性を確保する必要がある。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "異なるロケーションまたは独立した設備を利用して、複数の Direct Connect 接続を構成する。"
+      },
+      {
+        "id": "B",
+        "text": "バックアップ経路として AWS Site-to-Site VPN を構成する。"
+      },
+      {
+        "id": "C",
+        "text": "単一の Direct Connect 接続に複数の仮想インターフェイス (VIF) を作成する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Route 53 のプライベートホストゾーンに A レコードを追加する。"
+      },
+      {
+        "id": "E",
+        "text": "AWS Client VPN を拠点間接続の主経路として使用する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、異なるロケーションまたは独立した設備を利用して複数の Direct Connect 接続を構成することと、バックアップ経路として AWS Site-to-Site VPN を構成することの2点です。複数接続で単一障害点を排除し、Site-to-Site VPN をバックアップにすると Direct Connect の障害やメンテナンス時にインターネット経由で通信を継続できます。複数の VIF は論理的な分割で単一接続の物理障害には耐えられず、Route 53 のレコードは名前解決の設定で物理的な冗長経路を提供せず、Client VPN はリモートユーザー向けで拠点間の主経路には適しません。可用性と運用負荷の観点で複数接続と Site-to-Site VPN のバックアップが適切です。",
+    "optionExplanations": {
+      "A": "正解です。独立したロケーションや設備を経由する複数の Direct Connect 接続により、単一の接続障害に備えられます。",
+      "B": "正解です。Site-to-Site VPN をバックアップ経路にすると、Direct Connect 障害時にインターネット経由で通信を継続できます。",
+      "C": "不正解です。複数の VIF は帯域や用途の分割にはなりますが、同じ物理接続が故障すると全 VIF が影響を受けます。",
+      "D": "不正解です。Route 53 のレコードは名前解決の設定であり、Direct Connect の物理的な冗長経路を提供しません。",
+      "E": "不正解です。Client VPN は個々のリモートユーザーを VPC へ接続するためのサービスで、拠点間の基幹通信の主経路には向きません。"
+    },
+    "keyPoints": [
+      "Direct Connect の冗長化は独立した複数接続の構成が基本。",
+      "Site-to-Site VPN をバックアップに置くと、Direct Connect 障害時も通信を継続できる。",
+      "VIF の追加や DNS レコードは物理接続の単一障害点を解消しない。"
+    ],
+    "relatedServices": [
+      "aws-direct-connect",
+      "aws-site-to-site-vpn",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "direct-connect",
+      "site-to-site-vpn",
+      "hybrid",
+      "redundancy"
+    ],
+    "references": [
+      {
+        "title": "AWS Direct Connect ユーザーガイド: AWS Direct Connect Resiliency Toolkit",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+      },
+      {
+        "title": "AWS Site-to-Site VPN ユーザーガイド: AWS Site-to-Site VPN とは",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-014",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "fault-isolation",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なサービスはどれか。",
+    "scenario": "オンラインゲーム企業は、世界各地のプレイヤーが TCP と UDP で接続するゲームサーバーを複数リージョンで運用している。クライアントには固定の IP アドレスを提供し、リージョン障害時は DNS キャッシュの影響を受けずに健全なエンドポイントへ短時間でフェイルオーバーさせたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon CloudFront"
+      },
+      {
+        "id": "B",
+        "text": "AWS Global Accelerator"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Route 53 のフェイルオーバールーティング"
+      },
+      {
+        "id": "D",
+        "text": "Application Load Balancer (ALB) のクロスゾーン負荷分散"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は、AWS Global Accelerator です。Global Accelerator はエニーキャストの固定 IP アドレスを提供し、TCP/UDP トラフィックを世界各地のエッジから最寄りの正常なエンドポイントへ転送します。エンドポイントのヘルスチェックに基づく高速フェイルオーバーを DNS キャッシュの影響なしに実現できます。CloudFront は主に HTTP/HTTPS のコンテンツ配信とキャッシュ向けで TCP/UDP の汎用ゲーム通信には適さず、Route 53 フェイルオーバーは DNS ベースで TTL とキャッシュの影響を受け、ALB はリージョン内の負荷分散で複数リージョン間の固定 IP フェイルオーバーを提供しません。可用性と性能の観点で Global Accelerator が適切です。",
+    "optionExplanations": {
+      "A": "不正解です。CloudFront は HTTP/HTTPS のコンテンツ配信とキャッシュが中心で、固定 IP の TCP/UDP グローバルフェイルオーバー用途には適しません。",
+      "B": "正解です。固定のエニーキャスト IP とヘルスチェックにより、DNS キャッシュに影響されずに複数リージョンへ高速フェイルオーバーできます。",
+      "C": "不正解です。Route 53 は DNS ベースで、レコードの TTL やクライアントのキャッシュにより切り替えに時間がかかる場合があります。",
+      "D": "不正解です。ALB は単一リージョン内のロードバランサーで、リージョン間の固定 IP とグローバルフェイルオーバーを提供しません。"
+    },
+    "keyPoints": [
+      "Global Accelerator は固定のエニーキャスト IP を提供し、TCP/UDP を複数リージョンの正常なエンドポイントへ転送する。",
+      "DNS ベースの Route 53 フェイルオーバーは TTL とキャッシュの影響を受ける。",
+      "CloudFront は HTTP/HTTPS コンテンツ配信、Global Accelerator は TCP/UDP のグローバル配信とフェイルオーバーで使い分ける。"
+    ],
+    "relatedServices": [
+      "aws-global-accelerator",
+      "amazon-route-53",
+      "amazon-cloudfront"
+    ],
+    "tags": [
+      "global-accelerator",
+      "multi-region",
+      "failover",
+      "tcp-udp"
+    ],
+    "references": [
+      {
+        "title": "AWS Global Accelerator 開発者ガイド: 概要",
+        "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      },
+      {
+        "title": "Amazon Route 53 開発者ガイド: ルーティングポリシー",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-015",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon SQS の標準キューと FIFO キューの違いとして、FIFO キューを選択すべき要件に当てはまるものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "同じメッセージグループ内のメッセージを送信順に厳密に処理し、重複送信を重複排除したい。"
+      },
+      {
+        "id": "B",
+        "text": "スループットを最優先し、メッセージの順序は保証しなくてよい。"
+      },
+      {
+        "id": "C",
+        "text": "1 つのメッセージを多数のキューへ同時配信したい。"
+      },
+      {
+        "id": "D",
+        "text": "メッセージを最大 14 日間保持できなければならない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、同じメッセージグループ内のメッセージを送信順に厳密に処理し、重複送信を重複排除したい場合に FIFO キューを選択します。FIFO キューはメッセージグループごとに送信順を保証し、重複排除 ID などによる重複排除の仕組みを提供します。スループット最優先で順序保証が不要な場合は標準キューが適し、1 対多の配信は SNS などのファンアウトの役割で、メッセージ保持期間の上限は標準キューと FIFO キューのいずれも同じであり FIFO 固有の選択理由にはなりません。性能と整合性の観点で順序と重複排除が必要な場合に FIFO キューを選びます。",
+    "optionExplanations": {
+      "A": "正解です。FIFO キューはメッセージグループ内の順序保証と重複排除を提供します。",
+      "B": "不正解です。順序を保証しなくてよい要件では、より高いスループットを扱いやすい標準キューが適します。",
+      "C": "不正解です。多数のキューへの同時配信は SNS のファンアウトや EventBridge のルーティングで実現します。",
+      "D": "不正解です。保持期間は両方のキュー種別で設定でき、FIFO 固有の選択理由ではありません。"
+    },
+    "keyPoints": [
+      "FIFO キューはメッセージグループ単位の順序保証と重複排除を提供する。",
+      "順序が不要な場合は標準キューのほうがスループットを高めやすい。",
+      "1 対多の配信は SNS や EventBridge の役割であり、SQS キュー単体の役割ではない。"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-sns"
+    ],
+    "tags": [
+      "sqs",
+      "fifo",
+      "standard-queue",
+      "ordering"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS 開発者ガイド: FIFO キュー",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
+      },
+      {
+        "title": "Amazon SQS 開発者ガイド: キュー タイプ",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-016",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "重複処理を減らす最も直接的な対策はどれか。",
+    "scenario": "画像変換サービスでは、Amazon SQS の標準キューからメッセージを受信したワーカーが変換処理に平均 90 秒かかる。現在は可視性タイムアウトが既定の 30 秒に設定されているため、処理完了前に別のワーカーが同じメッセージを受信し、同じ変換が何度も実行されている。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "可視性タイムアウトを処理時間より十分長い値に設定し、必要に応じて処理中に延長する。"
+      },
+      {
+        "id": "B",
+        "text": "メッセージの保持期間を 1 日に短縮する。"
+      },
+      {
+        "id": "C",
+        "text": "キューを FIFO キューへ変更するだけにする。"
+      },
+      {
+        "id": "D",
+        "text": "ワーカーのインスタンス数を半分に減らす。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、可視性タイムアウトを処理時間より十分長い値に設定し、必要に応じて処理中に延長する方法です。可視性タイムアウトは受信したメッセージを他のコンシューマーから見えないようにする期間で、処理時間より短いと処理完了前に別のワーカーが同じメッセージを受信してしまいます。メッセージ保持期間は未処理メッセージの保存期間で重複受信の原因ではなく、FIFO キューは順序と重複送信の排除に効きますが可視性タイムアウト切れによる処理中の再受信は防げず、ワーカーを減らすと処理が遅くなりリスクが高まります。性能と運用負荷の観点で可視性タイムアウトの適切な設定が最も直接的です。",
+    "optionExplanations": {
+      "A": "正解です。処理時間より長い可視性タイムアウトを設定すれば、処理完了前に同じメッセージが再配信されるのを防げます。",
+      "B": "不正解です。メッセージ保持期間はキューに残る期間の設定であり、処理中の可視性タイムアウトとは無関係です。",
+      "C": "不正解です。FIFO キューへ変更しても、可視性タイムアウトが処理時間より短ければ処理中の再受信は起こり得ます。",
+      "D": "不正解です。ワーカーを減らすと処理が遅くなり、タイムアウト切れによる重複のリスクはむしろ高まります。"
+    },
+    "keyPoints": [
+      "可視性タイムアウトは処理時間より長く設定し、必要なら ChangeMessageVisibility で延長する。",
+      "可視性タイムアウト切れは同じメッセージの再受信による重複処理を引き起こす。",
+      "FIFO キューでも可視性タイムアウトの設計は必要である。"
+    ],
+    "relatedServices": [
+      "amazon-sqs"
+    ],
+    "tags": [
+      "sqs",
+      "visibility-timeout",
+      "duplicate-processing"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS 開発者ガイド: 可視性タイムアウト",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+      },
+      {
+        "title": "Amazon SQS 開発者ガイド: キュー タイプ",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-017",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "失敗したメッセージを切り離して調査できるようにする最も適切な設定はどれか。",
+    "scenario": "注文処理ワーカーが Amazon SQS キューから受信したメッセージのうち、不正な形式の一部のメッセージで処理に失敗し続けている。失敗したメッセージは同じキューへ戻り、何度も再試行されるため、正常なメッセージの処理が遅れている。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "リドライブポリシーを設定し、最大受信回数を超えたメッセージをデッドレターキュー (DLQ) へ移動する。"
+      },
+      {
+        "id": "B",
+        "text": "キューの可視性タイムアウトを 0 秒に設定する。"
+      },
+      {
+        "id": "C",
+        "text": "キューを削除して再作成する。"
+      },
+      {
+        "id": "D",
+        "text": "ワーカーの同時実行数を増やし、失敗メッセージを無視する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、リドライブポリシーを設定し、最大受信回数を超えたメッセージをデッドレターキュー（DLQ）へ移動する方法です。SQS のリドライブポリシーで maxReceiveCount を設定すると、規定回数を超えて失敗したメッセージが DLQ へ移動され、正常なメッセージの処理を妨げずに後から調査・再処理できます。可視性タイムアウトを 0 秒にすると再配信が直ちに発生して失敗ループが悪化し、キューを削除すると保留中の正常なメッセージも失われ、ワーカーを増やすだけでは処理できないメッセージを放置することになります。可用性と運用負荷の観点で DLQ による切り離しが適切です。",
+    "optionExplanations": {
+      "A": "正解です。リドライブポリシーの最大受信回数を超えたメッセージを DLQ へ退避することで、正常処理を妨げずに失敗原因を調査できます。",
+      "B": "不正解です。可視性タイムアウトを 0 秒にすると同じメッセージが直ちに再配信され、失敗ループが激しくなります。",
+      "C": "不正解です。キューを削除すると保留中の正常なメッセージも失われます。",
+      "D": "不正解です。失敗するメッセージは処理できないまま再試行され続け、ワーカーのリソースを消費します。"
+    },
+    "keyPoints": [
+      "DLQ は maxReceiveCount を超えて失敗したメッセージを隔離する仕組み。",
+      "障害メッセージを切り離すことで、正常メッセージの処理遅延を防げる。",
+      "キュー削除はメッセージ損失につながるため、まず DLQ で切り分ける。"
+    ],
+    "relatedServices": [
+      "amazon-sqs"
+    ],
+    "tags": [
+      "sqs",
+      "dead-letter-queue",
+      "max-receive-count",
+      "error-handling"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS 開発者ガイド: デッドレターキュー",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      },
+      {
+        "title": "Amazon SQS 開発者ガイド: 可視性タイムアウト",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-018",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な構成はどれか。",
+    "scenario": "EC サイトで注文が確定した際、同じ注文イベントを在庫管理、配送手配、会員向け通知の 3 つのシステムがそれぞれ処理する必要がある。各システムは独立してスケールし、1 つのシステムの遅延や障害が他の処理に影響しないようにしたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon SNS トピックに注文イベントを発行し、3 つの Amazon SQS キューをサブスクライブさせ、各システムが自身のキューから処理する。"
+      },
+      {
+        "id": "B",
+        "text": "3 つのシステムが 1 つの Amazon SQS キューを共有し、各システムが同じメッセージを取り合う。"
+      },
+      {
+        "id": "C",
+        "text": "注文処理から 3 システムの API を同期呼び出しし、すべての応答を待ってから確定する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon SNS トピックに発行し、各システムが HTTP エンドポイントで直接受信する（キューなし）。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon SNS トピックに注文イベントを発行し、3 つの Amazon SQS キューをサブスクライブさせ、各システムが自身のキューから処理する構成です。SNS のファンアウトで 1 つの注文イベントを 3 つのキューへ配信すると、各システムは専用キューを独立して処理でき、1 つの障害や遅延が他へ波及しにくくなります。キューがバッファとなり、停止中のシステムも復旧後に処理を再開できます。共有キューはメッセージを取り合うため全システムへ届かず、同期呼び出しは密結合になり、キューなしの HTTP 受信は永続的なバッファがありません。可用性と運用負荷の観点で SNS と SQS のファンアウトが適切です。",
+    "optionExplanations": {
+      "A": "正解です。SNS から各システム専用の SQS キューへファンアウトすることで、独立処理と障害分離を実現します。",
+      "B": "不正解です。複数システムが 1 つのキューを共有すると競合消費になり、1 つのメッセージを全システムが受け取れません。",
+      "C": "不正解です。同期呼び出しは密結合で、1 つの遅延や障害が注文処理全体へ波及します。",
+      "D": "不正解です。キューを介さない HTTP 受信は、停止中のシステムのイベントを永続的に保持できず、障害分離が弱くなります。"
+    },
+    "keyPoints": [
+      "SNS と SQS のファンアウトで 1 対多のメッセージ配信と障害分離を実現する。",
+      "複数システムが 1 つのキューを共有すると競合消費となり、全員へは届かない。",
+      "キューはバッファとして機能し、受信側の停止中もメッセージを保持する。"
+    ],
+    "relatedServices": [
+      "amazon-sns",
+      "amazon-sqs"
+    ],
+    "tags": [
+      "sns",
+      "sqs",
+      "fanout",
+      "decoupling"
+    ],
+    "references": [
+      {
+        "title": "Amazon SNS 開発者ガイド: Amazon SQS キューへのファンアウト",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+      },
+      {
+        "title": "Amazon SNS 開発者ガイド: Amazon SNS とは",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-019",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "疎結合な設計として採用すべきものを2つ選択してください。",
+    "scenario": "動画共有サービスでは、ユーザーがアップロードした動画のエンコード処理に時間がかかる。Web 層はアップロードを受け付けたらすぐに応答を返し、処理の急増時にもリクエストを失わず、エンコード失敗時は再処理できるようにしたい。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Web 層はアップロード情報を Amazon SQS キューへ送信し、エンコードワーカーがキューをポーリングして処理する。"
+      },
+      {
+        "id": "B",
+        "text": "失敗したメッセージをデッドレターキューへ移動するよう、再試行回数を設定したリドライブポリシーを構成する。"
+      },
+      {
+        "id": "C",
+        "text": "Web 層からエンコードワーカーの API を直接呼び出し、処理完了まで待機する。"
+      },
+      {
+        "id": "D",
+        "text": "アップロード情報を Amazon ElastiCache に保存し、ワーカーがキーをポーリングする。"
+      },
+      {
+        "id": "E",
+        "text": "失敗時の再試行を行わないよう、キューのメッセージ保持期間を最短に設定する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、Web 層から Amazon SQS キューへアップロード情報を送信してエンコードワーカーが処理することと、再試行回数を設定したリドライブポリシーで失敗メッセージをデッドレターキューへ移動することの2点です。SQS を挟むと Web 層とエンコード処理を非同期に分離でき、急増したリクエストをバッファして失わずに処理できます。DLQ で失敗メッセージを隔離すれば後から調査・再処理できます。同期呼び出しは密結合で障害時にリクエストを失う恐れがあり、ElastiCache はキャッシュでメッセージの永続キューとしての信頼性がなく、保持期間の短縮は再試行の機会を奪います。可用性と運用負荷の観点で SQS と DLQ の組み合わせが適切です。",
+    "optionExplanations": {
+      "A": "正解です。SQS キューで Web 層とワーカーを疎結合にし、急増時のバッファとして利用できます。",
+      "B": "正解です。リドライブポリシーで DLQ を設定することで失敗メッセージを隔離し、後で調査・再処理できます。",
+      "C": "不正解です。同期処理は Web 層がワーカーの処理時間や障害に引きずられ、可用性と応答性が低下します。",
+      "D": "不正解です。ElastiCache はキャッシュ用途で、メッセージの耐久保持や再試行を担うキューではありません。",
+      "E": "不正解です。保持期間を最短にすると未処理メッセージが失われやすくなり、信頼性が下がります。"
+    },
+    "keyPoints": [
+      "SQS キューは処理の急増を吸収し、Web 層とワーカーを疎結合にする。",
+      "DLQ と再試行設計により、失敗したメッセージを失わずに再処理できる。",
+      "キャッシュをキュー代わりに使うと耐久性と再処理の保証が弱い。"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-elasticache"
+    ],
+    "tags": [
+      "sqs",
+      "decoupling",
+      "dead-letter-queue",
+      "async"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS 開発者ガイド: キュー タイプ",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html"
+      },
+      {
+        "title": "Amazon SQS 開発者ガイド: デッドレターキュー",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-020",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "複数のマイクロサービスが発行するイベントを 1 つのイベントバスに集約し、イベントの内容に応じて異なるターゲットへルーティングしたい。将来ターゲットを追加する際も、発行側のコードを変更しなくて済むようにしたい。最も適切なサービスはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon EventBridge"
+      },
+      {
+        "id": "B",
+        "text": "Amazon SQS"
+      },
+      {
+        "id": "C",
+        "text": "Amazon SNS"
+      },
+      {
+        "id": "D",
+        "text": "AWS Step Functions"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon EventBridge です。EventBridge はイベントバスに集約したイベントをルールのイベントパターンで評価し、複数のターゲットへルーティングできます。発行側はイベントバスへ発行するだけでよく、ルールとターゲットの追加は受信側の設定として行えるため発行側の変更が不要です。SQS はキュー単位のポイントツーポイント処理で内容に基づく複数ターゲットへのルーティングを行わず、SNS はトピックの購読者への配信が中心で、Step Functions はワークフローのオーケストレーションでありイベントバスではありません。運用負荷と拡張性の観点で EventBridge が適切です。",
+    "optionExplanations": {
+      "A": "正解です。イベントバスとルールのイベントパターンにより、発行側を変えずにターゲットを追加・振り分けできます。",
+      "B": "不正解です。SQS はキューに蓄積して処理するサービスで、イベント内容に応じた複数ターゲットへのルーティング機能はありません。",
+      "C": "不正解です。SNS はトピックの購読者へ配信するサービスで、発行先トピックの管理が必要になり、イベントバス中心のルーティング用途には EventBridge が適します。",
+      "D": "不正解です。Step Functions は処理の順序や状態を管理するオーケストレーションサービスで、イベントルーティングのハブではありません。"
+    },
+    "keyPoints": [
+      "EventBridge はイベントバスとルールでイベントを内容に応じてルーティングし、発行側と受信側を分離する。",
+      "SQS はキューによる非同期処理、SNS はトピックの購読者への配信を担う。",
+      "Step Functions はワークフローのオーケストレーション向け。"
+    ],
+    "relatedServices": [
+      "amazon-eventbridge",
+      "amazon-sqs",
+      "amazon-sns",
+      "aws-step-functions"
+    ],
+    "tags": [
+      "eventbridge",
+      "event-driven",
+      "routing",
+      "decoupling"
+    ],
+    "references": [
+      {
+        "title": "Amazon EventBridge ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      },
+      {
+        "title": "Amazon EventBridge ユーザーガイド: ルール",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-021",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "ワークフローを可用性高く実装する最も適切なサービスはどれか。",
+    "scenario": "保険会社の請求処理は、データ検証、与信チェック、承認判断、支払実行の複数ステップで構成され、各ステップで一時的な障害に応じた再試行や分岐、人間による承認待ちが必要である。処理は数時間から数日かかることもある。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Step Functions のステートマシンで各ステップを状態として定義し、再試行とエラー処理を設定する。"
+      },
+      {
+        "id": "B",
+        "text": "通常の AWS Lambda 関数 1 つに全ステップを実装し、タイムアウトを最大値に設定する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon SQS の 1 つのキューに各ステップのメッセージを入れ、ワーカーが順番に処理する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon SNS トピックから各ステップの Lambda を並列に呼び出し、結果を待たずに完了とする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Step Functions のステートマシンで各ステップを状態として定義し、再試行とエラー処理を設定する方法です。Step Functions は複数ステップの処理をステートマシンとして管理し、各状態での再試行、Catch によるエラー処理、条件分岐、待機、人間の承認待ち（コールバック）に対応し、長時間のワークフローも扱えます。通常の Lambda 関数 1 つは実行時間の上限があり、数日にわたる処理や複雑な状態管理には向きません。SQS はメッセージ配送の仕組みでワークフローの状態や分岐を標準では管理せず、SNS は並列配信が中心で結果を待つ順序制御にはなりません。可用性と運用負荷の観点で Step Functions が適切です。",
+    "optionExplanations": {
+      "A": "正解です。Step Functions は状態管理、再試行、エラー処理、分岐、承認待ちを備えたワークフローを提供します。",
+      "B": "不正解です。通常の Lambda 関数は実行時間の上限があり、数日間の処理や複雑な状態・分岐の管理に無理があります。",
+      "C": "不正解です。SQS はメッセージ配送の仕組みで、ワークフローの状態管理やステップ間の結果による分岐は標準では行いません。",
+      "D": "不正解です。SNS は並列配信を行いますが、結果を待って次のステップへ進む制御や承認待ちの管理ができません。"
+    },
+    "keyPoints": [
+      "Step Functions は状態管理・再試行・Catch・分岐・待機を含むワークフローをオーケストレーションする。",
+      "Lambda は実行時間に上限があり、数日規模のワークフロー全体には向かない。",
+      "SQS や SNS はメッセージ配送・配信の役割で、ワークフロー制御は別の仕組みが必要。"
+    ],
+    "relatedServices": [
+      "aws-step-functions",
+      "aws-lambda",
+      "amazon-sqs",
+      "amazon-sns"
+    ],
+    "tags": [
+      "step-functions",
+      "orchestration",
+      "workflow",
+      "error-handling"
+    ],
+    "references": [
+      {
+        "title": "AWS Step Functions 開発者ガイド: 概要",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      },
+      {
+        "title": "AWS Step Functions 開発者ガイド: エラー処理",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-022",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "最も適切な設計はどれか。",
+    "scenario": "決済処理ワーカーは Amazon SQS の標準キューからメッセージを受信し、外部の決済 API を呼び出す。標準キューは少なくとも 1 回の配信を行うため、同じ注文メッセージが複数回処理される可能性があり、二重課金を防ぐ必要がある。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "メッセージの一意な ID をキーとして Amazon DynamoDB に条件付き書き込みで処理済みフラグを記録し、すでに処理済みなら決済 API を呼ばない。"
+      },
+      {
+        "id": "B",
+        "text": "SQS 標準キューを FIFO キューに変更するだけで、重複処理は完全に防げるとみなす。"
+      },
+      {
+        "id": "C",
+        "text": "可視性タイムアウトを短くして、同じメッセージが早く再配信されるようにする。"
+      },
+      {
+        "id": "D",
+        "text": "決済 API の呼び出し回数を CloudWatch で監視し、二重課金が発生した後に返金する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、メッセージの一意な ID や注文 ID・決済 ID をキーとして Amazon DynamoDB に条件付き書き込みで処理済みフラグを記録し、すでに処理済みなら決済 API を呼ばない設計です。SQS の標準キューは少なくとも 1 回の配信を保証するため、コンシューマーを冪等に設計する必要があります。注文 ID や決済 ID などのビジネスキーを使うと再送でも同じ処理として判定でき、外部決済 API が冪等キーを受け付ける場合は API 側の冪等キーも併用して二重課金を防ぎます。FIFO キューへの変更だけでは処理中の再配信や障害時の再実行を完全には排除できず、可視性タイムアウトの短縮は重複を増やし、事後監視と返金は二重課金を防ぐ設計ではありません。整合性と運用負荷の観点で冪等なコンシューマーが適切です。",
+    "optionExplanations": {
+      "A": "正解です。条件付き書き込みで処理済みを管理する冪等なコンシューマーにより、同じメッセージの再処理を防げます。",
+      "B": "不正解です。FIFO キューでも処理完了前に可視性タイムアウトが切れる場合など再処理は起こり得るため、冪等性の確保が推奨されます。",
+      "C": "不正解です。可視性タイムアウトを短くすると処理中の再受信が増え、二重処理のリスクが上がります。",
+      "D": "不正解です。事後に検知して返金する方式は二重課金の発生自体を防げません。"
+    },
+    "keyPoints": [
+      "SQS 標準キューは少なくとも 1 回の配信のため、コンシューマー側の冪等性が重要。",
+      "注文 ID や決済 ID などのビジネスキーを推奨し、DynamoDB の条件付き書き込みで処理済み状態を原子的に記録する。外部決済 API が冪等キーに対応する場合は API 側の冪等キーも併用する。",
+      "監視や事後返金は予防ではなく、二重処理の根本対策にならない。"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-dynamodb",
+      "amazon-cloudwatch"
+    ],
+    "tags": [
+      "sqs",
+      "idempotency",
+      "dynamodb",
+      "at-least-once"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS 開発者ガイド: 標準キューの少なくとも 1 回の配信",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html"
+      },
+      {
+        "title": "Amazon SQS 開発者ガイド: FIFO キュー",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-023",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "最も適切な設計はどれか。",
+    "scenario": "証券注文システムは、同じ顧客の注文については受付順に厳密に処理する必要がある一方、数千人の顧客からの注文を並列に処理して全体のスループットを高めたい。各注文メッセージには顧客 ID が含まれている。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon SQS の FIFO キューを使用し、顧客 ID をメッセージグループ ID として設定して、顧客ごとに順序を保ちながら並列処理する。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon SQS の標準キューを使用し、ワーカー側で受信順に並べ替えて処理する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon SQS の FIFO キューですべての注文を同じメッセージグループ ID にまとめ、単一のワーカーで処理する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon SNS の標準トピックに注文を発行し、複数のワーカーが同時に処理する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon SQS の FIFO キューを使用し、顧客 ID をメッセージグループ ID として設定して、顧客ごとに順序を保ちながら並列処理する設計です。FIFO キューでは同じメッセージグループ ID 内のメッセージは順序が保証され、異なるメッセージグループは並列に処理できます。顧客 ID をメッセージグループ ID にすれば顧客ごとの注文順序を守りつつ多数の顧客を並列処理してスループットを高められます。標準キューは順序を保証せず受信側の並べ替えでは欠落や遅延に対応できず、全注文を 1 グループにすると直列化されて並列性が失われ、SNS は順序保証と再処理可能なキューイングの要件を満たしません。性能と整合性の観点で顧客 ID をグループ化した FIFO キューが適切です。",
+    "optionExplanations": {
+      "A": "正解です。顧客 ID をメッセージグループ ID にすることで、顧客単位の順序保証と顧客間の並列処理を両立できます。",
+      "B": "不正解です。標準キューは順序を保証せず、コンシューマー側の並べ替えでは欠落や遅延したメッセージの順序問題を解決できません。",
+      "C": "不正解です。全メッセージを 1 つのメッセージグループにすると順序保証の代わりに直列処理となり、スループット要件に反します。",
+      "D": "不正解です。SNS はトピックから購読者への配信サービスで、FIFO のメッセージグループによる順序制御と再処理可能なキューイングを提供しません。"
+    },
+    "keyPoints": [
+      "FIFO キューはメッセージグループ内で順序を保証し、異なるグループ間は並列処理できる。",
+      "顧客 ID などのビジネスキーをメッセージグループ ID にすると順序とスループットを両立しやすい。",
+      "全メッセージを 1 グループにすると直列化されてスループットが落ちる。"
+    ],
+    "relatedServices": [
+      "amazon-sqs",
+      "amazon-sns"
+    ],
+    "tags": [
+      "sqs",
+      "fifo",
+      "message-group-id",
+      "throughput"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS 開発者ガイド: FIFO キュー",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html"
+      },
+      {
+        "title": "Amazon SQS 開発者ガイド: キュー タイプ",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-024",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "要件を満たす設計として適切なものを2つ選択してください。",
+    "scenario": "旅行予約システムは、予約確定イベントをポイント付与、メール送信、宿泊施設通知の各サービスへ配信している。各サービスはそれぞれ必要なイベント種別だけを受け取り、不要なイベントの処理負荷を避けたい。また、どれか 1 つのサービスが停止しても他のサービスへの配信を妨げず、処理に失敗したイベントは失わずに後で再処理したい。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon SNS トピックに予約確定イベントを発行し、各サービス専用の Amazon SQS キューをサブスクライブさせ、キューごとにサブスクリプションフィルターポリシーを設定して必要なイベント種別だけを受信する。"
+      },
+      {
+        "id": "B",
+        "text": "各サービスのキューにデッドレターキューを設定し、処理に失敗したメッセージをデッドレターキューへ退避して再処理できるようにする。"
+      },
+      {
+        "id": "C",
+        "text": "すべてのサービスが 1 つの Amazon SQS キューを共有し、各サービスが同じメッセージを競合して受信する。"
+      },
+      {
+        "id": "D",
+        "text": "予約サービスから各サービスの API を同期的に呼び出し、すべての応答が返るまで待つ。"
+      },
+      {
+        "id": "E",
+        "text": "Amazon SNS トピックのみを使用し、各サービスはキューを介さず HTTP エンドポイントで直接受け取る。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、SNS トピックから各サービス専用の SQS キューへファンアウトし、サブスクリプションフィルターポリシーで各サービスが必要なイベント種別だけを受信することと、各キューに DLQ を設定して処理失敗メッセージを退避し再処理できるようにすることの2点です。専用キューによりサービスごとに独立したペースで処理でき、停止中のサービスにもイベントを保持できます。フィルターポリシーで不要なイベントの配信を抑え、DLQ で失敗を隔離します。共有キューは競合消費で全サービスに届かず、同期呼び出しは密結合で障害が全体に波及し、キューなしの HTTP 直接受信は永続的なバッファを持ちません。可用性と運用負荷、コストの観点でファンアウトとフィルタリング、DLQ の組み合わせが適切です。",
+    "optionExplanations": {
+      "A": "正解です。SNS から各サービス専用の SQS キューへ配信し、サブスクリプションフィルターポリシーで必要なイベント種別だけを受け取ることで、障害分離と不要な処理負荷の削減を両立します。",
+      "B": "正解です。DLQ により失敗したメッセージを退避し、正常処理の妨げを防ぎつつ再処理できます。",
+      "C": "不正解です。共有キューでは各メッセージを 1 つのコンシューマーしか受信できず、全サービスへ届きません。",
+      "D": "不正解です。同期呼び出しはサービスの障害や遅延が予約処理全体へ波及する密結合になります。",
+      "E": "不正解です。キューを介さない HTTP 配信は、受信側停止中にイベントを永続的に保持できません。"
+    },
+    "keyPoints": [
+      "SNS とサービス専用の SQS キューの組み合わせで、1 対多配信と障害分離を両立する。",
+      "サブスクリプションフィルターポリシーで、サービスごとに必要なイベント種別だけを受信して不要な処理負荷を減らす。",
+      "各キューの DLQ により失敗メッセージを保持し、再処理を可能にする。"
+    ],
+    "relatedServices": [
+      "amazon-sns",
+      "amazon-sqs"
+    ],
+    "tags": [
+      "sns",
+      "sqs",
+      "fanout",
+      "dead-letter-queue"
+    ],
+    "references": [
+      {
+        "title": "Amazon SNS 開発者ガイド: Amazon SQS キューへのファンアウト",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html"
+      },
+      {
+        "title": "Amazon SQS 開発者ガイド: デッドレターキュー",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-025",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "空の受信を減らしコストを抑える最も適切な設定はどれか。",
+    "scenario": "バッチ処理システムでは、複数のワーカーが Amazon SQS キューを短い間隔でポーリングしているが、キューが空のことが多く、空の応答に対するリクエスト数とコストが増加している。メッセージが届いたらできるだけ早く処理を開始したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "受信時にロングポーリングを有効化し、メッセージが届くまで最大待機時間の範囲で待つ。"
+      },
+      {
+        "id": "B",
+        "text": "ショートポーリングの間隔をさらに短くして、より頻繁にリクエストする。"
+      },
+      {
+        "id": "C",
+        "text": "メッセージの保持期間を短縮してキューの応答を速くする。"
+      },
+      {
+        "id": "D",
+        "text": "ワーカー数を増やして同時にポーリングさせる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、受信時にロングポーリングを有効化し、メッセージが届くまで最大待機時間の範囲で待つ設定です。SQS のロングポーリングはメッセージがない場合に指定した待機時間まで接続を維持するため、空の応答を受け取る回数が大幅に減り、リクエスト数とコストを抑えられます。メッセージが到着すればすぐに受信できるため処理開始の遅延も抑えられます。ショートポーリングを高頻度にすると空の受信がさらに増え、保持期間はメッセージの保存期間で空の受信と関係せず、ワーカーを増やすと空のポーリングが増えてコストも上がります。コストと性能の観点でロングポーリングが適切です。",
+    "optionExplanations": {
+      "A": "正解です。ロングポーリングはメッセージが届くまで待機し、空の受信回数とコストを減らします。",
+      "B": "不正解です。ショートポーリングを高頻度にすると空の受信リクエストがさらに増えます。",
+      "C": "不正解です。保持期間はメッセージの寿命を決める設定で、空の受信の原因ではありません。",
+      "D": "不正解です。ワーカーを増やすと空のポーリングが増え、コストも上がります。"
+    },
+    "keyPoints": [
+      "SQS のロングポーリングは空の受信を減らしてコストを抑制する。",
+      "メッセージ到着時は待機中でも素早く受信できる。",
+      "ショートポーリングの高頻度化やワーカー増加は空応答を増やす。"
+    ],
+    "relatedServices": [
+      "amazon-sqs"
+    ],
+    "tags": [
+      "sqs",
+      "long-polling",
+      "cost",
+      "polling"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS 開発者ガイド: ショートポーリングとロングポーリング",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html"
+      },
+      {
+        "title": "Amazon SQS 開発者ガイド: キュー タイプ",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-026",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "失敗したイベントを失わずに後で調査・再処理するための最も適切な設定はどれか。",
+    "scenario": "注文イベントを Amazon EventBridge のルールで在庫サービスと会計サービスの Lambda 関数へルーティングしている。会計サービスの Lambda が一時的に障害となり、EventBridge の再試行後も配信に失敗したイベントが失われていることが分かった。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EventBridge ルールのターゲットにデッドレターキュー (DLQ) を設定し、再試行ポリシーとあわせて失敗イベントを保存する。"
+      },
+      {
+        "id": "B",
+        "text": "会計サービス用の Lambda のタイムアウトを 1 秒に短縮する。"
+      },
+      {
+        "id": "C",
+        "text": "EventBridge ルールのイベントパターンを削除して全イベントを通過させる。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon SQS のロングポーリングを受信側で無効化する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、EventBridge ルールのターゲットにデッドレターキュー（DLQ）を設定し、再試行ポリシーとあわせて失敗イベントを保存する方法です。再試行後も配信できなかったイベントが DLQ に保存され、後から原因調査や再処理ができます。再試行ポリシーと併用することで一時的な障害には再試行で対応し、失敗したイベントは失わずに済みます。Lambda のタイムアウト短縮は失敗を増やし、イベントパターンの削除はルーティング条件を変えるだけで配信失敗時の保存にはならず、SQS のロングポーリングは EventBridge の配信失敗の保持とは無関係です。可用性と運用負荷の観点で DLQ と再試行ポリシーの組み合わせが適切です。",
+    "optionExplanations": {
+      "A": "正解です。ターゲットの DLQ に失敗イベントを退避すれば、再試行後も失わずに調査・再処理できます。",
+      "B": "不正解です。Lambda のタイムアウトを短縮すると正常な処理も失敗しやすくなります。",
+      "C": "不正解です。イベントパターンを削除しても、ターゲットへの配信失敗でイベントが失われる問題は解決しません。",
+      "D": "不正解です。SQS のロングポーリングは EventBridge の配信失敗の保持とは関係ありません。"
+    },
+    "keyPoints": [
+      "EventBridge のターゲットごとに DLQ を設定でき、再試行後も失敗したイベントを保持できる。",
+      "再試行ポリシーと DLQ を組み合わせて、一時障害と恒久障害を切り分ける。",
+      "タイムアウト短縮やイベントパターン削除は失敗対策にならない。"
+    ],
+    "relatedServices": [
+      "amazon-eventbridge",
+      "aws-lambda",
+      "amazon-sqs"
+    ],
+    "tags": [
+      "eventbridge",
+      "dead-letter-queue",
+      "retry-policy",
+      "event-driven"
+    ],
+    "references": [
+      {
+        "title": "Amazon EventBridge ユーザーガイド: ルールのデッドレターキュー",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html"
+      },
+      {
+        "title": "Amazon EventBridge ユーザーガイド: イベント配信の再試行",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-retry-policy.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-027",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な対策はどれか。",
+    "scenario": "小売企業は配送倉庫ごとの在庫更新イベントを Amazon SNS トピックに発行している。関東倉庫のシステムは自分宛てのイベントだけを受信したいが、現在は全リージョンのイベントが届き、不要な処理が発生している。トピックの構成は変えずに受信側の負荷を下げたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "関東倉庫の SQS キューへのサブスクリプションに SNS のサブスクリプションフィルターポリシーを設定し、region=関東 の属性を持つメッセージだけを受信する。"
+      },
+      {
+        "id": "B",
+        "text": "関東倉庫のワーカーで全メッセージを受信してから条件判定し、不要なメッセージを破棄する。"
+      },
+      {
+        "id": "C",
+        "text": "SNS トピックの配信リトライポリシーを無効化する。"
+      },
+      {
+        "id": "D",
+        "text": "SQS キューの可視性タイムアウトを延長する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、関東倉庫の SQS キューへのサブスクリプションに SNS のサブスクリプションフィルターポリシーを設定し、region=関東 の属性を持つメッセージだけを受信する方法です。SNS のサブスクリプションフィルターポリシーを使うと、メッセージ属性などに基づいて条件に一致するメッセージだけをそのサブスクリプションへ配信できます。トピックの構成を変えずに、関東倉庫のキューには関東向けイベントだけが届くため不要な処理と負荷を削減できます。全メッセージを受信してから破棄する方式ではキューとワーカーの負荷は減らず、配信リトライポリシーは失敗時の再試行の設定でフィルタリングには使えず、可視性タイムアウトは受信後の非表示期間で受信を防ぎません。運用負荷と性能の観点でフィルターポリシーが適切です。",
+    "optionExplanations": {
+      "A": "正解です。サブスクリプションフィルターポリシーにより、条件に一致するメッセージだけをキューへ配信できます。",
+      "B": "不正解です。全メッセージを受信してから破棄する方式では、キューとワーカーの不要な処理負荷を減らせません。",
+      "C": "不正解です。配信リトライポリシーは失敗時の再試行の設定で、イベントの絞り込みには使えません。",
+      "D": "不正解です。可視性タイムアウトは受信したメッセージを他のコンシューマーから見えなくする期間で、フィルタリング機能ではありません。"
+    },
+    "keyPoints": [
+      "SNS サブスクリプションフィルターポリシーは、メッセージ属性に基づき配信先ごとにイベントを絞り込む。",
+      "受信後に破棄する方式は下流の処理負荷とコストを削減できない。",
+      "フィルタリングはトピック構成を変えずにサブスクリプション単位で設定できる。"
+    ],
+    "relatedServices": [
+      "amazon-sns",
+      "amazon-sqs"
+    ],
+    "tags": [
+      "sns",
+      "filter-policy",
+      "subscription",
+      "event-routing"
+    ],
+    "references": [
+      {
+        "title": "Amazon SNS 開発者ガイド: サブスクリプションフィルターポリシー",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-subscription-filter-policies.html"
+      },
+      {
+        "title": "Amazon SNS 開発者ガイド: メッセージフィルタリング",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-028",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "asynchronous",
+    "difficulty": "practical",
+    "type": "multiple",
+    "question": "回復性を高める設計として適切なものを2つ選択してください。",
+    "scenario": "EC サイトの注文ワークフローを AWS Step Functions で実装している。決済、在庫確保、配送依頼の各ステップでは、外部サービスの一時的なタイムアウトやスロットリングが発生する。一部のステップが失敗しても、全体の動作を追跡可能にし、不要な注文確定を避けたい。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "一時的なエラーが発生するタスクに、指数バックオフを伴う Retry を設定する。"
+      },
+      {
+        "id": "B",
+        "text": "再試行しても失敗する場合は Catch でエラーを捕捉し、代替フローや通知・エラー記録へ遷移させる。"
+      },
+      {
+        "id": "C",
+        "text": "すべてのタスクで Retry と Catch を無効化し、最初の失敗でワークフローを直接終了させる。"
+      },
+      {
+        "id": "D",
+        "text": "各タスクのタイムアウトを無制限に設定し、外部サービスの応答を永遠に待ち続ける。"
+      },
+      {
+        "id": "E",
+        "text": "エラー内容を記録せずに成功と同じ最終状態へ遷移させる。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、一時的なエラーが発生するタスクに指数バックオフを伴う Retry を設定することと、再試行しても失敗する場合は Catch でエラーを捕捉し代替フローや通知・エラー記録へ遷移させることの2点です。Step Functions ではタスク単位で Retry を設定して一時的なタイムアウトやスロットリングを指数バックオフで再試行でき、再試行後も失敗する場合は Catch でエラーを明示的に処理して誤った注文確定を防ぎつつ追跡可能にできます。Retry と Catch を無効化すると一時障害でも即失敗し、タイムアウトを無制限にすると処理が停滞し、エラーを成功として扱うと不整合を招きます。可用性と運用負荷の観点で Retry と Catch の組み合わせが適切です。",
+    "optionExplanations": {
+      "A": "正解です。Retry とバックオフにより、一時的な外部サービス障害から自動回復できます。",
+      "B": "正解です。Catch で失敗を明示的に処理し、代替フローや通知・記録へ分岐させることで誤確定を防げます。",
+      "C": "不正解です。Retry と Catch を無効化すると一時的な障害でも全体が失敗し、回復性が下がります。",
+      "D": "不正解です。タイムアウトを無制限にすると応答待ちで処理が停滞し、障害の検知が遅れます。",
+      "E": "不正解です。エラーを成功として扱うと失敗の追跡ができず、注文の不整合につながります。"
+    },
+    "keyPoints": [
+      "Step Functions の Retry は指数バックオフで一時的なエラーを再試行する。",
+      "Catch は再試行後も失敗した場合の代替フローや通知・記録に使う。",
+      "エラーの隠蔽や無制限の待機は、追跡性と整合性を損なう。"
+    ],
+    "relatedServices": [
+      "aws-step-functions",
+      "aws-lambda"
+    ],
+    "tags": [
+      "step-functions",
+      "retry",
+      "catch",
+      "error-handling"
+    ],
+    "references": [
+      {
+        "title": "AWS Step Functions 開発者ガイド: エラー処理",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html"
+      },
+      {
+        "title": "AWS Step Functions 開発者ガイド: 概要",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-029",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なディザスタリカバリ戦略はどれか。",
+    "scenario": "社内経費精算システムは、利用頻度が平日のみで、災害時は 24 時間以内の復旧 (RTO) と 12 時間前までのデータ復旧 (RPO) が許容されている。経営層は DR 対策のコストを可能な限り抑えることを優先している。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Backup and Restore"
+      },
+      {
+        "id": "B",
+        "text": "Pilot Light"
+      },
+      {
+        "id": "C",
+        "text": "Warm Standby"
+      },
+      {
+        "id": "D",
+        "text": "Multi-Site Active-Active"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Backup and Restore です。Backup and Restore は別リージョンなどにバックアップを保管し、災害時に必要なインフラとデータを復元する最もコストの低い戦略で、RTO 24 時間・RPO 12 時間という緩やかな要件に合致します。Pilot Light や Warm Standby は常時稼働する最小構成や縮小構成が必要でコストが高くなり、Multi-Site Active-Active は複数リージョンで常時フル稼働しほぼゼロの RTO/RPO を目指す最も高コストな戦略で要件に対して過剰です。コストと可用性の観点で Backup and Restore が適切です。",
+    "optionExplanations": {
+      "A": "正解です。バックアップから復元する戦略で、緩やかな RTO/RPO 要件に対してコストを最小にできます。",
+      "B": "不正解です。Pilot Light はデータ複製と最小限のコア機能を常時稼働させるため、バックアップのみよりコストが高くなります。",
+      "C": "不正解です。Warm Standby は縮小版の本番環境を常時稼働させるため、この要件では過剰なコストになります。",
+      "D": "不正解です。Multi-Site Active-Active は複数リージョンでフル稼働する最も高コストな戦略で、要件に合いません。"
+    },
+    "keyPoints": [
+      "DR 戦略は Backup and Restore → Pilot Light → Warm Standby → Multi-Site Active-Active の順にコストと復旧速度が上がる。",
+      "RTO/RPO が緩くコスト最小を優先する場合は Backup and Restore を選ぶ。",
+      "常時稼働する要素が多い戦略ほど平時のコストが高くなる。"
+    ],
+    "relatedServices": [
+      "aws-backup",
+      "amazon-s3",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "dr",
+      "backup-and-restore",
+      "rpo",
+      "rto",
+      "cost"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Disaster Recovery Workloads on AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework: 信頼性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-030",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切な DR 戦略はどれか。",
+    "scenario": "物流企業の荷物追跡システムは、本番環境を東京リージョンで運用している。災害時は大阪リージョンへ 30 分程度で復旧でき、データ損失は数分以内に抑えたい。平常時はコストを抑えるため、データベースの複製と必要最小限の構成定義だけを大阪に用意し、アプリケーションサーバーは障害時に起動したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Backup and Restore"
+      },
+      {
+        "id": "B",
+        "text": "Pilot Light"
+      },
+      {
+        "id": "C",
+        "text": "Warm Standby"
+      },
+      {
+        "id": "D",
+        "text": "Multi-Site Active-Active"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は、Pilot Light です。Pilot Light は DR リージョンにデータベースの複製や AMI・構成定義などの最小限のコア要素だけを用意し、アプリケーションサーバーなどのコンピュートは障害時に起動・スケールアウトする戦略で、30 分程度の RTO と数分の RPO を比較的低い平時コストで満たせます。Backup and Restore は復元に時間がかかり RTO/RPO が不足し、Warm Standby は縮小版のアプリ層も常時稼働させるためコストが高く、Multi-Site Active-Active は両リージョンでフル稼働しコストが最大です。可用性とコストの観点で Pilot Light が適切です。",
+    "optionExplanations": {
+      "A": "不正解です。Backup and Restore はインフラ全体を復元する必要があり、30 分の RTO には時間がかかりすぎます。",
+      "B": "正解です。データ複製と最小限の構成だけを DR リージョンに用意し、障害時にコンピュートを起動する Pilot Light が要件に合います。",
+      "C": "不正解です。Warm Standby は縮小版の全スタックを常時稼働させるため、今回のコスト志向には過剰です。",
+      "D": "不正解です。Multi-Site Active-Active は複数リージョンで常時フル稼働する最も高コストな構成で、要件に合いません。"
+    },
+    "keyPoints": [
+      "Pilot Light はデータと最小限のコア構成のみを DR リージョンに置き、コンピュートは障害時に起動する。",
+      "Warm Standby は縮小版のフルスタックを常時稼働させるため、Pilot Light より RTO は短くコストは高い。",
+      "RTO/RPO と平時コストのバランスから戦略を選ぶ。"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "amazon-ec2",
+      "aws-backup"
+    ],
+    "tags": [
+      "dr",
+      "pilot-light",
+      "rpo",
+      "rto"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Disaster Recovery Workloads on AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework: 信頼性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-031",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切な DR 戦略はどれか。",
+    "scenario": "予約管理サービスは、障害時に 15 分以内で別リージョンへ切り替える必要があり、RPO は 1 分以内とされている。大阪リージョンには東京の本番より小さい構成の Web 層とアプリ層を常時稼働させ、データベースも複製しておき、障害時はスケールアップと DNS 切り替えだけで本番トラフィックを受けたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Backup and Restore"
+      },
+      {
+        "id": "B",
+        "text": "Pilot Light"
+      },
+      {
+        "id": "C",
+        "text": "Warm Standby"
+      },
+      {
+        "id": "D",
+        "text": "Multi-Site Active-Active"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は、Warm Standby です。Warm Standby は DR リージョンに縮小版の本番スタックを常時稼働させてデータを複製し、障害時はスケールアップと DNS 切り替えで本番トラフィックを受け入れる戦略で、15 分以内の RTO と 1 分以内の RPO を比較的低コストで満たせます。Pilot Light はアプリ層を常時稼働させないため起動に時間がかかり、Backup and Restore はさらに復旧に時間がかかり、Multi-Site Active-Active は両リージョンでフル容量を常時稼働させるため今回の要件よりコストが高くなります。可用性とコストの観点で Warm Standby が適切です。",
+    "optionExplanations": {
+      "A": "不正解です。バックアップからの復元では 15 分以内の RTO と 1 分以内の RPO の実現が困難です。",
+      "B": "不正解です。Pilot Light はアプリケーションサーバーを障害時に起動・設定する必要があり、15 分以内の切り替えには不十分な場合があります。",
+      "C": "正解です。縮小スタックを常時稼働させてデータを複製し、障害時にスケールアップと切り替えを行う Warm Standby が要件に合います。",
+      "D": "不正解です。Multi-Site Active-Active は両リージョンで常時フル容量を稼働させるため、今回の構成よりコストが高くなります。"
+    },
+    "keyPoints": [
+      "Warm Standby は縮小版の本番スタックを DR リージョンで常時稼働させる。",
+      "障害時はスケールアップと DNS 切り替えで短時間に本番トラフィックを受け入れる。",
+      "Pilot Light との違いはアプリ層を常時稼働させるかどうか。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-rds",
+      "amazon-route-53"
+    ],
+    "tags": [
+      "dr",
+      "warm-standby",
+      "rpo",
+      "rto"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Disaster Recovery Workloads on AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework: 信頼性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-032",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "この要件を満たすために組み合わせるべき要素を2つ選択してください。",
+    "scenario": "証券取引プラットフォームは、東京とシンガポールの両リージョンでトラフィックを同時に処理するアクティブ/アクティブ構成を目指している。要件は RTO をほぼゼロ、RPO をほぼゼロに近づけ、片方のリージョン障害時も残るリージョンで取引を継続できることである。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Route 53 のレイテンシールーティングや加重ルーティングとヘルスチェックで、両リージョンへトラフィックを分散し障害時に切り替える。"
+      },
+      {
+        "id": "B",
+        "text": "Amazon DynamoDB グローバルテーブルなど、複数リージョンで読み書き可能なデータ複製の仕組みを構成する（Aurora Global Database はプライマリのみ書き込み可能でセカンダリは読み取り専用）。"
+      },
+      {
+        "id": "C",
+        "text": "東京リージョン内の複数 AZ にのみアプリを配置し、シンガポールは待機系として停止しておく。"
+      },
+      {
+        "id": "D",
+        "text": "大阪リージョンのバックアップから日次でリストアし、障害時に手動で環境を再構築する。"
+      },
+      {
+        "id": "E",
+        "text": "単一リージョンの Application Load Balancer の背後に全リージョンのトラフィックを集約する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、Route 53 のレイテンシールーティングや加重ルーティングとヘルスチェックで両リージョンへトラフィックを分散し障害時に切り替えることと、Amazon DynamoDB グローバルテーブルなど複数リージョンで読み書き可能なデータ複製の仕組みを構成することの2点です。両リージョンで同時にトラフィックを処理するアクティブ/アクティブ構成には、分散とフェイルオーバーのルーティングと、各リージョンで書き込みを継続できるマルチリージョン書き込み対応のデータ層が必要です。Aurora Global Database はプライマリのみ書き込み可能でセカンダリは読み取り専用のため、マルチリージョン書き込みの要件には DynamoDB グローバルテーブルが適します。東京のみでシンガポールを停止する構成はアクティブ/アクティブではなく、日次バックアップからの手動復旧は RTO/RPO が大きく、単一リージョンのロードバランサーは単一障害点になります。可用性と性能の観点で分散ルーティングとマルチリージョン書き込み対応のデータ複製が適切です。",
+    "optionExplanations": {
+      "A": "正解です。レイテンシーや加重ルーティングとヘルスチェックにより、両リージョンへの分散と障害時の切り替えができます。",
+      "B": "正解です。DynamoDB グローバルテーブルのように各リージョンで読み書きできるデータ複製の仕組みが、アクティブ/アクティブ運用と低い RPO を支えます。Aurora Global Database はプライマリのみ書き込み可能なため、書き込みのマルチアクティブ用途には向きません。",
+      "C": "不正解です。東京のみで稼働しシンガポールを停止する構成は、両リージョン同時処理のアクティブ/アクティブ要件を満たしません。",
+      "D": "不正解です。日次バックアップからの手動復旧は RTO/RPO が大きく、ほぼゼロという要件に合いません。",
+      "E": "不正解です。単一リージョンのロードバランサーに集約すると、そのリージョンの障害で全トラフィックが停止します。"
+    },
+    "keyPoints": [
+      "Multi-Site Active-Active は複数リージョンで同時にトラフィックを処理し、各リージョンで読み書きできるデータ層が必要。",
+      "Route 53 のルーティングとヘルスチェックで分散とフェイルオーバーを実現する。",
+      "DynamoDB グローバルテーブルは複数リージョンで読み書き可能。Aurora Global Database はプライマリのみ書き込み可能で、セカンダリは読み取り専用になる。"
+    ],
+    "relatedServices": [
+      "amazon-route-53",
+      "amazon-dynamodb",
+      "amazon-aurora"
+    ],
+    "tags": [
+      "dr",
+      "active-active",
+      "multi-region",
+      "route-53"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Disaster Recovery Workloads on AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"
+      },
+      {
+        "title": "Amazon DynamoDB 開発者ガイド: グローバルテーブル",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-033",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な方法はどれか。",
+    "scenario": "企業は Amazon EBS、Amazon RDS、Amazon EFS を含む基幹アプリケーションのバックアップを、災害対策として別リージョンにも保管したい。バックアップの取得と保管を一元的に管理し、リージョン障害時にも復旧できるようにしたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Backup のバックアッププランで対象リソースをバックアップし、クロスリージョンバックアップコピーを設定して別リージョンのボールトに保存する。"
+      },
+      {
+        "id": "B",
+        "text": "各サービスごとに異なるスクリプトでスナップショットを取得し、同じリージョンにのみ保存する。"
+      },
+      {
+        "id": "C",
+        "text": "Amazon S3 のクロスリージョンレプリケーションだけを設定する。"
+      },
+      {
+        "id": "D",
+        "text": "各リソースの Multi-AZ 機能を有効化する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Backup のバックアッププランで対象リソースをバックアップし、クロスリージョンバックアップコピーを設定して別リージョンのボールトに保存する方法です。AWS Backup は EBS、RDS、EFS など複数サービスのバックアップをバックアッププランで一元的に管理でき、クロスリージョンバックアップコピーで別リージョンのボールトへ複製できます。サービスごとの個別スクリプトと同一リージョン保管は一元管理できずリージョン障害に備えられず、S3 レプリケーションは S3 オブジェクト向けで EBS や RDS は対象外、Multi-AZ は AZ 障害向けでリージョン障害時のバックアップ保管にはなりません。可用性と運用負荷の観点で AWS Backup のクロスリージョンコピーが適切です。",
+    "optionExplanations": {
+      "A": "正解です。AWS Backup で複数サービスのバックアップを一元管理し、クロスリージョンコピーで別リージョンへ保管できます。",
+      "B": "不正解です。個別スクリプトは運用が煩雑で、同一リージョン保管ではリージョン全体の障害時に失われます。",
+      "C": "不正解です。S3 のクロスリージョンレプリケーションは S3 に保存されたオブジェクトのみが対象です。",
+      "D": "不正解です。Multi-AZ は同一リージョン内の AZ 障害への対策で、別リージョンへのバックアップ保管にはなりません。"
+    },
+    "keyPoints": [
+      "AWS Backup は複数サービスのバックアップを一元管理し、クロスリージョンコピーで DR リージョンへ保管できる。",
+      "S3 レプリケーションは S3 に限定され、EBS や RDS などは対象外。",
+      "Multi-AZ は AZ 障害対策であり、リージョン障害のバックアップ手段ではない。"
+    ],
+    "relatedServices": [
+      "aws-backup",
+      "amazon-ebs",
+      "amazon-rds",
+      "amazon-efs"
+    ],
+    "tags": [
+      "aws-backup",
+      "cross-region",
+      "dr",
+      "centralized-backup"
+    ],
+    "references": [
+      {
+        "title": "AWS Backup 開発者ガイド: クロスリージョンバックアップ",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html"
+      },
+      {
+        "title": "AWS Backup 開発者ガイド: 概要",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-034",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "最も適切な設定はどれか。",
+    "scenario": "金融機関は、ランサムウェアや内部不正によるバックアップ削除を防ぐため、AWS Backup のバックアップボールト内のリカバリポイントを保持期間中は誰も削除・変更できないようにしたい。設定は後から悪意ある管理者によって解除されないことを求める。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "ボールトロックをコンプライアンスモードで設定し、保持期間とロックを適用する。"
+      },
+      {
+        "id": "B",
+        "text": "ボールトロックをガバナンスモードで設定する。"
+      },
+      {
+        "id": "C",
+        "text": "IAM ポリシーで管理者ロールの DeleteRecoveryPoint のみを拒否する。"
+      },
+      {
+        "id": "D",
+        "text": "バックアッププランのバックアップ頻度を 1 時間ごとに増やす。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Backup のボールトロックをコンプライアンスモードで設定し、保持期間とロックを適用する方法です。コンプライアンスモードではロック後は猶予期間を除いて誰もロック設定を変更・削除できず、保持期間中のリカバリポイントを保護する WORM の要件を満たします。ガバナンスモードは特権ユーザーが設定を変更・解除できるため悪意ある管理者への耐性が弱く、IAM ポリシーは管理者権限で変更される可能性があり、バックアップ頻度の増加は既存リカバリポイントの削除を防ぎません。セキュリティとコンプライアンスの観点でコンプライアンスモードの Vault Lock が適切です。",
+    "optionExplanations": {
+      "A": "正解です。コンプライアンスモードの Vault Lock は変更・解除が強く制限され、保持期間中のリカバリポイントを保護します。",
+      "B": "不正解です。ガバナンスモードは適切な権限を持つユーザーがロックを変更・解除できるため、今回の要件を満たしません。",
+      "C": "不正解です。IAM ポリシーの拒否は管理者が権限を変更できれば迂回可能で、不変性の保証にはなりません。",
+      "D": "不正解です。バックアップ頻度を増やしても、既存のリカバリポイントの削除は防げません。"
+    },
+    "keyPoints": [
+      "AWS Backup Vault Lock はリカバリポイントを変更・削除から保護する WORM 機能。",
+      "コンプライアンスモードはロック後に変更・削除できず、ガバナンスモードより強力。",
+      "IAM ポリシーは管理者権限で変更され得るため、不変性の保証にならない。"
+    ],
+    "relatedServices": [
+      "aws-backup"
+    ],
+    "tags": [
+      "aws-backup",
+      "vault-lock",
+      "compliance",
+      "ransomware"
+    ],
+    "references": [
+      {
+        "title": "AWS Backup 開発者ガイド: Vault Lock",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+      },
+      {
+        "title": "AWS Backup 開発者ガイド: 概要",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-035",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "最も適切な構成はどれか。",
+    "scenario": "企業は本番アカウントとは別の専用バックアップアカウントを用意し、本番アカウントの管理者が誤って、または乗っ取られた場合でも本番の AWS Backup リカバリポイントを削除できないようにしたい。組織の複数アカウントにある EBS や RDS のバックアップを安全に集約する必要がある。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "本番アカウントから専用バックアップアカウントへ AWS Backup のクロスアカウントバックアップコピーを設定し、コピー先ボールトのアクセス権限をバックアップアカウント側で管理する。"
+      },
+      {
+        "id": "B",
+        "text": "本番アカウント内の別リージョンへクロスリージョンコピーするだけにする。"
+      },
+      {
+        "id": "C",
+        "text": "本番アカウントの S3 バケットへエクスポートしたダンプを保存する。"
+      },
+      {
+        "id": "D",
+        "text": "EBS スナップショットを別アカウントと共有し、元のスナップショットを本番アカウントで管理し続ける。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、本番アカウントから専用バックアップアカウントへ AWS Backup のクロスアカウントバックアップコピーを設定し、コピー先ボールトのアクセス権限をバックアップアカウント側で管理する構成です。本番アカウントから分離されたアカウントのボールトへリカバリポイントをコピーし、コピー先のアクセス制御をバックアップアカウント側で管理できるため、本番アカウントが侵害されてもバックアップを守りやすくなります。同一アカウント内の別リージョン保管は本番アカウント管理者の権限が及び、手動のダンプ保存は全サービスを一元管理できず、元のスナップショットが本番アカウントに残る共有方式は管理者が削除・共有解除できます。セキュリティと運用負荷の観点でクロスアカウントバックアップコピーが適切です。",
+    "optionExplanations": {
+      "A": "正解です。クロスアカウントコピーで別アカウントのボールトへ保管し、コピー先をバックアップアカウント側で管理するため侵害時の保護が強化されます。",
+      "B": "不正解です。クロスリージョンコピーは同じ本番アカウント内のリージョン間であり、本番アカウント管理者による削除を防げません。",
+      "C": "不正解です。手動エクスポートは運用負荷が高く、複数サービスのバックアップを安全に一元管理する仕組みではありません。",
+      "D": "不正解です。元のスナップショットが本番アカウントに残るため、管理者権限で削除や共有解除が可能です。"
+    },
+    "keyPoints": [
+      "AWS Backup のクロスアカウントバックアップコピーで別アカウントのボールトへバックアップを分離保管できる。",
+      "バックアップアカウント側でアクセス制御することで、本番アカウント侵害時の影響を限定できる。",
+      "同一アカウントのクロスリージョンコピーはアカウント侵害への分離にはならない。"
+    ],
+    "relatedServices": [
+      "aws-backup",
+      "aws-organizations"
+    ],
+    "tags": [
+      "aws-backup",
+      "cross-account",
+      "account-isolation",
+      "security"
+    ],
+    "references": [
+      {
+        "title": "AWS Backup 開発者ガイド: クロスアカウントバックアップ",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/create-cross-account-backup.html"
+      },
+      {
+        "title": "AWS Backup 開発者ガイド: 概要",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-036",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "オンプレミスや他のクラウドで稼働する物理・仮想サーバーを、AWS 上に継続的に複製して災害時に EC2 インスタンスとして起動し、定期的な復旧訓練も行いたい。最も適切なサービスはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Elastic Disaster Recovery (DRS)"
+      },
+      {
+        "id": "B",
+        "text": "AWS Backup"
+      },
+      {
+        "id": "C",
+        "text": "AWS Application Migration Service"
+      },
+      {
+        "id": "D",
+        "text": "AWS DataSync"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、AWS Elastic Disaster Recovery（DRS）です。DRS はオンプレミスや他のクラウドのサーバーを AWS のステージング領域へ継続的にレプリケートし、災害時に EC2 インスタンスとして起動して復旧でき、定期的な復旧訓練もサポートします。AWS Backup は主に AWS リソースのバックアップ管理を行うサービスでオンプレミスサーバーの継続レプリケーションと起動は担わず、Application Migration Service は AWS への移行が主目的で継続的な DR 運用には向かず、DataSync はファイルやオブジェクトのデータ転送サービスでサーバー全体の複製と起動は行いません。可用性と運用負荷の観点で DRS が適切です。",
+    "optionExplanations": {
+      "A": "正解です。DRS はオンプレミスや他クラウドのサーバーを継続的に複製し、AWS 上で復旧起動と訓練を行えます。",
+      "B": "不正解です。AWS Backup は主に AWS の各サービス向けのバックアップ管理で、オンプレミスサーバーの継続レプリケーションによる起動復旧は対象外です。",
+      "C": "不正解です。Application Migration Service は AWS へのサーバー移行を目的としたサービスで、継続的な DR 運用には向きません。",
+      "D": "不正解です。DataSync はデータ転送サービスであり、OS を含むサーバーの継続レプリケーションと EC2 起動は提供しません。"
+    },
+    "keyPoints": [
+      "AWS DRS はオンプレミスや他クラウドのサーバーを継続的に複製し、AWS 上で起動して復旧できる。",
+      "Application Migration Service は移行、DRS は継続的な災害復旧が主目的。",
+      "DataSync はファイルやオブジェクトのデータ転送サービスで、サーバー複製は行わない。"
+    ],
+    "relatedServices": [
+      "aws-elastic-disaster-recovery",
+      "aws-backup",
+      "aws-application-migration-service",
+      "aws-datasync"
+    ],
+    "tags": [
+      "drs",
+      "disaster-recovery",
+      "on-premises",
+      "replication"
+    ],
+    "references": [
+      {
+        "title": "AWS Elastic Disaster Recovery ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+      },
+      {
+        "title": "AWS Elastic Disaster Recovery ユーザーガイド: 復旧プラン",
+        "url": "https://docs.aws.amazon.com/drs/latest/userguide/recovery-plans.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-037",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な復旧方法はどれか。",
+    "scenario": "EC サイトのデータベース管理者が、午前 10 時に本番の Amazon RDS for PostgreSQL で誤った UPDATE 文を実行し、大量の注文データを更新してしまった。障害は 10 時 15 分に判明し、9 時 59 分時点の状態へ復旧する必要がある。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "自動バックアップとトランザクションログによるポイントインタイムリカバリ (PITR) を使い、指定時刻の状態で新しい DB インスタンスへ復元する。"
+      },
+      {
+        "id": "B",
+        "text": "直近の手動 DB スナップショットから復元する。"
+      },
+      {
+        "id": "C",
+        "text": "既存のリードレプリカをプライマリに昇格させる。"
+      },
+      {
+        "id": "D",
+        "text": "Multi-AZ のスタンバイへ手動でフェイルオーバーする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、自動バックアップとトランザクションログによるポイントインタイムリカバリ（PITR）を使い、指定時刻の状態で新しい DB インスタンスへ復元する方法です。誤った UPDATE は 10 時 00 分に実行されているため、その直前である 9 時 59 分時点を指定して新しい DB インスタンスへ復元すれば、誤った更新を含まない状態に戻せます。手動スナップショットは取得時点の状態にしか戻せず 9 時 59 分の状態が保証されず、リードレプリカは誤った更新も非同期に複製しているため昇格しても復旧できず、Multi-AZ スタンバイも同じ更新が同期複製されているためフェイルオーバーでは過去の状態に戻せません。可用性とデータ保護の観点で PITR が適切です。",
+    "optionExplanations": {
+      "A": "正解です。PITR は自動バックアップとトランザクションログを使い、指定時刻の状態へ復元できます。",
+      "B": "不正解です。手動スナップショットは任意の時刻ではなく取得時点の状態にしか戻せません。",
+      "C": "不正解です。リードレプリカには誤った更新も非同期に反映されるため、昇格しても正しい状態に戻りません。",
+      "D": "不正解です。Multi-AZ のスタンバイは同じデータ変更が反映されており、過去時点への復元機能ではありません。"
+    },
+    "keyPoints": [
+      "RDS の PITR は自動バックアップとトランザクションログで保持期間内の任意時刻へ復元できる。",
+      "手動スナップショットは取得時点への復元に限られる。",
+      "リードレプリカや Multi-AZ スタンバイは誤操作からの過去時点復元には使えない。"
+    ],
+    "relatedServices": [
+      "amazon-rds"
+    ],
+    "tags": [
+      "rds",
+      "point-in-time-recovery",
+      "backup",
+      "recovery"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド: 自動バックアップ",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+      },
+      {
+        "title": "Amazon RDS ユーザーガイド: Multi-AZ 配置",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-038",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な復旧手段はどれか。",
+    "scenario": "開発チームが誤ったスクリプトを実行し、Amazon DynamoDB の本番テーブルから数千件の顧客設定データを削除した。テーブルではポイントインタイムリカバリ (PITR) を有効化済みであり、数十分前の状態へ迅速に復旧して影響範囲を最小限にしたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "削除前の時点の新しいテーブルへ復元する。"
+      },
+      {
+        "id": "B",
+        "text": "DynamoDB Streams のログを Amazon S3 に保存しているので、そこからテーブルを直接上書きする。"
+      },
+      {
+        "id": "C",
+        "text": "DynamoDB Accelerator (DAX) のキャッシュから削除済み項目を復元する。"
+      },
+      {
+        "id": "D",
+        "text": "グローバルテーブルのレプリカリージョンから自動で削除が取り消されるのを待つ。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、DynamoDB のポイントインタイムリカバリ（PITR）で削除前の時点の新しいテーブルへ復元する方法です。PITR は有効化されていれば過去 35 日以内の任意の時点の状態を新しいテーブルとして復元でき、誤削除前の時点を指定して影響範囲を抑えた復旧ができます。Streams は変更ログでそこから直接テーブルを復元する機能はなく、DAX は読み取りキャッシュで削除された項目のバックアップには使えず、グローバルテーブルは削除もレプリカへ伝播するため削除は取り消されません。可用性とデータ保護の観点で PITR が適切です。",
+    "optionExplanations": {
+      "A": "正解です。PITR は保持期間内の任意時点を新しいテーブルとして復元でき、誤削除からの迅速な復旧に適します。",
+      "B": "不正解です。Streams は変更履歴のストリームで、テーブルを直接復元する機能ではありません。",
+      "C": "不正解です。DAX はキャッシュであり、テーブルのバックアップや復元には使えません。",
+      "D": "不正解です。グローバルテーブルは削除操作も他リージョンへ複製するため、自動で削除が取り消されることはありません。"
+    },
+    "keyPoints": [
+      "DynamoDB PITR は保持期間内の任意時点を新しいテーブルへ復元する機能。",
+      "Streams は変更ログ、DAX はキャッシュでありバックアップ復元には使えない。",
+      "グローバルテーブルは削除も複製されるため、誤削除対策には PITR やバックアップが必要。"
+    ],
+    "relatedServices": [
+      "amazon-dynamodb"
+    ],
+    "tags": [
+      "dynamodb",
+      "point-in-time-recovery",
+      "backup",
+      "recovery"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB 開発者ガイド: ポイントインタイムリカバリ",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.html"
+      },
+      {
+        "title": "Amazon DynamoDB 開発者ガイド: グローバルテーブル",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-039",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な仕組みはどれか。",
+    "scenario": "数百台の EC2 インスタンスを運用する企業は、本番 EBS ボリュームのスナップショットを毎日定期的に取得し、古いスナップショットを自動的に削除して保管コストを抑える必要がある。設定漏れを防ぎ、一貫したスケジュールで運用を自動化したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Data Lifecycle Manager (DLM) のライフサイクルポリシーで、タグで対象ボリュームを指定しスナップショットの作成と保持期間を管理する。"
+      },
+      {
+        "id": "B",
+        "text": "各インスタンスの cron で AWS CLI を実行し、スナップショットを取得・削除する。"
+      },
+      {
+        "id": "C",
+        "text": "EBS ボリュームの Multi-Attach を有効化し、別 AZ のインスタンスからバックアップを取得する。"
+      },
+      {
+        "id": "D",
+        "text": "インスタンスストアを EBS に変換し、スナップショットを無制限に保持する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Amazon Data Lifecycle Manager（DLM）のライフサイクルポリシーで、タグで対象ボリュームを指定しスナップショットの作成と保持期間を管理する方法です。DLM はタグで対象を指定したライフサイクルポリシーにより、EBS スナップショットの作成スケジュールと保持期間・削除を自動化するため、数百台規模でも設定漏れを防ぎ一貫した運用ができます。各インスタンスの cron は運用が分散して設定漏れや権限管理の負荷が大きく、Multi-Attach は同一 AZ 内の同時アタッチ機能でバックアップ手段ではなく、インスタンスストアは EBS に変換できず無制限保持はコスト最適化に反します。コストと運用負荷の観点で DLM が適切です。",
+    "optionExplanations": {
+      "A": "正解です。DLM のライフサイクルポリシーはタグベースで対象を選び、スナップショットの作成と保持期間を自動管理します。",
+      "B": "不正解です。各インスタンスの cron は運用が分散し、設定漏れや権限管理の負荷が大きくなります。",
+      "C": "不正解です。Multi-Attach は同じ AZ 内の複数インスタンスへのアタッチ機能で、スナップショットのライフサイクル管理ではありません。",
+      "D": "不正解です。インスタンスストアは EBS に変換できず、無制限の保持はコスト削減の要件に反します。"
+    },
+    "keyPoints": [
+      "DLM はタグで対象ボリュームを指定し、EBS スナップショットの取得と保持・削除を自動化する。",
+      "大規模環境ではスクリプトの cron 運用より一元化されたライフサイクルポリシーが適する。",
+      "Multi-Attach はバックアップ機能ではなく、同一 AZ 内の同時アタッチ機能。"
+    ],
+    "relatedServices": [
+      "amazon-ebs",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "ebs",
+      "dlm",
+      "snapshot",
+      "lifecycle"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド: スナップショットライフサイクル",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/snapshot-lifecycle.html"
+      },
+      {
+        "title": "Amazon EBS ユーザーガイド: Amazon EBS スナップショット",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-040",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "要件を満たすために実施すべきものを2つ選択してください。",
+    "scenario": "製造業の基幹システムは、AWS 上の EC2 と Amazon RDS で稼働している。DR 要件は RPO 15 分以内、RTO 2 時間以内で、平常時の DR 環境コストはできるだけ小さくしたい。DR リージョンにはデータの複製と、復旧時に使う構成テンプレートを準備しておく方針である。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "別リージョンへデータベースとバックアップを継続的に複製し、RPO 15 分以内を満たすようにする。"
+      },
+      {
+        "id": "B",
+        "text": "復旧時に迅速に起動できるよう、インフラ構成をコード化し、起動手順と検証手順を整備する。"
+      },
+      {
+        "id": "C",
+        "text": "DR リージョンでも本番と同規模の全インスタンスを常時稼働させ、アクティブ/アクティブ構成にする。"
+      },
+      {
+        "id": "D",
+        "text": "バックアップを同一 AZ 内にのみ保存し、リージョン障害時に別リージョンで手動再構築する。"
+      },
+      {
+        "id": "E",
+        "text": "復旧は障害発生後に初めて設計し、平時は手順書を作成しない。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、別リージョンへデータベースとバックアップを継続的に複製して RPO 15 分以内を満たすことと、インフラ構成をコード化して起動手順と検証手順を整備することの2点です。低コストで RTO 2 時間以内に復旧するには、データ複製と IaC・手順整備を組み合わせた Pilot Light 型の設計が有効です。本番と同規模の環境を常時稼働させる案は平常時コストが最大になり、同一 AZ のみのバックアップはリージョン障害で失われて RPO/RTO を満たさず、障害後に初めて復旧を設計する案では RTO を満たせません。可用性とコストの観点で継続的なデータ複製と構成のコード化が適切です。",
+    "optionExplanations": {
+      "A": "正解です。別リージョンへの継続的なデータ複製により、RPO 15 分以内を満たせます。",
+      "B": "正解です。構成のコード化と復旧手順の整備により、少ない常時コストで短時間に再現・復旧できます。",
+      "C": "不正解です。本番と同規模の環境を常時稼働させると DR コストが大きくなり、コスト最小化の要件に反します。",
+      "D": "不正解です。同一 AZ のみのバックアップではリージョン障害で失われ、RPO/RTO を満たせません。",
+      "E": "不正解です。障害時に初めて復旧を設計すると時間がかかり、RTO 2 時間を満たせません。"
+    },
+    "keyPoints": [
+      "低コストで RPO/RTO を満たすには、データ複製と IaC・手順整備を組み合わせた Pilot Light 型の設計が有効。",
+      "Active-Active は常時フル稼働のため、平時コストを最小にする要件には過剰。",
+      "同一 AZ のみのバックアップはリージョン障害に耐えられない。"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "amazon-ec2",
+      "aws-backup"
+    ],
+    "tags": [
+      "dr",
+      "pilot-light",
+      "iac",
+      "rpo",
+      "rto"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Disaster Recovery Workloads on AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"
+      },
+      {
+        "title": "AWS Well-Architected Framework: 信頼性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-041",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "recovery",
+    "difficulty": "practical",
+    "type": "multiple",
+    "question": "DR 計画の実効性を高めるための取り組みとして適切なものを2つ選択してください。",
+    "scenario": "監査対応で、クラウド上の業務システムの DR 計画について、障害時に確実に復旧できることを定期的に証明することと、担当者の属人的な作業をなくすことが求められている。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "定期的に本番とは分離した環境または手順でフェイルオーバー訓練を実施し、復旧時間とデータ損失を記録・改善する。"
+      },
+      {
+        "id": "B",
+        "text": "復旧手順とインフラ構成をコードや Runbook として文書化し、再現可能で自動化された手順にしておく。"
+      },
+      {
+        "id": "C",
+        "text": "フェイルオーバー訓練は本番障害が発生したときのみ実施し、平時には行わない。"
+      },
+      {
+        "id": "D",
+        "text": "バックアップ取得の成功だけを確認し、復元やアプリ起動の検証は行わない。"
+      },
+      {
+        "id": "E",
+        "text": "DR 手順は担当者の経験に基づいて口頭で引き継ぎ、文書を残さない。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、定期的に本番とは分離した環境または手順でフェイルオーバー訓練を実施し復旧時間とデータ損失を記録・改善することと、復旧手順とインフラ構成をコードや Runbook として文書化し再現可能で自動化された手順にしておくことの2点です。訓練で実測した RTO/RPO や問題点を記録して改善し、手順の文書化と自動化で属人化を排除します。障害時のみ訓練する案では平時に問題を発見できず、バックアップ取得の成功確認だけでは復元やアプリ起動を確認できず、口頭引き継ぎは属人化を招き監査要求にも反します。可用性と運用負荷の観点で訓練と文書化・自動化の組み合わせが適切です。",
+    "optionExplanations": {
+      "A": "正解です。定期的な訓練で復旧手順の有効性を確認し、実測値をもとに改善できます。",
+      "B": "正解です。手順の文書化と自動化により、属人化を防ぎ再現性を高められます。",
+      "C": "不正解です。本番障害時のみの訓練では、平時に問題を発見できず計画の実効性を証明できません。",
+      "D": "不正解です。バックアップの取得確認だけでは、復元やアプリ起動ができるか確認できません。",
+      "E": "不正解です。口頭引き継ぎは属人化を招き、再現性と監査対応の両面で不十分です。"
+    },
+    "keyPoints": [
+      "DR の実効性は定期的なフェイルオーバー訓練と RTO/RPO の実測で確認する。",
+      "Runbook と IaC による文書化・自動化で属人化を排除する。",
+      "バックアップ取得の成功確認だけでなく、復元とアプリ起動まで検証する。"
+    ],
+    "relatedServices": [
+      "aws-backup",
+      "aws-elastic-disaster-recovery",
+      "aws-cloudformation"
+    ],
+    "tags": [
+      "dr",
+      "testing",
+      "runbook",
+      "operations"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework: 信頼性の柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Disaster Recovery Workloads on AWS",
+        "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-workloads-on-aws.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-042",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切な Auto Scaling のスケーリングポリシーはどれか。",
+    "scenario": "Web アプリケーションの負荷は一日を通して変動し、管理者は CPU 使用率を平均 50% 付近に保ちながら、需要に応じて EC2 インスタンス数を自動で増減させたい。しきい値ごとに複数のアクションを細かく定義する必要はない。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "ターゲット追跡スケーリングポリシーで、平均 CPU 使用率 50% を目標値として指定する。"
+      },
+      {
+        "id": "B",
+        "text": "スケジュールベースのスケーリングで、毎正時に固定台数へ変更する。"
+      },
+      {
+        "id": "C",
+        "text": "ステップスケーリングで、複数のアラームしきい値ごとに台数を手動で定義する。"
+      },
+      {
+        "id": "D",
+        "text": "スケーリングポリシーを設定せず、希望するキャパシティを固定する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、ターゲット追跡スケーリングポリシーで平均 CPU 使用率 50% を目標値として指定する方法です。ターゲット追跡スケーリングは指標の目標値を指定すると、Auto Scaling が目標値に近づくようにキャパシティを自動調整し、しきい値ごとの複数アクションを定義せずに負荷変動へ追従できます。スケジュールベースは時刻に基づく固定変更で実際の負荷変動に反応せず、ステップスケーリングはしきい値ごとの調整量を細かく定義する必要があり今回の条件に合わず、スケーリングポリシーなしの固定キャパシティは自動増減できません。性能と運用負荷、コストの観点でターゲット追跡スケーリングが適切です。",
+    "optionExplanations": {
+      "A": "正解です。目標値だけを指定して、Auto Scaling に自動で追従させる最も簡潔な方法です。",
+      "B": "不正解です。スケジュールスケーリングは既知の時刻変化には有効ですが、不規則な負荷変動には反応しません。",
+      "C": "不正解です。ステップスケーリングはしきい値ごとの調整量を細かく定義する必要があり、今回の要件には過剰です。",
+      "D": "不正解です。希望するキャパシティを固定すると需要変動に合わせて増減できません。"
+    },
+    "keyPoints": [
+      "ターゲット追跡スケーリングは目標値の指定だけで自動調整する。",
+      "スケジュールは時刻ベース、ステップはしきい値ごとの細かな調整に向く。",
+      "負荷指標に連動した自動増減が必要ならスケーリングポリシーを設定する。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "amazon-ec2",
+      "amazon-cloudwatch"
+    ],
+    "tags": [
+      "auto-scaling",
+      "target-tracking",
+      "scaling-policy"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: ターゲット追跡スケーリング",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-043",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切なスケーリングポリシーはどれか。",
+    "scenario": "動画配信システムでは、CPU 使用率が 60% を超えたら 1 台、75% を超えたら 3 台、85% を超えたら 6 台を追加するなど、負荷レベルに応じて段階的にキャパシティを増やし、短い間隔で再評価したい。あわせて、追加したインスタンスのウォームアップ時間を考慮する必要がある。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "ステップスケーリングポリシーを CloudWatch アラームと組み合わせ、しきい値ごとに異なる台数調整を設定する。"
+      },
+      {
+        "id": "B",
+        "text": "ターゲット追跡スケーリングポリシーで平均 CPU 使用率だけを指定する。"
+      },
+      {
+        "id": "C",
+        "text": "予測スケーリングポリシーで過去の負荷から将来を予測する。"
+      },
+      {
+        "id": "D",
+        "text": "スケジュールスケーリングで毎日同じ時刻に固定台数へ変更する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、ステップスケーリングポリシーを CloudWatch アラームと組み合わせ、しきい値ごとに異なる台数調整を設定する方法です。ステップスケーリングは CloudWatch アラームのしきい値ごとに異なる調整台数を定義でき、負荷レベルに応じた段階的なスケールアウトを実現し、インスタンスのウォームアップ時間も考慮できます。ターゲット追跡は目標値に追従するシンプルな調整でしきい値ごとの段階的な追加台数を明示的に定義する用途には向かず、予測スケーリングは過去の傾向からの事前予測で現在のしきい値に応じた段階調整ではなく、スケジュールは時刻ベースで負荷に連動しません。性能と運用負荷の観点でステップスケーリングが適切です。",
+    "optionExplanations": {
+      "A": "正解です。ステップスケーリングは複数のしきい値と調整台数を設定でき、段階的なスケールアウトを実現します。",
+      "B": "不正解です。ターゲット追跡は目標値への追従に特化しており、しきい値ごとに異なる台数を明示する用途には適しません。",
+      "C": "不正解です。予測スケーリングは過去データに基づく事前のキャパシティ確保で、リアルタイムのしきい値対応ではありません。",
+      "D": "不正解です。スケジュールベースは時刻で変更するため、CPU 使用率の段階的な上昇に応答できません。"
+    },
+    "keyPoints": [
+      "ステップスケーリングはしきい値ごとに異なる調整量を設定できる。",
+      "ターゲット追跡は目標値追従、ステップは段階的な調整、予測は事前予測、スケジュールは時刻ベース。",
+      "ウォームアップ時間を考慮して追加台数や評価間隔を設計する。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "amazon-cloudwatch"
+    ],
+    "tags": [
+      "auto-scaling",
+      "step-scaling",
+      "cloudwatch-alarm"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: ステップスケーリング",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-simple-step.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: ターゲット追跡スケーリング",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-044",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なスケーリング方法はどれか。",
+    "scenario": "自治体のオンライン申請システムは、毎週月曜日の午前 9 時に一斉申請が始まり、数分以内にアクセスが急増することが事前に分かっている。月曜 9 時より前にあらかじめ十分なインスタンスを起動しておき、ピーク終了後に通常台数へ戻したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "スケジュールスケーリングで、月曜 9 時前に最小キャパシティを増やし、ピーク後に戻すスケジュールを設定する。"
+      },
+      {
+        "id": "B",
+        "text": "ターゲット追跡スケーリングのみを設定し、負荷が上がってから反応させる。"
+      },
+      {
+        "id": "C",
+        "text": "ステップスケーリングのみを設定し、CPU 使用率が 90% を超えてから増やす。"
+      },
+      {
+        "id": "D",
+        "text": "希望するキャパシティを最大値に固定し、常時ピーク相当の台数を稼働させる。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、スケジュールスケーリングで月曜 9 時前にキャパシティを増やし、ピーク後に戻すスケジュールを設定する方法です。毎週同じ曜日・時刻にアクセスが急増することが事前に分かっている場合、スケジュールスケーリングでピーク前にキャパシティを増やしピーク後に戻すことで、開始時点から十分な処理能力を確保できます。ターゲット追跡やステップスケーリングは負荷が上がってから反応するため急増直後に遅延やエラーが発生する可能性があり、常時ピーク相当を維持するとコストが過大になります。性能とコストの観点でスケジュールスケーリングが適切です。",
+    "optionExplanations": {
+      "A": "正解です。既知の時刻の急増に合わせて事前にキャパシティを増減でき、開始時から余裕を確保できます。",
+      "B": "不正解です。ターゲット追跡は負荷が上がってから反応するため、数分で急増するケースでは間に合わない可能性があります。",
+      "C": "不正解です。しきい値超過後に増やす方式では、急増直後の遅延を防げません。",
+      "D": "不正解です。常時ピーク相当の台数を維持するとコストが高くなり、平時の効率が悪化します。"
+    },
+    "keyPoints": [
+      "スケジュールスケーリングは曜日・時刻が既知の定期的な負荷変動に有効。",
+      "負荷連動型は急増の発生後に反応するため、準備完了まで時間がかかる場合がある。",
+      "ピーク後に戻すスケジュールも設定してコストを抑える。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "auto-scaling",
+      "scheduled-scaling",
+      "predictable-load"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: スケジュールスケーリング",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-045",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "最も適切な Auto Scaling の機能はどれか。",
+    "scenario": "小売 EC サイトのアクセスは、曜日や時間帯によって繰り返し変動するパターンがある。インスタンスの起動からアプリケーション準備完了まで数分かかるため、需要が増えてからではなく、需要の増加に先回りしてキャパシティを確保したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "予測スケーリングを有効化し、過去の負荷履歴から将来のキャパシティ需要を予測して事前にスケールアウトする。"
+      },
+      {
+        "id": "B",
+        "text": "ターゲット追跡スケーリングのみを設定し、CPU 使用率が上昇してからスケールアウトする。"
+      },
+      {
+        "id": "C",
+        "text": "スケジュールスケーリングで毎日同じ台数に固定する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Compute Optimizer でインスタンスサイズを推奨し、台数は変更しない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、予測スケーリングを有効化し、過去の負荷履歴から将来のキャパシティ需要を予測して事前にスケールアウトする方法です。予測スケーリングは過去の周期的な負荷パターンを分析して将来の需要を予測し、インスタンスの起動と初期化に時間がかかる場合でも需要増加に先回りしてキャパシティを確保できます。ターゲット追跡は負荷が実際に上昇してから反応するため起動準備の間に遅延が発生し、毎日同じ台数に固定するスケジュールでは曜日・時間帯ごとの変動に細かく対応できず、Compute Optimizer はインスタンスサイズの最適化支援で事前スケーリングの機能ではありません。性能とコストの観点で予測スケーリングが適切です。",
+    "optionExplanations": {
+      "A": "正解です。予測スケーリングは過去の周期的な負荷パターンから将来を予測し、事前にキャパシティを準備します。",
+      "B": "不正解です。ターゲット追跡はリアクティブに負荷へ追従するため、準備時間を考慮した事前確保ができません。",
+      "C": "不正解です。毎日同じ台数では曜日・時間帯ごとの需要変動に適切に対応できません。",
+      "D": "不正解です。Compute Optimizer はインスタンスタイプの推奨などを行いますが、事前の自動スケールアウト機能ではありません。"
+    },
+    "keyPoints": [
+      "予測スケーリングは過去の周期パターンから将来の需要を予測し、事前にキャパシティを用意する。",
+      "起動・初期化に時間がかかる場合、リアクティブなスケーリングでは遅延が生じやすい。",
+      "Compute Optimizer はリソースサイズの最適化であり、スケーリングの代替ではない。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "amazon-cloudwatch"
+    ],
+    "tags": [
+      "auto-scaling",
+      "predictive-scaling",
+      "proactive"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: 予測スケーリング",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: ターゲット追跡スケーリング",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-046",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "適切なスケーリングポリシーの組み合わせを2つ選択してください。",
+    "scenario": "社内ポータルは、毎週月曜 8 時 50 分になると利用者が一斉にログインし、平日日中はアクセス量が不規則に変動する。Auto Scaling グループで、既知の急増に備えつつ、日中の変動にも自動対応したい。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "スケジュールスケーリングで、月曜 8 時 50 分前にキャパシティを増やし、後で戻す。"
+      },
+      {
+        "id": "B",
+        "text": "ターゲット追跡スケーリングで、CPU 使用率などの目標値に基づいて日中の変動へ対応する。"
+      },
+      {
+        "id": "C",
+        "text": "希望するキャパシティを常に最大値に固定し、スケーリングポリシーを設定しない。"
+      },
+      {
+        "id": "D",
+        "text": "スケールインを無効化し、最小キャパシティを最大キャパシティと同じ値に固定する。"
+      },
+      {
+        "id": "E",
+        "text": "ヘルスチェックを無効化し、異常なインスタンスもターゲットから外さない。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、スケジュールスケーリングで月曜 8 時 50 分前にキャパシティを増やし後で戻すことと、ターゲット追跡スケーリングで CPU 使用率などの目標値に基づいて日中の変動へ対応することの2点です。毎週月曜の既知の急増にはスケジュールスケーリングで事前にキャパシティを増やしておくのが効果的で、平日日中の不規則な変動にはターゲット追跡スケーリングで指標を目標値に保つよう自動調整します。希望キャパシティを常に最大値に固定する案や最小と最大を同じ値に固定する案は常に最大容量を維持してコストが高くなり自動増減の利点を失い、ヘルスチェック無効化は異常インスタンスへトラフィックを送り続けて可用性を損ないます。コストと可用性、運用負荷の観点で両ポリシーの組み合わせが適切です。",
+    "optionExplanations": {
+      "A": "正解です。曜日・時刻が既知の急増にはスケジュールスケーリングが有効です。",
+      "B": "正解です。ターゲット追跡スケーリングは日中の不規則な負荷変動に自動追従できます。",
+      "C": "不正解です。常に最大キャパシティを維持するとコストが過大になり、スケーリングの利点がありません。",
+      "D": "不正解です。最小と最大を同じ値に固定すると需要に応じた増減ができなくなります。",
+      "E": "不正解です。ヘルスチェックを無効化すると異常なインスタンスがトラフィックを受け続け、可用性が下がります。"
+    },
+    "keyPoints": [
+      "既知の時刻の急増はスケジュールスケーリング、不規則な変動はターゲット追跡で対応する。",
+      "複数のスケーリングポリシーは組み合わせて利用できる。",
+      "固定キャパシティやヘルスチェック無効化はコスト・可用性の両面で不利。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "amazon-ec2",
+      "amazon-cloudwatch"
+    ],
+    "tags": [
+      "auto-scaling",
+      "scheduled-scaling",
+      "target-tracking"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: スケジュールスケーリング",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: ターゲット追跡スケーリング",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-047",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "全ターゲットへ均等に負荷を分散するための最も適切な設定はどれか。",
+    "scenario": "Network Load Balancer (NLB) の背後に、3 つの AZ のうち AZ-a に 6 台、AZ-b に 2 台、AZ-c に 2 台のターゲットを配置した。NLB のクロスゾーン負荷分散は既定のままで、AZ ごとのターゲット数が異なるため、少数 AZ のターゲットほど 1 台あたりの負荷が高くなり、AZ-a のターゲットは相対的に低負荷になっている。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "NLB のクロスゾーン負荷分散を有効化する。"
+      },
+      {
+        "id": "B",
+        "text": "NLB の代わりに Classic Load Balancer を使い、ヘルスチェックを無効化する。"
+      },
+      {
+        "id": "C",
+        "text": "AZ-a のターゲットをすべて削除し、単一 AZ 構成にする。"
+      },
+      {
+        "id": "D",
+        "text": "各 AZ のターゲット数を確認せず、NLB のリスナーを追加する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、NLB のクロスゾーン負荷分散を有効化する方法です。Network Load Balancer のクロスゾーン負荷分散は既定で無効で、無効時は各 AZ のロードバランサーノードが自分の AZ 内のターゲットだけにトラフィックを分散します。そのため AZ あたりのターゲット数が少ないと、少数 AZ のターゲットほど 1 台あたりの負荷が高くなり、ターゲット数の多い AZ-a のターゲットは相対的に低負荷になります。クロスゾーン負荷分散を有効にすると全 AZ のターゲットへ均等に分散されます。Classic Load Balancer への変更は偏りを解消せずヘルスチェック無効化は可用性を損ない、AZ-a のターゲット削除は AZ 冗長性を失い、リスナー追加は配分方式を変えません。性能と可用性の観点でクロスゾーン負荷分散の有効化が適切です。",
+    "optionExplanations": {
+      "A": "正解です。NLB のクロスゾーン負荷分散を有効化すると、登録された全ターゲットへ均等にトラフィックを分散できます。",
+      "B": "不正解です。Classic Load Balancer への変更は偏りを解消せず、ヘルスチェック無効化は異常なターゲットへも配信してしまいます。",
+      "C": "不正解です。AZ-a のターゲットを削除すると単一 AZ 依存になり、AZ 障害時の可用性が損なわれます。",
+      "D": "不正解です。リスナーは接続を受け付けるポート/プロトコルの設定であり、ターゲット間の配分方式は変わりません。"
+    },
+    "keyPoints": [
+      "NLB のクロスゾーン負荷分散は既定で無効。無効時は各ノードが自 AZ 内のターゲットだけに分散するため、ターゲット数が少ない AZ のターゲットほど 1 台あたりの負荷が高くなる。",
+      "有効にすると全 AZ のターゲットへ均等に配分される。ALB はクロスゾーン負荷分散が既定で有効になっている。",
+      "ターゲットが AZ ごとに偏る場合はクロスゾーン設定を確認する。"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing",
+      "amazon-ec2",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "nlb",
+      "cross-zone-load-balancing",
+      "load-balancing"
+    ],
+    "references": [
+      {
+        "title": "Network Load Balancer ユーザーガイド: ロードバランサー属性の編集（クロスゾーン負荷分散）",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/edit-load-balancer-attributes.html"
+      },
+      {
+        "title": "Application Load Balancer ユーザーガイド: Application Load Balancer（クロスゾーン負荷分散）",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-048",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "異常なインスタンスを自動的に終了して新しいインスタンスへ置き換えるための最も適切な設定はどれか。",
+    "scenario": "Application Load Balancer (ALB) 配下の Auto Scaling グループで EC2 インスタンスを運用している。アプリケーションプロセスがハングすると ALB のヘルスチェックには失敗してトラフィックは停止されるが、インスタンス自体は起動状態のため、Auto Scaling グループはそのインスタンスを置き換えず、異常なインスタンスが残り続けている。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Auto Scaling グループのヘルスチェックタイプに ELB を追加し、ALB のヘルスチェック結果に基づいて異常インスタンスを置き換える。"
+      },
+      {
+        "id": "B",
+        "text": "ALB のターゲットグループのヘルスチェック間隔を無効化する。"
+      },
+      {
+        "id": "C",
+        "text": "Auto Scaling グループのヘルスチェックタイプを EC2 のみのままにし、希望するキャパシティを増やす。"
+      },
+      {
+        "id": "D",
+        "text": "EC2 のステータスチェックのみに依存し、アプリケーションレベルの異常を無視する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Auto Scaling グループのヘルスチェックタイプに ELB を追加し、ALB のヘルスチェック結果に基づいて異常インスタンスを置き換える設定です。ALB のヘルスチェックで異常と判定されたインスタンスを Auto Scaling が異常として扱い、終了して新しいインスタンスに置き換えます。ヘルスチェック間隔の無効化は異常の検知を止め、EC2 のみのヘルスチェックやステータスチェックは OS やハードウェアの状態を見ますがアプリケーションレベルのハングを検知できません。可用性と運用負荷の観点で ELB ヘルスチェックタイプの追加が適切です。",
+    "optionExplanations": {
+      "A": "正解です。ヘルスチェックタイプに ELB を追加することで、ALB が異常と判定したインスタンスを自動的に置き換えます。",
+      "B": "不正解です。ヘルスチェックを無効化すると異常なインスタンスの検知や切り離しができなくなります。",
+      "C": "不正解です。EC2 のみのヘルスチェックでは OS やインスタンスの状態は見ますが、アプリケーションのハングは検知できません。",
+      "D": "不正解です。EC2 のステータスチェックはハードウェアやネットワークの状態を確認するもので、アプリ層の異常には対応しません。"
+    },
+    "keyPoints": [
+      "Auto Scaling のヘルスチェックタイプに ELB を追加すると、ELB 異常のインスタンスを自動置換できる。",
+      "EC2 ヘルスチェックやステータスチェックはアプリケーションのハングを検知しない。",
+      "ALB のターゲットグループヘルスチェックと Auto Scaling の ELB ヘルスチェックを組み合わせる。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "elastic-load-balancing",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "auto-scaling",
+      "elb-health-check",
+      "alb",
+      "instance-replacement"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: Auto Scaling グループのヘルスチェック",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+      },
+      {
+        "title": "Application Load Balancer ユーザーガイド: ターゲットグループのヘルスチェック",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-049",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "起動時の準備完了待ちと終了時の処理完了待ちを実現する最も適切な仕組みはどれか。",
+    "scenario": "バッチ処理用の Auto Scaling グループでは、新しく起動したインスタンスがキャッシュを読み込んで処理可能になるまで 2 分かかる。また、スケールインでインスタンスを終了する際は、処理中のジョブが完了するまで最大 3 分待つ必要がある。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Auto Scaling のライフサイクルフックを起動時と終了時に設定し、準備完了または処理完了後にライフサイクルアクションを完了する。"
+      },
+      {
+        "id": "B",
+        "text": "Auto Scaling グループのクールダウン時間だけを長く設定する。"
+      },
+      {
+        "id": "C",
+        "text": "ALB のヘルスチェックを無効化し、インスタンス起動直後からトラフィックを受け付ける。"
+      },
+      {
+        "id": "D",
+        "text": "スケジュールスケーリングでインスタンスを一斉に起動・終了する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Auto Scaling のライフサイクルフックを起動時と終了時に設定し、準備完了または処理完了後にライフサイクルアクションを完了する方法です。起動時は Pending:Wait 状態で初期化・キャッシュ読み込みが終わるまで待機し、終了時は Terminating:Wait 状態で処理中のジョブが終わるまで待機してから終了できます。クールダウンはスケーリング活動の間隔を調整するもので個々のインスタンスの準備完了や処理完了を待つ仕組みではなく、ヘルスチェック無効化は準備前にトラフィックを受け付けて処理失敗を招き、スケジュールは時刻による一斉変更で準備完了や処理完了を保証しません。可用性と運用負荷の観点でライフサイクルフックが適切です。",
+    "optionExplanations": {
+      "A": "正解です。起動時と終了時のライフサイクルフックで、初期化完了やジョブ完了を待ってからアクションを進められます。",
+      "B": "不正解です。クールダウンはスケーリングの連続実行を抑える時間であり、準備完了や処理完了を待つ機能ではありません。",
+      "C": "不正解です。準備前にトラフィックを流すとキャッシュ未読込の状態で処理が失敗します。",
+      "D": "不正解です。スケジュールは時刻で起動・終了を制御するもので、各インスタンスの準備完了や処理完了を待ちません。"
+    },
+    "keyPoints": [
+      "ライフサイクルフックは起動時の Pending:Wait や終了時の Terminating:Wait で処理を待機させる。",
+      "クールダウンはスケーリング間隔の制御であり、個別インスタンスの待機には使えない。",
+      "初期化やジョブ完了の待機にはライフサイクルフックと heartbeat 延長を使う。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "auto-scaling",
+      "lifecycle-hook",
+      "graceful-shutdown",
+      "warmup"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: ライフサイクルフック",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-050",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最も適切なロードバランサーはどれか。",
+    "scenario": "金融システムの外部決済パートナーは、2 つの AZ にまたがる構成で、接続先として許可リストに登録する固定 IP アドレスを最大 2 つまでしか許可しておらず、TCP ベースのシステム間通信を大規模な同時接続で低レイテンシに処理したい。クライアントの送信元 IP アドレスをバックエンドへ保持したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Network Load Balancer (NLB)"
+      },
+      {
+        "id": "B",
+        "text": "Application Load Balancer (ALB)"
+      },
+      {
+        "id": "C",
+        "text": "Amazon CloudFront"
+      },
+      {
+        "id": "D",
+        "text": "Amazon API Gateway"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Network Load Balancer（NLB）です。NLB は AZ ごとに固定 IP アドレスを持ち、2 AZ 構成なら接続先として最大 2 つの固定 IP をパートナーの許可リストに登録できます。TCP トラフィックを高性能・低レイテンシで処理し、クライアントの送信元 IP アドレスをバックエンドへ保持できます。ALB は HTTP/HTTPS 向けで固定 IP を持たずパスやホストに基づくルーティングが中心で、CloudFront は HTTP/HTTPS のコンテンツ配信とキャッシュ向けで TCP の固定 IP 受け口には適さず、API Gateway は HTTP API や REST API 向けで TCP ベースの汎用通信を扱えません。性能と可用性、運用負荷の観点で NLB が適切です。",
+    "optionExplanations": {
+      "A": "正解です。NLB は AZ ごとの固定 IP（2 AZ 構成で最大 2 つ）、TCP/UDP の低レイテンシ処理、送信元 IP の保持を提供します。",
+      "B": "不正解です。ALB は HTTP/HTTPS のレイヤー 7 ロードバランサーで、固定 IP アドレスを提供せず TCP 用途に適しません。",
+      "C": "不正解です。CloudFront は HTTP/HTTPS のコンテンツ配信用途で、TCP 通信の固定 IP ロードバランサーではありません。",
+      "D": "不正解です。API Gateway は HTTP/REST API 向けサービスで、TCP ベースのシステム間通信のロードバランサーにはなりません。"
+    },
+    "keyPoints": [
+      "NLB は AZ ごとに固定 IP アドレスを持ち、2 AZ 構成では接続先として最大 2 つの固定 IP を許可リストに登録できる。",
+      "NLB は TCP/UDP の高性能処理とクライアント送信元 IP の保持に対応する。",
+      "ALB は HTTP/HTTPS のレイヤー 7 ルーティング向けで固定 IP を持たない。CloudFront と API Gateway は HTTP 向けで TCP の汎用ロードバランサーではない。"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "nlb",
+      "static-ip",
+      "tcp",
+      "load-balancing"
+    ],
+    "references": [
+      {
+        "title": "Network Load Balancer ユーザーガイド: 概要",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+      },
+      {
+        "title": "Network Load Balancer ユーザーガイド: Network Load Balancer",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/network-load-balancers.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-051",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "practical",
+    "type": "single",
+    "question": "最も適切な対策はどれか。",
+    "scenario": "突発的なアクセス急増に備えて EC2 Auto Scaling グループを運用しているが、インスタンスの起動とアプリケーション初期化に 5 分かかるため、スケールアウト後の数分間は応答が遅延する。平常時はコストを抑えつつ、急増時に素早く準備済みインスタンスを供給したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Auto Scaling グループのウォームプールを作成し、事前に初期化したインスタンスを待機させ、スケールアウト時にウォームプールから供給する。"
+      },
+      {
+        "id": "B",
+        "text": "希望するキャパシティを常時ピーク時の値に固定し、スケーリングを停止する。"
+      },
+      {
+        "id": "C",
+        "text": "ライフサイクルフックのタイムアウトを無限にして起動を止める。"
+      },
+      {
+        "id": "D",
+        "text": "ヘルスチェックを無効化し、初期化前のインスタンスへトラフィックを送る。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は、Auto Scaling グループのウォームプールを作成し、事前に初期化したインスタンスを待機させ、スケールアウト時にウォームプールから供給する方法です。ウォームプールは事前に起動・初期化したインスタンスを待機させておき、スケールアウト時にすぐ供給できるため、平常時はピーク分を常時稼働させるよりコストを抑えつつ起動と初期化の待ち時間を短縮できます。希望キャパシティを常時ピーク時に固定するとコストが過大になり、ライフサイクルフックのタイムアウトを無限にすると起動が完了せず、ヘルスチェック無効化と初期化前のトラフィック送信は失敗や誤動作を招きます。可用性とコスト、性能の観点でウォームプールが適切です。",
+    "optionExplanations": {
+      "A": "正解です。ウォームプールで初期化済みのインスタンスを待機させ、スケールアウト時の準備時間を短縮できます。",
+      "B": "不正解です。常時ピーク相当のキャパシティを維持すると、平常時のコストが高くなります。",
+      "C": "不正解です。ライフサイクルフックのタイムアウトを無限にしても起動が完了せず、スケールアウトに使えません。",
+      "D": "不正解です。初期化前のインスタンスへトラフィックを送ると、アプリケーションエラーや応答遅延が発生します。"
+    },
+    "keyPoints": [
+      "ウォームプールは事前初期化したインスタンスを待機させ、スケールアウトの立ち上がりを速くする。",
+      "常時ピーク稼働よりコストを抑えつつ、起動遅延を緩和できる。",
+      "初期化完了前にトラフィックを流すと可用性が損なわれる。"
+    ],
+    "relatedServices": [
+      "aws-auto-scaling",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "auto-scaling",
+      "warm-pool",
+      "scale-out-latency",
+      "cost"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: ウォームプール",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: ライフサイクルフック",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/lifecycle-hooks.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "saa-d02-052",
+    "examId": "saa-c03",
+    "exam": "SAA-C03",
+    "domain": "saa-d2",
+    "category": "scaling",
+    "difficulty": "practical",
+    "type": "multiple",
+    "question": "構成として適切なものを2つ選択してください。",
+    "scenario": "HTTP ベースの予約システムを、単一 AZ 障害に耐える高可用構成で AWS に構築する。リクエストは複数の EC2 インスタンスへ均等に分散し、アプリケーションの異常を検知したインスタンスは自動的に置き換えたい。",
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Application Load Balancer を 2 つ以上の AZ のサブネットに関連付ける。"
+      },
+      {
+        "id": "B",
+        "text": "Auto Scaling グループを複数 AZ にまたがるように設定し、ヘルスチェックタイプに ELB を指定する。"
+      },
+      {
+        "id": "C",
+        "text": "Auto Scaling グループを単一 AZ に配置し、希望するキャパシティを 1 台に固定する。"
+      },
+      {
+        "id": "D",
+        "text": "Network Load Balancer は HTTP ヘッダーに基づくパスルーティングを行うため、ALB の代わりに単一 AZ に配置する。"
+      },
+      {
+        "id": "E",
+        "text": "ELB のヘルスチェックを無効化し、異常時は手動でインスタンスを再起動する。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は、Application Load Balancer を 2 つ以上の AZ のサブネットに関連付けることと、Auto Scaling グループを複数 AZ にまたがるように設定しヘルスチェックタイプに ELB を指定することの2点です。ALB を複数 AZ にまたがると AZ 障害時にもロードバランサーのノードを維持でき、Auto Scaling グループを複数 AZ に分散して ELB ヘルスチェックを使うと、ALB が異常と判定したインスタンスを自動的に置き換えつつ複数 AZ で高可用性を確保できます。単一 AZ・1 台固定は単一障害点になり、NLB は HTTP ヘッダーによるパスルーティングを行わず、ヘルスチェック無効化は異常検知と自動置換の仕組みを失います。可用性と運用負荷の観点で ALB の複数 AZ 配置と Auto Scaling の ELB ヘルスチェックが適切です。",
+    "optionExplanations": {
+      "A": "正解です。ALB を複数 AZ のサブネットに関連付けると、AZ 障害時にもロードバランサーを継続利用できます。",
+      "B": "正解です。ASG を複数 AZ に展開し ELB ヘルスチェックを使うことで、異常インスタンスの自動置換と AZ 分散を両立できます。",
+      "C": "不正解です。単一 AZ に 1 台固定では AZ 障害でサービスが停止し、高可用性を満たしません。",
+      "D": "不正解です。NLB はレイヤー 4 のロードバランサーで HTTP ヘッダーのパスルーティングを行わず、単一 AZ 配置も不適切です。",
+      "E": "不正解です。ヘルスチェックを無効化すると異常なインスタンスを検知・切り離し・置換できません。"
+    },
+    "keyPoints": [
+      "ALB は複数 AZ のサブネットに関連付けて高可用性を確保する。",
+      "Auto Scaling グループを複数 AZ に分散し、ELB ヘルスチェックで異常インスタンスを自動置換する。",
+      "NLB はレイヤー 4、ALB はレイヤー 7 のロードバランサーとして使い分ける。"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing",
+      "aws-auto-scaling",
+      "amazon-ec2",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "alb",
+      "auto-scaling",
+      "multi-az",
+      "health-check"
+    ],
+    "references": [
+      {
+        "title": "Application Load Balancer ユーザーガイド: Application Load Balancer",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/application-load-balancers.html"
+      },
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド: Auto Scaling グループのヘルスチェック",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:06:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  }
+]

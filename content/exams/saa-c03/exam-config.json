@@ -1,0 +1,217 @@
+{
+  "id": "saa-c03",
+  "code": "SAA-C03",
+  "name": "AWS Certified Solutions Architect - Associate",
+  "shortName": "Solutions Architect - Associate",
+  "level": "Associate",
+  "version": 1,
+  "durationMinutes": 130,
+  "questionCount": 65,
+  "scoredCount": 50,
+  "unscoredCount": 15,
+  "domains": [
+    {
+      "id": "saa-d1",
+      "code": "D1",
+      "name": "セキュアなアーキテクチャの設計",
+      "shortName": "セキュリティ",
+      "weightPercent": 30,
+      "description": "ID、通信経路、データと監査の要件に沿って設計します。"
+    },
+    {
+      "id": "saa-d2",
+      "code": "D2",
+      "name": "レジリエントなアーキテクチャの設計",
+      "shortName": "レジリエンス",
+      "weightPercent": 26,
+      "description": "障害分離、疎結合、復旧とスケーリングを設計します。"
+    },
+    {
+      "id": "saa-d3",
+      "code": "D3",
+      "name": "高パフォーマンスなアーキテクチャの設計",
+      "shortName": "パフォーマンス",
+      "weightPercent": 24,
+      "description": "処理特性と性能上のボトルネックに合わせてサービスを選びます。"
+    },
+    {
+      "id": "saa-d4",
+      "code": "D4",
+      "name": "コストを最適化したアーキテクチャの設計",
+      "shortName": "コスト最適化",
+      "weightPercent": 20,
+      "description": "費用要因を分解し、利用状況に合わせて構成と料金モデルを選びます。"
+    }
+  ],
+  "scoring": {
+    "scaledMin": 100,
+    "scaledMax": 1000,
+    "passingScore": 720,
+    "disclaimer": "CloudDrill の正答率はアプリ独自の参考値です。AWS 公式の換算スコアや合否を判定するものではありません。"
+  },
+  "roadmap": [
+    {
+      "id": "saa-identity-design",
+      "order": 1,
+      "title": "ID と権限の設計",
+      "description": "ワークロードと人のアクセスに必要なロールと権限を選びます。",
+      "domainIds": ["saa-d1"],
+      "tags": ["identity-design"],
+      "lessonIds": [],
+      "targetQuestions": 16
+    },
+    {
+      "id": "saa-network-boundaries",
+      "order": 2,
+      "title": "通信経路と境界の設計",
+      "description": "公開・非公開の要件に合わせてネットワーク境界を組み立てます。",
+      "domainIds": ["saa-d1"],
+      "tags": ["network-boundaries"],
+      "lessonIds": [],
+      "targetQuestions": 15
+    },
+    {
+      "id": "saa-data-security",
+      "order": 3,
+      "title": "データと機密値の保護",
+      "description": "暗号化、鍵の管理とアクセス制御を要件に合わせます。",
+      "domainIds": ["saa-d1"],
+      "tags": ["data-security"],
+      "lessonIds": ["lesson-saa-09"],
+      "targetQuestions": 15
+    },
+    {
+      "id": "saa-security-monitoring",
+      "order": 4,
+      "title": "セキュリティ監視と監査",
+      "description": "ログ、設定監視、検知機能の役割を使い分けます。",
+      "domainIds": ["saa-d1"],
+      "tags": ["security-monitoring"],
+      "lessonIds": [],
+      "targetQuestions": 14
+    },
+    {
+      "id": "saa-fault-isolation",
+      "order": 5,
+      "title": "可用性と障害分離",
+      "description": "障害範囲と復旧要件から構成上の境界を判断します。",
+      "domainIds": ["saa-d2"],
+      "tags": ["fault-isolation"],
+      "lessonIds": ["lesson-saa-02"],
+      "targetQuestions": 14
+    },
+    {
+      "id": "saa-asynchronous",
+      "order": 6,
+      "title": "疎結合と非同期連携",
+      "description": "配送、リトライと失敗時の処理を要件に合わせて設計します。",
+      "domainIds": ["saa-d2"],
+      "tags": ["asynchronous"],
+      "lessonIds": ["lesson-saa-06", "lesson-saa-07"],
+      "targetQuestions": 14
+    },
+    {
+      "id": "saa-recovery",
+      "order": 7,
+      "title": "バックアップと災害復旧",
+      "description": "RPO と RTO を実現する復旧方式を比較します。",
+      "domainIds": ["saa-d2"],
+      "tags": ["recovery"],
+      "lessonIds": ["lesson-saa-04", "lesson-saa-05"],
+      "targetQuestions": 13
+    },
+    {
+      "id": "saa-scaling",
+      "order": 8,
+      "title": "負荷分散とスケーリング",
+      "description": "負荷の変動とヘルスチェックを考慮して構成を選びます。",
+      "domainIds": ["saa-d2"],
+      "tags": ["scaling"],
+      "lessonIds": ["lesson-saa-03"],
+      "targetQuestions": 11
+    },
+    {
+      "id": "saa-compute-performance",
+      "order": 9,
+      "title": "コンピューティングの性能",
+      "description": "実行形態、負荷特性と制約から処理基盤を選びます。",
+      "domainIds": ["saa-d3"],
+      "tags": ["compute-performance"],
+      "lessonIds": ["lesson-saa-01"],
+      "targetQuestions": 12
+    },
+    {
+      "id": "saa-storage-performance",
+      "order": 10,
+      "title": "ストレージの性能",
+      "description": "スループット、レイテンシー、アクセス方法を比較します。",
+      "domainIds": ["saa-d3"],
+      "tags": ["storage-performance"],
+      "lessonIds": [],
+      "targetQuestions": 12
+    },
+    {
+      "id": "saa-database-performance",
+      "order": 11,
+      "title": "データ処理の性能",
+      "description": "読み取り分散、キャッシュ、パーティショニングを検討します。",
+      "domainIds": ["saa-d3"],
+      "tags": ["database-performance"],
+      "lessonIds": ["lesson-saa-08"],
+      "targetQuestions": 13
+    },
+    {
+      "id": "saa-delivery-performance",
+      "order": 12,
+      "title": "ネットワークと配信の性能",
+      "description": "配信距離と接続要件から経路とサービスを選びます。",
+      "domainIds": ["saa-d3"],
+      "tags": ["delivery-performance"],
+      "lessonIds": [],
+      "targetQuestions": 11
+    },
+    {
+      "id": "saa-compute-cost",
+      "order": 13,
+      "title": "コンピューティングの費用",
+      "description": "負荷予測をもとにサイズと購入方式を選びます。",
+      "domainIds": ["saa-d4"],
+      "tags": ["compute-cost"],
+      "lessonIds": [],
+      "targetQuestions": 11
+    },
+    {
+      "id": "saa-storage-cost",
+      "order": 14,
+      "title": "ストレージの費用",
+      "description": "保管量と取得頻度からストレージクラスを選びます。",
+      "domainIds": ["saa-d4"],
+      "tags": ["storage-cost"],
+      "lessonIds": [],
+      "targetQuestions": 10
+    },
+    {
+      "id": "saa-transfer-cost",
+      "order": 15,
+      "title": "データ転送とネットワーク費用",
+      "description": "経路ごとの転送と処理費用を考慮して構成を比較します。",
+      "domainIds": ["saa-d4"],
+      "tags": ["transfer-cost"],
+      "lessonIds": [],
+      "targetQuestions": 10
+    },
+    {
+      "id": "saa-cost-governance",
+      "order": 16,
+      "title": "コストの可視化と継続改善",
+      "description": "配分、可視化と継続的な見直しを組み合わせます。",
+      "domainIds": ["saa-d4"],
+      "tags": ["cost-governance"],
+      "lessonIds": ["lesson-saa-10"],
+      "targetQuestions": 9
+    }
+  ],
+  "officialUrl": "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+  "examGuideUrl": "https://d1.awsstatic.com/training-and-certification/docs-solutions-architect-associate/AWS-Certified-Solutions-Architect-Associate_Exam-Guide.pdf",
+  "lastCheckedAt": "2026-12-29"
+}

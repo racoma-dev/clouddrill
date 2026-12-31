@@ -1,0 +1,3030 @@
+[
+  {
+    "id": "clf-d02-001",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "shared-responsibility",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS 責任共有モデルにおいて、Amazon EC2 インスタンス上のゲストオペレーティングシステム（OS）のセキュリティパッチ適用とメンテナンスを担当するのはどちらか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS がすべてのパッチ適用を自動で行う。"
+      },
+      {
+        "id": "B",
+        "text": "パッチ適用は責任共有モデルの対象外であり、どちらの責任でもない。"
+      },
+      {
+        "id": "C",
+        "text": "AWS と利用者が同じ OS に同じ権限で同時にログインして適用する。"
+      },
+      {
+        "id": "D",
+        "text": "利用者がゲスト OS とその上で動作するソフトウェアのパッチ適用を管理する。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「利用者がゲスト OS とその上で動作するソフトウェアのパッチ適用を管理する」です。Amazon EC2 は IaaS に分類され、AWS は施設・ハードウェア・ハイパーバイザーなど「クラウドのセキュリティ」を担当し、利用者はゲスト OS やミドルウェア、アプリケーション、データなど「クラウド内のセキュリティ」を担当します。ゲスト OS のパッチ適用は利用者の責任です。「AWS がすべてのパッチ適用を自動で行う」と「AWS と利用者が同じ OS に同じ権限で同時にログインして適用する」は AWS が利用者のゲスト OS を管理したり共同でログインしたりするという誤った説明であり、「パッチ適用は責任共有モデルの対象外であり、どちらの責任でもない」はパッチ管理が責任共有モデルの重要な境界であることを無視しています。",
+    "optionExplanations": {
+      "A": "不正解です。AWS が担当するのはホスト基盤やハイパーバイザーなどの管理であり、ゲスト OS のパッチ適用は利用者の責任です。",
+      "B": "不正解です。パッチ管理は責任共有モデルにおける代表的な責任境界の1つであり、対象外ではありません。",
+      "C": "不正解です。AWS が利用者のゲスト OS にログインしてパッチを適用することはありません。",
+      "D": "正解です。EC2 は IaaS であり、ゲスト OS とその上のソフトウェアのメンテナンスは利用者が行います。"
+    },
+    "keyPoints": [
+      "EC2 は IaaS であり、ゲスト OS のパッチ適用は利用者の責任である。",
+      "AWS は施設・ハードウェア・ハイパーバイザーなど「クラウドのセキュリティ」を担当する。",
+      "マネージドサービスの場合は、OS や基盤の管理範囲が AWS 側に移る。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "shared-responsibility",
+      "ec2",
+      "patching"
+    ],
+    "references": [
+      {
+        "title": "AWS 責任共有モデル",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-002",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "shared-responsibility",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "マネージドサービスである Amazon RDS を利用する場合、AWS 責任共有モデル上で利用者の責任に含まれるものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "データベースエンジンのセキュリティパッチ適用"
+      },
+      {
+        "id": "B",
+        "text": "RDS が動作するホスト OS とハイパーバイザーの保守"
+      },
+      {
+        "id": "C",
+        "text": "データベースに保存するデータの分類と、それにアクセスできるユーザー・権限の管理"
+      },
+      {
+        "id": "D",
+        "text": "データセンター設備の物理的なセキュリティ管理"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「データベースに保存するデータの分類と、それにアクセスできるユーザー・権限の管理」です。Amazon RDS はマネージドサービスであり、AWS はデータセンター設備、ホスト OS、ハイパーバイザー、データベースエンジンのパッチ適用などの基盤運用を担当します。一方で、利用者は保存するデータの分類と保護、データベースの認証情報やアクセス権限の管理、ネットワーク設定などの責任を負います。「データベースエンジンのセキュリティパッチ適用」と「RDS が動作するホスト OS とハイパーバイザーの保守」は AWS が担当する基盤側の運用、「データセンター設備の物理的なセキュリティ管理」は常に AWS が担当する物理セキュリティです。",
+    "optionExplanations": {
+      "A": "不正解です。RDS のデータベースエンジンのパッチ適用は AWS が担当します。",
+      "B": "不正解です。RDS のホスト OS とハイパーバイザーの保守は AWS の責任範囲です。",
+      "C": "正解です。データの分類・保護と、アクセスするユーザーや権限の管理は利用者の責任です。",
+      "D": "不正解です。データセンター設備の物理セキュリティは常に AWS の責任です。"
+    },
+    "keyPoints": [
+      "RDS はマネージドサービスであり、ホスト OS やエンジンのパッチは AWS が担当する。",
+      "マネージドサービスでも、データの保護とアクセス権限の管理は利用者の責任である。",
+      "サービス形態によって AWS 側に移る管理範囲が異なる。"
+    ],
+    "relatedServices": [
+      "amazon-rds"
+    ],
+    "tags": [
+      "shared-responsibility",
+      "rds",
+      "managed-service"
+    ],
+    "references": [
+      {
+        "title": "AWS 責任共有モデル",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-003",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "shared-responsibility",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS 責任共有モデルにおいて、常に AWS の責任となるものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "利用者が保存する機密データの暗号化設定"
+      },
+      {
+        "id": "B",
+        "text": "IAM ユーザーへのアクセス許可の設計"
+      },
+      {
+        "id": "C",
+        "text": "AWS のグローバルインフラを構成するデータセンター施設の物理セキュリティ"
+      },
+      {
+        "id": "D",
+        "text": "利用者アプリケーションの脆弱性修正"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「AWS のグローバルインフラを構成するデータセンター施設の物理セキュリティ」です。AWS は「クラウドのセキュリティ」として、データセンター施設の物理セキュリティ、ハードウェア、ネットワーク基盤、仮想化層などを常に担当します。一方、「利用者が保存する機密データの暗号化設定」、「IAM ユーザーへのアクセス許可の設計」、「利用者アプリケーションの脆弱性修正」のアプリケーション脆弱性の修正は、利用者が設定・管理する「クラウド内のセキュリティ」に該当します。",
+    "optionExplanations": {
+      "A": "不正解です。どのデータをどのように暗号化するかは、利用者が設定・管理します。",
+      "B": "不正解です。IAM のアクセス許可の設計と運用は利用者の責任です。",
+      "C": "正解です。データセンター施設の物理セキュリティは、サービス形態にかかわらず AWS の責任です。",
+      "D": "不正解です。利用者アプリケーションの脆弱性修正は利用者の責任です。"
+    },
+    "keyPoints": [
+      "施設・ハードウェア・基盤ネットワークの物理セキュリティは常に AWS の責任である。",
+      "データの暗号化設定やアクセス許可の設計は利用者の責任である。",
+      "「クラウドのセキュリティ」と「クラウド内のセキュリティ」を区別して覚える。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "shared-responsibility",
+      "physical-security"
+    ],
+    "references": [
+      {
+        "title": "AWS 責任共有モデル",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "title": "AWS Well-Architected Framework: セキュリティの柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-004",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "shared-responsibility",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "責任共有モデルにおける「共有コントロール（Shared Controls）」の例として最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "データセンターの入退室管理"
+      },
+      {
+        "id": "B",
+        "text": "利用者が保存するデータの内容と分類"
+      },
+      {
+        "id": "C",
+        "text": "パッチ管理、構成管理、セキュリティ意識向上トレーニング"
+      },
+      {
+        "id": "D",
+        "text": "IAM のアクセスキーの発行と管理"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「パッチ管理、構成管理、セキュリティ意識向上トレーニング」です。責任共有モデルでは、AWS の責任、利用者の責任に加えて、両者が異なる範囲で担当する「共有コントロール」があります。パッチ管理（基盤側は AWS、ゲスト OS やアプリ側は利用者）、構成管理、セキュリティ意識向上トレーニングなどが共有コントロールの例です。「データセンターの入退室管理」は常に AWS の責任、「利用者が保存するデータの内容と分類」と「IAM のアクセスキーの発行と管理」は利用者の責任です。",
+    "optionExplanations": {
+      "A": "不正解です。データセンターの入退室管理は AWS が単独で担当します。",
+      "B": "不正解です。データの内容と分類は利用者が責任を持つ領域です。",
+      "C": "正解です。パッチ管理・構成管理・意識向上トレーニングは、AWS と利用者の双方がそれぞれの範囲を担当する共有コントロールです。",
+      "D": "不正解です。IAM のアクセスキーの発行と管理は利用者の責任です。"
+    },
+    "keyPoints": [
+      "責任共有モデルには AWS の責任・利用者の責任・共有コントロールがある。",
+      "パッチ管理は、基盤側を AWS、ゲスト OS やアプリ側を利用者が担当する共有コントロールである。",
+      "物理セキュリティは AWS、データとアクセス権限は利用者と覚える。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "shared-responsibility",
+      "shared-controls"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-005",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "shared-responsibility",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "ある企業が Amazon EC2 インスタンス上で自社の Web アプリケーションを運用している。AWS 責任共有モデルにおいて、利用者が責任を持つものとして正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "ゲスト OS と Web アプリケーションのセキュリティパッチ適用"
+      },
+      {
+        "id": "B",
+        "text": "インスタンスが稼働する物理サーバーのハードウェア保守"
+      },
+      {
+        "id": "C",
+        "text": "インスタンスに適用するセキュリティグループの設定"
+      },
+      {
+        "id": "D",
+        "text": "データセンターの電源設備と冷却設備の管理"
+      },
+      {
+        "id": "E",
+        "text": "AWS グローバルネットワークの監視と保護"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "C"
+    ],
+    "explanation": "正解は「ゲスト OS と Web アプリケーションのセキュリティパッチ適用」と「インスタンスに適用するセキュリティグループの設定」です。Amazon EC2 は IaaS であり、利用者はゲスト OS とアプリケーションのパッチ適用、セキュリティグループによるネットワーク制御、IAM によるアクセス管理などを担当します。「インスタンスが稼働する物理サーバーのハードウェア保守」の物理サーバーの保守、「データセンターの電源設備と冷却設備の管理」の電源・冷却設備の管理、「AWS グローバルネットワークの監視と保護」と保護は、いずれも AWS が担当する基盤側の責任です。",
+    "optionExplanations": {
+      "A": "正解です。EC2 上のゲスト OS とアプリケーションのパッチ適用は利用者の責任です。",
+      "B": "不正解です。物理サーバーのハードウェア保守は AWS の責任です。",
+      "C": "正解です。インスタンスへ適用するセキュリティグループのルール設計は利用者の責任です。",
+      "D": "不正解です。データセンターの電源設備と冷却設備の管理は AWS の責任です。",
+      "E": "不正解です。AWS グローバルネットワークの監視と保護は AWS の責任です。"
+    },
+    "keyPoints": [
+      "EC2 ではゲスト OS・アプリケーション・セキュリティグループが利用者の責任になる。",
+      "物理ハードウェア・設備・基盤ネットワークは AWS の責任である。",
+      "複数選択では、利用者が設定・運用する具体的な項目に着目する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "shared-responsibility",
+      "ec2",
+      "security-group"
+    ],
+    "references": [
+      {
+        "title": "AWS 責任共有モデル",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-006",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "shared-responsibility",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon S3 や Amazon DynamoDB のような抽象化サービス（Abstracted Services）を利用する場合、利用者が責任を持つものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "サービスを支えるストレージ媒体の廃棄とハードウェア障害対応"
+      },
+      {
+        "id": "B",
+        "text": "サービス基盤のオペレーティングシステムのパッチ適用"
+      },
+      {
+        "id": "C",
+        "text": "サービスのマルチ AZ 運用を支える物理設備の管理"
+      },
+      {
+        "id": "D",
+        "text": "保存するデータの分類と保護、およびアクセス権限の設定"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「保存するデータの分類と保護、およびアクセス権限の設定」です。Amazon S3 や Amazon DynamoDB のような抽象化サービスでは、AWS がプラットフォームの基盤、ストレージ媒体、OS、物理設備、可用性を支える運用を管理します。利用者は保存するデータの分類・保護、暗号化の設定、IAM やリソースポリシーによるアクセス権限の管理に責任を持ちます。「サービスを支えるストレージ媒体の廃棄とハードウェア障害対応」、「サービス基盤のオペレーティングシステムのパッチ適用」、「サービスのマルチ AZ 運用を支える物理設備の管理」はいずれも AWS が担当する基盤側の責任です。",
+    "optionExplanations": {
+      "A": "不正解です。ストレージ媒体の廃棄やハードウェア障害への対応は AWS が担当します。",
+      "B": "不正解です。サービス基盤の OS のパッチ適用は AWS の責任です。",
+      "C": "不正解です。物理設備の管理は AWS の責任です。",
+      "D": "正解です。データの分類・保護と、アクセス権限の設定は利用者の責任です。"
+    },
+    "keyPoints": [
+      "抽象化サービスでは基盤管理の多くを AWS が担当する。",
+      "データの分類・保護・暗号化設定・アクセス権限は利用者の責任である。",
+      "S3 や DynamoDB でもデータに関する責任は移らない。"
+    ],
+    "relatedServices": [
+      "amazon-s3",
+      "amazon-dynamodb"
+    ],
+    "tags": [
+      "shared-responsibility",
+      "abstracted-services",
+      "s3",
+      "dynamodb"
+    ],
+    "references": [
+      {
+        "title": "AWS 責任共有モデル",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "title": "AWS Well-Architected Framework: セキュリティの柱",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/security.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-007",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "shared-responsibility",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "この構成における責任分担として、AWS が責任を負うものはどれか。",
+    "scenario": "ある企業は、Amazon EC2 上の Web サーバーと Amazon RDS のデータベースを組み合わせて本番アプリケーションを運用している。利用者は EC2 のゲスト OS とアプリケーションを自社で管理し、RDS には顧客データを保存している。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 のゲスト OS に適用するセキュリティパッチの検証と適用"
+      },
+      {
+        "id": "B",
+        "text": "Web アプリケーションのコードに含まれる脆弱性の修正"
+      },
+      {
+        "id": "C",
+        "text": "RDS に保存する顧客データの分類とテーブルへのアクセス権限設計"
+      },
+      {
+        "id": "D",
+        "text": "RDS のデータベースエンジンに対するセキュリティパッチの適用"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「RDS のデータベースエンジンに対するセキュリティパッチの適用」です。Amazon RDS はマネージドサービスであるため、データベースエンジンに対するセキュリティパッチの適用は AWS が担当します。一方、EC2 のゲスト OS のパッチ適用は利用者、Web アプリケーションのコード修正は利用者、RDS に保存するデータの分類やアクセス権限の設計も利用者の責任です。同じ構成内でも、EC2 は IaaS としての利用者責任が残り、RDS はエンジン運用が AWS 側に移る点に注意します。",
+    "optionExplanations": {
+      "A": "不正解です。EC2 は IaaS であり、ゲスト OS のパッチ管理は利用者の責任です。",
+      "B": "不正解です。アプリケーションコードの脆弱性修正は利用者の責任です。",
+      "C": "不正解です。データの分類とアクセス権限の設計は利用者の責任です。",
+      "D": "正解です。RDS はマネージドサービスであり、データベースエンジンのパッチ適用は AWS が担当します。"
+    },
+    "keyPoints": [
+      "同じアーキテクチャ内でも、EC2 と RDS では AWS が担当する範囲が異なる。",
+      "RDS のエンジンやホスト基盤のパッチ適用は AWS が行う。",
+      "データの分類・保護とアプリケーションの修正は利用者の責任である。"
+    ],
+    "relatedServices": [
+      "amazon-rds",
+      "amazon-ec2"
+    ],
+    "tags": [
+      "shared-responsibility",
+      "ec2",
+      "rds",
+      "managed-service"
+    ],
+    "references": [
+      {
+        "title": "AWS 責任共有モデル",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "title": "AWS ホワイトペーパー: Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-008",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Identity and Access Management（IAM）の IAM ユーザーについての説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "複数の IAM ユーザーをまとめて権限を付与するための入れ物である。"
+      },
+      {
+        "id": "B",
+        "text": "AWS のサービスやアプリケーションに一時的な認証情報を付与するための ID である。"
+      },
+      {
+        "id": "C",
+        "text": "アクセス許可を記述した JSON 形式の文書である。"
+      },
+      {
+        "id": "D",
+        "text": "AWS アカウント内で作成する個別の ID であり、固有の認証情報とアクセス許可を持つ。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「AWS アカウント内で作成する個別の ID であり、固有の認証情報とアクセス許可を持つ」です。IAM ユーザーは、AWS アカウント内で作成する個別の ID であり、固有の認証情報（パスワードやアクセスキー）と、ポリシーによって定義されたアクセス許可を持ちます。「複数の IAM ユーザーをまとめて権限を付与するための入れ物である」は IAM グループ、「AWS のサービスやアプリケーションに一時的な認証情報を付与するための ID である」は IAM ロール、「アクセス許可を記述した JSON 形式の文書である」は IAM ポリシーの説明です。",
+    "optionExplanations": {
+      "A": "不正解です。複数のユーザーをまとめて権限を付与するのは IAM グループです。",
+      "B": "不正解です。一時的な認証情報をサービスやアプリケーションに付与するのは IAM ロールです。",
+      "C": "不正解です。アクセス許可を記述した JSON 文書は IAM ポリシーです。",
+      "D": "正解です。IAM ユーザーはアカウント内の個別 ID であり、固有の認証情報と権限を持ちます。"
+    },
+    "keyPoints": [
+      "IAM ユーザーはアカウント内の個別 ID で、固有の認証情報を持つ。",
+      "IAM グループはユーザーの集合、IAM ロールは一時的な認証情報を引き受ける仕組みである。",
+      "IAM ポリシーは権限を記述した JSON 文書である。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity",
+      "iam",
+      "iam-user"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド: IAM の概要",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+      },
+      {
+        "title": "AWS IAM ユーザーガイド: IAM の ID",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-009",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "IAM グループの主な目的として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "複数の AWS アカウントを組織単位でまとめ、請求を集約する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS リソースへのアクセス許可を JSON で定義する。"
+      },
+      {
+        "id": "C",
+        "text": "複数の IAM ユーザーをまとめ、同じアクセス許可を一括で付与する。"
+      },
+      {
+        "id": "D",
+        "text": "他のアカウントや AWS サービスへ一時的な認証情報を発行する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「複数の IAM ユーザーをまとめ、同じアクセス許可を一括で付与する」です。IAM グループは複数の IAM ユーザーをまとめるための入れ物であり、グループにポリシーをアタッチすることで所属するユーザーに同じ権限を一括で付与できます。「複数の AWS アカウントを組織単位でまとめ、請求を集約する」は AWS Organizations の組織単位（OU）、「AWS リソースへのアクセス許可を JSON で定義する」は IAM ポリシー、「他のアカウントや AWS サービスへ一時的な認証情報を発行する」は IAM ロールの説明です。",
+    "optionExplanations": {
+      "A": "不正解です。複数アカウントをまとめて請求を集約するのは AWS Organizations です。",
+      "B": "不正解です。アクセス許可を JSON で定義するのは IAM ポリシーです。",
+      "C": "正解です。IAM グループはユーザーをまとめ、共通の権限を効率的に管理するために使います。",
+      "D": "不正解です。一時的な認証情報を発行するのは IAM ロールです。"
+    },
+    "keyPoints": [
+      "IAM グループはユーザーの集合であり、権限を一括管理するために使う。",
+      "グループにはポリシーをアタッチできるが、グループ自体が認証情報を持つわけではない。",
+      "Organizations の OU はアカウントのグループであり、IAM グループとは異なる。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity",
+      "iam",
+      "iam-group"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド: IAM グループ",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_groups.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-010",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon EC2 上で動作するアプリケーションが Amazon S3 に保存されたデータへアクセスする必要がある。長期的なアクセスキーをアプリケーションやコードに埋め込まない方法として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "IAM ユーザーを作成してアクセスキーを発行し、設定ファイルに保存する。"
+      },
+      {
+        "id": "B",
+        "text": "EC2 インスタンスに必要な権限を持つ IAM ロールをアタッチし、一時的な認証情報を利用する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS アカウントのルートユーザーの認証情報をアプリケーションに渡す。"
+      },
+      {
+        "id": "D",
+        "text": "S3 バケットをパブリックに公開し、認証なしでアクセスする。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「EC2 インスタンスに必要な権限を持つ IAM ロールをアタッチし、一時的な認証情報を利用する」です。EC2 インスタンスに IAM ロールをアタッチすると、アプリケーションはインスタンスメタデータから自動的に更新される一時的な認証情報を取得し、S3 へアクセスできます。長期的なアクセスキーをコードや設定ファイルに保存する必要がなく、キーの漏洩リスクを減らせます。「IAM ユーザーを作成してアクセスキーを発行し、設定ファイルに保存する」は長期的なキーの埋め込み、「AWS アカウントのルートユーザーの認証情報をアプリケーションに渡す」はルートユーザーの悪用、「S3 バケットをパブリックに公開し、認証なしでアクセスする」はデータの公開であり、いずれも不適切です。",
+    "optionExplanations": {
+      "A": "不正解です。IAM ユーザーのアクセスキーを設定ファイルに保存すると、長期的な認証情報が漏洩するリスクが残ります。",
+      "B": "正解です。EC2 用の IAM ロールを使うと、一時的な認証情報で安全に AWS サービスへアクセスできます。",
+      "C": "不正解です。ルートユーザーは全権限を持ち、日常運用やアプリケーションへの組み込みには適しません。",
+      "D": "不正解です。バケットのパブリック公開は、データを誰でもアクセスできる状態にしてしまいます。"
+    },
+    "keyPoints": [
+      "EC2 から AWS サービスへアクセスする場合は、インスタンスに IAM ロールをアタッチする。",
+      "IAM ロールは一時的な認証情報を提供し、長期的なアクセスキーの保存を不要にする。",
+      "ルートユーザーの認証情報をアプリケーションに渡したり、S3 を公開したりしてはならない。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "amazon-s3",
+      "aws-iam"
+    ],
+    "tags": [
+      "identity",
+      "iam",
+      "iam-role",
+      "ec2",
+      "s3"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド: EC2 インスタンスの IAM ロール",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html"
+      },
+      {
+        "title": "AWS IAM ユーザーガイド: IAM ロール",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-011",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "IAM ポリシーについての説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS アカウントのパスワードを保管する暗号化ストアである。"
+      },
+      {
+        "id": "B",
+        "text": "アクセス許可を記述した JSON 形式のポリシードキュメントであり、ユーザー・グループ・ロールなどにアタッチして使用する。"
+      },
+      {
+        "id": "C",
+        "text": "MFA 用の仮想デバイスを登録するための設定ファイルである。"
+      },
+      {
+        "id": "D",
+        "text": "複数の AWS アカウントを結合して一括請求を行うための仕組みである。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「アクセス許可を記述した JSON 形式のポリシードキュメントであり、ユーザー・グループ・ロールなどにアタッチして使用する」です。IAM ポリシーは、どのプリンシパルがどのリソースに対してどのアクションを許可または拒否するかを記述した JSON 形式の文書です。IAM ユーザー、グループ、ロールなどにアタッチして権限を定義します。「AWS アカウントのパスワードを保管する暗号化ストアである」は AWS Secrets Manager などのシークレット管理、「MFA 用の仮想デバイスを登録するための設定ファイルである」は MFA デバイスの登録、「複数の AWS アカウントを結合して一括請求を行うための仕組みである」は AWS Organizations の一括請求の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。パスワードなどの機密情報を保管するのは Secrets Manager や Parameter Store の役割です。",
+      "B": "正解です。IAM ポリシーはアクセス許可を記述する JSON 文書で、ID やリソースにアタッチして使います。",
+      "C": "不正解です。MFA デバイスの登録は IAM の MFA 管理機能で行い、ポリシーは関係しません。",
+      "D": "不正解です。複数アカウントの一括請求は AWS Organizations の機能です。"
+    },
+    "keyPoints": [
+      "IAM ポリシーはアクセス許可を記述した JSON 文書である。",
+      "ポリシーはユーザー・グループ・ロール・リソースなどにアタッチして使用する。",
+      "Effect・Action・Resource などの要素で許可または拒否を定義する。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity",
+      "iam",
+      "iam-policy"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド: IAM ポリシー",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-012",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "最小権限の原則（Principle of Least Privilege）に従って、新しい担当者に Amazon S3 の特定バケットを読み取るだけの権限を付与したい。最も適切な対応はどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AdministratorAccess ポリシーを付与して、必要になったら削除する。"
+      },
+      {
+        "id": "B",
+        "text": "そのバケットの読み取り操作のみを許可するポリシーを作成し、担当者に付与する。"
+      },
+      {
+        "id": "C",
+        "text": "ルートユーザーの認証情報を共有し、担当者に操作してもらう。"
+      },
+      {
+        "id": "D",
+        "text": "すべての IAM ユーザーに対して S3 のフルアクセスを許可する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「そのバケットの読み取り操作のみを許可するポリシーを作成し、担当者に付与する」です。最小権限の原則では、業務を遂行するために必要な最小限のアクセス許可だけを付与します。特定バケットの読み取りだけが必要な場合は、そのバケットに対する読み取り操作のみを許可するポリシーを作成して付与します。「AdministratorAccess ポリシーを付与して、必要になったら削除する」と「すべての IAM ユーザーに対して S3 のフルアクセスを許可する」は過剰な権限を与えており、「ルートユーザーの認証情報を共有し、担当者に操作してもらう」はルートユーザーの認証情報を共有する重大なリスクがあります。",
+    "optionExplanations": {
+      "A": "不正解です。管理者権限を付与すると、読み取り以外の操作もできてしまい最小権限の原則に反します。",
+      "B": "正解です。必要なバケットの読み取り操作だけを許可するポリシーを作成して付与します。",
+      "C": "不正解です。ルートユーザーの認証情報を共有すると、アカウント全体が危険にさらされます。",
+      "D": "不正解です。すべてのユーザーにフルアクセスを許可すると、過剰な権限が広がります。"
+    },
+    "keyPoints": [
+      "最小権限の原則では、業務に必要な最小限の操作とリソースだけを許可する。",
+      "権限は IAM ポリシーで明示的に定義し、過剰な管理権限を安易に付与しない。",
+      "ルートユーザーの認証情報は共有せず、日常業務には使用しない。"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "amazon-s3"
+    ],
+    "tags": [
+      "identity",
+      "iam",
+      "least-privilege"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド: IAM ポリシー",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html"
+      },
+      {
+        "title": "AWS IAM ユーザーガイド: IAM のセキュリティのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-013",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS アカウントのルートユーザーを保護するためのベストプラクティスとして、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "日常の運用はルートユーザーで行い、IAM ユーザーは監査時だけ作成する。"
+      },
+      {
+        "id": "B",
+        "text": "ルートユーザーのパスワードを組織内の全メンバーで共有する。"
+      },
+      {
+        "id": "C",
+        "text": "ルートユーザーに MFA を有効にし、日常業務には必要な権限を持つ IAM ユーザーやロールを使用する。"
+      },
+      {
+        "id": "D",
+        "text": "ルートユーザーのアクセスキーを作成し、アプリケーションに組み込む。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「ルートユーザーに MFA を有効にし、日常業務には必要な権限を持つ IAM ユーザーやロールを使用する」です。ルートユーザーはアカウント内のすべてのリソースと請求情報にアクセスできるため、MFA を有効にして保護し、日常業務には使用しないことがベストプラクティスです。日常業務には必要な最小限の権限を持つ IAM ユーザーやロールを使用します。「日常の運用はルートユーザーで行い、IAM ユーザーは監査時だけ作成する」はルートユーザーの常用、「ルートユーザーのパスワードを組織内の全メンバーで共有する」はパスワード共有、「ルートユーザーのアクセスキーを作成し、アプリケーションに組み込む」はルートユーザーのアクセスキー作成であり、いずれもリスクの高い運用です。",
+    "optionExplanations": {
+      "A": "不正解です。ルートユーザーは全権限を持つため、日常の運用には使用すべきではありません。",
+      "B": "不正解です。ルートユーザーのパスワードを共有すると、誰が操作したか追跡できず危険です。",
+      "C": "正解です。ルートユーザーには MFA を設定し、日常業務は個別の IAM ユーザーやロールで行います。",
+      "D": "不正解です。ルートユーザーのアクセスキーは作成せず、作成済みの場合は削除します。"
+    },
+    "keyPoints": [
+      "ルートユーザーには MFA を有効にして保護する。",
+      "日常業務には必要な権限だけを持つ IAM ユーザーやロールを使う。",
+      "ルートユーザーのアクセスキーは作成せず、パスワードも共有しない。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity",
+      "iam",
+      "root-user",
+      "mfa"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド: ルートユーザーのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+      },
+      {
+        "title": "AWS IAM ユーザーガイド: IAM のセキュリティのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-014",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "IAM ユーザーのサインインに多要素認証（MFA）を追加すると、認証時に求められるものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "より長いパスワードのみ。"
+      },
+      {
+        "id": "B",
+        "text": "特定の IP アドレスからのアクセスのみ。"
+      },
+      {
+        "id": "C",
+        "text": "AWS サポートチームによる承認のみ。"
+      },
+      {
+        "id": "D",
+        "text": "パスワードに加えて、認証アプリやハードウェアトークンなどが生成する第二の要素。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「パスワードに加えて、認証アプリやハードウェアトークンなどが生成する第二の要素」です。MFA は、知っているもの（パスワードなど）に加えて、持っているもの（認証アプリやハードウェアトークンなど）という第二の要素を要求する仕組みです。パスワードが漏洩しても、もう1つの要素がなければサインインできません。「より長いパスワードのみ」は単一要素の強化にすぎず、「特定の IP アドレスからのアクセスのみ」はネットワーク制限、「AWS サポートチームによる承認のみ」は認証方式ではありません。",
+    "optionExplanations": {
+      "A": "不正解です。パスワードを長くするだけでは、単一要素の認証のままです。",
+      "B": "不正解です。IP アドレスによる制限はアクセス制御の一種であり、MFA そのものではありません。",
+      "C": "不正解です。MFA は利用者が持つデバイスなどで追加認証を行い、サポートの承認を必要としません。",
+      "D": "正解です。MFA ではパスワードに加えて、認証アプリやハードウェアトークンなどの第二要素を使います。"
+    },
+    "keyPoints": [
+      "MFA はパスワードなどの知識要素に加えて、デバイスやトークンなどの要素を要求する。",
+      "MFA を有効にすると、認証情報が漏洩した場合のリスクを大幅に下げられる。",
+      "ルートユーザーだけでなく、権限の強い IAM ユーザーにも MFA を設定する。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity",
+      "iam",
+      "mfa"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド: AWS での多要素認証",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-015",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "IAM Access Analyzer の主な目的として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 バケットや IAM ロールなどのリソースが、外部エンティティと意図せず共有されていないかを分析する。"
+      },
+      {
+        "id": "B",
+        "text": "EC2 インスタンスへの DDoS 攻撃を自動的に遮断する。"
+      },
+      {
+        "id": "C",
+        "text": "EC2 インスタンスの OS やソフトウェアの脆弱性をスキャンする。"
+      },
+      {
+        "id": "D",
+        "text": "AWS のコンプライアンスレポートをダウンロードする。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「S3 バケットや IAM ロールなどのリソースが、外部エンティティと意図せず共有されていないかを分析する」です。IAM Access Analyzer は、リソースベースのポリシーを分析し、S3 バケットや IAM ロールなどが組織外や外部アカウントのエンティティと共有されていないかを特定します。ポリシーの検証や未使用のアクセス情報の確認にも役立ちます。「EC2 インスタンスへの DDoS 攻撃を自動的に遮断する」は AWS Shield、「EC2 インスタンスの OS やソフトウェアの脆弱性をスキャンする」は Amazon Inspector、「AWS のコンプライアンスレポートをダウンロードする」は AWS Artifact の役割です。",
+    "optionExplanations": {
+      "A": "正解です。IAM Access Analyzer はリソースが外部に意図せず共有されていないかを分析します。",
+      "B": "不正解です。DDoS 攻撃への保護は AWS Shield の役割です。",
+      "C": "不正解です。EC2 の脆弱性スキャンは Amazon Inspector の役割です。",
+      "D": "不正解です。コンプライアンスレポートの入手は AWS Artifact の役割です。"
+    },
+    "keyPoints": [
+      "IAM Access Analyzer は外部共有や過剰なアクセスを分析する。",
+      "ポリシーの検証や未使用の権限の確認にも利用できる。",
+      "DDoS 保護は Shield、脆弱性評価は Inspector と区別する。"
+    ],
+    "relatedServices": [
+      "aws-iam",
+      "amazon-s3"
+    ],
+    "tags": [
+      "identity",
+      "iam",
+      "access-analyzer"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド: IAM Access Analyzer",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-016",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "この要件に最も適したサービスはどれか。",
+    "scenario": "複数の AWS アカウントを運用する企業が、社員が社内の既存 ID プロバイダーの認証情報で各 AWS アカウントへシングルサインオンし、権限を一元管理したい。各アカウントに個別の IAM ユーザーを作成する運用は避けたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "各 AWS アカウントのルートユーザーに同じパスワードを設定して共有する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Artifact でアカウント間の認証設定を一括配布する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS IAM Identity Center を利用し、組織の ID ソースと連携してアカウントへのアクセスを一元的に付与する。"
+      },
+      {
+        "id": "D",
+        "text": "Amazon S3 のバケットポリシーで社員のシングルサインオンを管理する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「AWS IAM Identity Center を利用し、組織の ID ソースと連携してアカウントへのアクセスを一元的に付与する」です。AWS IAM Identity Center は、AWS Organizations と連携して複数の AWS アカウントへのアクセスを一元的に管理し、社内の ID プロバイダーや内蔵ディレクトリと連携したシングルサインオンを実現します。各アカウントに個別の IAM ユーザーを作成する必要がなくなります。「各 AWS アカウントのルートユーザーに同じパスワードを設定して共有する」はルートユーザーの共有、「AWS Artifact でアカウント間の認証設定を一括配布する」はコンプライアンス文書の取得、「Amazon S3 のバケットポリシーで社員のシングルサインオンを管理する」はリソースへのアクセス制御であり、いずれも社員認証の一元化には適しません。",
+    "optionExplanations": {
+      "A": "不正解です。ルートユーザーのパスワード共有は重大なセキュリティリスクであり、管理方法として不適切です。",
+      "B": "不正解です。AWS Artifact はコンプライアンスレポートや契約文書を扱うサービスで、認証設定の配布には使いません。",
+      "C": "正解です。IAM Identity Center は複数アカウントへのシングルサインオンと権限の一元管理を提供します。",
+      "D": "不正解です。S3 のバケットポリシーは S3 リソースへのアクセスを制御するもので、社員認証の仕組みではありません。"
+    },
+    "keyPoints": [
+      "IAM Identity Center は複数アカウントへのシングルサインオンと一元的な権限管理を提供する。",
+      "社内の ID プロバイダーやディレクトリサービスと連携できる。",
+      "アカウントごとに IAM ユーザーを作成・管理する負担を減らせる。"
+    ],
+    "relatedServices": [
+      "aws-iam-identity-center",
+      "aws-iam"
+    ],
+    "tags": [
+      "identity",
+      "iam-identity-center",
+      "sso",
+      "organizations"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM Identity Center ユーザーガイド: IAM Identity Center とは",
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-017",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "identity",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS アカウントを安全に運用するための IAM のベストプラクティスとして正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "IAM ユーザーのアクセスキーをソースコードに直接記述する。"
+      },
+      {
+        "id": "B",
+        "text": "すべての IAM ユーザーに AdministratorAccess を付与する。"
+      },
+      {
+        "id": "C",
+        "text": "ルートユーザーに MFA を有効にする。"
+      },
+      {
+        "id": "D",
+        "text": "業務に必要な最小限の権限だけを IAM ユーザーやロールに付与する。"
+      },
+      {
+        "id": "E",
+        "text": "複数の人で同じ IAM ユーザーのパスワードを共有する。"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "正解は「ルートユーザーに MFA を有効にする」と「業務に必要な最小限の権限だけを IAM ユーザーやロールに付与する」です。ルートユーザーへの MFA 有効化と、最小権限の原則に従った権限付与は、IAM の代表的なベストプラクティスです。「IAM ユーザーのアクセスキーをソースコードに直接記述する」は認証情報の漏洩リスクを高め、「すべての IAM ユーザーに AdministratorAccess を付与する」は過剰な権限を全ユーザーに与え、「複数の人で同じ IAM ユーザーのパスワードを共有する」は操作の追跡を困難にするため、いずれも誤りです。",
+    "optionExplanations": {
+      "A": "不正解です。アクセスキーをコードに記述すると、リポジトリやログから漏洩するおそれがあります。",
+      "B": "不正解です。全ユーザーへの管理者権限付与は過剰であり、最小権限の原則に反します。",
+      "C": "正解です。ルートユーザーは強力な権限を持つため、MFA で保護することが推奨されます。",
+      "D": "正解です。業務に必要な最小限の権限だけを付与することが最小権限の原則です。",
+      "E": "不正解です。認証情報を共有すると、誰が操作したかを特定できなくなります。"
+    },
+    "keyPoints": [
+      "ルートユーザーの MFA 有効化と最小権限の付与は基本的なベストプラクティスである。",
+      "アクセスキーをコードに埋め込んだり、認証情報を共有したりしてはならない。",
+      "過剰な管理者権限の付与は監査とセキュリティの両面でリスクになる。"
+    ],
+    "relatedServices": [
+      "aws-iam"
+    ],
+    "tags": [
+      "identity",
+      "iam",
+      "best-practices",
+      "least-privilege",
+      "mfa"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド: IAM のセキュリティのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+      },
+      {
+        "title": "AWS IAM ユーザーガイド: ルートユーザーのベストプラクティス",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/root-user-best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-018",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "organizations-governance",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Organizations の主な用途として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "単一の EC2 インスタンス内でコンテナをオーケストレーションする。"
+      },
+      {
+        "id": "B",
+        "text": "Web アプリケーションへの DDoS 攻撃を緩和する。"
+      },
+      {
+        "id": "C",
+        "text": "複数の AWS アカウントを組織として一元管理し、請求の集約やポリシーの一括適用を行う。"
+      },
+      {
+        "id": "D",
+        "text": "S3 バケット内の個人情報を自動的に検出する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「複数の AWS アカウントを組織として一元管理し、請求の集約やポリシーの一括適用を行う」です。AWS Organizations は、複数の AWS アカウントを組織として一元管理するためのサービスです。アカウントを組織単位（OU）にまとめ、一括請求の集約やサービスコントロールポリシー（SCP）によるガバナンスを適用できます。「単一の EC2 インスタンス内でコンテナをオーケストレーションする」は Amazon ECS や Amazon EKS、「Web アプリケーションへの DDoS 攻撃を緩和する」は AWS Shield、「S3 バケット内の個人情報を自動的に検出する」は Amazon Macie の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。コンテナのオーケストレーションは Amazon ECS や Amazon EKS の役割です。",
+      "B": "不正解です。DDoS 攻撃の緩和は AWS Shield の役割です。",
+      "C": "正解です。AWS Organizations は複数アカウントの一元管理、一括請求、ポリシー適用を提供します。",
+      "D": "不正解です。S3 内の個人情報の検出は Amazon Macie の役割です。"
+    },
+    "keyPoints": [
+      "AWS Organizations は複数の AWS アカウントを一元管理するサービスである。",
+      "OU によるグループ化、一括請求、SCP によるガバナンスが主な機能である。",
+      "コンテナ管理や DDoS 保護、データ検出とは役割が異なる。"
+    ],
+    "relatedServices": [
+      "aws-organizations"
+    ],
+    "tags": [
+      "organizations",
+      "governance",
+      "multi-account"
+    ],
+    "references": [
+      {
+        "title": "AWS Organizations ユーザーガイド: AWS Organizations とは",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-019",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "organizations-governance",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Organizations のサービスコントロールポリシー（SCP）についての説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "IAM ユーザーにアタッチして、S3 バケットへの読み取り権限を直接付与する。"
+      },
+      {
+        "id": "B",
+        "text": "ネットワーク ACL として機能し、サブネット単位で通信を制御する。"
+      },
+      {
+        "id": "C",
+        "text": "組織内のアカウントや OU に適用できる、許可される操作の上限を定めるガードレールであり、それ自体で権限を付与するものではない。"
+      },
+      {
+        "id": "D",
+        "text": "AWS のコンプライアンスレポートを保管するリポジトリである。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「組織内のアカウントや OU に適用できる、許可される操作の上限を定めるガードレールであり、それ自体で権限を付与するものではない」です。SCP は、組織内のアカウントや OU に適用して、利用できるサービスや操作の最大範囲を制限するガードレールです。SCP は権限の上限を定めるものであり、それ自体でアクセス許可を付与するわけではありません。実際の操作には IAM ポリシーなどによる許可も必要です。「IAM ユーザーにアタッチして、S3 バケットへの読み取り権限を直接付与する」は IAM ポリシー、「ネットワーク ACL として機能し、サブネット単位で通信を制御する」はネットワーク ACL、「AWS のコンプライアンスレポートを保管するリポジトリである」は AWS Artifact の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。IAM ユーザーにアタッチして S3 の読み取り権限を付与するのは IAM ポリシーです。",
+      "B": "不正解です。サブネット単位で通信を制御するのはネットワーク ACL です。",
+      "C": "正解です。SCP は許可される操作の上限を定めるガードレールで、権限を付与するものではありません。",
+      "D": "不正解です。コンプライアンスレポートを保管・提供するのは AWS Artifact です。"
+    },
+    "keyPoints": [
+      "SCP はアカウントや OU に適用する許可上限のガードレールである。",
+      "SCP だけでは権限を付与できず、IAM ポリシーなどによる許可が必要である。",
+      "メンバーアカウントのルートユーザーを含むプリンシパルにも適用される。"
+    ],
+    "relatedServices": [
+      "aws-organizations"
+    ],
+    "tags": [
+      "organizations",
+      "scp",
+      "governance"
+    ],
+    "references": [
+      {
+        "title": "AWS Organizations ユーザーガイド: サービスコントロールポリシー（SCP）",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-020",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "organizations-governance",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "複数の AWS アカウントを AWS Organizations で管理する企業が、メンバーアカウントで管理者権限を持つ利用者でも CloudTrail の無効化や特定リージョン以外の利用ができないようにしたい。SCP の説明として正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "SCP をアタッチすると、そのアカウントの全 IAM ユーザーに AdministratorAccess が自動的に付与される。"
+      },
+      {
+        "id": "B",
+        "text": "SCP は Amazon EC2 のセキュリティグループのルールを自動で書き換える。"
+      },
+      {
+        "id": "C",
+        "text": "SCP はアカウントまたは OU にアタッチし、許可する操作やサービスの範囲を制限できる。"
+      },
+      {
+        "id": "D",
+        "text": "SCP は AWS データセンターの物理セキュリティを設定するためのポリシーである。"
+      },
+      {
+        "id": "E",
+        "text": "SCP はメンバーアカウントのルートユーザーを含むプリンシパルにも適用される。"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "E"
+    ],
+    "explanation": "正解は「SCP はアカウントまたは OU にアタッチし、許可する操作やサービスの範囲を制限できる」と「SCP はメンバーアカウントのルートユーザーを含むプリンシパルにも適用される」です。SCP はアカウントや OU にアタッチして、許可される操作やサービスの範囲を制限するガードレールとして機能し、メンバーアカウントのルートユーザーを含むプリンシパルにも適用されます。「SCP をアタッチすると、そのアカウントの全 IAM ユーザーに AdministratorAccess が自動的に付与される」は SCP が権限を付与するという誤りで、実際には IAM ポリシーなどによる許可が必要です。「SCP は Amazon EC2 のセキュリティグループのルールを自動で書き換える」はセキュリティグループの自動変更ではなく、「SCP は AWS データセンターの物理セキュリティを設定するためのポリシーである」はデータセンターの物理セキュリティ設定でもありません。",
+    "optionExplanations": {
+      "A": "不正解です。SCP は権限の上限を定めるもので、管理者権限を自動付与するものではありません。",
+      "B": "不正解です。SCP はセキュリティグループのルールを自動で変更しません。",
+      "C": "正解です。SCP をアカウントや OU にアタッチすることで、許可する操作やサービスを制限できます。",
+      "D": "不正解です。データセンターの物理セキュリティは AWS が管理し、SCP の対象ではありません。",
+      "E": "正解です。SCP はメンバーアカウント内のプリンシパルに適用され、ルートユーザーも例外ではありません。"
+    },
+    "keyPoints": [
+      "SCP はアカウントや OU 単位で許可される操作・サービスの上限を設定する。",
+      "SCP はメンバーアカウントのルートユーザーにも適用される。",
+      "SCP は権限を付与せず、IAM ポリシーによる許可と組み合わせて効果を発揮する。"
+    ],
+    "relatedServices": [
+      "aws-organizations"
+    ],
+    "tags": [
+      "organizations",
+      "scp",
+      "guardrail"
+    ],
+    "references": [
+      {
+        "title": "AWS Organizations ユーザーガイド: サービスコントロールポリシー（SCP）",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+      },
+      {
+        "title": "AWS Organizations ユーザーガイド: AWS Organizations のベストプラクティス",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_best-practices.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-021",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "compliance",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Artifact の用途として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS リソースの構成変更を記録し、ルールへの準拠状況を評価する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS のコンプライアンスレポートや関連する契約文書をオンデマンドで確認・ダウンロードする。"
+      },
+      {
+        "id": "C",
+        "text": "EC2 インスタンスの脆弱性をスキャンして修復手順を提示する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS 上の暗号化キーを作成してローテーションする。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「AWS のコンプライアンスレポートや関連する契約文書をオンデマンドで確認・ダウンロードする」です。AWS Artifact は、AWS のコンプライアンスレポートや契約文書をオンデマンドで確認・ダウンロードできるサービスです。監査対応やデューデリジェンスで、AWS 側の統制状況を示す証拠として利用されます。「AWS リソースの構成変更を記録し、ルールへの準拠状況を評価する」は AWS Config、「EC2 インスタンスの脆弱性をスキャンして修復手順を提示する」は Amazon Inspector、「AWS 上の暗号化キーを作成してローテーションする」は AWS KMS の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。リソース構成の記録とルール評価は AWS Config の役割です。",
+      "B": "正解です。AWS Artifact では、SOC レポートや認証文書などのコンプライアンス関連資料を確認・ダウンロードできます。",
+      "C": "不正解です。EC2 の脆弱性スキャンは Amazon Inspector の役割です。",
+      "D": "不正解です。暗号化キーの作成と管理は AWS KMS の役割です。"
+    },
+    "keyPoints": [
+      "AWS Artifact は AWS のコンプライアンスレポートや契約文書を提供する。",
+      "AWS 側の統制を確認する証拠として監査で利用できる。",
+      "リソース構成の評価は AWS Config、脆弱性評価は Inspector である。"
+    ],
+    "relatedServices": [
+      "aws-artifact"
+    ],
+    "tags": [
+      "compliance",
+      "artifact",
+      "audit"
+    ],
+    "references": [
+      {
+        "title": "AWS Artifact ユーザーガイド: AWS Artifact とは",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      },
+      {
+        "title": "AWS Artifact",
+        "url": "https://aws.amazon.com/artifact/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-022",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "compliance",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "AWS Config 適合パック（conformance pack）の主な目的として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS アカウントへの DDoS 攻撃を検知して自動で緩和する。"
+      },
+      {
+        "id": "B",
+        "text": "S3 バケットに保存された機密データを検出して自動で暗号化する。"
+      },
+      {
+        "id": "C",
+        "text": "規制や業界標準に対応する AWS Config ルールと修復アクションをまとめ、複数アカウントやリージョンへ一括適用してリソース設定のコンプライアンスを評価する。"
+      },
+      {
+        "id": "D",
+        "text": "複数アカウントの請求を集約して割引を適用する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「規制や業界標準に対応する AWS Config ルールと修復アクションをまとめ、複数アカウントやリージョンへ一括適用してリソース設定のコンプライアンスを評価する」です。AWS Config 適合パックは、規制や業界標準へのコンプライアンス評価に使う AWS Config のマネージドルールやカスタムルール、修復アクションを 1 つのパッケージにまとめ、複数アカウントやリージョンへ一括適用できる機能です。AWS Audit Manager は新規顧客の受け付けを終了しているため、現行では AWS Config 適合パックや AWS Config のルールで設定の評価を行い、AWS Artifact で AWS 側のコンプライアンスレポートを確認します。DDoS 攻撃の検知・緩和は AWS Shield、機密データの検出は Amazon Macie、複数アカウントの請求集約は AWS Organizations の一括請求の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。DDoS 攻撃の検知と緩和は AWS Shield の役割です。",
+      "B": "不正解です。機密データの検出は Amazon Macie の役割で、自動暗号化を行うサービスではありません。",
+      "C": "正解です。AWS Config 適合パックは、コンプライアンス評価用のルールと修復アクションをまとめて複数アカウント・リージョンへ展開できます。",
+      "D": "不正解です。複数アカウントの請求集約は AWS Organizations の一括請求機能です。"
+    },
+    "keyPoints": [
+      "AWS Config 適合パックは、コンプライアンス評価のルールと修復アクションをまとめて複数アカウント・リージョンへ適用できる。",
+      "AWS Config がリソース設定の評価を担い、AWS Artifact が AWS 側のコンプライアンスレポートを提供する。",
+      "AWS Audit Manager は新規顧客の受付を終了しているため、現行の代替手段を把握しておく。"
+    ],
+    "relatedServices": [
+      "aws-artifact"
+    ],
+    "tags": [
+      "compliance",
+      "audit-manager",
+      "audit"
+    ],
+    "references": [
+      {
+        "title": "AWS Config 適合パック（Conformance Packs）",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
+      },
+      {
+        "title": "AWS Artifact ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-023",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "compliance",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "クラウドのコンプライアンスと監査に関する責任分担について、正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS はクラウド基盤のセキュリティ管理と、その基盤に関するコンプライアンスレポートの提供に責任を持つ。"
+      },
+      {
+        "id": "B",
+        "text": "利用者が AWS のコンプライアンスレポートを入手すれば、自社アプリケーションの統制も自動的に適合する。"
+      },
+      {
+        "id": "C",
+        "text": "コンプライアンス監査はすべて AWS が利用者の代わりに実施するため、利用者側の証拠収集は不要である。"
+      },
+      {
+        "id": "D",
+        "text": "AWS のデータセンターの物理セキュリティ監査は、利用者が現地で実施する責任を持つ。"
+      },
+      {
+        "id": "E",
+        "text": "利用者は、自社のワークロードやデータが適用規制を満たすよう、自社の統制を設計・運用する責任を持つ。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "正解は「AWS はクラウド基盤のセキュリティ管理と、その基盤に関するコンプライアンスレポートの提供に責任を持つ」と「利用者は、自社のワークロードやデータが適用規制を満たすよう、自社の統制を設計・運用する責任を持つ」です。AWS はクラウド基盤のセキュリティと、その基盤に関するコンプライアンスレポートの提供に責任を持ちます。利用者は、自社のワークロードやデータが適用規制を満たすよう、自社の統制を設計・運用し、必要な証拠を収集する責任を持ちます。「利用者が AWS のコンプライアンスレポートを入手すれば、自社アプリケーションの統制も自動的に適合する」は AWS 側のレポートが利用者側の統制を自動的に満たすわけではないため誤りです。「コンプライアンス監査はすべて AWS が利用者の代わりに実施するため、利用者側の証拠収集は不要である」と「AWS のデータセンターの物理セキュリティ監査は、利用者が現地で実施する責任を持つ」は監査の責任分担を逆にしており、誤りです。",
+    "optionExplanations": {
+      "A": "正解です。AWS は基盤のセキュリティ管理と、基盤に関するコンプライアンスレポートの提供を担当します。",
+      "B": "不正解です。AWS のレポートは基盤側の証拠であり、自社アプリケーションの統制は利用者が別途整備します。",
+      "C": "不正解です。利用者側のワークロードやデータに関する証拠収集は利用者の責任です。",
+      "D": "不正解です。データセンターの物理セキュリティは AWS の責任であり、利用者が現地監査を行う必要はありません。",
+      "E": "正解です。利用者は自社のワークロードとデータに関する統制を設計・運用する責任を持ちます。"
+    },
+    "keyPoints": [
+      "AWS は基盤側のセキュリティとコンプライアンスレポートを担当する。",
+      "利用者は自社のワークロードとデータに関する統制を設計・運用し、証拠を用意する。",
+      "AWS のレポートは自社の統制を自動的に保証するものではない。"
+    ],
+    "relatedServices": [
+      "aws-artifact"
+    ],
+    "tags": [
+      "compliance",
+      "shared-responsibility",
+      "audit"
+    ],
+    "references": [
+      {
+        "title": "AWS ホワイトペーパー: Shared Responsibility Model",
+        "url": "https://aws.amazon.com/compliance/shared-responsibility-model/"
+      },
+      {
+        "title": "AWS コンプライアンス",
+        "url": "https://aws.amazon.com/compliance/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-024",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "compliance",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "AWS Artifact を通じて入手または確認できるものとして、正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "利用者の EC2 インスタンスに適用する OS パッチ"
+      },
+      {
+        "id": "B",
+        "text": "利用者の S3 バケットを暗号化するためのカスタマーマネージドキー"
+      },
+      {
+        "id": "C",
+        "text": "利用者の IAM ユーザーに適用する MFA 設定"
+      },
+      {
+        "id": "D",
+        "text": "SOC レポートや ISO 認証など、AWS のコンプライアンスに関するレポート"
+      },
+      {
+        "id": "E",
+        "text": "ビジネスアソシエイト契約（BAA）や NDA などの契約文書"
+      }
+    ],
+    "correctAnswers": [
+      "D",
+      "E"
+    ],
+    "explanation": "正解は「SOC レポートや ISO 認証など、AWS のコンプライアンスに関するレポート」と「ビジネスアソシエイト契約（BAA）や NDA などの契約文書」です。AWS Artifact では、AWS のコンプライアンスレポート（Artifact Reports）と、BAA や NDA などの契約文書（Artifact Agreements）を確認・ダウンロードできます。「利用者の EC2 インスタンスに適用する OS パッチ」の OS パッチ適用は利用者が行い、「利用者の S3 バケットを暗号化するためのカスタマーマネージドキー」の暗号化キーは AWS KMS で管理し、「利用者の IAM ユーザーに適用する MFA 設定」は IAM で設定するもので、いずれも AWS Artifact の提供物ではありません。",
+    "optionExplanations": {
+      "A": "不正解です。EC2 の OS パッチ適用は利用者または Systems Manager が行うもので、AWS Artifact の対象ではありません。",
+      "B": "不正解です。S3 の暗号化キーは AWS KMS で作成・管理します。",
+      "C": "不正解です。IAM ユーザーの MFA 設定は IAM で管理します。",
+      "D": "正解です。SOC レポートや ISO 認証などのコンプライアンスレポートは AWS Artifact から入手できます。",
+      "E": "正解です。BAA や NDA などの契約文書は AWS Artifact の契約機能で確認・同意できます。"
+    },
+    "keyPoints": [
+      "AWS Artifact ではコンプライアンスレポートと契約文書の2種類を扱える。",
+      "レポートは監査証跡として利用でき、契約文書はオンラインで確認・同意できる。",
+      "OS パッチ・暗号化キー・MFA はそれぞれ別のサービスで管理する。"
+    ],
+    "relatedServices": [
+      "aws-artifact"
+    ],
+    "tags": [
+      "compliance",
+      "artifact"
+    ],
+    "references": [
+      {
+        "title": "AWS Artifact ユーザーガイド: AWS Artifact とは",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      },
+      {
+        "title": "AWS Artifact",
+        "url": "https://aws.amazon.com/artifact/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-025",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "network-protection",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Shield Standard についての説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "24 時間 365 日の DDoS レスポンスチームによる支援と、攻撃時のスケーリング費用保護を有料で提供する。"
+      },
+      {
+        "id": "B",
+        "text": "HTTP リクエストの内容を検査し、SQL インジェクションを遮断する。"
+      },
+      {
+        "id": "C",
+        "text": "VPC 内のサブネット単位で通信を許可・拒否するステートレスなフィルタである。"
+      },
+      {
+        "id": "D",
+        "text": "すべての AWS 顧客に追加料金なしで自動的に適用される、基本的な DDoS 保護を提供する。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「すべての AWS 顧客に追加料金なしで自動的に適用される、基本的な DDoS 保護を提供する」です。AWS Shield Standard は、すべての AWS 顧客に追加料金なしで自動的に適用される基本的な DDoS 保護であり、ネットワーク層やトランスポート層への一般的な攻撃から保護します。「24 時間 365 日の DDoS レスポンスチームによる支援と、攻撃時のスケーリング費用保護を有料で提供する」は AWS Shield Advanced、「HTTP リクエストの内容を検査し、SQL インジェクションを遮断する」は AWS WAF、「VPC 内のサブネット単位で通信を許可・拒否するステートレスなフィルタである」はネットワーク ACL の説明です。",
+    "optionExplanations": {
+      "A": "不正解です。24 時間 365 日のサポートと費用保護を含むのは AWS Shield Advanced です。",
+      "B": "不正解です。HTTP リクエストを検査して SQL インジェクションなどを防ぐのは AWS WAF です。",
+      "C": "不正解です。サブネット単位でステートレスに通信を制御するのはネットワーク ACL です。",
+      "D": "正解です。AWS Shield Standard は全 AWS 顧客に追加料金なしで自動適用される基本的な DDoS 保護です。"
+    },
+    "keyPoints": [
+      "AWS Shield Standard は全顧客に追加料金なしで自動的に適用される。",
+      "L3/L4 の一般的な DDoS 攻撃への基本的な保護を提供する。",
+      "専門チームの支援や費用保護が必要な場合は Shield Advanced を検討する。"
+    ],
+    "relatedServices": [
+      "aws-shield"
+    ],
+    "tags": [
+      "network-protection",
+      "ddos",
+      "shield"
+    ],
+    "references": [
+      {
+        "title": "AWS Shield",
+        "url": "https://aws.amazon.com/shield/"
+      },
+      {
+        "title": "AWS WAF デベロッパーガイド: DDoS 攻撃への保護",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-026",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "network-protection",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "公開 Web サイトを運用する企業が、大規模な DDoS 攻撃を受けた際に AWS の専門チームから 24 時間 365 日の支援を受け、攻撃によるスケーリング費用の保護も受けたい。最も適切なサービスはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Shield Standard"
+      },
+      {
+        "id": "B",
+        "text": "AWS WAF"
+      },
+      {
+        "id": "C",
+        "text": "Amazon GuardDuty"
+      },
+      {
+        "id": "D",
+        "text": "AWS Shield Advanced"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「AWS Shield Advanced」です。AWS Shield Advanced は、強化された DDoS 保護に加えて、AWS Shield Response Team（SRT）による 24 時間 365 日の支援と、攻撃に伴うスケーリング費用の保護を提供します。Shield Advanced の利用には対象となるサポートプラン（Business Support+ など）が必要です。Shield Standard は基本的な保護のみで、専門チームの支援や費用保護は含まれません。AWS WAF は HTTP/HTTPS リクエストのフィルタリング、Amazon GuardDuty は脅威検知が主な役割であり、要件に合いません。",
+    "optionExplanations": {
+      "A": "不正解です。Shield Standard は基本的な保護のみを提供し、SRT による支援や費用保護は含まれません。",
+      "B": "不正解です。AWS WAF は HTTP/HTTPS リクエストをルールで制御するサービスです。",
+      "C": "不正解です。Amazon GuardDuty は脅威を検知するサービスで、DDoS 保護や費用保護を提供しません。",
+      "D": "正解です。Shield Advanced は SRT による 24 時間 365 日の支援と攻撃時の費用保護を提供し、対象のサポートプラン（Business Support+ など）が必要です。"
+    },
+    "keyPoints": [
+      "Shield Advanced は AWS Shield Response Team（SRT）による 24 時間 365 日の支援と費用保護を提供する。",
+      "Shield Advanced の利用には対象のサポートプラン（Business Support+ など）が必要である。",
+      "Shield Standard は全顧客に自動適用される基本的な DDoS 保護である。",
+      "WAF はアプリケーション層のリクエストフィルタリングを担当する。"
+    ],
+    "relatedServices": [
+      "aws-shield",
+      "aws-waf"
+    ],
+    "tags": [
+      "network-protection",
+      "ddos",
+      "shield-advanced"
+    ],
+    "references": [
+      {
+        "title": "AWS Shield",
+        "url": "https://aws.amazon.com/shield/"
+      },
+      {
+        "title": "AWS WAF デベロッパーガイド: DDoS 攻撃への保護",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-027",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "network-protection",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS WAF の主な役割として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 インスタンスへのネットワーク層（レイヤー 3/4）の DDoS 攻撃を自動的に緩和する。"
+      },
+      {
+        "id": "B",
+        "text": "サブネット境界でステートレスに通信を許可または拒否する。"
+      },
+      {
+        "id": "C",
+        "text": "Web アプリケーションに到達する HTTP/HTTPS リクエストをルールに基づいて検査し、許可・ブロック・カウントする。"
+      },
+      {
+        "id": "D",
+        "text": "AWS アカウント内の API 呼び出し履歴を記録する。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「Web アプリケーションに到達する HTTP/HTTPS リクエストをルールに基づいて検査し、許可・ブロック・カウントする」です。AWS WAF は、Amazon CloudFront、Application Load Balancer、Amazon API Gateway などの前段で HTTP/HTTPS リクエストを検査し、IP アドレスやリクエストの内容に基づくルールで許可・ブロック・カウントを行います。SQL インジェクションやクロスサイトスクリプティングなどの対策に使われます。「EC2 インスタンスへのネットワーク層（レイヤー 3/4）の DDoS 攻撃を自動的に緩和する」は AWS Shield、「サブネット境界でステートレスに通信を許可または拒否する」はネットワーク ACL、「AWS アカウント内の API 呼び出し履歴を記録する」は AWS CloudTrail の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。レイヤー 3/4 の DDoS 保護は AWS Shield の役割です。",
+      "B": "不正解です。サブネット境界でステートレスに通信を制御するのはネットワーク ACL です。",
+      "C": "正解です。AWS WAF は HTTP/HTTPS リクエストをルールに基づいて制御します。",
+      "D": "不正解です。API 呼び出し履歴の記録は AWS CloudTrail の役割です。"
+    },
+    "keyPoints": [
+      "AWS WAF は HTTP/HTTPS リクエストをルールに基づいて検査する。",
+      "SQL インジェクションやクロスサイトスクリプティングなどの対策に利用する。",
+      "DDoS 保護の Shield や、ネットワーク ACL とは保護する層と役割が異なる。"
+    ],
+    "relatedServices": [
+      "aws-waf",
+      "amazon-cloudfront"
+    ],
+    "tags": [
+      "network-protection",
+      "waf",
+      "http"
+    ],
+    "references": [
+      {
+        "title": "AWS WAF デベロッパーガイド: AWS WAF とは",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-028",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "network-protection",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon VPC のセキュリティグループとネットワーク ACL の違いについて、正しいものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "セキュリティグループはステートフルであり、許可したインバウンド通信の戻り通信は自動的に許可される。"
+      },
+      {
+        "id": "B",
+        "text": "セキュリティグループはステートレスであり、戻り通信にも明示的な許可ルールが必要である。"
+      },
+      {
+        "id": "C",
+        "text": "ネットワーク ACL はインスタンス単位で適用され、ステートフルに通信を追跡する。"
+      },
+      {
+        "id": "D",
+        "text": "ネットワーク ACL は許可ルールだけを持ち、拒否ルールは設定できない。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「セキュリティグループはステートフルであり、許可したインバウンド通信の戻り通信は自動的に許可される」です。セキュリティグループはステートフルであり、許可した通信の戻りトラフィックは自動的に許可されます。また、インスタンスのネットワークインターフェイスに関連付けて適用し、許可ルールのみを持ちます。ネットワーク ACL はサブネット単位で適用され、ステートレスであるため戻り通信も明示的に許可する必要があり、許可ルールと拒否ルールの両方を設定できます。「セキュリティグループはステートレスであり、戻り通信にも明示的な許可ルールが必要である」、「ネットワーク ACL はインスタンス単位で適用され、ステートフルに通信を追跡する」、「ネットワーク ACL は許可ルールだけを持ち、拒否ルールは設定できない」はそれぞれ性質を逆にした誤りです。",
+    "optionExplanations": {
+      "A": "正解です。セキュリティグループはステートフルなので、許可した通信の戻り通信は自動的に許可されます。",
+      "B": "不正解です。セキュリティグループはステートフルであり、戻り通信の明示的な許可ルールは不要です。",
+      "C": "不正解です。ネットワーク ACL はサブネット単位で適用され、ステートレスです。",
+      "D": "不正解です。ネットワーク ACL は許可ルールと拒否ルールの両方を設定できます。"
+    },
+    "keyPoints": [
+      "セキュリティグループはステートフルで、インスタンスのネットワークインターフェイスに関連付ける。",
+      "ネットワーク ACL はステートレスで、サブネットに関連付け、許可・拒否ルールを持つ。",
+      "ステートフルかステートレスか、適用単位がインスタンスかサブネットかを整理する。"
+    ],
+    "relatedServices": [
+      "amazon-vpc"
+    ],
+    "tags": [
+      "network-protection",
+      "security-group",
+      "network-acl",
+      "vpc"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: セキュリティグループ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: ネットワーク ACL",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-029",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "network-protection",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "ある企業は、VPC 内の特定サブネットからインターネットへの通信を、宛先ごとに明示的に拒否したい。サブネット境界で許可ルールと拒否ルールの両方を使って制御する必要がある。最も適切なのはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "セキュリティグループをサブネットにアタッチし、拒否ルールを追加する。"
+      },
+      {
+        "id": "B",
+        "text": "ネットワーク ACL をそのサブネットに関連付け、送信トラフィックに拒否ルールを設定する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS WAF のルールで、サブネットからインターネットへのすべての TCP 通信を拒否する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Shield Standard の保護を有効にして通信を拒否する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「ネットワーク ACL をそのサブネットに関連付け、送信トラフィックに拒否ルールを設定する」です。サブネット単位で許可ルールと拒否ルールを使って通信を制御できるのはネットワーク ACL です。ネットワーク ACL はステートレスであるため、必要に応じて戻り通信のルールも設計します。「セキュリティグループをサブネットにアタッチし、拒否ルールを追加する」はサブネットにアタッチできず、拒否ルールも持ちません。「AWS WAF のルールで、サブネットからインターネットへのすべての TCP 通信を拒否する」は HTTP/HTTPS リクエスト向けで、任意の TCP 通信をサブネット境界で制御するものではありません。「AWS Shield Standard の保護を有効にして通信を拒否する」は DDoS 保護であり、宛先別の通信拒否には使いません。",
+    "optionExplanations": {
+      "A": "不正解です。セキュリティグループはサブネットに関連付けられず、拒否ルールも設定できません。",
+      "B": "正解です。ネットワーク ACL はサブネットに関連付けて許可・拒否ルールを設定できます。",
+      "C": "不正解です。AWS WAF は HTTP/HTTPS リクエストの制御向けで、サブネット境界の全 TCP 通信を制御するものではありません。",
+      "D": "不正解です。AWS Shield Standard は DDoS 攻撃の緩和を目的としており、通信の拒否ルールを設定する機能ではありません。"
+    },
+    "keyPoints": [
+      "サブネット単位の許可・拒否ルールにはネットワーク ACL を使う。",
+      "セキュリティグループは拒否ルールを持たず、許可のみで制御する。",
+      "WAF は HTTP/HTTPS のリクエスト制御、Shield は DDoS 保護と役割が異なる。"
+    ],
+    "relatedServices": [
+      "amazon-vpc"
+    ],
+    "tags": [
+      "network-protection",
+      "network-acl",
+      "vpc"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: ネットワーク ACL",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-030",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "network-protection",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "複数の VPC を持つ企業が、VPC からインターネットへの送信トラフィックを中央で検査し、悪意のあるドメインへの接続や侵入兆候を検知・遮断したい。VPC の境界に配置するマネージドなネットワークセキュリティサービスとして最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS WAF"
+      },
+      {
+        "id": "B",
+        "text": "AWS Network Firewall"
+      },
+      {
+        "id": "C",
+        "text": "Amazon GuardDuty"
+      },
+      {
+        "id": "D",
+        "text": "AWS Shield Advanced"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「AWS Network Firewall」です。AWS Network Firewall は、VPC の境界で動作するマネージドなステートフルネットワークファイアウォールで、ルールに基づくトラフィックのフィルタリング、ドメイン名フィルタリング、侵入検知・防止（IDS/IPS）を提供します。「AWS WAF」は HTTP/HTTPS アプリケーション向け、「Amazon GuardDuty」は脅威検知サービスでトラフィックを遮断する境界防御装置ではなく、「AWS Shield Advanced」は DDoS 対策が主な役割です。",
+    "optionExplanations": {
+      "A": "不正解です。AWS WAF は ALB や CloudFront などで HTTP/HTTPS リクエストを制御するサービスです。",
+      "B": "正解です。AWS Network Firewall は VPC 境界でトラフィックを検査し、ルールやドメインフィルタ、IDS/IPS で制御できます。",
+      "C": "不正解です。Amazon GuardDuty は脅威を検知するサービスであり、通信経路上で遮断するファイアウォールではありません。",
+      "D": "不正解です。AWS Shield Advanced は DDoS 攻撃への保護を強化するサービスです。"
+    },
+    "keyPoints": [
+      "AWS Network Firewall は VPC レベルのステートフルな検査とフィルタリングを提供する。",
+      "ドメインフィルタリングや IDS/IPS 機能で送信トラフィックの制御に使える。",
+      "WAF は HTTP/HTTPS、GuardDuty は検知、Shield は DDoS 対策と役割を分けて覚える。"
+    ],
+    "relatedServices": [
+      "aws-network-firewall",
+      "amazon-vpc"
+    ],
+    "tags": [
+      "network-protection",
+      "network-firewall",
+      "vpc"
+    ],
+    "references": [
+      {
+        "title": "AWS Network Firewall デベロッパーガイド: AWS Network Firewall とは",
+        "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-031",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "network-protection",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "セキュリティグループとネットワーク ACL の説明として、正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "セキュリティグループはステートレスであり、戻りトラフィックも明示的に許可する必要がある。"
+      },
+      {
+        "id": "B",
+        "text": "セキュリティグループはインスタンスのネットワークインターフェイスに関連付けて適用され、ステートフルである。"
+      },
+      {
+        "id": "C",
+        "text": "ネットワーク ACL はサブネットに関連付けて適用され、許可ルールと拒否ルールを設定できる。"
+      },
+      {
+        "id": "D",
+        "text": "ネットワーク ACL はステートフルであり、戻りトラフィックは自動的に許可される。"
+      },
+      {
+        "id": "E",
+        "text": "セキュリティグループはサブネット内のすべてのインスタンスに自動的に同じルールを適用する。"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "C"
+    ],
+    "explanation": "正解は「セキュリティグループはインスタンスのネットワークインターフェイスに関連付けて適用され、ステートフルである」と「ネットワーク ACL はサブネットに関連付けて適用され、許可ルールと拒否ルールを設定できる」です。セキュリティグループはインスタンスのネットワークインターフェイス（ENI）に関連付けて適用され、ステートフルに通信を追跡します。ネットワーク ACL はサブネットに関連付けて適用され、許可ルールと拒否ルールの両方を設定できます。「セキュリティグループはステートレスであり、戻りトラフィックも明示的に許可する必要がある」と「ネットワーク ACL はステートフルであり、戻りトラフィックは自動的に許可される」はステートフルとステートレスを逆にした誤りで、「セキュリティグループはサブネット内のすべてのインスタンスに自動的に同じルールを適用する」はセキュリティグループがサブネット単位で一律適用されるという誤りです。",
+    "optionExplanations": {
+      "A": "不正解です。セキュリティグループはステートフルであり、戻り通信の明示的な許可は不要です。",
+      "B": "正解です。セキュリティグループは ENI に関連付けて適用され、ステートフルです。",
+      "C": "正解です。ネットワーク ACL はサブネットに関連付けて適用され、許可・拒否ルールを設定できます。",
+      "D": "不正解です。ネットワーク ACL はステートレスであり、戻り通信も明示的に許可する必要があります。",
+      "E": "不正解です。セキュリティグループはサブネット単位ではなく、インスタンスのネットワークインターフェイス単位で適用されます。"
+    },
+    "keyPoints": [
+      "セキュリティグループは ENI 単位・ステートフル・許可ルールのみである。",
+      "ネットワーク ACL はサブネット単位・ステートレス・許可と拒否の両方のルールを持つ。",
+      "どちらの層で何を制御するかを問題文の要件から判断する。"
+    ],
+    "relatedServices": [
+      "amazon-vpc"
+    ],
+    "tags": [
+      "network-protection",
+      "security-group",
+      "network-acl",
+      "vpc"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド: セキュリティグループ",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+      },
+      {
+        "title": "Amazon VPC ユーザーガイド: ネットワーク ACL",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-032",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "threat-detection",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon GuardDuty の主な役割として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 インスタンスやコンテナイメージのソフトウェア脆弱性をスキャンする。"
+      },
+      {
+        "id": "B",
+        "text": "S3 バケット内の個人情報などの機密データを検出する。"
+      },
+      {
+        "id": "C",
+        "text": "AWS リソースの構成変更を記録し、ルールへの準拠を評価する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS アカウントやワークロードにおける悪意のある活動や異常な挙動を、ログや機械学習を用いて継続的に検知する。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「AWS アカウントやワークロードにおける悪意のある活動や異常な挙動を、ログや機械学習を用いて継続的に検知する」です。Amazon GuardDuty は、AWS CloudTrail のイベント、VPC フローログ、DNS ログなどを分析し、機械学習や脅威インテリジェンスを用いてアカウントやワークロードへの脅威を継続的に検知するサービスです。「EC2 インスタンスやコンテナイメージのソフトウェア脆弱性をスキャンする」は Amazon Inspector、「S3 バケット内の個人情報などの機密データを検出する」は Amazon Macie、「AWS リソースの構成変更を記録し、ルールへの準拠を評価する」は AWS Config の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。脆弱性のスキャンは Amazon Inspector の役割です。",
+      "B": "不正解です。S3 内の機密データ検出は Amazon Macie の役割です。",
+      "C": "不正解です。リソースの構成変更の記録とルール評価は AWS Config の役割です。",
+      "D": "正解です。GuardDuty はログや機械学習を使って悪意のある活動や異常な挙動を継続的に検知します。"
+    },
+    "keyPoints": [
+      "GuardDuty はアカウントやワークロードの脅威を継続的に検知する。",
+      "CloudTrail イベント、VPC フローログ、DNS ログなどを分析に利用する。",
+      "脆弱性評価の Inspector、機密データ検出の Macie と区別する。"
+    ],
+    "relatedServices": [
+      "amazon-guardduty"
+    ],
+    "tags": [
+      "threat-detection",
+      "guardduty"
+    ],
+    "references": [
+      {
+        "title": "Amazon GuardDuty ユーザーガイド: Amazon GuardDuty とは",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-033",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "threat-detection",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon Inspector の主な役割として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS アカウントへの DDoS 攻撃を緩和する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Security Hub CSPM が複数アカウントのセキュリティ検出結果を集約してコンプライアンス標準に照らして評価する。"
+      },
+      {
+        "id": "C",
+        "text": "EC2 インスタンス、コンテナイメージ、Lambda 関数などのソフトウェア脆弱性と意図しないネットワーク露出を評価する。"
+      },
+      {
+        "id": "D",
+        "text": "データベースの認証情報を自動でローテーションする。"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「EC2 インスタンス、コンテナイメージ、Lambda 関数などのソフトウェア脆弱性と意図しないネットワーク露出を評価する」です。Amazon Inspector は、EC2 インスタンスやコンテナイメージ、Lambda 関数などを対象に、ソフトウェアの脆弱性や意図しないネットワーク露出を自動的に評価する脆弱性管理サービスです。DDoS 攻撃の緩和は AWS Shield、検出結果の集約と標準への評価は AWS Security Hub CSPM、認証情報の自動ローテーションは AWS Secrets Manager の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。DDoS 攻撃の緩和は AWS Shield の役割です。",
+      "B": "不正解です。複数サービスの検出結果の集約と標準への評価は AWS Security Hub CSPM の役割です。",
+      "C": "正解です。Amazon Inspector は EC2 やコンテナ、Lambda の脆弱性とネットワーク露出を評価します。",
+      "D": "不正解です。認証情報の自動ローテーションは AWS Secrets Manager の役割です。"
+    },
+    "keyPoints": [
+      "Amazon Inspector はワークロードのソフトウェア脆弱性を自動で評価する。",
+      "EC2、コンテナイメージ、Lambda 関数などが対象になる。",
+      "脅威検知の GuardDuty、検出結果の集約と評価を行う Security Hub CSPM と区別する。"
+    ],
+    "relatedServices": [
+      "amazon-inspector"
+    ],
+    "tags": [
+      "threat-detection",
+      "inspector",
+      "vulnerability"
+    ],
+    "references": [
+      {
+        "title": "Amazon Inspector ユーザーガイド: Amazon Inspector とは",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-034",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "threat-detection",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "ある企業は Amazon S3 に大量の文書を保存しており、個人情報やクレジットカード番号などの機密データが含まれるバケットを自動で特定したい。最も適切なサービスはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon GuardDuty"
+      },
+      {
+        "id": "B",
+        "text": "Amazon Macie"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Inspector"
+      },
+      {
+        "id": "D",
+        "text": "AWS Config"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「Amazon Macie」です。Amazon Macie は、機械学習とパターンマッチングを用いて Amazon S3 内の機密データ（個人情報や認証情報など）を検出し、データのプライバシーとセキュリティに関する可視性を提供します。「Amazon GuardDuty」は脅威検知、「Amazon Inspector」は脆弱性評価、「AWS Config」はリソース構成の評価が主な役割であり、S3 内の機密データの自動分類には適しません。",
+    "optionExplanations": {
+      "A": "不正解です。Amazon GuardDuty は悪意のある活動や異常な挙動を検知する脅威検知サービスです。",
+      "B": "正解です。Amazon Macie は S3 内の個人情報や機密データを検出して可視化します。",
+      "C": "不正解です。Amazon Inspector はソフトウェアの脆弱性とネットワーク露出を評価します。",
+      "D": "不正解です。AWS Config はリソースの構成変更の記録とルール評価を行います。"
+    },
+    "keyPoints": [
+      "Amazon Macie は S3 内の機密データを検出し、データ保護を支援する。",
+      "機械学習とパターンマッチングを用いて個人情報などを特定する。",
+      "脅威検知の GuardDuty、脆弱性評価の Inspector と区別する。"
+    ],
+    "relatedServices": [
+      "amazon-macie",
+      "amazon-s3"
+    ],
+    "tags": [
+      "threat-detection",
+      "macie",
+      "s3",
+      "data-protection"
+    ],
+    "references": [
+      {
+        "title": "Amazon Macie ユーザーガイド: Amazon Macie とは",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-035",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "threat-detection",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Security Hub CSPM の主な役割として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 インスタンスの OS パッチを自動的に適用する。"
+      },
+      {
+        "id": "B",
+        "text": "AWS のセキュリティコントロールを自ら評価して検出結果を生成し、他の AWS サービスやサードパーティ製ツールの検出結果も集約して、セキュリティ標準への準拠状況を一元的に確認できるようにする。"
+      },
+      {
+        "id": "C",
+        "text": "HTTPS 通信用の TLS 証明書を発行して自動更新する。"
+      },
+      {
+        "id": "D",
+        "text": "VPC 内のサブネット間の通信をステートレスにフィルタリングする。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「AWS のセキュリティコントロールを自ら評価して検出結果を生成し、他の AWS サービスやサードパーティ製ツールの検出結果も集約して、セキュリティ標準への準拠状況を一元的に確認できるようにする」です。AWS Security Hub CSPM は、AWS のセキュリティ標準やコントロールを自ら評価して検出結果（Finding）を生成し、そのうえで Amazon GuardDuty や Amazon Inspector などの AWS サービスやサードパーティ製ツールから上がる検出結果も集約します。AWS Foundational Security Best Practices や CIS などの標準に対する準拠状況を一元的に確認できます。OS パッチの自動適用は AWS Systems Manager のパッチ管理、TLS 証明書の発行・更新は AWS Certificate Manager、サブネット間のステートレスなフィルタリングはネットワーク ACL の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。OS パッチの自動適用は AWS Systems Manager のパッチ管理などの役割です。",
+      "B": "正解です。Security Hub CSPM は自らコントロールを評価して検出結果を生成し、他のサービスの検出結果も集約して標準への準拠状況を評価します。",
+      "C": "不正解です。TLS 証明書の発行と更新は AWS Certificate Manager の役割です。",
+      "D": "不正解です。サブネット間のステートレスなフィルタリングはネットワーク ACL の役割です。"
+    },
+    "keyPoints": [
+      "AWS Security Hub CSPM は自らセキュリティコントロールを評価して検出結果を生成し、他サービスの検出結果も集約する。",
+      "GuardDuty や Inspector などの結果を Security Hub CSPM に集約して一元的に確認できる。",
+      "パッチ適用・証明書管理・ネットワーク ACL とは役割が異なる。"
+    ],
+    "relatedServices": [
+      "aws-security-hub"
+    ],
+    "tags": [
+      "threat-detection",
+      "security-hub",
+      "posture"
+    ],
+    "references": [
+      {
+        "title": "AWS Security Hub CSPM ユーザーガイド: AWS Security Hub CSPM とは",
+        "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-036",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "threat-detection",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "Amazon GuardDuty が不審な API 呼び出しを検知した。セキュリティ担当者が、影響を受けた可能性のあるリソースと関連するアカウント、IP アドレス、AWS の API 呼び出しの関係を可視化し、インシデントの根本原因を調査したい。最も適切なサービスはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Macie"
+      },
+      {
+        "id": "B",
+        "text": "AWS Artifact"
+      },
+      {
+        "id": "C",
+        "text": "AWS Certificate Manager"
+      },
+      {
+        "id": "D",
+        "text": "Amazon Detective"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「Amazon Detective」です。Amazon Detective は、AWS CloudTrail のログ、VPC フローログ、GuardDuty の検出結果などを自動的に収集・分析し、リソースやアカウント、IP アドレス、API 呼び出しの関係をグラフで可視化して、セキュリティ調査と根本原因の分析を支援します。「Amazon Macie」は S3 の機密データ検出、「AWS Artifact」はコンプライアンス文書の取得、「AWS Certificate Manager」の ACM は TLS 証明書の管理であり、インシデント調査には適しません。",
+    "optionExplanations": {
+      "A": "不正解です。Amazon Macie は S3 内の機密データを検出するサービスです。",
+      "B": "不正解です。AWS Artifact はコンプライアンスレポートや契約文書を提供するサービスです。",
+      "C": "不正解です。AWS Certificate Manager は TLS 証明書を管理するサービスです。",
+      "D": "正解です。Amazon Detective はログや検出結果を分析し、インシデントの関連性を可視化して調査を支援します。"
+    },
+    "keyPoints": [
+      "Amazon Detective はセキュリティ調査と根本原因分析を支援する。",
+      "CloudTrail、VPC フローログ、GuardDuty の検出結果などから関連性をグラフで可視化する。",
+      "検知の GuardDuty、集約の Security Hub CSPM、調査の Detective と役割を分けて覚える。"
+    ],
+    "relatedServices": [
+      "amazon-guardduty",
+      "aws-security-hub"
+    ],
+    "tags": [
+      "threat-detection",
+      "detective",
+      "incident-response"
+    ],
+    "references": [
+      {
+        "title": "Amazon Detective ユーザーガイド: Amazon Detective とは",
+        "url": "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-037",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "threat-detection",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS のセキュリティサービスと主な目的の組み合わせとして、正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Amazon Macie — DDoS 攻撃の自動緩和"
+      },
+      {
+        "id": "B",
+        "text": "Amazon GuardDuty — アカウントやワークロードにおける脅威の検知"
+      },
+      {
+        "id": "C",
+        "text": "AWS CloudTrail — S3 バケット内の個人情報の自動分類"
+      },
+      {
+        "id": "D",
+        "text": "AWS Shield — EC2 インスタンスの OS パッチの自動適用"
+      },
+      {
+        "id": "E",
+        "text": "Amazon Inspector — EC2 やコンテナイメージの脆弱性評価"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "E"
+    ],
+    "explanation": "正解は「Amazon GuardDuty — アカウントやワークロードにおける脅威の検知」と「Amazon Inspector — EC2 やコンテナイメージの脆弱性評価」です。Amazon GuardDuty はアカウントやワークロードの脅威を検知し、Amazon Inspector は EC2 やコンテナイメージなどの脆弱性を評価します。「Amazon Macie — DDoS 攻撃の自動緩和」は S3 内の機密データ検出が役割で、DDoS 緩和は Shield です。「AWS CloudTrail — S3 バケット内の個人情報の自動分類」は API 操作の監査ログを記録するサービスで、個人情報の分類は Macie です。「AWS Shield — EC2 インスタンスの OS パッチの自動適用」は DDoS 保護を提供し、OS パッチの適用は Systems Manager のパッチ管理などが担当します。",
+    "optionExplanations": {
+      "A": "不正解です。Macie は S3 内の機密データを検出するサービスで、DDoS 緩和は行いません。",
+      "B": "正解です。GuardDuty はアカウントやワークロードの脅威を検知します。",
+      "C": "不正解です。CloudTrail は API 呼び出しを記録する監査サービスで、個人情報の分類は行いません。",
+      "D": "不正解です。Shield は DDoS 保護を提供するサービスで、OS パッチの適用は行いません。",
+      "E": "正解です。Inspector は EC2 やコンテナイメージなどの脆弱性を評価します。"
+    },
+    "keyPoints": [
+      "GuardDuty は脅威検知、Inspector は脆弱性評価、Macie は S3 の機密データ検出である。",
+      "CloudTrail は API 操作の監査、Shield は DDoS 保護を担当する。",
+      "サービス名と目的をセットで覚え、混同を避ける。"
+    ],
+    "relatedServices": [
+      "amazon-guardduty",
+      "amazon-inspector",
+      "amazon-macie"
+    ],
+    "tags": [
+      "threat-detection",
+      "guardduty",
+      "inspector",
+      "macie"
+    ],
+    "references": [
+      {
+        "title": "Amazon GuardDuty ユーザーガイド: Amazon GuardDuty とは",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      },
+      {
+        "title": "Amazon Inspector ユーザーガイド: Amazon Inspector とは",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      },
+      {
+        "title": "Amazon Macie ユーザーガイド: Amazon Macie とは",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-038",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "encryption-secrets",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "Amazon S3 と Amazon EBS に保存するデータを、利用者が作成・管理するキーで暗号化し、キーの利用ポリシーと監査を制御したい。最も適切なサービスはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Key Management Service（AWS KMS）のカスタマーマネージドキー"
+      },
+      {
+        "id": "B",
+        "text": "AWS Certificate Manager（ACM）のパブリック証明書"
+      },
+      {
+        "id": "C",
+        "text": "AWS Identity and Access Management（IAM）のアクセスキー"
+      },
+      {
+        "id": "D",
+        "text": "AWS CloudTrail の証跡"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「AWS Key Management Service（AWS KMS）のカスタマーマネージドキー」です。AWS KMS のカスタマーマネージドキーを使うと、利用者がキーの作成・ローテーション・キーポリシーを管理でき、Amazon S3 や Amazon EBS などの AWS サービスと連携して保存データを暗号化できます。キーの利用は CloudTrail で監査できます。「AWS Certificate Manager（ACM）のパブリック証明書」は TLS 証明書、「AWS Identity and Access Management（IAM）のアクセスキー」の IAM アクセスキーは API 認証情報、「AWS CloudTrail の証跡」は API 操作の記録であり、いずれもデータ暗号化のキー管理そのものではありません。",
+    "optionExplanations": {
+      "A": "正解です。AWS KMS のカスタマーマネージドキーは、キーの作成・管理とポリシー制御を提供し、S3 や EBS の暗号化に利用できます。",
+      "B": "不正解です。ACM は HTTPS 通信用の TLS 証明書を管理するサービスです。",
+      "C": "不正解です。IAM のアクセスキーは AWS API を呼び出すための認証情報で、データ暗号化キーではありません。",
+      "D": "不正解です。CloudTrail は API 呼び出しを記録する監査サービスで、暗号化キーの管理は行いません。"
+    },
+    "keyPoints": [
+      "AWS KMS のカスタマーマネージドキーは、キーの作成・管理・利用ポリシーを制御できる。",
+      "S3 や EBS などの AWS サービスと統合して保存データの暗号化に利用する。",
+      "ACM は TLS 証明書、CloudTrail は監査ログのサービスである。"
+    ],
+    "relatedServices": [
+      "aws-kms",
+      "amazon-s3",
+      "amazon-ebs"
+    ],
+    "tags": [
+      "encryption",
+      "kms",
+      "data-protection"
+    ],
+    "references": [
+      {
+        "title": "AWS KMS デベロッパーガイド: AWS KMS の概念",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html"
+      },
+      {
+        "title": "AWS KMS デベロッパーガイド: AWS KMS の概要",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-039",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "encryption-secrets",
+    "difficulty": "applied",
+    "type": "multiple",
+    "question": "AWS KMS と AWS CloudHSM の説明として、正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS KMS はマネージド型の暗号化キーを作成・管理し、多くの AWS サービスと統合してデータの暗号化に利用できる。"
+      },
+      {
+        "id": "B",
+        "text": "AWS CloudHSM は顧客専用のシングルテナント型ハードウェアセキュリティモジュール（HSM）を提供し、キーの管理を利用者が行う。"
+      },
+      {
+        "id": "C",
+        "text": "AWS CloudHSM では、利用者がキーにアクセスすることはできず、すべてのキー操作を AWS が代行する。"
+      },
+      {
+        "id": "D",
+        "text": "AWS KMS は TLS 証明書の発行と自動更新だけを目的としたサービスである。"
+      },
+      {
+        "id": "E",
+        "text": "AWS CloudHSM は VPC への通信をステートレスにフィルタリングするネットワーク ACL の一種である。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は「AWS KMS はマネージド型の暗号化キーを作成・管理し、多くの AWS サービスと統合してデータの暗号化に利用できる」と「AWS CloudHSM は顧客専用のシングルテナント型ハードウェアセキュリティモジュール（HSM）を提供し、キーの管理を利用者が行う」です。AWS KMS はマネージド型の鍵管理サービスで、多くの AWS サービスと統合して保存データの暗号化に利用できます。AWS CloudHSM は、顧客専用のシングルテナント型 HSM を AWS クラウド内に提供し、キーの作成・管理を利用者が行うサービスです。「AWS CloudHSM では、利用者がキーにアクセスすることはできず、すべてのキー操作を AWS が代行する」は CloudHSM の説明として誤りで、利用者がキーを管理します。「AWS KMS は TLS 証明書の発行と自動更新だけを目的としたサービスである」は ACM、「AWS CloudHSM は VPC への通信をステートレスにフィルタリングするネットワーク ACL の一種である」はネットワーク ACL の説明です。",
+    "optionExplanations": {
+      "A": "正解です。AWS KMS はマネージド型の鍵管理サービスで、多数の AWS サービスと統合できます。",
+      "B": "正解です。AWS CloudHSM は顧客専用の HSM を提供し、キーの管理を利用者が行います。",
+      "C": "不正解です。CloudHSM では利用者がキーを管理し、AWS がすべてのキー操作を代行するわけではありません。",
+      "D": "不正解です。TLS 証明書の発行と更新は AWS Certificate Manager の役割です。",
+      "E": "不正解です。CloudHSM は暗号化キーを保護する専用ハードウェアであり、ネットワーク ACL ではありません。"
+    },
+    "keyPoints": [
+      "AWS KMS はマネージド型で AWS サービスとの統合が容易である。",
+      "AWS CloudHSM は顧客専用のシングルテナント HSM で、キーを利用者が管理する。",
+      "ACM は TLS 証明書、ネットワーク ACL はサブネット単位の通信制御と区別する。"
+    ],
+    "relatedServices": [
+      "aws-kms"
+    ],
+    "tags": [
+      "encryption",
+      "kms",
+      "cloudhsm"
+    ],
+    "references": [
+      {
+        "title": "AWS KMS デベロッパーガイド: AWS KMS の概要",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      },
+      {
+        "title": "AWS CloudHSM ユーザーガイド: AWS CloudHSM とは",
+        "url": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-040",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "encryption-secrets",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "アプリケーションがデータベースへ接続するための認証情報を安全に保存し、定期的に自動でローテーション（更新）したい。最も適切なサービスはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Systems Manager Parameter Store"
+      },
+      {
+        "id": "B",
+        "text": "AWS Secrets Manager"
+      },
+      {
+        "id": "C",
+        "text": "AWS Certificate Manager"
+      },
+      {
+        "id": "D",
+        "text": "Amazon GuardDuty"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「AWS Secrets Manager」です。AWS Secrets Manager は、データベースの認証情報などのシークレットを暗号化して保存し、組み込みのローテーション機能で定期的に自動更新できます。Amazon RDS や Amazon Aurora などの認証情報のローテーションと連携できます。「AWS Systems Manager Parameter Store」は構成値や機密値の保存に使えますが、組み込みの自動ローテーション機能はありません。「AWS Certificate Manager」は TLS 証明書、「Amazon GuardDuty」は脅威検知のサービスです。",
+    "optionExplanations": {
+      "A": "不正解です。Parameter Store は構成値や SecureString を保存できますが、組み込みの自動ローテーション機能はありません。",
+      "B": "正解です。Secrets Manager はシークレットの安全な保存と自動ローテーションを提供します。",
+      "C": "不正解です。AWS Certificate Manager は TLS 証明書の発行と更新を管理するサービスです。",
+      "D": "不正解です。Amazon GuardDuty は脅威を検知するサービスで、認証情報の管理には使いません。"
+    },
+    "keyPoints": [
+      "Secrets Manager はシークレットの保存と自動ローテーションを提供する。",
+      "Parameter Store は構成値や機密値の階層的な保存に適するが、自動ローテーションは組み込みでない。",
+      "RDS などのデータベース認証情報のローテーションと連携できる。"
+    ],
+    "relatedServices": [
+      "aws-secrets-manager",
+      "aws-kms"
+    ],
+    "tags": [
+      "encryption",
+      "secrets-manager",
+      "rotation"
+    ],
+    "references": [
+      {
+        "title": "AWS Secrets Manager ユーザーガイド: AWS Secrets Manager とは",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      },
+      {
+        "title": "AWS Secrets Manager ユーザーガイド: AWS Secrets Manager シークレットのローテーション",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-041",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "encryption-secrets",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "あるチームは、アプリケーションの構成パラメータと機密値を、環境ごとに階層化した名前で管理したい。機密値は暗号化して保存する必要があるが、認証情報の定期的な自動ローテーションは不要であり、運用コストを抑えたい。最も適切なサービスはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Secrets Manager"
+      },
+      {
+        "id": "B",
+        "text": "AWS Key Management Service（AWS KMS）"
+      },
+      {
+        "id": "C",
+        "text": "AWS Systems Manager Parameter Store"
+      },
+      {
+        "id": "D",
+        "text": "AWS Certificate Manager（ACM）"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「AWS Systems Manager Parameter Store」です。AWS Systems Manager Parameter Store は、構成データと機密値を階層化された名前で管理でき、機密値は SecureString として AWS KMS のキーで暗号化して保存できます。自動ローテーションが不要で構成管理を重視する要件に適しています。「AWS Secrets Manager」はシークレットの自動ローテーションを強みとするサービスで、この要件では機能的に過剰になります。「AWS Key Management Service（AWS KMS）」は暗号化キーを管理するもので構成パラメータの保存先ではなく、「AWS Certificate Manager（ACM）」は TLS 証明書の管理サービスです。",
+    "optionExplanations": {
+      "A": "不正解です。Secrets Manager は自動ローテーションを強みとするため、ローテーション不要でコストを抑えたいこの要件では過剰です。",
+      "B": "不正解です。AWS KMS は暗号化キーの作成・管理を行うサービスで、アプリケーション構成の保存先ではありません。",
+      "C": "正解です。Parameter Store は階層化されたパラメータと SecureString による暗号化保存を提供し、自動ローテーションが不要な構成管理に適します。",
+      "D": "不正解です。AWS Certificate Manager は TLS 証明書の発行と管理を行うサービスです。"
+    },
+    "keyPoints": [
+      "Parameter Store は構成値と機密値（SecureString）を階層的に管理できる。",
+      "自動ローテーションが不要な場合は Parameter Store、必要なら Secrets Manager が判断軸になる。",
+      "KMS は暗号化キー、ACM は TLS 証明書の管理サービスである。"
+    ],
+    "relatedServices": [
+      "aws-systems-manager",
+      "aws-kms"
+    ],
+    "tags": [
+      "encryption",
+      "parameter-store",
+      "secrets-manager"
+    ],
+    "references": [
+      {
+        "title": "AWS Systems Manager ユーザーガイド: AWS Systems Manager Parameter Store",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+      },
+      {
+        "title": "AWS Systems Manager ユーザーガイド: SecureString パラメータの暗号化",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-042",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "encryption-secrets",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS Certificate Manager（ACM）の主な役割として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "S3 バケットに保存されたデータの暗号化キーを管理する。"
+      },
+      {
+        "id": "B",
+        "text": "パブリックおよびプライベートの SSL/TLS 証明書をプロビジョニング、管理し、ELB や CloudFront と連携して HTTPS 通信を保護する。"
+      },
+      {
+        "id": "C",
+        "text": "データベースのパスワードを自動でローテーションする。"
+      },
+      {
+        "id": "D",
+        "text": "AWS API の呼び出し履歴を記録して監査する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「パブリックおよびプライベートの SSL/TLS 証明書をプロビジョニング、管理し、ELB や CloudFront と連携して HTTPS 通信を保護する」です。AWS Certificate Manager（ACM）は、SSL/TLS 証明書のプロビジョニング、管理、更新を行い、Elastic Load Balancing や Amazon CloudFront などの AWS サービスと連携して HTTPS 通信を保護します。「S3 バケットに保存されたデータの暗号化キーを管理する」は AWS KMS、「データベースのパスワードを自動でローテーションする」は AWS Secrets Manager、「AWS API の呼び出し履歴を記録して監査する」は AWS CloudTrail の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。S3 のデータ暗号化キーの管理は AWS KMS の役割です。",
+      "B": "正解です。ACM は SSL/TLS 証明書を管理し、ELB や CloudFront と連携して HTTPS 通信を保護します。",
+      "C": "不正解です。データベースのパスワードの自動ローテーションは AWS Secrets Manager の役割です。",
+      "D": "不正解です。API 呼び出し履歴の記録は AWS CloudTrail の役割です。"
+    },
+    "keyPoints": [
+      "ACM は SSL/TLS 証明書のプロビジョニングと管理、更新を行う。",
+      "ELB や CloudFront などの AWS サービスと連携して HTTPS 通信を保護する。",
+      "KMS は暗号化キー、Secrets Manager はシークレット、CloudTrail は監査ログである。"
+    ],
+    "relatedServices": [
+      "aws-certificate-manager"
+    ],
+    "tags": [
+      "encryption",
+      "acm",
+      "tls"
+    ],
+    "references": [
+      {
+        "title": "AWS Certificate Manager ユーザーガイド: ACM の概要",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-043",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "audit",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS CloudTrail の主な役割として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS リソースの構成変更を評価し、特定の設定ルールに準拠しているかを継続的に判定する。"
+      },
+      {
+        "id": "B",
+        "text": "誰が、いつ、どこから、どのような AWS API 呼び出しや操作を行ったかを記録する。"
+      },
+      {
+        "id": "C",
+        "text": "S3 バケット内の機密データを機械学習で検出する。"
+      },
+      {
+        "id": "D",
+        "text": "VPC のサブネット単位で通信を制御する。"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「誰が、いつ、どこから、どのような AWS API 呼び出しや操作を行ったかを記録する」です。AWS CloudTrail は、AWS アカウント内の API 呼び出しや操作をイベントとして記録し、誰が・いつ・どこから・何を行ったかを追跡できる監査サービスです。記録したログは Amazon S3 や Amazon CloudWatch Logs へ配信できます。「AWS リソースの構成変更を評価し、特定の設定ルールに準拠しているかを継続的に判定する」は AWS Config、「S3 バケット内の機密データを機械学習で検出する」は Amazon Macie、「VPC のサブネット単位で通信を制御する」はネットワーク ACL の役割です。",
+    "optionExplanations": {
+      "A": "不正解です。リソース構成の評価とルールへの準拠判定は AWS Config の役割です。",
+      "B": "正解です。CloudTrail は AWS API の呼び出し履歴を記録し、操作の監査に利用できます。",
+      "C": "不正解です。S3 内の機密データ検出は Amazon Macie の役割です。",
+      "D": "不正解です。サブネット単位の通信制御はネットワーク ACL の役割です。"
+    },
+    "keyPoints": [
+      "CloudTrail は AWS API 呼び出しや操作の履歴を記録する監査サービスである。",
+      "誰が・いつ・どこから・何をしたかを追跡できる。",
+      "リソース構成の評価は Config、機密データ検出は Macie と区別する。"
+    ],
+    "relatedServices": [
+      "aws-cloudtrail"
+    ],
+    "tags": [
+      "audit",
+      "cloudtrail",
+      "logging"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudTrail ユーザーガイド: AWS CloudTrail とは",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      },
+      {
+        "title": "AWS CloudTrail ユーザーガイド: CloudTrail のベストプラクティス",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/best-practices-security.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-044",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "audit",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "ある企業は、Amazon EC2 のセキュリティグループがインターネットに広く公開された設定へ変更された場合に検知し、リソースの設定履歴を確認したい。最も適切なサービスはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS CloudTrail"
+      },
+      {
+        "id": "B",
+        "text": "AWS Config"
+      },
+      {
+        "id": "C",
+        "text": "Amazon Inspector"
+      },
+      {
+        "id": "D",
+        "text": "Amazon GuardDuty"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「AWS Config」です。AWS Config は AWS リソースの設定を記録し、その変更履歴を確認できるようにするとともに、AWS Config ルールを使って望ましい設定に準拠しているかを継続的に評価します。セキュリティグループの公開設定を検知するルールを適用できます。「AWS CloudTrail」は API 呼び出しの監査ログ、「Amazon Inspector」は脆弱性評価、「Amazon GuardDuty」は脅威検知が主な役割であり、リソース設定のルール評価と履歴確認には Config が適します。",
+    "optionExplanations": {
+      "A": "不正解です。CloudTrail は API 呼び出しを記録しますが、リソース設定のルール評価は行いません。",
+      "B": "正解です。AWS Config はリソース設定の履歴を記録し、ルールに基づいて設定の準拠状況を評価します。",
+      "C": "不正解です。Amazon Inspector はソフトウェア脆弱性とネットワーク露出を評価するサービスです。",
+      "D": "不正解です。Amazon GuardDuty は悪意のある活動や異常な挙動を検知するサービスです。"
+    },
+    "keyPoints": [
+      "AWS Config はリソース設定の記録・履歴確認・ルール評価を行う。",
+      "セキュリティグループなどが望ましい設定に準拠しているかを継続的に評価できる。",
+      "CloudTrail は API 操作の監査、Inspector は脆弱性評価と区別する。"
+    ],
+    "relatedServices": [
+      "aws-config"
+    ],
+    "tags": [
+      "audit",
+      "config",
+      "compliance"
+    ],
+    "references": [
+      {
+        "title": "AWS Config デベロッパーガイド: AWS Config とは",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      },
+      {
+        "title": "AWS Config デベロッパーガイド: AWS Config ルールによるリソースの評価",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d02-045",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d2",
+    "category": "audit",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "AWS Trusted Advisor のセキュリティカテゴリのチェックとして該当するものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 インスタンスの OS パッチを自動的に適用する"
+      },
+      {
+        "id": "B",
+        "text": "セキュリティグループでリスクの高いポートが 0.0.0.0/0 に開放されていないかの確認"
+      },
+      {
+        "id": "C",
+        "text": "DDoS 攻撃を自動的に緩和する"
+      },
+      {
+        "id": "D",
+        "text": "AWS アカウントのルートユーザーに MFA が有効になっているかの確認"
+      },
+      {
+        "id": "E",
+        "text": "S3 バケットの保存データを自動的に暗号化する"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "正解は「セキュリティグループでリスクの高いポートが 0.0.0.0/0 に開放されていないかの確認」と「AWS アカウントのルートユーザーに MFA が有効になっているかの確認」です。AWS Trusted Advisor は、AWS 環境を検査してベストプラクティスに照らした推奨事項を提供するサービスで、セキュリティカテゴリにはセキュリティグループの開放ポートやルートユーザーの MFA などのチェックが含まれます。「EC2 インスタンスの OS パッチを自動的に適用する」の OS パッチ適用、「DDoS 攻撃を自動的に緩和する」の DDoS 緩和、「S3 バケットの保存データを自動的に暗号化する」の S3 の暗号化は、Trusted Advisor が自動で実行する処理ではなく、それぞれ Systems Manager や Shield、S3 の暗号化設定・KMS などの役割です。",
+    "optionExplanations": {
+      "A": "不正解です。OS パッチの自動適用は Trusted Advisor ではなく、Systems Manager のパッチ管理などが担当します。",
+      "B": "正解です。セキュリティグループで制限のないポートが公開されていないかを確認するチェックはセキュリティカテゴリに含まれます。",
+      "C": "不正解です。DDoS 攻撃の緩和は AWS Shield の役割です。",
+      "D": "正解です。ルートユーザーに MFA が設定されているかを確認するチェックはセキュリティカテゴリに含まれます。",
+      "E": "不正解です。S3 の暗号化は S3 の設定や AWS KMS で管理するもので、Trusted Advisor は推奨事項を示すにとどまります。"
+    },
+    "keyPoints": [
+      "AWS Trusted Advisor は環境を検査してベストプラクティスの推奨事項を提供する。",
+      "セキュリティカテゴリにはセキュリティグループの開放ポートやルートユーザーの MFA などのチェックがある。",
+      "Trusted Advisor は推奨を示すサービスであり、パッチ適用や DDoS 緩和を自動実行するものではない。"
+    ],
+    "relatedServices": [
+      "aws-trusted-advisor"
+    ],
+    "tags": [
+      "audit",
+      "trusted-advisor",
+      "security-checks"
+    ],
+    "references": [
+      {
+        "title": "AWS Support ユーザーガイド: AWS Trusted Advisor",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      },
+      {
+        "title": "AWS Trusted Advisor",
+        "url": "https://aws.amazon.com/premiumsupport/technology/trusted-advisor/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  }
+]

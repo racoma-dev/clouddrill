@@ -1,0 +1,5061 @@
+[
+  {
+    "id": "amazon-ec2",
+    "officialName": "Amazon Elastic Compute Cloud",
+    "shortName": "Amazon EC2",
+    "abbreviation": "EC2",
+    "category": "compute",
+    "oneLiner": "仮想サーバーをクラウド上で柔軟に起動・管理できるコンピュートサービス",
+    "description": "クラウド上に仮想サーバー（インスタンス）を作成し、OS やミドルウェアを自由に構成できる IaaS の中心サービスです。インスタンスタイプ、AMI、ネットワーク、ストレージを要件に合わせて選べます。",
+    "keyFeatures": [
+      "用途別に選べる豊富なインスタンスファミリーとサイズ",
+      "AMI による OS・ソフトウェア構成の再利用",
+      "セキュリティグループや EBS と組み合わせた柔軟な構成",
+      "オンデマンド・リザーブド・Savings Plans・Spot など複数の料金モデル"
+    ],
+    "useCases": [
+      "業務アプリケーションや Web サーバーのホスティング",
+      "自前のミドルウェアや特殊な OS 構成が必要な処理",
+      "バッチ処理や開発・検証環境の構築"
+    ],
+    "typicalArchitecture": "ALB の背後に複数 AZ の EC2 インスタンスを Auto Scaling グループで配置し、データは RDS や S3 に保持する構成が代表的です。",
+    "pricingModel": "インスタンス稼働時間に応じた従量課金が基本で、リザーブドインスタンスや Savings Plans による割引、需給に基づくスポット料金（Amazon EC2 が設定）の Spot インスタンス、専有ホストなどの選択肢があります。EBS やデータ転送は別途課金されます。",
+    "similarServices": [
+      "aws-lambda",
+      "aws-elastic-beanstalk",
+      "aws-fargate"
+    ],
+    "confusionPoints": [
+      "Lambda はサーバーレスでイベント駆動、EC2 は OS を管理する仮想サーバー",
+      "Elastic Beanstalk は EC2 等を含むアプリ実行環境を自動構築する PaaS であり、EC2 そのものではない",
+      "リージョン単位のリザーブドインスタンスは容量予約を伴わない利用コミットメントによる割引（キャパシティ予約は Zonal RI や Capacity Reservations などの別機能）"
+    ],
+    "clfFocus": "EC2 が IaaS に分類され、インスタンスタイプや AMI、料金モデルの概要を理解しているか。",
+    "saaFocus": "インスタンスファミリーの選定、Auto Scaling と ELB の組み合わせ、Spot の適材箇所、配置グループやネットワーク設計を判断できるか。",
+    "relatedTerms": [
+      "インスタンス",
+      "AMI",
+      "インスタンスタイプ",
+      "セキュリティグループ",
+      "プレイスメントグループ"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-lambda",
+    "officialName": "AWS Lambda",
+    "shortName": "AWS Lambda",
+    "abbreviation": "Lambda",
+    "category": "compute",
+    "oneLiner": "サーバーを管理せずにコードを実行できるイベント駆動型のサーバーレスコンピュート",
+    "description": "関数としてコードを登録し、S3 へのアップロードや API 呼び出しなどのイベントを契機に実行する FaaS です。インフラのプロビジョニングやスケーリングを意識せず、実行時間とリクエスト数に応じて課金されます。",
+    "keyFeatures": [
+      "イベントソース連携による自動起動",
+      "リクエストに応じた自動スケーリング",
+      "主要言語のランタイムとコンテナイメージのサポート",
+      "他の AWS サービスへのきめ細かな権限付与（実行ロール）"
+    ],
+    "useCases": [
+      "S3 イベントを契機にした画像処理やデータ変換",
+      "API Gateway のバックエンド処理",
+      "定期実行タスクやイベント駆動のワークフロー"
+    ],
+    "typicalArchitecture": "API Gateway → Lambda → DynamoDB のサーバーレス API や、S3 イベント → Lambda → SQS といった非同期処理パイプラインが代表的です。",
+    "pricingModel": "リクエスト数と実行時間（メモリ割り当てに応じた GB 秒）による従量課金です。永続的な実行環境の月額費用はなく、無料利用枠も用意されています。",
+    "similarServices": [
+      "aws-fargate",
+      "aws-app-runner",
+      "amazon-ec2"
+    ],
+    "confusionPoints": [
+      "Lambda には実行時間の上限があり、長時間の常駐処理には向かない",
+      "コンテナを実行できるが、常時起動型のオーケストレーションには ECS/EKS や Fargate を使う",
+      "同時実行数の制御や VPC 内リソースへのアクセスには追加設定が必要"
+    ],
+    "clfFocus": "サーバーレス・イベント駆動・従量課金という特徴を理解し、EC2 との役割の違いを説明できるか。",
+    "saaFocus": "同期・非同期呼び出しの違い、同時実行制御、DLQ、VPC 接続、コールドスタートやメモリ設定による性能・コスト最適化を判断できるか。",
+    "relatedTerms": [
+      "関数",
+      "イベントソース",
+      "実行ロール",
+      "同時実行数",
+      "コールドスタート"
+    ],
+    "references": [
+      {
+        "title": "AWS Lambda デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/lambda/latest/dg/welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-ecs",
+    "officialName": "Amazon Elastic Container Service",
+    "shortName": "Amazon ECS",
+    "abbreviation": "ECS",
+    "category": "compute",
+    "oneLiner": "AWS マネージドのコンテナオーケストレーションサービス",
+    "description": "コンテナ化されたアプリケーションの配置・スケーリング・管理を行うマネージドサービスです。EC2 インスタンス上で実行する起動タイプと、サーバーレスの AWS Fargate 起動タイプを選べます。",
+    "keyFeatures": [
+      "タスク定義によるコンテナ構成の定義",
+      "サービス機能によるタスク数の維持とローリングデプロイ",
+      "ECS 起動タイプ（EC2）と Fargate 起動タイプ",
+      "ALB や IAM との密な連携"
+    ],
+    "useCases": [
+      "マイクロサービスをコンテナで運用するアプリケーション",
+      "EC2 のクラスタを自分で管理したいコンテナワークロード",
+      "バッチ処理やスケジュール実行されるコンテナタスク"
+    ],
+    "typicalArchitecture": "ALB → ECS サービス → コンテナタスクの構成で、データベースに RDS、イメージに ECR を使う構成が一般的です。",
+    "pricingModel": "ECS 自体の追加料金はなく、実行基盤の料金を支払います。Fargate は vCPU とメモリの割り当て量・実行時間、EC2 起動タイプは EC2 インスタンスと EBS 等の料金がかかります。",
+    "similarServices": [
+      "amazon-eks",
+      "aws-fargate",
+      "aws-app-runner"
+    ],
+    "confusionPoints": [
+      "ECS は AWS 独自のコンテナオーケストレーションであり、Kubernetes そのものではない",
+      "ECS には Fargate と EC2 の2つの主な起動タイプがあり、クラスタ構成やコストが変わる",
+      "Fargate は ECS/EKS のためのコンピュート起動タイプであり、単独のオーケストレーターではない"
+    ],
+    "clfFocus": "コンテナ管理サービスとしての ECS と、サーバーレス実行基盤の Fargate の関係を理解しているか。",
+    "saaFocus": "起動タイプの選定、タスク配置戦略、サービスオートスケーリング、IAM タスクロールと実行ロールの使い分けを判断できるか。",
+    "relatedTerms": [
+      "クラスタ",
+      "タスク定義",
+      "サービス",
+      "タスクロール",
+      "ECR"
+    ],
+    "references": [
+      {
+        "title": "Amazon ECS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-eks",
+    "officialName": "Amazon Elastic Kubernetes Service",
+    "shortName": "Amazon EKS",
+    "abbreviation": "EKS",
+    "category": "compute",
+    "oneLiner": "Kubernetes のコントロールプレーンを AWS が管理するマネージドサービス",
+    "description": "オープンソースの Kubernetes を AWS 上で運用するためのマネージドサービスです。コントロールプレーンの可用性やパッチ適用を AWS が担い、ワーカーノードは EC2 や Fargate などで実行できます。",
+    "keyFeatures": [
+      "マネージドされた Kubernetes コントロールプレーン",
+      "EC2 や Fargate による柔軟なコンピュート選択",
+      "Kubernetes エコシステムと AWS サービス連携",
+      "IAM や VPC との統合"
+    ],
+    "useCases": [
+      "既存の Kubernetes マニフェストやエコシステムを AWS で活用したい場合",
+      "マルチクラウドやオンプレミスと共通のコンテナ基盤を持ちたい場合",
+      "高度なオートスケーリングやサービスメッシュを使うマイクロサービス"
+    ],
+    "typicalArchitecture": "EKS クラスタのワーカーノードをプライベートサブネットに置き、ALB Ingress や ECR・CloudWatch と組み合わせる構成が代表的です。",
+    "pricingModel": "クラスタごとの時間課金に加え、ワーカーノードの EC2・Fargate・EBS・ネットワークなどの利用料金がかかります。",
+    "similarServices": [
+      "amazon-ecs",
+      "aws-fargate",
+      "amazon-ec2"
+    ],
+    "confusionPoints": [
+      "EKS は Kubernetes そのものを提供するものであり、コンテナ実行基盤の料金は別途必要",
+      "ECS と EKS はどちらもコンテナオーケストレーションだが、Kubernetes 互換性が要件なら EKS が候補になる",
+      "コントロールプレーンは管理されるが、ノードやアドオンの運用は利用者の責任範囲が残る"
+    ],
+    "clfFocus": "コンテナ管理サービスとして ECS と EKS の位置づけを理解しているか。",
+    "saaFocus": "ノードグループや Fargate プロファイル、クラスタオートスケーラー、IAM Roles for Service Accounts 等の設計を判断できるか。",
+    "relatedTerms": [
+      "Kubernetes",
+      "クラスタ",
+      "ノードグループ",
+      "Pod",
+      "Ingress"
+    ],
+    "references": [
+      {
+        "title": "Amazon EKS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-fargate",
+    "officialName": "AWS Fargate",
+    "shortName": "AWS Fargate",
+    "abbreviation": "Fargate",
+    "category": "compute",
+    "oneLiner": "ECS や EKS のコンテナをサーバーレスで実行できるコンピュートエンジン",
+    "description": "コンテナを実行するためのサーバー（EC2 インスタンス）の管理を不要にするサーバーレスコンピュートです。ECS と EKS の起動タイプとして利用し、タスク単位で vCPU とメモリを指定します。",
+    "keyFeatures": [
+      "EC2 インスタンスのプロビジョニングやパッチ管理が不要",
+      "タスク単位の vCPU・メモリ指定による課金",
+      "ECS と EKS の両方で利用可能",
+      "VPC 内のプライベートサブネットでの実行に対応"
+    ],
+    "useCases": [
+      "インフラ管理を抑えてコンテナアプリケーションを運用したい場合",
+      "負荷変動に合わせてコンテナをスケールさせたい場合",
+      "バッチや定期的なコンテナジョブの実行"
+    ],
+    "typicalArchitecture": "プライベートサブネット内の Fargate タスクを ALB で公開し、イメージは ECR、ログは CloudWatch Logs に出力する構成が一般的です。",
+    "pricingModel": "タスクに割り当てた vCPU とメモリの量に応じた時間課金です（実行時間の最小課金単位あり）。追加の ECS/EKS 料金は ECS では不要、EKS ではクラスタ料金が別途かかります。",
+    "similarServices": [
+      "aws-lambda",
+      "amazon-ecs",
+      "aws-app-runner"
+    ],
+    "confusionPoints": [
+      "Fargate はコンテナ実行基盤であり、Lambda のような関数実行サービスではない",
+      "Fargate 自体がオーケストレーションを行うわけではなく、ECS または EKS と組み合わせて使う",
+      "EC2 起動タイプに比べて柔軟なホスト設定や特殊なインスタンス要件には制約がある"
+    ],
+    "clfFocus": "サーバーレスコンテナの実行基盤として、EC2 上の ECS との違いを理解しているか。",
+    "saaFocus": "タスクサイズの選定、Fargate の料金特性、EC2 スポットと組み合わせたコスト最適化、Fargate 利用時のネットワーク要件を判断できるか。",
+    "relatedTerms": [
+      "サーバーレスコンテナ",
+      "タスク",
+      "vCPU",
+      "ECR"
+    ],
+    "references": [
+      {
+        "title": "AWS Fargate ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-elastic-beanstalk",
+    "officialName": "AWS Elastic Beanstalk",
+    "shortName": "AWS Elastic Beanstalk",
+    "abbreviation": "Elastic Beanstalk",
+    "category": "compute",
+    "oneLiner": "アプリケーションのデプロイと運用を簡素化する PaaS 型サービス",
+    "description": "コードをアップロードすると、ロードバランサー、Auto Scaling、EC2、モニタリングなどの実行環境を自動で構築・管理するサービスです。基盤の AWS リソースを完全に隠すわけではなく、必要に応じて設定や確認ができます。",
+    "keyFeatures": [
+      "Java、.NET、Node.js、Python、Go、Ruby 等のプラットフォーム対応",
+      "環境の作成・更新・ロールバックを一元管理",
+      "ロードバランシングや Auto Scaling の自動構成",
+      "Docker コンテナアプリケーションにも対応"
+    ],
+    "useCases": [
+      "Web アプリケーションを少ない運用負荷で公開したい場合",
+      "インフラ構成よりアプリケーション開発に集中したいチーム",
+      "開発・検証・本番の環境を素早く複製したい場合"
+    ],
+    "typicalArchitecture": "Elastic Beanstalk 環境内に ALB と Auto Scaling された EC2 が構成され、RDS などは環境外に分けて管理する構成が推奨されます。",
+    "pricingModel": "Elastic Beanstalk 自体の追加料金はなく、環境を構成する EC2・ELB・EBS・RDS などの利用料金がかかります。",
+    "similarServices": [
+      "aws-app-runner",
+      "amazon-ec2",
+      "aws-cloudformation"
+    ],
+    "confusionPoints": [
+      "PaaS であり、利用者が EC2 を直接管理しなくても済むが、裏側で EC2 等のリソースが作成される",
+      "コンテナ専用ではなく、複数の言語ランタイムに対応する",
+      "より自由な構成管理には CloudFormation や CDK を使う"
+    ],
+    "clfFocus": "アプリケーションを素早くデプロイできる PaaS としての特徴を理解しているか。",
+    "saaFocus": "環境ティア、デプロイポリシー、Beanstalk が作成するリソースの管理、RDS の分離構成などを判断できるか。",
+    "relatedTerms": [
+      "アプリケーション",
+      "環境",
+      "プラットフォーム",
+      "デプロイ"
+    ],
+    "references": [
+      {
+        "title": "AWS Elastic Beanstalk デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-auto-scaling",
+    "officialName": "Amazon EC2 Auto Scaling",
+    "shortName": "Amazon EC2 Auto Scaling",
+    "abbreviation": "Auto Scaling",
+    "category": "compute",
+    "oneLiner": "EC2 インスタンスの数を負荷やスケジュールに応じて自動調整するサービス",
+    "description": "Auto Scaling グループで EC2 インスタンスの最小・最大・希望数を管理し、ヘルスチェックやメトリクスに基づいて自動的にインスタンスを追加・削除します。ELB と組み合わせることで可用性とコスト効率を高めます。",
+    "keyFeatures": [
+      "ターゲット追跡・ステップ・スケジュール・予測に基づくスケーリング",
+      "複数 AZ へのインスタンス自動分散",
+      "異常インスタンスの置き換えによる自己修復",
+      "ELB や CloudWatch との連携"
+    ],
+    "useCases": [
+      "アクセス変動に応じた Web サーバーの自動増減",
+      "障害発生時のインスタンス自動置き換え",
+      "夜間・休日のインスタンス削減によるコスト最適化"
+    ],
+    "typicalArchitecture": "ALB のターゲットグループに Auto Scaling グループを紐付け、CloudWatch アラームによるターゲット追跡スケーリングを行う構成が定番です。",
+    "pricingModel": "Auto Scaling 自体の追加料金はなく、起動している EC2 インスタンスや関連リソースの料金のみがかかります。",
+    "similarServices": [
+      "elastic-load-balancing",
+      "amazon-ec2",
+      "aws-compute-optimizer"
+    ],
+    "confusionPoints": [
+      "Auto Scaling は負荷に応じてインスタンス数を変えるもので、インスタンスサイズを自動で変更するものではない（サイズ適正化は Compute Optimizer 等）",
+      "ALB はロードバランシング、Auto Scaling は台数調整であり役割が異なる",
+      "スケーリングポリシーにはクールダウンやヘルスチェックの考慮が必要"
+    ],
+    "clfFocus": "弾力性（スケールアウト・スケールイン）を実現する仕組みとしての役割を理解しているか。",
+    "saaFocus": "スケーリングポリシーの選定、ライフサイクルフック、複数 AZ 構成、スポットインスタンス混在時の設計を判断できるか。",
+    "relatedTerms": [
+      "Auto Scaling グループ",
+      "起動テンプレート",
+      "スケールアウト",
+      "スケールイン",
+      "クールダウン"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Auto Scaling ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-lightsail",
+    "officialName": "Amazon Lightsail",
+    "shortName": "Amazon Lightsail",
+    "abbreviation": "Lightsail",
+    "category": "compute",
+    "oneLiner": "月額固定プランで手軽に始められる仮想サーバー・関連リソースのサービス",
+    "description": "仮想サーバー、ストレージ、データベース、ロードバランサーなどをシンプルな操作と予測しやすい月額プランで提供します。小規模な Web サイトや開発環境、クラウド入門に適しています。",
+    "keyFeatures": [
+      "予測しやすい月額料金プラン",
+      "WordPress や LAMP などの構成を簡単に起動できる設計",
+      "シンプルな管理画面とネットワーク設定",
+      "必要に応じて EC2 などの AWS サービスへ移行可能"
+    ],
+    "useCases": [
+      "小規模な Web サイトやブログの運用",
+      "学習用・開発用の検証環境",
+      "AWS 初心者が仮想サーバーを手軽に試す用途"
+    ],
+    "typicalArchitecture": "Lightsail インスタンスに WordPress を構築し、Lightsail のロードバランサーとセカンダリディスクを組み合わせる小規模構成が例です。",
+    "pricingModel": "インスタンスサイズごとの月額固定プランが基本で、プランに含まれるデータ転送量を超えると追加料金が発生します。",
+    "similarServices": [
+      "amazon-ec2",
+      "aws-elastic-beanstalk",
+      "aws-app-runner"
+    ],
+    "confusionPoints": [
+      "EC2 より抽象化されたシンプルなサービスであり、高度なネットワークやインスタンス設定の自由度は限られる",
+      "固定額プランだが、データ転送超過などで追加料金が発生する場合がある",
+      "エンタープライズ向けの高度な構成管理には EC2 等の利用が適する"
+    ],
+    "clfFocus": "少ない運用負荷と予測しやすい料金で小規模アプリを構築できるサービスとして理解しているか。",
+    "saaFocus": "小規模構成での採用判断や、EC2 などへの移行・使い分けの考え方を判断できるか。",
+    "relatedTerms": [
+      "インスタンス",
+      "月額プラン",
+      "WordPress",
+      "静的 IP"
+    ],
+    "references": [
+      {
+        "title": "Amazon Lightsail ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-batch",
+    "officialName": "AWS Batch",
+    "shortName": "AWS Batch",
+    "abbreviation": "Batch",
+    "category": "compute",
+    "oneLiner": "大規模なバッチコンピューティングジョブを効率的に実行するマネージドサービス",
+    "description": "コンテナ化されたバッチジョブや計算処理を、キューとコンピュート環境で管理し、必要な容量を自動的にプロビジョニングして実行します。ジョブの依存関係やリトライも制御できます。",
+    "keyFeatures": [
+      "ジョブキューと優先度によるスケジューリング",
+      "ジョブ要件に応じたコンピュート容量の自動プロビジョニング",
+      "Spot インスタンスを活用したコスト最適化",
+      "EC2 や Fargate など複数のコンピュート環境に対応"
+    ],
+    "useCases": [
+      "科学技術計算やシミュレーション",
+      "大量データの変換・ETL バッチ処理",
+      "レンダリングや金融モデリングなどの高負荷バッチ"
+    ],
+    "typicalArchitecture": "S3 に配置した入力データを処理するバッチジョブを、スポット中心のコンピュート環境で実行し、結果を S3 に保存する構成が例です。",
+    "pricingModel": "AWS Batch 自体の追加料金はなく、ジョブを実行する EC2・Fargate・スポットインスタンスなどの料金がかかります。",
+    "similarServices": [
+      "aws-lambda",
+      "amazon-ecs",
+      "aws-step-functions"
+    ],
+    "confusionPoints": [
+      "Lambda は短時間のイベント処理向け、Batch は大規模・長時間のバッチ処理向け",
+      "Step Functions はワークフロー制御、Batch はバッチジョブの実行基盤であり補完関係にある",
+      "コンピュート環境の設定によってはジョブ開始までに待ち時間が発生する"
+    ],
+    "clfFocus": "バッチ処理向けのマネージドコンピュートサービスとしての用途を理解しているか。",
+    "saaFocus": "ジョブ定義・キュー・コンピュート環境の設計、Spot 活用とリトライ戦略を判断できるか。",
+    "relatedTerms": [
+      "ジョブキュー",
+      "コンピュート環境",
+      "ジョブ定義",
+      "スポットインスタンス"
+    ],
+    "references": [
+      {
+        "title": "AWS Batch ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-outposts",
+    "officialName": "AWS Outposts",
+    "shortName": "AWS Outposts",
+    "abbreviation": "Outposts",
+    "category": "compute",
+    "oneLiner": "AWS のインフラとサービスを自社施設内に設置して利用するハイブリッド環境",
+    "description": "AWS が管理するハードウェアをオンプレミスやコロケーション施設に設置し、AWS のマネージドサービスを同じ API と運用モデルで利用できるようにします。",
+    "keyFeatures": [
+      "AWS の管理するハードウェアを自社拠点に設置",
+      "EC2・EBS・S3 等のサービスをローカルで利用可能",
+      "AWS のリージョンや VPC と連携した一貫した運用",
+      "低レイテンシやデータ所在要件への対応"
+    ],
+    "useCases": [
+      "工場や店舗など低レイテンシが求められる処理",
+      "データの国内・拠点内保持が求められるシステム",
+      "オンプレミスと AWS を一貫した運用でつなぎたい場合"
+    ],
+    "typicalArchitecture": "オンプレミス拠点の Outposts 上で動作するアプリケーションと、リージョンの AWS サービスを Direct Connect や VPN で連携する構成が例です。",
+    "pricingModel": "Outposts の構成・容量に応じた料金に加え、関連する AWS サービスの利用料金がかかります。",
+    "similarServices": [
+      "amazon-ec2",
+      "aws-direct-connect",
+      "aws-storage-gateway"
+    ],
+    "confusionPoints": [
+      "Outposts は AWS が管理する専用ハードウェアを自社拠点へ設置するもので、単なるクラウド上の仮想サーバーではない",
+      "ローカル IT 環境すべてを置き換えるものではなく、リージョンサービスとの連携が前提となる",
+      "AWS の全サービスが Outposts で利用できるわけではない"
+    ],
+    "clfFocus": "ハイブリッドクラウドの選択肢として、AWS の機能をオンプレミスで使えるサービスと理解しているか。",
+    "saaFocus": "データ所在・低レイテンシ要件における Outposts と Local Zones・リージョンの使い分けを判断できるか。",
+    "relatedTerms": [
+      "ハイブリッドクラウド",
+      "オンプレミス",
+      "ローカルゾーン",
+      "データレジデンシー"
+    ],
+    "references": [
+      {
+        "title": "AWS Outposts ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-app-runner",
+    "officialName": "AWS App Runner",
+    "shortName": "AWS App Runner",
+    "abbreviation": "App Runner",
+    "category": "compute",
+    "oneLiner": "コンテナをソースコードやイメージから簡単にデプロイ・スケールできるマネージドサービス（新規顧客の受付終了）",
+    "description": "コンテナ化された Web アプリケーションや API を、ソースコードやコンテナイメージから数ステップでデプロイできるサービスです。ロードバランシング、TLS、オートスケーリングを標準で提供します。現在は新規顧客の受け付けを終了しているため、新規のコンテナアプリ公開では Amazon ECS Express Mode や AWS Fargate などの代替を検討します。",
+    "keyFeatures": [
+      "ソースコードやコンテナイメージからの簡易デプロイ",
+      "組み込みのロードバランサーと TLS 終端",
+      "リクエストに応じた自動スケーリング",
+      "VPC コネクタによるプライベートリソース接続"
+    ],
+    "useCases": [
+      "既存利用者による小規模から中規模の Web API やコンテナアプリの公開",
+      "コンテナ基盤の運用負荷を抑えて素早く公開したい場合（新規構築は ECS Express Mode や Fargate を検討）",
+      "ECR に push したイメージを継続的にデプロイする用途（既存環境）"
+    ],
+    "typicalArchitecture": "ECR のコンテナイメージを App Runner サービスとして公開し、RDS や DynamoDB と VPC コネクタ経由で接続する構成が例です。",
+    "pricingModel": "プロビジョニングされたコンピュート（vCPU・メモリ）の時間課金と、リクエスト数等に基づく料金が組み合わさります。",
+    "similarServices": [
+      "aws-elastic-beanstalk",
+      "aws-fargate",
+      "amazon-ecs"
+    ],
+    "confusionPoints": [
+      "AWS App Runner は新規顧客の受け付けを終了している。新規のコンテナアプリ公開では Amazon ECS Express Mode や AWS Fargate を検討する",
+      "ECS/EKS のような高度なオーケストレーション制御は提供しない",
+      "Fargate はコンピュート基盤、App Runner はアプリ実行環境を含むマネージドサービス"
+    ],
+    "clfFocus": "コンテナアプリを低い運用負荷で公開できるサービスとして理解しつつ、新規受付終了の現状も把握しているか。",
+    "saaFocus": "App Runner・Fargate・Lambda の適材箇所を判断し、新規構築では App Runner が選べないことを踏まえて ECS Express Mode や Fargate を検討できるか。",
+    "relatedTerms": [
+      "コンテナ",
+      "サービス",
+      "VPC コネクタ",
+      "ECR"
+    ],
+    "references": [
+      {
+        "title": "AWS App Runner デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/apprunner/latest/dg/what-is-apprunner.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-s3",
+    "officialName": "Amazon Simple Storage Service",
+    "shortName": "Amazon S3",
+    "abbreviation": "S3",
+    "category": "storage",
+    "oneLiner": "高い耐久性と柔軟なスケーラビリティを備えたオブジェクトストレージ",
+    "description": "バケットと呼ばれるコンテナに任意の数のオブジェクトを保存できるオブジェクトストレージです。高い耐久性と拡張性を持ち、静的サイト配信、データレイク、バックアップ、アプリケーションデータの保存など幅広く使われます。",
+    "keyFeatures": [
+      "バケットとオブジェクトによる無制限に近いスケール",
+      "バージョニングやライフサイクルポリシーによるデータ管理",
+      "ストレージクラスによるコストとアクセス特性の最適化",
+      "イベント通知やアクセス制御、暗号化の豊富な機能"
+    ],
+    "useCases": [
+      "静的な Web サイトやコンテンツ配信のオリジン",
+      "データレイクや分析基盤の保存先",
+      "バックアップ・アーカイブやアプリケーションの静的ファイル保存"
+    ],
+    "typicalArchitecture": "CloudFront を前段に置いた S3 静的サイト配信や、Glue・Athena と組み合わせた S3 データレイクが代表的な構成です。",
+    "pricingModel": "ストレージ容量、リクエスト数、データ転送量、ストレージクラスや管理機能に応じた従量課金です。",
+    "similarServices": [
+      "amazon-ebs",
+      "amazon-efs",
+      "amazon-s3-glacier"
+    ],
+    "confusionPoints": [
+      "通常はオブジェクトストレージであり、EBS や EFS のような POSIX ファイルシステムとしてマウントするものではない（ただし Amazon S3 Files のように NFS でマウントできる例外サービスがある）",
+      "通常の汎用バケット名はパーティション内の全アカウント・全リージョンでグローバルに一意である必要がある。任意のアカウントリージョナル名前空間を使う場合も「プレフィックス-アカウントID-リージョンコード-an」の形式に従う。",
+      "S3 は強い読み取り整合性を提供し、オブジェクトの作成・上書き・削除後に一貫した結果が得られる（かつての結果整合性の説明は現在の仕様に合わない）"
+    ],
+    "clfFocus": "オブジェクトストレージの用途、バケット、高い耐久性、静的サイト配信やバックアップでの利用を理解しているか。",
+    "saaFocus": "ストレージクラスとライフサイクル、バケットポリシーと暗号化、レイヤー間のデータ共有、イベント通知やレプリケーションを判断できるか。",
+    "relatedTerms": [
+      "バケット",
+      "オブジェクト",
+      "ライフサイクルポリシー",
+      "バージョニング",
+      "S3 レプリケーション"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 2
+  },
+  {
+    "id": "amazon-s3-glacier",
+    "officialName": "Amazon S3 Glacier storage classes",
+    "shortName": "Amazon S3 Glacier",
+    "abbreviation": "S3 Glacier",
+    "category": "storage",
+    "oneLiner": "S3 の低コストなアーカイブ向けストレージクラス群",
+    "description": "S3 のストレージクラスとして提供される、長期保存・アーカイブ向けの低コストな選択肢です。アクセス頻度や許容できる取り出し時間に応じて、S3 Glacier Instant Retrieval、S3 Glacier Flexible Retrieval、S3 Glacier Deep Archive を使い分けます。",
+    "keyFeatures": [
+      "長期アーカイブに適した低い保存コスト",
+      "即時・数分〜時間・12 時間程度などの取り出しオプション",
+      "S3 のライフサイクルポリシーによる自動移行",
+      "S3 のセキュリティ・暗号化・アクセス制御を継承"
+    ],
+    "useCases": [
+      "規制や監査のために長期保存するログや文書",
+      "めったに参照しないバックアップや過去データのアーカイブ",
+      "取り出し頻度が極めて低いメディア資産の保管"
+    ],
+    "typicalArchitecture": "S3 バケットのライフサイクルルールで一定期間後に Glacier Flexible Retrieval や Deep Archive へ移行し、必要時にバッチで取り出す構成が一般的です。",
+    "pricingModel": "低いストレージ料金と、取り出し（リクエスト・データ転送）に応じた料金の組み合わせです。クラスごとに最低保存期間と最低課金サイズが定められています。",
+    "similarServices": [
+      "amazon-s3",
+      "aws-backup",
+      "aws-storage-gateway"
+    ],
+    "confusionPoints": [
+      "かつての独立サービス「Amazon Glacier」は現在 S3 のストレージクラスとして提供されており、S3 の一部として扱われる",
+      "保存コストは安いが、取り出しには時間と料金がかかるため頻繁なアクセスには向かない",
+      "Glacier Instant Retrieval は即時アクセス可能だが、Standard-IA などとは最低保存期間や料金特性が異なる"
+    ],
+    "clfFocus": "長期アーカイブ向けの低コストな S3 ストレージクラスとして理解し、Standard や IA との違いを説明できるか。",
+    "saaFocus": "データのアクセス頻度・取り出し時間・保持期間から、Storage Classes とライフサイクル移行を最適化できるか。",
+    "relatedTerms": [
+      "Glacier Instant Retrieval",
+      "Glacier Flexible Retrieval",
+      "Glacier Deep Archive",
+      "アーカイブ",
+      "最低保存期間"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ストレージクラス",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-ebs",
+    "officialName": "Amazon Elastic Block Store",
+    "shortName": "Amazon EBS",
+    "abbreviation": "EBS",
+    "category": "storage",
+    "oneLiner": "EC2 インスタンスに接続して使うブロックストレージボリューム",
+    "description": "EC2 インスタンス用の永続的なブロックストレージです。単一アベイラビリティーゾーン内でレプリケートされ、インスタンスの停止・終了とは独立してデータを保持できます。スナップショットによるバックアップも可能です。",
+    "keyFeatures": [
+      "用途別のボリュームタイプ（汎用 SSD、プロビジョンド IOPS、スループット最適化 HDD 等）",
+      "スナップショットによる増分バックアップと復元",
+      "暗号化とインスタンスとのアタッチ・デタッチ",
+      "高い IOPS と低レイテンシが求められる用途に対応"
+    ],
+    "useCases": [
+      "EC2 インスタンスの OS ディスクやデータベース用ディスク",
+      "高 IOPS が求められる業務アプリケーションのデータ保存",
+      "スナップショットを使ったバックアップと環境複製"
+    ],
+    "typicalArchitecture": "EC2 のルートボリュームとデータボリュームを EBS で構成し、定期的なスナップショットを AWS Backup で管理する構成が代表的です。",
+    "pricingModel": "ボリュームの種類・プロビジョニング容量・IOPS やスループットの設定、スナップショット保存量に応じた従量課金です。",
+    "similarServices": [
+      "amazon-s3",
+      "amazon-efs",
+      "amazon-fsx"
+    ],
+    "confusionPoints": [
+      "EBS は単一 AZ に閉じたブロックストレージであり、複数インスタンスからの同時書き込み共有には向かない（一部の Multi-Attach 対応ボリュームを除く）",
+      "EC2 インスタンスのライフサイクルとは独立しているが、AZ をまたいでのアタッチはできない",
+      "EBS スナップショットは S3 に保存されるマネージド機能だが、S3 バケットを直接操作するものではない"
+    ],
+    "clfFocus": "EC2 に接続するブロックストレージであり、S3 のオブジェクトストレージや EFS の共有ファイルストレージと区別できるか。",
+    "saaFocus": "ボリュームタイプの選定、スナップショットと AMI、暗号化、AZ をまたぐ復元設計を判断できるか。",
+    "relatedTerms": [
+      "ボリューム",
+      "スナップショット",
+      "IOPS",
+      "gp3",
+      "io2"
+    ],
+    "references": [
+      {
+        "title": "Amazon EBS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-efs",
+    "officialName": "Amazon Elastic File System",
+    "shortName": "Amazon EFS",
+    "abbreviation": "EFS",
+    "category": "storage",
+    "oneLiner": "複数のコンピュートリソースから共有できるマネージド NFS ファイルストレージ",
+    "description": "Linux 系のワークロード向けに提供される、フルマネージドかつ伸縮自在な NFS ファイルシステムです。複数 AZ にまたがって複数の EC2 インスタンスや Lambda、コンテナから同時にマウントできます。",
+    "keyFeatures": [
+      "複数 AZ にまたがる共有ファイルシステム",
+      "容量の自動拡張と使用量に応じた課金",
+      "Standard / Infrequent Access / One Zone などのストレージクラス",
+      "NFSv4 プロトコルによる既存 Linux アプリケーションとの親和性"
+    ],
+    "useCases": [
+      "複数の EC2 やコンテナで共有するアプリケーションデータや設定ファイル",
+      "Web サーバーの共有コンテンツ領域",
+      "オンプレミスや Lambda と連携した共有ファイルアクセス"
+    ],
+    "typicalArchitecture": "複数 AZ の EC2 や ECS タスクから同一の EFS ファイルシステムをマウントし、必要に応じてライフサイクル管理で IA クラスへ移行する構成が例です。",
+    "pricingModel": "使用したストレージ容量と、クラス・スループットモード・アクセス頻度に応じた料金が基本です。One Zone は単一 AZ のためコストを抑えられます。",
+    "similarServices": [
+      "amazon-fsx",
+      "amazon-ebs",
+      "amazon-s3"
+    ],
+    "confusionPoints": [
+      "EFS は Linux 向けの NFS 共有ストレージであり、Windows の SMB ファイル共有には FSx for Windows File Server を使う",
+      "複数 AZ 対応の Standard と単一 AZ の One Zone があり、可用性とコストが異なる",
+      "EBS は EC2 にアタッチするブロックボリュームで、NFS のような共有マウントには向かない"
+    ],
+    "clfFocus": "Linux 向けの共有ファイルストレージであり、複数の EC2 から同時に利用できる点を理解しているか。",
+    "saaFocus": "スループットモードとストレージクラス、マルチ AZ 構成、オンプレミスからの接続、Lambda との統合を判断できるか。",
+    "relatedTerms": [
+      "NFS",
+      "共有ファイルシステム",
+      "スループットモード",
+      "EFS One Zone"
+    ],
+    "references": [
+      {
+        "title": "Amazon EFS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-fsx",
+    "officialName": "Amazon FSx",
+    "shortName": "Amazon FSx",
+    "abbreviation": "FSx",
+    "category": "storage",
+    "oneLiner": "用途別に特化した複数のマネージドファイルシステム群",
+    "description": "Windows ファイルサーバー、HPC 向け Lustre、NetApp ONTAP、OpenZFS に対応するマネージドファイルストレージの総称です。既存のアプリケーションが求めるプロトコルや性能特性に合わせて選べます。",
+    "keyFeatures": [
+      "FSx for Windows File Server による SMB 共有と Active Directory 連携",
+      "FSx for Lustre による高スループット HPC・分析ワークロード",
+      "FSx for NetApp ONTAP と FSx for OpenZFS による高度なデータ管理機能",
+      "バックアップやマルチ AZ 構成などの運用機能"
+    ],
+    "useCases": [
+      "Windows アプリケーション向けの SMB ファイル共有",
+      "機械学習や HPC の高速並列ファイルアクセス",
+      "NetApp や ZFS の機能をクラウドで利用したいワークロード"
+    ],
+    "typicalArchitecture": "Windows アプリケーションを EC2 から FSx for Windows File Server の SMB 共有に接続する構成や、Lustre を EC2 クラスタや EMR 向けの高速スクラッチ領域として使う構成があります。",
+    "pricingModel": "ファイルシステムのタイプごとに、ストレージ容量・スループット・IOPS・バックアップ等の利用量に応じた課金です。",
+    "similarServices": [
+      "amazon-efs",
+      "amazon-s3",
+      "aws-storage-gateway"
+    ],
+    "confusionPoints": [
+      "FSx は単一のサービスではなく複数のファイルシステム製品群の総称であり、用途別にタイプを選ぶ",
+      "Windows 向け SMB 共有は EFS ではなく FSx for Windows File Server を使う",
+      "Lustre は高スループット向け、OpenZFS/ONTAP は汎用的なファイルシステム機能が異なる"
+    ],
+    "clfFocus": "用途に応じたマネージドファイルストレージとして EFS との違いを理解しているか。",
+    "saaFocus": "SMB・NFS・Lustre・ONTAP・OpenZFS の選択基準と、性能・可用性・コストのトレードオフを判断できるか。",
+    "relatedTerms": [
+      "SMB",
+      "Lustre",
+      "NetApp ONTAP",
+      "OpenZFS",
+      "Active Directory"
+    ],
+    "references": [
+      {
+        "title": "Amazon FSx for Windows File Server ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-storage-gateway",
+    "officialName": "AWS Storage Gateway",
+    "shortName": "AWS Storage Gateway",
+    "abbreviation": "Storage Gateway",
+    "category": "storage",
+    "oneLiner": "オンプレミスと AWS ストレージを連携させるハイブリッドストレージサービス",
+    "description": "オンプレミスのアプリケーションから AWS のストレージをシームレスに利用するためのハイブリッドサービスです。ファイル、ボリューム、テープの3種類のゲートウェイを用途に応じて選べます。",
+    "keyFeatures": [
+      "S3 File Gateway による NFS/SMB ファイル共有と S3 連携",
+      "Volume Gateway による iSCSI ボリュームとスナップショット",
+      "Tape Gateway による仮想テープと S3 Glacier アーカイブ",
+      "ローカルキャッシュによるオンプレミスからの低レイテンシアクセス"
+    ],
+    "useCases": [
+      "オンプレミスのファイルサーバーデータを S3 に段階的に移行する用途",
+      "バックアップやアーカイブをクラウドに保存したい場合",
+      "既存アプリの iSCSI 接続を維持しつつ AWS と連携する用途"
+    ],
+    "typicalArchitecture": "オンプレミスのファイルサーバーから S3 File Gateway を経由して S3 にファイルを保存し、古いデータはライフサイクルで Glacier へ移行する構成が代表的です。",
+    "pricingModel": "ゲートウェイ利用料金、ストレージ容量、データ転送量、および連携先の S3 等のストレージ料金が組み合わさります。",
+    "similarServices": [
+      "aws-datasync",
+      "aws-backup",
+      "aws-transfer-family"
+    ],
+    "confusionPoints": [
+      "Storage Gateway はオンプレミスからの継続的なハイブリッド利用を支えるもので、一回限りのデータ移行ツールの DataSync とは役割が異なる",
+      "ファイルゲートウェイは S3 にオブジェクトとして保存するが、オンプレミス側にはキャッシュが置かれる",
+      "仮想マシンや専用ハードウェア上にゲートウェイをデプロイして利用する"
+    ],
+    "clfFocus": "オンプレミスと AWS ストレージを橋渡しするハイブリッドサービスとして理解しているか。",
+    "saaFocus": "ファイル・ボリューム・テープの各ゲートウェイの選定と、DataSync や Backup との組み合わせを判断できるか。",
+    "relatedTerms": [
+      "S3 File Gateway",
+      "Volume Gateway",
+      "Tape Gateway",
+      "ハイブリッドストレージ",
+      "iSCSI"
+    ],
+    "references": [
+      {
+        "title": "AWS Storage Gateway ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-backup",
+    "officialName": "AWS Backup",
+    "shortName": "AWS Backup",
+    "abbreviation": "AWS Backup",
+    "category": "storage",
+    "oneLiner": "複数の AWS サービスのバックアップを一元的に管理するサービス",
+    "description": "EBS、RDS、DynamoDB、EFS、FSx、S3 など幅広いサービスのバックアップを、バックアッププランとポリシーで集中管理します。クロスリージョンやクロスアカウントのコピーにも対応します。",
+    "keyFeatures": [
+      "対象サービスを横断したバックアッププランとバックアップボールト",
+      "クロスリージョン・クロスアカウントのバックアップコピー",
+      "リテンション管理とコンプライアンスモード（削除保護）",
+      "Organizations と連携したバックアップポリシーの一括適用"
+    ],
+    "useCases": [
+      "複数サービスのバックアップを統合管理・自動化したい場合",
+      "災害対策としてリージョンやアカウントをまたいでバックアップを保管する場合",
+      "監査要件のためにバックアップの保持期間と削除保護を徹底する場合"
+    ],
+    "typicalArchitecture": "バックアッププランで日次・週次バックアップを取得し、別リージョンと監査用アカウントのボールトへコピーする構成が代表的です。",
+    "pricingModel": "バックアップボールトに保存したデータ量、バックアップの復元、クロスリージョン転送等に応じた課金です。",
+    "similarServices": [
+      "amazon-ebs",
+      "aws-elastic-disaster-recovery",
+      "aws-storage-gateway"
+    ],
+    "confusionPoints": [
+      "AWS Backup は複数サービスをまたぐ中央管理サービスであり、EBS や RDS の個別スナップショット機能を置き換えるだけでなく統合する",
+      "バックアップはデータ保護、Elastic Disaster Recovery は災害時の迅速な復旧（DR）に重点がある",
+      "S3 のレプリケーションはバックアップそのものではない"
+    ],
+    "clfFocus": "複数サービスのバックアップを一元管理し、災害対策やコンプライアンスに役立つサービスとして理解しているか。",
+    "saaFocus": "バックアッププラン、ボールトロック、クロスアカウントコピー、RPO/RTO に応じた Backup と DRS の使い分けを判断できるか。",
+    "relatedTerms": [
+      "バックアッププラン",
+      "バックアップボールト",
+      "クロスリージョンコピー",
+      "保持期間"
+    ],
+    "references": [
+      {
+        "title": "AWS Backup デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-elastic-disaster-recovery",
+    "officialName": "AWS Elastic Disaster Recovery",
+    "shortName": "AWS Elastic Disaster Recovery",
+    "abbreviation": "AWS DRS",
+    "category": "storage",
+    "oneLiner": "オンプレミスや他クラウドのサーバーを AWS で迅速に復旧する災害対策サービス",
+    "description": "オンプレミスや他のクラウドで動くサーバーを継続的に AWS へレプリケーションし、障害時には EC2 インスタンスとして起動して復旧できるサービスです。以前は CloudEndure Disaster Recovery として提供されていました。",
+    "keyFeatures": [
+      "ブロックレベルでの継続的なレプリケーション",
+      "低コストのステージング領域と復旧時の EC2 起動",
+      "復旧テスト（ドリル）とポイントインタイム復旧",
+      "幅広い OS とオンプレミス・他クラウド環境への対応"
+    ],
+    "useCases": [
+      "オンプレミス基幹システムの DR を AWS で確保したい場合",
+      "RPO・RTO を抑えた災害対策を低コストで構築したい場合",
+      "定期的な DR 訓練と本番復旧手順の検証"
+    ],
+    "typicalArchitecture": "オンプレミスのサーバーにレプリケーションエージェントを導入し、AWS のステージングサブネットへ継続レプリケーション、障害時に対象サブネットで EC2 として起動します。",
+    "pricingModel": "レプリケーション対象サーバーのステージングリソース（EBS 等）と、復旧時に起動する EC2 等の利用料金に基づきます。通常時は最小限のコストで済みます。",
+    "similarServices": [
+      "aws-backup",
+      "aws-application-migration-service",
+      "amazon-ebs"
+    ],
+    "confusionPoints": [
+      "Backup がデータのバックアップ・リストア中心なのに対し、DRS はサーバー全体の継続レプリケーションと迅速な起動による復旧を目的とする",
+      "MGN（Application Migration Service）は移行（Migration）向け、DRS は災害対策（DR）向けであり目的が異なる",
+      "復旧テスト時は実際に EC2 等のリソースが起動し課金される"
+    ],
+    "clfFocus": "災害対策（DR）を支援するサービスとして、バックアップとの役割の違いを理解しているか。",
+    "saaFocus": "RPO/RTO 要件に応じた DRS・Backup・リージョン間複製の使い分けと、DR 戦略（パイロットライト等）との対応を判断できるか。",
+    "relatedTerms": [
+      "災害対策",
+      "RPO",
+      "RTO",
+      "レプリケーション",
+      "フェイルオーバー"
+    ],
+    "references": [
+      {
+        "title": "AWS Elastic Disaster Recovery ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/drs/latest/userguide/what-is-drs.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-rds",
+    "officialName": "Amazon Relational Database Service",
+    "shortName": "Amazon RDS",
+    "abbreviation": "RDS",
+    "category": "database",
+    "oneLiner": "マネージド型のリレーショナルデータベースサービス",
+    "description": "MySQL、PostgreSQL、MariaDB、Oracle、SQL Server などのリレーショナルデータベースをクラウド上で簡単にセットアップ・運用・スケールできるマネージドサービスです。パッチ適用、バックアップ、Multi-AZ 配置などを AWS が支援します。",
+    "keyFeatures": [
+      "主要な商用・オープンソース DB エンジンに対応",
+      "Multi-AZ 配置による自動フェイルオーバー",
+      "リードレプリカによる読み取りスケール",
+      "自動バックアップ、ポイントインタイムリカバリ、パッチ適用の自動化"
+    ],
+    "useCases": [
+      "既存のリレーショナル DB を使う業務アプリケーションの移行・運用",
+      "高い可用性が求められる Web アプリケーションのデータベース",
+      "運用負荷を抑えてリレーショナル DB を利用したい場合"
+    ],
+    "typicalArchitecture": "アプリケーションから RDS の Multi-AZ 構成へ接続し、読み取り負荷が高い場合はリードレプリカを追加する構成が代表的です。",
+    "pricingModel": "インスタンスサイズと稼働時間、ストレージ容量、バックアップ保持、データ転送量に応じた従量課金です。リザーブドインスタンスによる割引もあります。",
+    "similarServices": [
+      "amazon-aurora",
+      "amazon-dynamodb",
+      "amazon-rds-proxy"
+    ],
+    "confusionPoints": [
+      "RDS はマネージドサービスだが、利用者がインスタンスサイズやスキーマ、パラメータグループを管理する",
+      "Multi-AZ は可用性のための待機系、リードレプリカは読み取り性能のための複製であり目的が異なる",
+      "Aurora は MySQL/PostgreSQL 互換だが RDS とはエンジン構成やスケーリング特性が異なる"
+    ],
+    "clfFocus": "マネージド型リレーショナル DB としての RDS の役割と、Multi-AZ やバックアップの概要を理解しているか。",
+    "saaFocus": "Multi-AZ・リードレプリカ・RDS Proxy の組み合わせ、エンジン選択、バックアップと復元、暗号化を判断できるか。",
+    "relatedTerms": [
+      "インスタンス",
+      "Multi-AZ",
+      "リードレプリカ",
+      "パラメータグループ",
+      "スナップショット"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-aurora",
+    "officialName": "Amazon Aurora",
+    "shortName": "Amazon Aurora",
+    "abbreviation": "Aurora",
+    "category": "database",
+    "oneLiner": "MySQL・PostgreSQL 互換で高い性能と可用性を備えたクラウドネイティブ DB",
+    "description": "MySQL および PostgreSQL と互換性を持つ、AWS が設計したマネージドリレーショナルデータベースで、Amazon RDS ファミリーの一部です。ストレージが自動拡張され、複数 AZ にデータが複製されるため、高性能と高可用性を両立しやすいのが特徴です。",
+    "keyFeatures": [
+      "MySQL/PostgreSQL 互換のエンジン",
+      "最大 15 本のリードレプリカと高速フェイルオーバー",
+      "ストレージの自動拡張と 6 箇所のデータコピー",
+      "Aurora Serverless v2 による細やかな自動スケーリングと Global Database"
+    ],
+    "useCases": [
+      "高スループット・高可用性が求められる Web アプリケーション",
+      "MySQL/PostgreSQL からの移行先としてクラウド最適化された DB を求める場合",
+      "変動の大きい負荷に合わせて容量を自動調整したい場合"
+    ],
+    "typicalArchitecture": "Aurora クラスタにライターとリーダーのエンドポイントを使い分け、複数 AZ のアプリケーションやリードレプリカから読み取り分散する構成が一般的です。",
+    "pricingModel": "インスタンスクラスの稼働時間（もしくは ACU 単位のサーバーレス利用）、ストレージ使用量、I/O リクエスト、バックアップ保存量等に応じた課金です。",
+    "similarServices": [
+      "amazon-rds",
+      "amazon-dynamodb",
+      "amazon-elasticache"
+    ],
+    "confusionPoints": [
+      "Aurora は Amazon RDS ファミリーの一部だが、通常の RDS エンジン選択とは異なる専用の分散ストレージ設計を持つ",
+      "Aurora Serverless v2 は v1 と異なり細かい増減が可能で、インスタンスクラスも併用できる",
+      "Aurora Global Database はリージョン間レプリケーションを提供するが、書き込み可能なのは通常1リージョン"
+    ],
+    "clfFocus": "RDS と並ぶマネージドリレーショナル DB であり、高い性能・可用性と MySQL/PostgreSQL 互換性を理解しているか。",
+    "saaFocus": "Aurora のクラスタ設計、エンドポイント、Serverless v2、Global Database、リードレプリカの使い分けを判断できるか。",
+    "relatedTerms": [
+      "Aurora クラスタ",
+      "ライターエンドポイント",
+      "リーダーエンドポイント",
+      "Aurora Serverless v2",
+      "Global Database"
+    ],
+    "references": [
+      {
+        "title": "Amazon Aurora ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-dynamodb",
+    "officialName": "Amazon DynamoDB",
+    "shortName": "Amazon DynamoDB",
+    "abbreviation": "DynamoDB",
+    "category": "database",
+    "oneLiner": "サーバーレスで高速・スケーラブルなキーバリュー型 NoSQL データベース",
+    "description": "あらかじめ定義したキーでデータを管理する、フルマネージドの NoSQL データベースです。一桁ミリ秒台の低レイテンシと自動スケーリングを特徴とし、サーバーやクラスタの管理が不要です。",
+    "keyFeatures": [
+      "キーバリューおよびドキュメントモデルの柔軟なデータ構造",
+      "オンデマンドキャパシティとプロビジョンドキャパシティ",
+      "パーティションキーとソートキーによるアクセス設計",
+      "DynamoDB Streams、Global Tables、DAX などの拡張機能"
+    ],
+    "useCases": [
+      "高トラフィックの Web API やモバイルアプリのバックエンド",
+      "セッション管理やゲームのリーダーボードなど低レイテンシが求められる用途",
+      "サーバーレスアーキテクチャのデータストア"
+    ],
+    "typicalArchitecture": "API Gateway → Lambda → DynamoDB のサーバーレス構成や、読み取り多い用途で DAX をキャッシュとして挟む構成が代表的です。",
+    "pricingModel": "オンデマンドモードではリクエスト数とデータ量、プロビジョンドモードでは読み書きキャパシティユニットに応じた課金です。ストレージ容量やデータ転送、バックアップも別途課金されます。",
+    "similarServices": [
+      "amazon-rds",
+      "amazon-elasticache",
+      "amazon-documentdb"
+    ],
+    "confusionPoints": [
+      "DynamoDB はスキーマレスな NoSQL であり、SQL による複雑な JOIN やトランザクションに最適化されたリレーショナル DB ではない",
+      "アクセスパターンに合わせたキー設計が性能とコストを大きく左右する",
+      "グローバルセカンダリインデックスは別のキーで検索する仕組みであり、任意の列検索を自由にできるものではない"
+    ],
+    "clfFocus": "フルマネージド・サーバーレスの NoSQL データベースとして、RDS との違いと用途を理解しているか。",
+    "saaFocus": "キー設計、キャパシティモード、インデックス、Streams、Global Tables、DAX を使った性能・コスト設計を判断できるか。",
+    "relatedTerms": [
+      "テーブル",
+      "パーティションキー",
+      "ソートキー",
+      "キャパシティユニット",
+      "グローバルセカンダリインデックス"
+    ],
+    "references": [
+      {
+        "title": "Amazon DynamoDB デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-elasticache",
+    "officialName": "Amazon ElastiCache",
+    "shortName": "Amazon ElastiCache",
+    "abbreviation": "ElastiCache",
+    "category": "database",
+    "oneLiner": "インメモリキャッシュをマネージドで提供するサービス",
+    "description": "Redis、Valkey、Memcached 互換のインメモリデータストアをマネージドで提供します。データベースの負荷軽減やレイテンシ改善のためのキャッシュ、セッション管理などに使われます。",
+    "keyFeatures": [
+      "Redis/Valkey と Memcached に対応",
+      "マイクロ秒台の低レイテンシな読み書き",
+      "マルチ AZ や自動フェイルオーバー、リードレプリカ（Redis/Valkey）",
+      "マネージドなパッチ適用、バックアップ、スケーリング"
+    ],
+    "useCases": [
+      "リレーショナル DB のクエリ結果をキャッシュして負荷を軽減",
+      "Web アプリケーションのセッションストア",
+      "ランキングやカウンタなど高速なデータ操作が必要な用途"
+    ],
+    "typicalArchitecture": "アプリケーションから ElastiCache のキャッシュクラスタへ読み書きし、キャッシュミス時のみ RDS 等の基盤 DB を参照するキャッシュアサイド構成が定番です。",
+    "pricingModel": "キャッシュノードのインスタンスタイプと稼働時間、データ転送、バックアップ保存量等に応じた課金です。",
+    "similarServices": [
+      "amazon-memorydb",
+      "amazon-rds",
+      "amazon-dynamodb"
+    ],
+    "confusionPoints": [
+      "ElastiCache はキャッシュ用途のインメモリサービスであり、永続的なプライマリ DB の代替として設計されたものではない",
+      "Memcached はマルチスレッドでシンプル、Redis/Valkey はデータ構造やレプリケーション等の機能が豊富",
+      "MemoryDB は Redis 互換だが耐久性を備えたプライマリ DB 向けサービスであり ElastiCache とは位置づけが異なる"
+    ],
+    "clfFocus": "インメモリキャッシュとして DB の性能改善やセッション管理に使われることを理解しているか。",
+    "saaFocus": "キャッシュ戦略（キャッシュアサイド・書き込みスルー等）、クラスタモード、ノードタイプ、Eviction 方針を判断できるか。",
+    "relatedTerms": [
+      "インメモリキャッシュ",
+      "Redis",
+      "Valkey",
+      "Memcached",
+      "キャッシュクラスタ"
+    ],
+    "references": [
+      {
+        "title": "Amazon ElastiCache ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-redshift",
+    "officialName": "Amazon Redshift",
+    "shortName": "Amazon Redshift",
+    "abbreviation": "Redshift",
+    "category": "database",
+    "oneLiner": "大規模データの分析に特化したペタバイト級データウェアハウス",
+    "description": "列指向ストレージと並列処理により、大量の構造化データを高速に分析するためのデータウェアハウスです。データレイク上のデータを参照する Redshift Spectrum やサーバーレス版も提供されています。",
+    "keyFeatures": [
+      "列指向ストレージと分散並列クエリ処理（MPP）",
+      "標準 SQL による分析クエリと既存 BI ツール連携",
+      "Redshift Spectrum による S3 データレイクへのクエリ",
+      "Redshift Serverless とマネージドなスケーリング機能"
+    ],
+    "useCases": [
+      "BI ツール向けの集計・分析基盤",
+      "大量のトランザクションデータやログの分析",
+      "S3 データレイク上のデータを SQL で分析する用途"
+    ],
+    "typicalArchitecture": "S3 のデータを Glue や Firehose で取り込み、Redshift に集約して Quick Sight で可視化する分析基盤が代表的です。",
+    "pricingModel": "プロビジョンドクラスタのノードタイプ・稼働時間、Redshift Serverless の RPU 利用量、ストレージや Spectrum のスキャン量等に応じた課金です。",
+    "similarServices": [
+      "amazon-athena",
+      "amazon-rds",
+      "amazon-opensearch-service"
+    ],
+    "confusionPoints": [
+      "Redshift はトランザクション処理（OLTP）向けの RDS 等とは異なり、分析（OLAP）に特化したデータウェアハウス",
+      "Athena は S3 に対してサーバーレスに直接クエリするのに対し、Redshift はデータを蓄積・最適化して分析する",
+      "Redshift のスケーリングや分散キー設計は性能に影響する"
+    ],
+    "clfFocus": "データウェアハウスとして大量データの分析に使われるサービスであり、RDS との用途の違いを理解しているか。",
+    "saaFocus": "プロビジョンドと Serverless、分散キー、Spectrum、最適化とコストの考え方を判断できるか。",
+    "relatedTerms": [
+      "データウェアハウス",
+      "OLAP",
+      "列指向",
+      "Spectrum",
+      "Redshift Serverless"
+    ],
+    "references": [
+      {
+        "title": "Amazon Redshift 管理ガイド",
+        "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-documentdb",
+    "officialName": "Amazon DocumentDB",
+    "shortName": "Amazon DocumentDB (with MongoDB compatibility)",
+    "abbreviation": "DocumentDB",
+    "category": "database",
+    "oneLiner": "MongoDB 互換のマネージドドキュメントデータベース",
+    "description": "JSON のようなドキュメント形式でデータを保存できる、MongoDB 互換性を持つマネージドデータベースです。既存の MongoDB ドライバーやツールを活かしながら、バックアップやスケーリングをマネージドで運用できます。クラスタ構成のプロビジョンドインスタンスに加えて、DocumentDB Serverless 構成にも対応しています。",
+    "keyFeatures": [
+      "MongoDB 互換のドキュメントモデルとクエリ API",
+      "ストレージの自動拡張とリードレプリカ",
+      "マネージドバックアップとポイントインタイムリカバリ",
+      "VPC 内でのプライベートな運用と暗号化",
+      "DocumentDB Serverless 構成による負荷に応じた自動スケーリング"
+    ],
+    "useCases": [
+      "柔軟なスキーマのコンテンツ管理やカタログ",
+      "MongoDB アプリケーションのマネージド移行先",
+      "半構造化データを扱うアプリケーションのバックエンド"
+    ],
+    "typicalArchitecture": "アプリケーションから DocumentDB クラスタのエンドポイントに接続し、リードレプリカで読み取りを分散する構成が例です。",
+    "pricingModel": "インスタンスサイズ・稼働時間、ストレージ、I/O、バックアップ等に応じた従量課金です。",
+    "similarServices": [
+      "amazon-dynamodb",
+      "amazon-rds",
+      "amazon-neptune"
+    ],
+    "confusionPoints": [
+      "DocumentDB は MongoDB 互換だが完全な MongoDB 実装ではなく、一部機能やバージョンに制限がある",
+      "DynamoDB もドキュメント属性を持てるが、キーバリュー型のサーバーレス DB であり設計思想が異なる",
+      "DocumentDB はクラスタ構成のプロビジョンドインスタンスに加え、DocumentDB Serverless 構成も選択できる"
+    ],
+    "clfFocus": "マネージドドキュメント DB としての位置づけを理解しているか。",
+    "saaFocus": "MongoDB 互換性・スキーマ設計・読み取りスケールの要件から DynamoDB 等との使い分けを判断できるか。",
+    "relatedTerms": [
+      "ドキュメントデータベース",
+      "MongoDB 互換",
+      "JSON",
+      "クラスタ"
+    ],
+    "references": [
+      {
+        "title": "Amazon DocumentDB デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-neptune",
+    "officialName": "Amazon Neptune",
+    "shortName": "Amazon Neptune",
+    "abbreviation": "Neptune",
+    "category": "database",
+    "oneLiner": "グラフ構造のデータを効率的に扱うマネージドグラフデータベース",
+    "description": "ノードとエッジの関係を中心にデータを管理するグラフデータベースです。プロパティグラフ（Gremlin、openCypher）と RDF（SPARQL）のクエリ言語に対応し、関係性の深いデータ分析に適しています。",
+    "keyFeatures": [
+      "プロパティグラフと RDF の両方に対応",
+      "Gremlin、openCypher、SPARQL のクエリ",
+      "リードレプリカとマルチ AZ による高可用性",
+      "高速なグラフ探索に最適化された設計"
+    ],
+    "useCases": [
+      "ソーシャルネットワークや推薦エンジン",
+      "不正検知の関係分析やナレッジグラフ",
+      "ネットワークや依存関係のグラフ分析"
+    ],
+    "typicalArchitecture": "アプリケーションから Neptune クラスタへ接続し、Neptune Analytics や他の分析サービスと組み合わせて大規模グラフを分析する構成があります。",
+    "pricingModel": "インスタンスサイズと稼働時間、ストレージ、I/O、バックアップ等に応じた従量課金です。",
+    "similarServices": [
+      "amazon-documentdb",
+      "amazon-rds",
+      "amazon-dynamodb"
+    ],
+    "confusionPoints": [
+      "Neptune は関係性（グラフ）に特化した DB であり、一般的なリレーショナル DB や単純なキーバリュー DB とは異なる",
+      "クエリ言語やデータモデルが用途に合わせて選ぶ必要がある",
+      "複雑な JOIN が多い分析でも常に最適とは限らず、要件とアクセスパターンで判断する"
+    ],
+    "clfFocus": "グラフデータベースが必要な用途（関係性の分析）を理解しているか。",
+    "saaFocus": "グラフモデルの選択、クエリ言語、読み取りスケールや分析用途との連携を判断できるか。",
+    "relatedTerms": [
+      "グラフデータベース",
+      "プロパティグラフ",
+      "RDF",
+      "Gremlin",
+      "SPARQL"
+    ],
+    "references": [
+      {
+        "title": "Amazon Neptune ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-memorydb",
+    "officialName": "Amazon MemoryDB",
+    "shortName": "Amazon MemoryDB",
+    "abbreviation": "MemoryDB",
+    "category": "database",
+    "oneLiner": "Redis 互換で耐久性を備えたインメモリデータベース",
+    "description": "Redis と API 互換のインメモリデータベースで、Multi-AZ のトランザクションログにより高い耐久性を実現します。マイクロ秒台の読み取りと 1 桁ミリ秒の書き込みを実現し、超低レイテンシが必要なプライマリデータベース用途に適しています。",
+    "keyFeatures": [
+      "Redis 互換のデータ構造とコマンド",
+      "Multi-AZ のトランザクションログによる耐久性",
+      "マイクロ秒台の読み取りと 1 桁ミリ秒の書き込みレイテンシ",
+      "最大 500 ノードへのスケールとリードレプリカ"
+    ],
+    "useCases": [
+      "超低レイテンシが求められるキャッシュ兼プライマリ DB",
+      "セッション管理やゲームのリアルタイムデータ",
+      "Redis 互換の永続性が必要なマイクロサービス"
+    ],
+    "typicalArchitecture": "アプリケーションから MemoryDB クラスタへ接続し、複数 AZ のノードで読み取りを分散しつつデータを永続化する構成が例です。",
+    "pricingModel": "ノードのインスタンスタイプと稼働時間、ストレージ、スナップショット等に応じた課金です。",
+    "similarServices": [
+      "amazon-elasticache",
+      "amazon-dynamodb",
+      "amazon-aurora"
+    ],
+    "confusionPoints": [
+      "ElastiCache はキャッシュ用途、MemoryDB は耐久性を備えたプライマリ DB 用途と位置づけが異なる",
+      "Redis 互換だが ElastiCache for Redis とは耐久性・フェイルオーバー特性が異なる",
+      "インメモリであり超低レイテンシだが、データ構造やクエリは一般的な SQL DB とは異なる"
+    ],
+    "clfFocus": "インメモリ DB の選択肢として、キャッシュ向け ElastiCache との大まかな違いを理解しているか。",
+    "saaFocus": "ElastiCache と MemoryDB の耐久性・用途の違いから、プライマリ DB かキャッシュかを判断できるか。",
+    "relatedTerms": [
+      "Redis 互換",
+      "インメモリ DB",
+      "耐久性",
+      "Multi-AZ"
+    ],
+    "references": [
+      {
+        "title": "Amazon MemoryDB デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-opensearch-service",
+    "officialName": "Amazon OpenSearch Service",
+    "shortName": "Amazon OpenSearch Service",
+    "abbreviation": "OpenSearch Service",
+    "category": "database",
+    "oneLiner": "ログ検索や全文検索に使えるマネージド検索・分析サービス",
+    "description": "OpenSearch（オープンソースの検索・分析エンジン）をマネージドで提供するサービスです。大量のログや文書をインデックス化し、全文検索やダッシュボードによる分析ができます。",
+    "keyFeatures": [
+      "全文検索と集計・可視化（OpenSearch Dashboards）",
+      "大容量データの水平スケーリングとシャード設計",
+      "暗号化、VPC 接続、きめ細かなアクセス制御",
+      "取り込みパイプラインやベクトル検索等の拡張機能"
+    ],
+    "useCases": [
+      "アプリケーションの検索機能やサイト内検索",
+      "CloudWatch Logs や Firehose と連携したログ分析",
+      "セキュリティイベントや監査ログの検索と可視化"
+    ],
+    "typicalArchitecture": "Firehose や Logstash でログを OpenSearch Service に取り込み、OpenSearch Dashboards で検索・可視化する構成が定番です。",
+    "pricingModel": "インスタンスの種類・サイズ・稼働時間、ストレージ、マネージドドメインの構成に応じた従量課金です。Serverless 版では OCU ベースの課金となります。",
+    "similarServices": [
+      "amazon-cloudwatch",
+      "amazon-redshift",
+      "amazon-athena"
+    ],
+    "confusionPoints": [
+      "OpenSearch Service は検索エンジンであり、構造化データの厳密なトランザクション用リレーショナル DB ではない",
+      "CloudWatch Logs はログの収集・監視向けであり、全文検索や高度なインデックス検索には OpenSearch が適する",
+      "OpenSearch は Elasticsearch のフォークを起源とするオープンソースプロジェクト"
+    ],
+    "clfFocus": "全文検索やログ分析に使われるマネージド検索サービスとして理解しているか。",
+    "saaFocus": "シャード設計やクラスタ構成、取り込みパイプライン、VPC アクセス、コスト最適化を判断できるか。",
+    "relatedTerms": [
+      "全文検索",
+      "インデックス",
+      "OpenSearch Dashboards",
+      "シャード"
+    ],
+    "references": [
+      {
+        "title": "Amazon OpenSearch Service デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-rds-proxy",
+    "officialName": "Amazon RDS Proxy",
+    "shortName": "Amazon RDS Proxy",
+    "abbreviation": "RDS Proxy",
+    "category": "database",
+    "oneLiner": "RDS や Aurora への接続を効率的に仲介するマネージドプロキシ",
+    "description": "アプリケーションと RDS/Aurora の間に立ってデータベース接続をプール・共有し、接続数の急増を抑えます。フェイルオーバー時の切り替えを高速化し、IAM 認証や Secrets Manager との連携も可能です。",
+    "keyFeatures": [
+      "データベース接続のプーリングと多重化",
+      "フェイルオーバー時のダウンタイム短縮",
+      "IAM 認証と Secrets Manager による認証情報管理",
+      "Lambda や ECS のような多数の短命接続からの負荷を吸収"
+    ],
+    "useCases": [
+      "サーバーレスアプリケーションから RDS/Aurora への接続数急増を抑えたい場合",
+      "データベースのフェイルオーバー時間を短縮したい場合",
+      "アプリケーションに認証情報を埋め込まずに接続したい場合"
+    ],
+    "typicalArchitecture": "Lambda や ECS のアプリケーションが RDS Proxy のエンドポイントへ接続し、Proxy が背後の Aurora クラスタへ接続を多重化する構成が代表的です。",
+    "pricingModel": "RDS Proxy 自体の時間課金（vCPU 単位）に加え、背後の RDS/Aurora の利用料金がかかります。",
+    "similarServices": [
+      "amazon-rds",
+      "amazon-aurora",
+      "aws-secrets-manager"
+    ],
+    "confusionPoints": [
+      "RDS Proxy は DB そのものではなく接続を仲介するプロキシである",
+      "アプリケーションのクエリ性能を直接向上させるものではなく、主に接続管理とフェイルオーバーを改善する",
+      "対応する DB エンジンや構成に条件がある"
+    ],
+    "clfFocus": "RDS/Aurora とアプリケーションの間で接続を管理する補助サービスとして理解しているか。",
+    "saaFocus": "Lambda からの DB 接続、フェイルオーバー高速化、IAM 認証の要件で RDS Proxy を選べるか。",
+    "relatedTerms": [
+      "接続プール",
+      "プロキシ",
+      "フェイルオーバー",
+      "IAM 認証"
+    ],
+    "references": [
+      {
+        "title": "Amazon RDS Proxy ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-vpc",
+    "officialName": "Amazon Virtual Private Cloud",
+    "shortName": "Amazon VPC",
+    "abbreviation": "VPC",
+    "category": "networking",
+    "oneLiner": "AWS 上に論理的に分離された仮想ネットワークを作成できるサービス",
+    "description": "AWS アカウント内に専用の仮想ネットワークを構築し、IP アドレス範囲、サブネット、ルートテーブル、ゲートウェイ、セキュリティグループなどを柔軟に設計できます。各種 AWS リソースは VPC 内に配置して通信を制御します。",
+    "keyFeatures": [
+      "CIDR ブロックによる VPC とサブネットの設計",
+      "パブリック・プライベートサブネットとルートテーブル",
+      "インターネットゲートウェイ、NAT ゲートウェイ、VPC エンドポイント",
+      "セキュリティグループとネットワーク ACL による多層防御"
+    ],
+    "useCases": [
+      "Web アプリケーションの多層ネットワーク構成",
+      "オンプレミスや他の VPC と接続したプライベートネットワーク",
+      "サービスごとに分離された本番・開発環境の構築"
+    ],
+    "typicalArchitecture": "パブリックサブネットに ALB、プライベートサブネットに EC2 や RDS を配置し、NAT ゲートウェイ経由で外部へ通信する3層構成が定番です。",
+    "pricingModel": "VPC 自体は基本的に追加料金なしですが、NAT ゲートウェイ、VPN 接続、Direct Connect、VPC エンドポイント（インターフェイス型）、データ転送等に料金がかかります。",
+    "similarServices": [
+      "aws-transit-gateway",
+      "aws-privatelink",
+      "aws-direct-connect"
+    ],
+    "confusionPoints": [
+      "VPC はリージョンにまたがらず、サブネットは単一 AZ に属する",
+      "セキュリティグループはインスタンス単位のステートフル、ネットワーク ACL はサブネット単位のステートレス",
+      "VPC 内のプライベートサブネットからインターネットへ出るには NAT ゲートウェイ等が必要"
+    ],
+    "clfFocus": "VPC、サブネット、ゲートウェイ、セキュリティグループの基礎と、論理的に分離されたネットワークを理解しているか。",
+    "saaFocus": "CIDR 設計、パブリック/プライベート配置、ルーティング、VPC ピアリングや Transit Gateway、エンドポイント、NAT コストを判断できるか。",
+    "relatedTerms": [
+      "サブネット",
+      "ルートテーブル",
+      "インターネットゲートウェイ",
+      "NAT ゲートウェイ",
+      "セキュリティグループ"
+    ],
+    "references": [
+      {
+        "title": "Amazon VPC ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-route-53",
+    "officialName": "Amazon Route 53",
+    "shortName": "Amazon Route 53",
+    "abbreviation": "Route 53",
+    "category": "networking",
+    "oneLiner": "高可用性の DNS とドメイン登録を提供するマネージドサービス",
+    "description": "DNS の名前解決、ドメイン登録、ヘルスチェック、複数のルーティングポリシーを提供するグローバルサービスです。パブリックホストゾーンと VPC 内用のプライベートホストゾーンを使い分けられます。",
+    "keyFeatures": [
+      "高可用性な権威 DNS とドメイン登録",
+      "加重・レイテンシ・フェイルオーバー・位置情報などのルーティングポリシー",
+      "ヘルスチェックによる異常エンドポイントの回避",
+      "プライベートホストゾーンと Resolver によるハイブリッド DNS"
+    ],
+    "useCases": [
+      "Web サイトのドメイン管理とトラフィック誘導",
+      "複数リージョン間のフェイルオーバーやレイテンシ最適化",
+      "VPC 内リソースの名前解決とオンプレミス連携"
+    ],
+    "typicalArchitecture": "Route 53 でドメインを管理し、CloudFront や ALB をエイリアスレコードで指し示し、ヘルスチェックとフェイルオーバールーティングで可用性を高める構成が代表的です。",
+    "pricingModel": "ホストゾーン数、クエリ数、ヘルスチェック数、ドメイン登録料等に応じた課金です。",
+    "similarServices": [
+      "amazon-cloudfront",
+      "aws-global-accelerator",
+      "amazon-vpc"
+    ],
+    "confusionPoints": [
+      "Route 53 は DNS による名前解決とトラフィック誘導、Global Accelerator は IP レベルでの経路最適化を行う",
+      "CNAME はゾーン頂点（Apex ドメイン）に使えないが、エイリアスレコードはゾーン頂点でも AWS リソースを指定できる",
+      "TTL やルーティングポリシーの設定がフェイルオーバー時間に影響する"
+    ],
+    "clfFocus": "DNS サービスとしてドメイン管理や名前解決、ルーティングポリシーの概要を理解しているか。",
+    "saaFocus": "ルーティングポリシーの選択、ヘルスチェック、プライベートホストゾーン、マルチリージョン DR の構成を判断できるか。",
+    "relatedTerms": [
+      "ホストゾーン",
+      "DNS レコード",
+      "エイリアスレコード",
+      "ヘルスチェック",
+      "ルーティングポリシー"
+    ],
+    "references": [
+      {
+        "title": "Amazon Route 53 デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-cloudfront",
+    "officialName": "Amazon CloudFront",
+    "shortName": "Amazon CloudFront",
+    "abbreviation": "CloudFront",
+    "category": "networking",
+    "oneLiner": "エッジロケーションを活用してコンテンツを高速配信する CDN",
+    "description": "世界中のエッジロケーションからコンテンツをキャッシュ・配信する高速な CDN サービスです。S3 や ALB、API Gateway などをオリジンとして、低レイテンシかつ安全な配信を実現します。",
+    "keyFeatures": [
+      "エッジロケーションでのキャッシュによる低レイテンシ配信",
+      "TLS 終端と HTTPS 配信、署名付き URL によるアクセス制御",
+      "S3・ALB・API Gateway・カスタムオリジンとの連携",
+      "Lambda@Edge や CloudFront Functions によるエッジ処理"
+    ],
+    "useCases": [
+      "静的コンテンツや動画のグローバル配信",
+      "S3 静的 Web サイトの HTTPS 配信とキャッシュ",
+      "オリジン保護と WAF・Shield を組み合わせたセキュリティ強化"
+    ],
+    "typicalArchitecture": "S3 をオリジンに CloudFront でキャッシュ配信し、OAC で S3 への直接アクセスを防ぎ、WAF と ACM 証明書を組み合わせる構成が定番です。",
+    "pricingModel": "エッジからのデータ転送量、リクエスト数、無効化リクエスト、一部のエッジ機能に応じた従量課金です。",
+    "similarServices": [
+      "aws-global-accelerator",
+      "amazon-route-53",
+      "amazon-api-gateway"
+    ],
+    "confusionPoints": [
+      "CloudFront は HTTP/HTTPS コンテンツのキャッシュ配信（L7）、Global Accelerator は TCP/UDP の経路最適化でありキャッシュしない",
+      "CloudFront はコンテンツキャッシュとエッジ配信、Route 53 は DNS 名前解決",
+      "オリジンへのアクセス制御には OAC やカスタムヘッダなど適切な設定が必要"
+    ],
+    "clfFocus": "CDN としてエッジロケーションからコンテンツを配信し、レイテンシとオリジン負荷を下げるサービスであることを理解しているか。",
+    "saaFocus": "オリジン選択、キャッシュポリシー、OAC、署名付き URL、WAF/Shield との統合、マルチオリジンの設計を判断できるか。",
+    "relatedTerms": [
+      "CDN",
+      "エッジロケーション",
+      "オリジン",
+      "キャッシュ",
+      "署名付き URL"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudFront デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "elastic-load-balancing",
+    "officialName": "Elastic Load Balancing",
+    "shortName": "Elastic Load Balancing",
+    "abbreviation": "ELB",
+    "category": "networking",
+    "oneLiner": "アプリケーションへのトラフィックを複数のターゲットに自動分散するサービス",
+    "description": "受信トラフィックを複数の EC2 インスタンスやコンテナ、IP アドレスへ分散し、ヘルスチェックによる異常ターゲットの除外と可用性向上を実現します。用途に応じて ALB、NLB、GWLB などのロードバランサータイプを選べます。",
+    "keyFeatures": [
+      "ALB（L7 HTTP/HTTPS）によるパス・ホストベースのルーティング",
+      "NLB（L4 TCP/UDP/TLS）による高性能・固定 IP での分散",
+      "GWLB（L3）によるセキュリティアプライアンスの挿入",
+      "クロスゾーン負荷分散とヘルスチェック"
+    ],
+    "useCases": [
+      "Web アプリケーションの複数 AZ での負荷分散",
+      "TCP/UDP ベースの高スループット処理の分散",
+      "サードパーティのファイアウォール等を経由させる構成"
+    ],
+    "typicalArchitecture": "複数 AZ のパブリックサブネットに ALB を配置し、プライベートサブネットの EC2 や ECS サービスへルーティングする構成が代表的です。",
+    "pricingModel": "ロードバランサーの稼働時間課金と、処理した LCU（キャパシティユニット）等の利用量に応じた課金です。タイプごとに料金体系が異なります。",
+    "similarServices": [
+      "amazon-api-gateway",
+      "aws-global-accelerator",
+      "amazon-vpc"
+    ],
+    "confusionPoints": [
+      "ALB は HTTP/HTTPS の L7 ルーティング、NLB は TCP/UDP の L4 高速分散、GWLB はセキュリティアプライアンス向けの L3 ゲートウェイ",
+      "CLB はレガシーであり新規構成では ALB/NLB が推奨される",
+      "ELB は負荷分散であり、Auto Scaling や DNS ベースのグローバル誘導とは役割が異なる"
+    ],
+    "clfFocus": "ロードバランサーが複数リソースへトラフィックを分散し、可用性と拡張性を高める役割を理解しているか。",
+    "saaFocus": "ALB・NLB・GWLB の特徴と使い分け、クロスゾーン、スティッキーセッション、ターゲットグループ設計を判断できるか。",
+    "relatedTerms": [
+      "ALB",
+      "NLB",
+      "GWLB",
+      "ターゲットグループ",
+      "ヘルスチェック"
+    ],
+    "references": [
+      {
+        "title": "Elastic Load Balancing ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-direct-connect",
+    "officialName": "AWS Direct Connect",
+    "shortName": "AWS Direct Connect",
+    "abbreviation": "DX",
+    "category": "networking",
+    "oneLiner": "オンプレミスと AWS を専用線でプライベートに接続するサービス",
+    "description": "オンプレミスのデータセンターやオフィスから、AWS のロケーションまで専用の物理接続を確立するサービスです。インターネットを経由せずに安定した帯域とレイテンシで VPC へ接続できます。",
+    "keyFeatures": [
+      "専用線による安定した帯域と予測可能なレイテンシ",
+      "プライベート VIF・パブリック VIF・トランジット VIF",
+      "Direct Connect ゲートウェイや Transit Gateway との連携",
+      "複数接続の冗長化による高可用性設計",
+      "MACsec によるレイヤー 2 暗号化（対応するポート・接続に限る）"
+    ],
+    "useCases": [
+      "大容量データの継続的な転送やハイブリッドクラウド接続",
+      "レイテンシや帯域の安定性が求められる基幹システム連携",
+      "オンプレミスと VPC 間のプライベート接続"
+    ],
+    "typicalArchitecture": "オンプレミスから Direct Connect ロケーションへ専用線を引き、Direct Connect ゲートウェイ経由で複数 VPC に接続し、バックアップ回線として VPN を併用する構成があります。",
+    "pricingModel": "専用ポートのポート時間（容量・接続タイプ）に応じた料金と、データ転送量に応じた課金です。接続にはコロケーション施設や回線事業者との契約が別途必要になる場合があります。",
+    "similarServices": [
+      "aws-site-to-site-vpn",
+      "aws-transit-gateway",
+      "aws-client-vpn"
+    ],
+    "confusionPoints": [
+      "Direct Connect は専用線で安定するが、開通まで時間がかかり、単一接続では障害リスクがあるため冗長化が重要",
+      "Site-to-Site VPN はインターネット経由で暗号化し、素早く設定できるが帯域や遅延が回線に依存する",
+      "Direct Connect 自体は標準では暗号化されないが、MACsec によるレイヤー 2 暗号化に対応する（対応ポート・接続に限る）。必要に応じて VPN over Direct Connect 等も組み合わせる"
+    ],
+    "clfFocus": "専用線でオンプレミスと AWS を接続するハイブリッド向けサービスとして理解しているか。",
+    "saaFocus": "Direct Connect と VPN の併用、冗長化構成、Transit Gateway との連携、レイテンシ・帯域要件に基づく選択を判断できるか。",
+    "relatedTerms": [
+      "専用線",
+      "VIF",
+      "Direct Connect ゲートウェイ",
+      "コロケーション",
+      "ハイブリッド接続"
+    ],
+    "references": [
+      {
+        "title": "AWS Direct Connect ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:37:00+09:00",
+    "version": 2
+  },
+  {
+    "id": "aws-site-to-site-vpn",
+    "officialName": "AWS Site-to-Site VPN",
+    "shortName": "AWS Site-to-Site VPN",
+    "abbreviation": "Site-to-Site VPN",
+    "category": "networking",
+    "oneLiner": "オンプレミスと VPC をインターネット経由の暗号化トンネルで接続するサービス",
+    "description": "オンプレミスのネットワーク機器と AWS の間に IPsec ベースの VPN トンネルを確立し、暗号化された通信で VPC などと接続します。仮想プライベートゲートウェイ（VGW）または Transit Gateway を終端に使います。",
+    "keyFeatures": [
+      "IPsec による暗号化トンネル",
+      "2 本のトンネルによる冗長構成",
+      "VGW や Transit Gateway との組み合わせ",
+      "比較的短時間で設定できるクラウド接続"
+    ],
+    "useCases": [
+      "開発環境や小規模拠点と VPC の接続",
+      "Direct Connect のバックアップ回線",
+      "オンプレミスと AWS の迅速な初期接続"
+    ],
+    "typicalArchitecture": "オンプレミスの VPN 機器と VPC の VGW 間に 2 本の IPsec トンネルを確立し、ルートテーブルと BGP で経路を制御する構成が一般的です。",
+    "pricingModel": "VPN 接続の時間課金と、インターネット経由のデータ転送量に応じた課金です。",
+    "similarServices": [
+      "aws-direct-connect",
+      "aws-client-vpn",
+      "aws-transit-gateway"
+    ],
+    "confusionPoints": [
+      "Site-to-Site VPN は拠点間接続、Client VPN は個々のリモートユーザーと VPC の接続に使う",
+      "インターネット回線の品質に影響を受けるため、帯域保証や低遅延が必須な場合は Direct Connect を検討する",
+      "冗長性を確保するには 2 本のトンネルや複数拠点・Transit Gateway の考慮が必要"
+    ],
+    "clfFocus": "オンプレミスと AWS を暗号化された VPN 接続でつなぐサービスとして理解しているか。",
+    "saaFocus": "Direct Connect・VPN・Transit Gateway の組み合わせや冗長構成、ルーティング設計を判断できるか。",
+    "relatedTerms": [
+      "IPsec",
+      "VGW",
+      "トンネル",
+      "BGP",
+      "ハイブリッド接続"
+    ],
+    "references": [
+      {
+        "title": "AWS Site-to-Site VPN ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-transit-gateway",
+    "officialName": "AWS Transit Gateway",
+    "shortName": "AWS Transit Gateway",
+    "abbreviation": "TGW",
+    "category": "networking",
+    "oneLiner": "多数の VPC やオンプレミスネットワークを集約接続するネットワークハブ",
+    "description": "多数の VPC、VPN、Direct Connect などを 1 つの中央ハブに接続し、ルーティングを集中管理するサービスです。フルメッシュの VPC ピアリングを避け、ネットワーク構成をシンプルに保てます。",
+    "keyFeatures": [
+      "ハブアンドスポーク型のネットワーク集約",
+      "VPC、VPN、Direct Connect、他の Transit Gateway との接続",
+      "ルートテーブルとタグベースの関連付けによる分離制御",
+      "複数アカウントでの共有とリージョン間ピアリング"
+    ],
+    "useCases": [
+      "多数の VPC を接続する大規模組織のネットワーク集約",
+      "オンプレミスと複数 VPC を一貫したルーティングで接続",
+      "環境や部門ごとにネットワークを分離した中央管理"
+    ],
+    "typicalArchitecture": "Transit Gateway を中央ハブとして各環境の VPC とオンプレミスの VPN/Direct Connect を接続し、ルートテーブルで通信可能な範囲を制御する構成が代表的です。",
+    "pricingModel": "Transit Gateway のアタッチメントとデータ処理量に応じた課金です。",
+    "similarServices": [
+      "amazon-vpc",
+      "aws-direct-connect",
+      "aws-privatelink"
+    ],
+    "confusionPoints": [
+      "Transit Gateway はネットワークのハブであり、VPC ピアリングのように 1 対 1 で接続するものではない",
+      "ルートテーブルで通信を制御できるが、セキュリティグループやネットワーク ACL の役割とは異なる",
+      "VPC 間接続の選択肢として、少数なら VPC ピアリング、多数なら Transit Gateway が候補になる"
+    ],
+    "clfFocus": "複数の VPC やオンプレミスを接続する中央ハブとしての役割を理解しているか。",
+    "saaFocus": "VPC ピアリングとの使い分け、ルートテーブルによる分離、複数アカウント共有、DX/VPN との統合を判断できるか。",
+    "relatedTerms": [
+      "ハブアンドスポーク",
+      "アタッチメント",
+      "ルートテーブル",
+      "VPC ピアリング",
+      "ネットワーク分離"
+    ],
+    "references": [
+      {
+        "title": "AWS Transit Gateway ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-global-accelerator",
+    "officialName": "AWS Global Accelerator",
+    "shortName": "AWS Global Accelerator",
+    "abbreviation": "Global Accelerator",
+    "category": "networking",
+    "oneLiner": "AWS のグローバルネットワークを使ってアプリケーションの経路を最適化するサービス",
+    "description": "エニーキャストの静的 IP アドレスを入口として、AWS のグローバルネットワーク経由でアプリケーションのエンドポイントへトラフィックを転送します。TCP/UDP の性能と可用性を改善します。",
+    "keyFeatures": [
+      "2 つの静的エニーキャスト IP アドレス",
+      "AWS グローバルネットワークによる経路最適化",
+      "エンドポイントのヘルスチェックと自動フェイルオーバー",
+      "重み付けやトラフィックダイヤルによる制御"
+    ],
+    "useCases": [
+      "ゲームや VoIP など TCP/UDP の低レイテンシ通信",
+      "複数リージョンの ALB/NLB へのフェイルオーバー",
+      "固定 IP を必要とするクライアントアプリケーション"
+    ],
+    "typicalArchitecture": "Global Accelerator の静的 IP を入口に、複数リージョンの ALB や NLB をエンドポイントグループとして登録し、ヘルスチェックで正常なリージョンへ誘導する構成が例です。",
+    "pricingModel": "アクセラレーターの固定時間料金と、データ転送料金（DT-Premium）に基づく課金です。",
+    "similarServices": [
+      "amazon-cloudfront",
+      "amazon-route-53",
+      "elastic-load-balancing"
+    ],
+    "confusionPoints": [
+      "Global Accelerator は TCP/UDP の経路最適化と静的 IP を提供し、コンテンツをキャッシュしない",
+      "CloudFront は HTTP/HTTPS の CDN であり、静的コンテンツのキャッシュに強みを持つ",
+      "Route 53 は DNS ベースで、クライアントの DNS キャッシュや TTL の影響を受ける場合がある"
+    ],
+    "clfFocus": "グローバルなアプリケーション配信と可用性を高めるネットワークサービスとして理解しているか。",
+    "saaFocus": "CloudFront と Global Accelerator の違い、マルチリージョン構成、固定 IP や TCP/UDP 要件での選定を判断できるか。",
+    "relatedTerms": [
+      "エニーキャスト",
+      "静的 IP",
+      "エンドポイントグループ",
+      "グローバルネットワーク"
+    ],
+    "references": [
+      {
+        "title": "AWS Global Accelerator デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-privatelink",
+    "officialName": "AWS PrivateLink",
+    "shortName": "AWS PrivateLink",
+    "abbreviation": "PrivateLink",
+    "category": "networking",
+    "oneLiner": "VPC 内外のサービスへプライベートに接続するための技術",
+    "description": "VPC エンドポイント（主にインターフェイスエンドポイント）を使用して、インターネットを経由せずに AWS サービスやサードパーティのサービスへプライベートに接続する仕組みです。自社サービスを他の VPC やアカウントへ公開することもできます。",
+    "keyFeatures": [
+      "インターフェイス VPC エンドポイントによるプライベート接続",
+      "VPC エンドポイントサービスによるサービス公開",
+      "セキュリティグループとプライベート DNS による制御",
+      "アカウント間・VPC 間での安全なサービス共有"
+    ],
+    "useCases": [
+      "S3 や DynamoDB 以外の AWS サービスへ NAT を使わずに接続",
+      "SaaS やパートナーサービスへのプライベート接続",
+      "複数アカウントへ自社の内部サービスを公開"
+    ],
+    "typicalArchitecture": "プライベートサブネットのアプリケーションから VPC エンドポイント経由で API Gateway やサードパーティサービスへ接続し、インターネットゲートウェイを介さない構成が代表例です。",
+    "pricingModel": "インターフェイスエンドポイントの時間課金と、処理したデータ量に応じた課金です。サービス提供側にも関連コストが発生します。",
+    "similarServices": [
+      "amazon-vpc",
+      "aws-transit-gateway",
+      "amazon-api-gateway"
+    ],
+    "confusionPoints": [
+      "Gateway 型 VPC エンドポイント（S3/DynamoDB）は PrivateLink ではなくルートテーブルで設定し、追加料金がない",
+      "PrivateLink は一方向のサービス接続を提供し、VPC ピアリングのような双方向の完全なネットワーク接続ではない",
+      "すべての AWS サービスが Gateway 型・Interface 型の両方を提供しているわけではない"
+    ],
+    "clfFocus": "プライベートサブネットからインターネットを経由せずに AWS サービスへ接続する仕組みとして理解しているか。",
+    "saaFocus": "Gateway 型と Interface 型エンドポイントの違い、費用、DNS 設定、オンプレミスからの利用（DX/Inbound Resolver）を判断できるか。",
+    "relatedTerms": [
+      "VPC エンドポイント",
+      "インターフェイスエンドポイント",
+      "ゲートウェイエンドポイント",
+      "プライベート DNS"
+    ],
+    "references": [
+      {
+        "title": "AWS PrivateLink ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-api-gateway",
+    "officialName": "Amazon API Gateway",
+    "shortName": "Amazon API Gateway",
+    "abbreviation": "API Gateway",
+    "category": "networking",
+    "oneLiner": "API の作成・公開・管理をマネージドで行えるサービス",
+    "description": "REST、HTTP、WebSocket の API を構築・公開し、認証、スロットリング、キャッシュ、モニタリングなどの機能をマネージドで提供します。Lambda やコンテナ、EC2 などのバックエンドと統合できます。",
+    "keyFeatures": [
+      "REST API・HTTP API・WebSocket API のサポート",
+      "IAM、Cognito、Lambda オーソライザーによる認証・認可",
+      "スロットリング、キャッシュ、使用量プラン",
+      "Lambda や VPC 内リソースへの統合とモニタリング"
+    ],
+    "useCases": [
+      "サーバーレス API のフロントエンド",
+      "複数マイクロサービスの API 集約と認証",
+      "リアルタイム通信の WebSocket API"
+    ],
+    "typicalArchitecture": "API Gateway の REST API から Lambda 関数を呼び出し、Cognito オーソライザーで認証し、DynamoDB にデータを保存するサーバーレス構成が定番です。",
+    "pricingModel": "API リクエスト数とデータ転送量に応じた課金が基本で、REST API ではキャッシュ容量等の追加オプションにも料金がかかります。",
+    "similarServices": [
+      "elastic-load-balancing",
+      "amazon-cloudfront",
+      "aws-appsync"
+    ],
+    "confusionPoints": [
+      "API Gateway は API の管理・認証・スロットリングに特化し、一般的な L4/L7 ロードバランサーとは用途が異なる",
+      "HTTP API は REST API より低コスト・低レイテンシだが、REST API の一部機能（キャッシュや使用量プラン等）は異なる",
+      "WebSocket API は双方向通信向け、AppSync は GraphQL API 向け"
+    ],
+    "clfFocus": "サーバーレスな API 公開・管理サービスとしての役割を理解しているか。",
+    "saaFocus": "API タイプの選択、認証方式、スロットリング、バックエンド統合（Lambda/HTTP/VPC）、ステージとデプロイを判断できるか。",
+    "relatedTerms": [
+      "REST API",
+      "HTTP API",
+      "WebSocket API",
+      "スロットリング",
+      "オーソライザー"
+    ],
+    "references": [
+      {
+        "title": "Amazon API Gateway デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-client-vpn",
+    "officialName": "AWS Client VPN",
+    "shortName": "AWS Client VPN",
+    "abbreviation": "Client VPN",
+    "category": "networking",
+    "oneLiner": "リモートユーザーを VPC やオンプレミスへ安全に接続するマネージド VPN",
+    "description": "エンドユーザーの端末と AWS の VPC またはオンプレミスネットワークの間に、TLS ベースの VPN 接続を提供するマネージドサービスです。VPN サーバーの運用を不要にし、ユーザー単位のアクセス制御ができます。",
+    "keyFeatures": [
+      "OpenVPN ベースのクライアント接続",
+      "Active Directory・SAML・証明書による認証",
+      "セキュリティグループによるユーザー単位のアクセス制御",
+      "クライアント設定の配布と接続のモニタリング"
+    ],
+    "useCases": [
+      "リモートワーク社員の社内システムへのアクセス",
+      "開発者がプライベートサブネットの環境へ接続",
+      "拠点や個人端末から AWS とオンプレミスへの接続"
+    ],
+    "typicalArchitecture": "Client VPN エンドポイントを VPC に作成し、認証後にプライベートサブネットの EC2 や RDS へ接続し、必要に応じて Transit Gateway 経由でオンプレミスへ接続する構成が例です。",
+    "pricingModel": "VPN エンドポイントの時間課金と、接続しているクライアント数・データ転送量に応じた課金です。",
+    "similarServices": [
+      "aws-site-to-site-vpn",
+      "aws-direct-connect",
+      "aws-privatelink"
+    ],
+    "confusionPoints": [
+      "Client VPN は個々のユーザー端末と VPC を接続するクライアント型、Site-to-Site VPN は拠点間の接続",
+      "マネージドサービスだが、エンドポイントの関連付けや認証・ルーティング設定は必要",
+      "コストは接続中のクライアント数や時間に依存するため、同時接続数に注意する"
+    ],
+    "clfFocus": "リモートユーザーを VPC へ安全に接続するマネージド VPN として理解しているか。",
+    "saaFocus": "Client VPN と Site-to-Site VPN の違い、認証方式、Transit Gateway 経由の接続、コスト特性を判断できるか。",
+    "relatedTerms": [
+      "クライアント VPN",
+      "OpenVPN",
+      "認証",
+      "リモートアクセス"
+    ],
+    "references": [
+      {
+        "title": "AWS Client VPN 管理者ガイド",
+        "url": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-iam",
+    "officialName": "AWS Identity and Access Management",
+    "shortName": "AWS IAM",
+    "abbreviation": "IAM",
+    "category": "security",
+    "oneLiner": "AWS のリソースと API へのアクセスを制御する認証・認可サービス",
+    "description": "誰が、どの AWS リソースに、どの操作を、どの条件で実行できるかをポリシーで定義するサービスです。ユーザー、グループ、ロールを管理し、最小権限の原則に基づくアクセス制御と監査を可能にします。",
+    "keyFeatures": [
+      "ユーザー・グループ・ロールと JSON ポリシーによる権限制御",
+      "MFA やアクセスキー、STS による一時的認証情報",
+      "ID ベースポリシーとリソースベースポリシー、境界ポリシー",
+      "CloudTrail と連携した操作監査"
+    ],
+    "useCases": [
+      "AWS リソースへの利用者・アプリケーションの権限管理",
+      "EC2 や Lambda などのサービスにロールで権限を付与",
+      "クロスアカウントアクセスやフェデレーションの基盤"
+    ],
+    "typicalArchitecture": "人間の管理者は IAM Identity Center やロールでアクセスし、EC2 や Lambda は実行ロールを使って他の AWS サービスへ最小権限でアクセスする構成が一般的です。",
+    "pricingModel": "IAM 自体は追加料金なしで利用できます。",
+    "similarServices": [
+      "aws-iam-identity-center",
+      "amazon-cognito",
+      "aws-kms"
+    ],
+    "confusionPoints": [
+      "IAM は AWS アカウントとリソースのアクセス管理であり、アプリのエンドユーザー向けのサインイン機能は Cognito を使う",
+      "IAM ユーザーは長期的な認証情報を持ち得るため、人には IAM Identity Center、アプリにはロールが推奨される",
+      "IAM はグローバルサービスであり、リージョンごとに作成するものではない"
+    ],
+    "clfFocus": "IAM のユーザー・グループ・ロール・ポリシー、最小権限、MFA の基本を理解しているか。",
+    "saaFocus": "ロールと一時認証情報、クロスアカウント、権限の境界、Permission Boundaries、ポリシー評価ロジックを判断できるか。",
+    "relatedTerms": [
+      "IAM ユーザー",
+      "IAM ロール",
+      "IAM ポリシー",
+      "最小権限",
+      "MFA"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-iam-identity-center",
+    "officialName": "AWS IAM Identity Center",
+    "shortName": "AWS IAM Identity Center",
+    "abbreviation": "IAM Identity Center",
+    "category": "security",
+    "oneLiner": "複数 AWS アカウントや業務アプリへのシングルサインオンを提供するサービス",
+    "description": "AWS Organizations と連携し、従業員などのワークフォースが 1 回のサインインで複数の AWS アカウントや業務アプリケーションへアクセスできるようにします。以前は AWS Single Sign-On（AWS SSO）と呼ばれていました。",
+    "keyFeatures": [
+      "AWS アカウントと外部業務アプリへの SSO",
+      "外部 IdP（SAML 2.0）との連携と SCIM によるユーザー・グループの自動プロビジョニング",
+      "アクセス許可セット（Permission Sets）による権限のテンプレート管理",
+      "Organizations のアカウントを横断するアクセス管理"
+    ],
+    "useCases": [
+      "複数 AWS アカウントを運用する組織の従業員アクセス管理",
+      "Okta や Microsoft Entra ID 等との SAML 2.0 フェデレーションと SCIM プロビジョニング",
+      "退職・異動に伴うアクセス権の一元管理"
+    ],
+    "typicalArchitecture": "外部 IdP を IdP として連携し、IAM Identity Center から各メンバーアカウントの IAM ロールへロール切り替えでアクセスする構成が定番です。",
+    "pricingModel": "IAM Identity Center 自体は標準機能として追加料金なしで利用できます（マルチアカウント環境での利用を含む）。",
+    "similarServices": [
+      "aws-iam",
+      "amazon-cognito",
+      "aws-organizations"
+    ],
+    "confusionPoints": [
+      "IAM Identity Center は従業員・運用者向けの SSO、Cognito はアプリのエンドユーザー向け認証基盤",
+      "IAM ユーザーを各アカウントに作る代わりに、IAM Identity Center のアクセス許可セット（Permission Sets）でロールを割り当てる",
+      "単一アカウントでも使えるが、Organizations と組み合わせると複数アカウント管理で真価を発揮する"
+    ],
+    "clfFocus": "従業員向けのシングルサインオンと集中アクセス管理のサービスとして理解しているか。",
+    "saaFocus": "IAM ユーザー・ロール・Identity Center の使い分け、外部 IdP との SAML 2.0 連携と SCIM プロビジョニング、アクセス許可セットの設計を判断できるか。",
+    "relatedTerms": [
+      "シングルサインオン",
+      "アクセス許可セット（Permission Sets）",
+      "SAML 2.0",
+      "SCIM",
+      "IdP",
+      "外部 ID プロバイダー",
+      "AWS SSO"
+    ],
+    "references": [
+      {
+        "title": "AWS IAM Identity Center ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-kms",
+    "officialName": "AWS Key Management Service",
+    "shortName": "AWS KMS",
+    "abbreviation": "KMS",
+    "category": "security",
+    "oneLiner": "暗号化キーを作成・管理し、AWS サービスと連携してデータを暗号化するサービス",
+    "description": "データの暗号化に使うキーを安全に作成・保管・管理し、キーの利用権限を IAM やキーポリシーで制御するマネージドサービスです。多数の AWS サービスが保存データの暗号化に KMS と統合しています。",
+    "keyFeatures": [
+      "カスタマーマネージドキーと AWS マネージドキー",
+      "エンベロープ暗号化と自動ローテーション",
+      "キーポリシーと IAM によるきめ細かな利用権限",
+      "CloudTrail によるキー利用の監査"
+    ],
+    "useCases": [
+      "S3・EBS・RDS などの保存データを暗号化",
+      "アプリケーションから KMS API を使ってデータを暗号化",
+      "規制要件に合わせたキーの分離と監査"
+    ],
+    "typicalArchitecture": "S3 バケットや EBS ボリュームを KMS のカスタマーマネージドキーで暗号化し、キーポリシーと IAM で利用者を限定しつつ CloudTrail で利用を記録する構成が代表的です。",
+    "pricingModel": "カスタマーマネージドキーの保管（月額）と、暗号化・復号などの API リクエスト数に応じた従量課金です。AWS マネージドキーは保管の月額料金はかかりません（リクエスト料金は別途）。",
+    "similarServices": [
+      "aws-secrets-manager",
+      "aws-certificate-manager",
+      "aws-backup"
+    ],
+    "confusionPoints": [
+      "KMS は暗号化キーの管理が中心であり、パスワードや API キーなどの秘密情報の保管・ローテーションは Secrets Manager が適する",
+      "KMS キーはリージョン単位で作成され、クロスリージョン利用にはマルチリージョンキー等の考慮が必要",
+      "KMS は暗号化操作を提供するが、TLS 証明書の発行・管理は ACM の役割"
+    ],
+    "clfFocus": "暗号化キーを管理し、データの保存時暗号化に使われるサービスとして理解しているか。",
+    "saaFocus": "カスタマーマネージドキーとキーポリシー、エンベロープ暗号化、自動ローテーション、クロスアカウントアクセスを判断できるか。",
+    "relatedTerms": [
+      "暗号化キー",
+      "エンベロープ暗号化",
+      "キーポリシー",
+      "ローテーション",
+      "カスタマーマネージドキー"
+    ],
+    "references": [
+      {
+        "title": "AWS KMS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-waf",
+    "officialName": "AWS WAF",
+    "shortName": "AWS WAF",
+    "abbreviation": "WAF",
+    "category": "security",
+    "oneLiner": "Web アプリケーションへの悪意あるリクエストをフィルタリングするファイアウォール",
+    "description": "CloudFront、ALB、API Gateway などに入ってくる HTTP/HTTPS リクエストを検査し、SQL インジェクションやクロスサイトスクリプティングなどの攻撃パターン、IP アドレス、レートに基づいてブロックまたは許可するサービスです。",
+    "keyFeatures": [
+      "マネージドルールグループとカスタムルール",
+      "IP セットやレートベースのルール",
+      "CloudFront・ALB・API Gateway・AppSync との統合",
+      "CloudWatch メトリクスとログによる可視化"
+    ],
+    "useCases": [
+      "Web サイトへの SQLi・XSS などの攻撃対策",
+      "特定 IP の許可・ブロックやレート制限",
+      "CloudFront と組み合わせたエッジでの防御"
+    ],
+    "typicalArchitecture": "CloudFront または ALB に WAF の Web ACL を関連付け、マネージドルールとレートベースルールで保護し、ログを S3 や CloudWatch Logs に出力する構成が代表的です。",
+    "pricingModel": "Web ACL、ルール、リクエスト数に応じた従量課金です。",
+    "similarServices": [
+      "aws-shield",
+      "aws-network-firewall",
+      "amazon-cloudfront"
+    ],
+    "confusionPoints": [
+      "WAF は HTTP/HTTPS の L7 アプリケーション層の攻撃対策、Network Firewall は VPC 境界の L3/L4 中心の防御",
+      "Shield は DDoS 対策、WAF は Web アプリの脆弱性を狙うリクエストのフィルタリングであり補完関係にある",
+      "WAF はすべての AWS リソースに関連付けられるわけではなく、対応リソースを選ぶ必要がある"
+    ],
+    "clfFocus": "Web アプリケーション層で攻撃を防ぐサービスとして、Shield やセキュリティグループとの違いを理解しているか。",
+    "saaFocus": "WAF の適用先、マネージドルールとカスタムルール、ログ出力、Shield との組み合わせを判断できるか。",
+    "relatedTerms": [
+      "Web ACL",
+      "ルールグループ",
+      "SQL インジェクション",
+      "レートベースルール",
+      "L7 ファイアウォール"
+    ],
+    "references": [
+      {
+        "title": "AWS WAF デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-shield",
+    "officialName": "AWS Shield",
+    "shortName": "AWS Shield",
+    "abbreviation": "Shield",
+    "category": "security",
+    "oneLiner": "DDoS 攻撃から AWS 上のアプリケーションを保護するサービス",
+    "description": "分散型サービス妨害（DDoS）攻撃に対する保護を提供します。Standard は追加料金なしで自動的に基本的な保護を提供し、Advanced は拡張された保護、専門チームの支援、コスト保護などを提供します。",
+    "keyFeatures": [
+      "Shield Standard による基本的な DDoS 自動保護",
+      "Shield Advanced による拡張検知・軽減と 24 時間体制のサポート",
+      "CloudFront・Route 53・ELB などのリソース保護",
+      "攻撃時のコスト保護や詳細な診断レポート（Advanced）"
+    ],
+    "useCases": [
+      "公開 Web サイトや API への DDoS 対策",
+      "ゲームや金融など攻撃リスクの高いサービスの保護",
+      "DDoS 発生時の迅速な対応体制とコスト保護の確保"
+    ],
+    "typicalArchitecture": "CloudFront と Route 53、ALB を Shield Advanced で保護し、WAF のルールと組み合わせて多層的に防御する構成が例です。",
+    "pricingModel": "Shield Standard は追加料金なしです。Shield Advanced は月額のサブスクリプション（1年契約）と、保護リソースからのデータ転送（アウト）量に応じた利用料で構成されます。",
+    "similarServices": [
+      "aws-waf",
+      "aws-network-firewall",
+      "amazon-cloudfront"
+    ],
+    "confusionPoints": [
+      "Shield は DDoS 対策、WAF は Web アプリのリクエスト内容を検査するファイアウォール",
+      "Shield Standard は自動で有効だが、Advanced は明示的な契約が必要",
+      "Network Firewall は VPC 内部のトラフィック検査向けで DDoS 対策サービスではない"
+    ],
+    "clfFocus": "DDoS 保護を提供するサービスとして、Standard と Advanced の違いを理解しているか。",
+    "saaFocus": "WAF・Shield Advanced・CloudFront を組み合わせた保護設計と、コスト保護やサポート範囲を判断できるか。",
+    "relatedTerms": [
+      "DDoS",
+      "Shield Standard",
+      "Shield Advanced",
+      "Shield Response Team（SRT）"
+    ],
+    "references": [
+      {
+        "title": "AWS Shield デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:37:00+09:00",
+    "version": 2
+  },
+  {
+    "id": "amazon-guardduty",
+    "officialName": "Amazon GuardDuty",
+    "shortName": "Amazon GuardDuty",
+    "abbreviation": "GuardDuty",
+    "category": "security",
+    "oneLiner": "AWS 環境の脅威を継続的に検出するマネージド型の脅威検知サービス",
+    "description": "CloudTrail の管理イベントと S3 データイベント、VPC フローログ、DNS ログ、EKS 監査ログなどのデータを機械学習や脅威インテリジェンスで分析し、悪意のある活動や不正アクセスの兆候を検出します。エージェントの導入は不要です。",
+    "keyFeatures": [
+      "CloudTrail の管理イベントと S3 データイベントの継続的な分析",
+      "マネージドかつエージェントレスの脅威検知",
+      "機械学習・異常検出・脅威インテリジェンスの活用",
+      "アカウント・リージョン横断の集約と Security Hub CSPM 連携",
+      "検出結果（Finding）の重要度分類と自動対応（EventBridge 連携）"
+    ],
+    "useCases": [
+      "不正な暗号通貨マイニングや認証情報漏洩の検知",
+      "EC2 から外部への不審な通信の検出",
+      "複数アカウントのセキュリティ監視の一元化"
+    ],
+    "typicalArchitecture": "Organizations で GuardDuty を委任管理者アカウントから全アカウントに有効化し、検出結果を Security Hub CSPM へ集約し、EventBridge で自動修復につなげる構成が代表的です。",
+    "pricingModel": "分析対象のデータ量（CloudTrail イベント、VPC フローログ、S3 データイベント等）や追加機能に応じた従量課金です。",
+    "similarServices": [
+      "amazon-inspector",
+      "amazon-macie",
+      "aws-security-hub"
+    ],
+    "confusionPoints": [
+      "GuardDuty は脅威検知であり、脆弱性スキャンを行う Inspector や機密データ検出の Macie とは役割が異なる",
+      "GuardDuty は防御（ブロック）を行うファイアウォールではなく、検出と通知が中心",
+      "検出結果を自動で修復するには EventBridge や Lambda 等と組み合わせる必要がある"
+    ],
+    "clfFocus": "AWS 環境の不審な活動を継続的に検出する脅威検知サービスとして理解しているか。",
+    "saaFocus": "GuardDuty・Inspector・Macie の役割分担、組織全体での有効化、Security Hub CSPM との連携を判断できるか。",
+    "relatedTerms": [
+      "脅威検知",
+      "Finding",
+      "VPC フローログ",
+      "脅威インテリジェンス",
+      "委任管理者"
+    ],
+    "references": [
+      {
+        "title": "Amazon GuardDuty ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-inspector",
+    "officialName": "Amazon Inspector",
+    "shortName": "Amazon Inspector",
+    "abbreviation": "Inspector",
+    "category": "security",
+    "oneLiner": "EC2 やコンテナイメージ、Lambda の脆弱性を自動で評価するサービス",
+    "description": "EC2 インスタンス、ECR のコンテナイメージ、Lambda 関数を継続的にスキャンし、ソフトウェアの脆弱性（CVE）やネットワークの到達性、意図しない露出を検出するサービスです。",
+    "keyFeatures": [
+      "EC2・ECR・Lambda の継続的な脆弱性スキャン",
+      "CVE やネットワーク到達性に基づくリスク評価",
+      "重要度に基づく検出結果と Security Hub CSPM 連携",
+      "エージェントレスおよび SSM エージェントを活用したスキャン"
+    ],
+    "useCases": [
+      "EC2 の OS パッケージやソフトウェアの脆弱性管理",
+      "ECR にプッシュしたコンテナイメージのデプロイ前スキャン",
+      "Lambda の依存ライブラリの脆弱性確認"
+    ],
+    "typicalArchitecture": "Organizations で全アカウントの Inspector を有効化し、ECR イメージのスキャン結果を Security Hub CSPM に集約して修復優先度を判断する構成が例です。",
+    "pricingModel": "スキャン対象の EC2 インスタンス数と評価時間、ECR イメージのスキャン量、Lambda 関数の数と対象時間に応じた従量課金です。",
+    "similarServices": [
+      "amazon-guardduty",
+      "amazon-macie",
+      "aws-security-hub"
+    ],
+    "confusionPoints": [
+      "Inspector は脆弱性評価、GuardDuty は脅威検知、Macie は機密データ検出と目的が異なる",
+      "Inspector は自動で修正パッチを適用するわけではなく、検出と優先度付けを行う",
+      "対象は EC2、ECR、Lambda が中心であり、すべての AWS リソースを網羅するわけではない"
+    ],
+    "clfFocus": "EC2 やコンテナの脆弱性を検出するサービスとして理解しているか。",
+    "saaFocus": "GuardDuty・Inspector・Macie の違いを整理し、脆弱性管理のワークフローを判断できるか。",
+    "relatedTerms": [
+      "脆弱性",
+      "CVE",
+      "ECR スキャン",
+      "ネットワーク到達性"
+    ],
+    "references": [
+      {
+        "title": "Amazon Inspector ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-macie",
+    "officialName": "Amazon Macie",
+    "shortName": "Amazon Macie",
+    "abbreviation": "Macie",
+    "category": "security",
+    "oneLiner": "S3 に保存された機密データを検出・保護するデータセキュリティサービス",
+    "description": "S3 バケット内のオブジェクトを機械学習とパターンマッチングで分析し、個人情報（PII）などの機密データの存在や、バケットの公開設定などのリスクを検出します。",
+    "keyFeatures": [
+      "S3 の機密データ自動検出（PII 等）",
+      "機密データ検出ジョブのスケジュール実行",
+      "バケットのパブリックアクセスや暗号化状況の評価",
+      "検出結果を Security Hub CSPM・EventBridge と連携"
+    ],
+    "useCases": [
+      "S3 データレイクに意図せず保存された個人情報の検出",
+      "データ保護・プライバシー規制への対応確認",
+      "S3 バケットの公開リスクの可視化"
+    ],
+    "typicalArchitecture": "Macie の検出ジョブを S3 バケットに定期実行し、検出結果を Security Hub CSPM に送信して修復フローにつなげる構成が例です。",
+    "pricingModel": "分析対象の S3 データ量と、機密データを検出するためのジョブ実行量に応じた従量課金です。",
+    "similarServices": [
+      "amazon-guardduty",
+      "amazon-inspector",
+      "amazon-s3"
+    ],
+    "confusionPoints": [
+      "Macie は S3 のデータ内容や公開設定を検査するもので、EC2 の脆弱性を調べる Inspector とは異なる",
+      "GuardDuty も S3 の脅威を検出する機能を持つが、GuardDuty は不審なアクセスや挙動、Macie は機密データの存在に着目する",
+      "検出されたデータを自動で削除・暗号化するのではなく、検出結果を通知する"
+    ],
+    "clfFocus": "S3 の機密データ保護やコンプライアンス支援に使われるサービスとして理解しているか。",
+    "saaFocus": "S3 データ保護の要件で Macie・GuardDuty・Inspector をどう使い分けるかを判断できるか。",
+    "relatedTerms": [
+      "機密データ",
+      "PII",
+      "データセキュリティ",
+      "S3 バケット",
+      "データ検出ジョブ"
+    ],
+    "references": [
+      {
+        "title": "Amazon Macie ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-secrets-manager",
+    "officialName": "AWS Secrets Manager",
+    "shortName": "AWS Secrets Manager",
+    "abbreviation": "Secrets Manager",
+    "category": "security",
+    "oneLiner": "パスワードや API キーなどの秘密情報を安全に保管・ローテーションするサービス",
+    "description": "データベースの認証情報、API キー、パスワードなどの秘密情報を暗号化して保管し、アプリケーションから安全に取得できるようにします。Lambda と連携した自動ローテーションや、クロスリージョンでの複製も可能です。",
+    "keyFeatures": [
+      "秘密情報の暗号化保管ときめ細かなアクセス制御",
+      "Lambda による自動ローテーション",
+      "RDS・Aurora・Redshift 等の認証情報とのネイティブ統合",
+      "クロスリージョン複製と CloudTrail による監査"
+    ],
+    "useCases": [
+      "RDS のパスワードをアプリに埋め込まずに管理・定期的にローテーション",
+      "サードパーティ API キーの安全な保管",
+      "複数リージョンで共通利用する秘密情報の配布"
+    ],
+    "typicalArchitecture": "RDS の認証情報を Secrets Manager に保存し、Lambda や ECS の実行ロールから Secrets Manager を取得して接続し、自動ローテーションを有効化する構成が代表的です。",
+    "pricingModel": "保管するシークレット数と、API リクエスト数に応じた従量課金です。自動ローテーション用の Lambda 等の料金は別途発生します。",
+    "similarServices": [
+      "aws-systems-manager",
+      "aws-kms",
+      "amazon-rds"
+    ],
+    "confusionPoints": [
+      "Secrets Manager は秘密情報の管理・ローテーション、Systems Manager Parameter Store は設定値やパラメータの管理が主用途",
+      "Parameter Store の SecureString も暗号化保管できるが、ネイティブな自動ローテーションは Secrets Manager の特徴",
+      "KMS は暗号化キーの管理であり、秘密情報そのものを保管するサービスではない"
+    ],
+    "clfFocus": "パスワードや API キーなどの秘密情報を安全に保管・管理するサービスとして理解しているか。",
+    "saaFocus": "Secrets Manager と Parameter Store の選択基準、自動ローテーション、IAM によるアクセス制御を判断できるか。",
+    "relatedTerms": [
+      "シークレット",
+      "ローテーション",
+      "認証情報",
+      "SecureString",
+      "Secrets Manager の自動ローテーション"
+    ],
+    "references": [
+      {
+        "title": "AWS Secrets Manager ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-cognito",
+    "officialName": "Amazon Cognito",
+    "shortName": "Amazon Cognito",
+    "abbreviation": "Cognito",
+    "category": "security",
+    "oneLiner": "アプリケーションのユーザーサインアップ・サインインを管理するカスタマー ID サービス",
+    "description": "Web やモバイルアプリのエンドユーザー向けに、サインアップ、サインイン、MFA、ソーシャルログインなどの認証機能を提供します。ユーザープールで認証を、ID プールで AWS リソースへの一時的なアクセス権を扱います。",
+    "keyFeatures": [
+      "ユーザープールによるサインアップ・サインインと MFA",
+      "SAML/OIDC の外部 IdP やソーシャルログイン連携",
+      "ID プールによる AWS 認証情報の一時発行",
+      "JWT トークンと API Gateway・AppSync との統合"
+    ],
+    "useCases": [
+      "モバイル・Web アプリのエンドユーザー認証",
+      "サードパーティ IdP を使ったソーシャルログイン",
+      "アプリユーザーに AWS リソースへの限定的なアクセスを付与"
+    ],
+    "typicalArchitecture": "ユーザープールでアプリユーザーを認証し、API Gateway の Cognito オーソライザーでトークンを検証し、必要に応じて ID プールで一時的な AWS 認証情報を発行する構成が定番です。",
+    "pricingModel": "月間アクティブユーザー数（MAU）と一部の拡張機能に応じた従量課金です。無料枠もあります。",
+    "similarServices": [
+      "aws-iam",
+      "aws-iam-identity-center",
+      "amazon-api-gateway"
+    ],
+    "confusionPoints": [
+      "Cognito はアプリのエンドユーザー向け認証、IAM は AWS リソースの認証・認可、IAM Identity Center は従業員向け SSO",
+      "ユーザープールは認証（ID の証明）、ID プールは AWS 認証情報の付与と役割が異なる",
+      "Cognito のユーザーは IAM ユーザーではない"
+    ],
+    "clfFocus": "アプリのユーザー認証を提供するサービスであり、IAM との役割の違いを理解しているか。",
+    "saaFocus": "ユーザープールと ID プールの使い分け、認証フロー、API Gateway や AppSync との統合を判断できるか。",
+    "relatedTerms": [
+      "ユーザープール",
+      "ID プール",
+      "OIDC",
+      "SAML",
+      "JWT"
+    ],
+    "references": [
+      {
+        "title": "Amazon Cognito デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-certificate-manager",
+    "officialName": "AWS Certificate Manager",
+    "shortName": "AWS Certificate Manager",
+    "abbreviation": "ACM",
+    "category": "security",
+    "oneLiner": "SSL/TLS 証明書のプロビジョニングと管理を自動化するサービス",
+    "description": "パブリックおよびプライベートの SSL/TLS 証明書を発行・管理し、CloudFront や ALB、API Gateway などの AWS リソースに適用できるようにします。パブリック証明書は無料で、更新も自動化でき、エクスポート可能な公開証明書を AWS 外のシステムへ配布できる場合があります。",
+    "keyFeatures": [
+      "パブリック SSL/TLS 証明書の無料発行と自動更新",
+      "AWS Private CA によるプライベート証明書の発行",
+      "ELB・CloudFront・API Gateway との統合",
+      "ドメイン検証と証明書の有効期限管理"
+    ],
+    "useCases": [
+      "Web サイトや API の HTTPS 化",
+      "社内システム向けのプライベート証明書発行",
+      "複数ドメインの証明書を一元管理"
+    ],
+    "typicalArchitecture": "CloudFront や ALB に ACM のパブリック証明書を関連付け、Route 53 で DNS 検証を行う構成が代表的です。",
+    "pricingModel": "ACM が発行するパブリック証明書は無料です。AWS Private CA には月額と発行ごとの料金がかかります。",
+    "similarServices": [
+      "aws-kms",
+      "amazon-cloudfront",
+      "elastic-load-balancing"
+    ],
+    "confusionPoints": [
+      "ACM は証明書の管理、KMS は暗号化キーの管理であり役割が異なる",
+      "CloudFront で使う証明書は us-east-1 リージョンで発行・登録する必要がある",
+      "ACM の公開証明書にはエクスポート可能なものがあり、AWS 外のソフトウェアへ配布できる場合がある。用途と検証要件は公式ドキュメントを確認する"
+    ],
+    "clfFocus": "SSL/TLS 証明書を管理し HTTPS 化を支援するサービスとして理解しているか。",
+    "saaFocus": "CloudFront と ALB での証明書要件、DNS 検証、Private CA、リージョン制約を判断できるか。",
+    "relatedTerms": [
+      "SSL/TLS 証明書",
+      "HTTPS",
+      "AWS Private CA",
+      "DNS 検証"
+    ],
+    "references": [
+      {
+        "title": "AWS Certificate Manager ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-security-hub",
+    "officialName": "AWS Security Hub CSPM",
+    "shortName": "AWS Security Hub CSPM",
+    "abbreviation": "Security Hub CSPM",
+    "category": "security",
+    "oneLiner": "コントロールを自ら評価して検出結果を生成し、他サービスの検出結果も集約してセキュリティ態勢を可視化するサービス",
+    "description": "AWS Security Hub CSPM（Cloud Security Posture Management）は、AWS のセキュリティ標準やコントロールを自ら評価して検出結果を生成し、そのうえで GuardDuty、Inspector、Macie、Config、サードパーティのセキュリティ製品などから上がる検出結果も集約して、セキュリティ態勢を一元的に可視化します。旧称は AWS Security Hub です。",
+    "keyFeatures": [
+      "自らのコントロール評価による検出結果の生成",
+      "複数アカウント・リージョンの検出結果の一元集約",
+      "AWS Foundational Security Best Practices 等のセキュリティ標準",
+      "コンプライアンススコアとダッシュボード",
+      "EventBridge やチケットシステムとの自動連携"
+    ],
+    "useCases": [
+      "組織全体のセキュリティ検出結果の一括管理",
+      "セキュリティ基準への準拠状況の可視化",
+      "インシデント対応ワークフローの自動化の起点"
+    ],
+    "typicalArchitecture": "各アカウントの GuardDuty・Inspector・Macie の検出結果を Security Hub CSPM に集約し、Security Hub CSPM 自身のコントロール評価結果も合わせて、重大な検出結果を EventBridge 経由で自動対応や通知につなげる構成が例です。",
+    "pricingModel": "検出結果の取り込み数、セキュリティチェック数、コンプライアンス評価の対象リソース数等に応じた従量課金です。",
+    "similarServices": [
+      "amazon-guardduty",
+      "amazon-inspector",
+      "aws-config"
+    ],
+    "confusionPoints": [
+      "Security Hub CSPM は自らコントロールを評価して検出結果を生成しつつ、他サービスの検出結果も集約・評価する（旧称 Security Hub から CSPM に改名）",
+      "AWS Config はリソース設定のコンプライアンス評価、Security Hub CSPM はセキュリティ全般の統合評価",
+      "コンプライアンススコアは完全な監査保証ではなく、設定状況を可視化するもの"
+    ],
+    "clfFocus": "セキュリティ検出結果を一元的に可視化し、コントロール評価も行うサービスとして理解しているか。",
+    "saaFocus": "Security Hub CSPM と GuardDuty・Inspector・Macie・Config の連携と組織全体での運用を判断できるか。",
+    "relatedTerms": [
+      "セキュリティ標準",
+      "検出結果の集約",
+      "コンプライアンススコア",
+      "委任管理者"
+    ],
+    "references": [
+      {
+        "title": "AWS Security Hub CSPM ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-artifact",
+    "officialName": "AWS Artifact",
+    "shortName": "AWS Artifact",
+    "abbreviation": "Artifact",
+    "category": "security",
+    "oneLiner": "AWS のコンプライアンスレポートや契約文書をオンデマンドで取得できるポータル",
+    "description": "AWS のセキュリティ・コンプライアンスに関する監査レポート（SOC、ISO、PCI 等）や、AWS との契約関連文書をダウンロード・確認できるセルフサービスポータルです。",
+    "keyFeatures": [
+      "AWS Artifact Reports によるコンプライアンスレポートの取得",
+      "AWS Artifact Agreements による契約文書の確認・同意",
+      "監査や調達時に必要な資料のオンデマンド提供",
+      "追加料金なしで利用可能"
+    ],
+    "useCases": [
+      "監査対応で AWS の SOC レポートや ISO 認証を確認",
+      "調達プロセスで NDA やデータ処理契約を締結",
+      "社内コンプライアンスチームへの証跡共有"
+    ],
+    "typicalArchitecture": "セキュリティ・監査担当者が Artifact から必要なレポートをダウンロードし、社内の監査証跡として管理する利用が一般的です。",
+    "pricingModel": "AWS Artifact の利用自体は追加料金なしです。",
+    "similarServices": [
+      "aws-security-hub",
+      "aws-trusted-advisor",
+      "aws-control-tower"
+    ],
+    "confusionPoints": [
+      "Artifact は AWS 側のコンプライアンス文書を提供するもので、自社アカウントの設定評価を行う Config や Security Hub CSPM とは異なる",
+      "AWS のデータセンターの監査レポートは Artifact で取得できるが、自社ワークロードの適合性評価は別途必要",
+      "契約文書の管理は Artifact Agreements の機能"
+    ],
+    "clfFocus": "AWS のコンプライアンスレポートを取得できるサービスとして、責任共有モデルと関連づけて理解しているか。",
+    "saaFocus": "監査要件への対応で Artifact・Config・Security Hub CSPM・CloudTrail をどう組み合わせるかを判断できるか。",
+    "relatedTerms": [
+      "コンプライアンスレポート",
+      "監査",
+      "SOC",
+      "ISO",
+      "責任共有モデル"
+    ],
+    "references": [
+      {
+        "title": "AWS Artifact ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-network-firewall",
+    "officialName": "AWS Network Firewall",
+    "shortName": "AWS Network Firewall",
+    "abbreviation": "Network Firewall",
+    "category": "security",
+    "oneLiner": "VPC の境界で通信を検査・フィルタリングするマネージド型ファイアウォール",
+    "description": "VPC に出入りするトラフィックを、ステートフルな inspection とステートレスなルール、侵入防止・侵入検知（IPS/IDS）機能で制御するマネージドサービスです。Suricata 互換のルールを使用できます。",
+    "keyFeatures": [
+      "ステートフル・ステートレスなパケットフィルタリング",
+      "Suricata 互換の IPS/IDS ルール",
+      "VPC 境界のサブネットに柔軟に配置",
+      "Firewall Manager による組織全体のポリシー管理"
+    ],
+    "useCases": [
+      "VPC とインターネット・オンプレミス間の通信検査",
+      "ドメインやプロトコルに基づくアウトバウンド制御",
+      "侵入検知・防止機能を備えたネットワーク境界の保護"
+    ],
+    "typicalArchitecture": "Transit Gateway や NLB と組み合わせて検査 VPC に Network Firewall を配置し、中央集約された通信検査を行う構成が代表的です。",
+    "pricingModel": "ファイアウォールエンドポイントの時間課金と、処理したデータ量に応じた従量課金です。",
+    "similarServices": [
+      "aws-waf",
+      "aws-shield",
+      "amazon-vpc"
+    ],
+    "confusionPoints": [
+      "Network Firewall は VPC 境界の L3/L4 中心のネットワーク防御、WAF は HTTP/HTTPS の L7 防御",
+      "セキュリティグループや NACL は基本的なアクセス制御であり、IPS/IDS のような高度な検査は Network Firewall の役割",
+      "全トラフィックが自動的に通るわけではなく、ルーティング設定で検査経路に誘導する必要がある"
+    ],
+    "clfFocus": "VPC を保護する高度なファイアウォールとして、セキュリティグループや WAF との違いを理解しているか。",
+    "saaFocus": "Network Firewall の配置設計、Transit Gateway との組み合わせ、Firewall Manager による集中管理を判断できるか。",
+    "relatedTerms": [
+      "IPS/IDS",
+      "ステートフルルール",
+      "Suricata",
+      "検査 VPC",
+      "Firewall Manager"
+    ],
+    "references": [
+      {
+        "title": "AWS Network Firewall デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-cloudwatch",
+    "officialName": "Amazon CloudWatch",
+    "shortName": "Amazon CloudWatch",
+    "abbreviation": "CloudWatch",
+    "category": "monitoring",
+    "oneLiner": "AWS リソースとアプリケーションの監視・ログ管理・アラームを提供するサービス",
+    "description": "メトリクス、ログ、アラーム、ダッシュボードを一元管理し、AWS リソースやアプリケーションの状態を可視化する監視サービスです。異常検知や自動アクションのトリガーにも使われます。",
+    "keyFeatures": [
+      "メトリクスの収集とカスタムメトリクス",
+      "CloudWatch Logs によるログ収集・検索・保持",
+      "アラームと SNS 等への通知、Auto Scaling 連携",
+      "ダッシュボード、Logs Insights、Synthetics による監視"
+    ],
+    "useCases": [
+      "EC2 や RDS の CPU・メモリ・レイテンシ監視",
+      "アプリケーションログの集約とエラー調査",
+      "しきい値超過時の通知や自動スケーリングのトリガー"
+    ],
+    "typicalArchitecture": "各 AWS リソースのメトリクスとアプリログを CloudWatch に集約し、アラームを SNS や EventBridge と連携して通知・自動対応する構成が代表的です。",
+    "pricingModel": "メトリクス数、ログの取り込み・保管量、アラーム数、ダッシュボード数、一部の拡張機能に応じた従量課金です。",
+    "similarServices": [
+      "aws-cloudtrail",
+      "aws-config",
+      "aws-x-ray"
+    ],
+    "confusionPoints": [
+      "CloudWatch は性能監視・ログ・アラーム、CloudTrail は API 操作の監査記録、Config はリソース設定の履歴と評価",
+      "CloudWatch はログを保持できるが、監査証跡としての API 操作履歴は CloudTrail を使う",
+      "メモリ使用率など一部の OS 内メトリクスは CloudWatch エージェント等の追加導入が必要"
+    ],
+    "clfFocus": "リソース監視、ログ、アラームを提供するサービスとして、CloudTrail や Config との違いを理解しているか。",
+    "saaFocus": "メトリクスとアラーム設計、Logs Insights、保持期間とコスト、EventBridge や Auto Scaling との連携を判断できるか。",
+    "relatedTerms": [
+      "メトリクス",
+      "アラーム",
+      "CloudWatch Logs",
+      "ダッシュボード",
+      "Logs Insights"
+    ],
+    "references": [
+      {
+        "title": "Amazon CloudWatch ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-cloudtrail",
+    "officialName": "AWS CloudTrail",
+    "shortName": "AWS CloudTrail",
+    "abbreviation": "CloudTrail",
+    "category": "monitoring",
+    "oneLiner": "AWS アカウントの API 操作とイベントを記録する監査サービス",
+    "description": "誰が、いつ、どこから、どの AWS API を呼び出したかを記録するガバナンス・監査・コンプライアンス向けのサービスです。管理イベントやデータイベントを証跡として S3 や CloudWatch Logs に保存できます。",
+    "keyFeatures": [
+      "管理イベントとデータイベントの記録",
+      "イベント履歴の検索と証跡（Trail）の継続保存",
+      "S3・CloudWatch Logs・EventBridge への配信",
+      "Organizations を使った組織全体の証跡"
+    ],
+    "useCases": [
+      "不正アクセスや設定変更の監査・原因調査",
+      "規制要件に対する操作ログの長期保存",
+      "セキュリティイベントの検知（GuardDuty 等との連携）"
+    ],
+    "typicalArchitecture": "全リージョンの管理イベントを組織証跡で S3 に保存し、重要イベントを EventBridge に送って自動通知・対応する構成が代表的です。",
+    "pricingModel": "証跡による管理イベントの配信は初回コピー分が無料で、追加コピーやデータイベントの記録、S3 や CloudWatch Logs の保存料金が別途かかります。",
+    "similarServices": [
+      "amazon-cloudwatch",
+      "aws-config",
+      "amazon-guardduty"
+    ],
+    "confusionPoints": [
+      "CloudTrail は API 操作の記録、CloudWatch はメトリクスやログ監視、Config はリソース設定の履歴・評価",
+      "CloudTrail は検知・ブロックを行うサービスではなく、記録と監査が役割",
+      "データイベントは既定では記録されないため、必要に応じて明示的に有効化する"
+    ],
+    "clfFocus": "API 操作の監査ログを記録するサービスとして、CloudWatch や Config との違いを理解しているか。",
+    "saaFocus": "組織証跡、データイベント、S3 バケットポリシー、CloudWatch Logs や EventBridge との連携、ログの保護を判断できるか。",
+    "relatedTerms": [
+      "証跡",
+      "管理イベント",
+      "データイベント",
+      "イベント履歴",
+      "監査ログ"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudTrail ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-config",
+    "officialName": "AWS Config",
+    "shortName": "AWS Config",
+    "abbreviation": "Config",
+    "category": "monitoring",
+    "oneLiner": "AWS リソースの設定変更履歴を記録し、ルールへの準拠を評価するサービス",
+    "description": "リソースの設定がいつ、どのように変更されたかを継続的に記録し、定義したルールに適合しているかを評価するガバナンスサービスです。セキュリティ設定や構成ドリフトの把握に役立ちます。",
+    "keyFeatures": [
+      "リソース設定の履歴記録と変更の可視化",
+      "Config ルールによるコンプライアンス評価",
+      "コンフォーマンスパックと自動修復アクション",
+      "Organizations と連携した集約ビュー"
+    ],
+    "useCases": [
+      "S3 バケットの公開設定や暗号化の逸脱検出",
+      "リソース変更履歴の追跡と監査対応",
+      "構成ドリフトの検出と修復の自動化"
+    ],
+    "typicalArchitecture": "全アカウントで Config を有効化し、機密データの暗号化やタグ付けルールを評価し、逸脱時に SSM Automation で修復する構成が例です。",
+    "pricingModel": "構成項目の記録数、ルール評価数、コンフォーマンスパックの評価数等に応じた従量課金です。",
+    "similarServices": [
+      "aws-cloudtrail",
+      "amazon-cloudwatch",
+      "aws-security-hub"
+    ],
+    "confusionPoints": [
+      "Config はリソースの設定状態と履歴を評価するもので、API 操作の完全な監査ログは CloudTrail",
+      "Config ルールはセキュリティ脅威検知ではなく設定の準拠評価",
+      "全リージョン・全リソースを自動で有効化するには設定が必要"
+    ],
+    "clfFocus": "リソース設定の履歴記録とルール評価を行うサービスとして理解しているか。",
+    "saaFocus": "Config によるガバナンス設計、自動修復、CloudTrail・Security Hub CSPM との使い分けを判断できるか。",
+    "relatedTerms": [
+      "Config ルール",
+      "コンフォーマンスパック",
+      "構成履歴",
+      "自動修復",
+      "構成ドリフト"
+    ],
+    "references": [
+      {
+        "title": "AWS Config デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-systems-manager",
+    "officialName": "AWS Systems Manager",
+    "shortName": "AWS Systems Manager",
+    "abbreviation": "SSM",
+    "category": "monitoring",
+    "oneLiner": "EC2 やオンプレミスサーバーの運用管理を自動化・効率化するサービス群",
+    "description": "パラメータ管理、パッチ適用、リモートコマンド実行、セッションマネージャー、インベントリ収集など、サーバー運用に必要な機能をまとめて提供する管理サービスです。",
+    "keyFeatures": [
+      "Session Manager による安全なリモートシェル接続",
+      "Parameter Store による設定値・秘密情報の管理",
+      "Patch Manager・Run Command による運用自動化",
+      "Inventory・State Manager・Automation による構成管理"
+    ],
+    "useCases": [
+      "踏み台サーバーなしで EC2 に安全にログイン",
+      "OS パッチ適用の自動化と状態の維持",
+      "アプリケーション設定値や SecureString の管理"
+    ],
+    "typicalArchitecture": "EC2 に SSM エージェントを導入し、IAM ロールで Systems Manager にアクセスさせ、Session Manager で接続、Patch Manager で定期パッチ適用を行う構成が定番です。",
+    "pricingModel": "Systems Manager の基本機能は追加料金なしで利用できます。SSM エージェント自体は無料で、アドバンスドパラメータや一部の機能に追加課金があります。",
+    "similarServices": [
+      "aws-secrets-manager",
+      "amazon-cloudwatch",
+      "aws-config"
+    ],
+    "confusionPoints": [
+      "Systems Manager は運用管理の総合サービスであり、単一機能のサービスではない",
+      "Parameter Store は設定値や SecureString を扱えるが、Secrets Manager のような高度なローテーション機能は別途検討する",
+      "Session Manager は踏み台サーバーを不要にするが、適切な IAM 権限とネットワーク設定は必要"
+    ],
+    "clfFocus": "EC2 の運用管理、パッチ、リモート接続などをまとめて提供するサービスとして理解しているか。",
+    "saaFocus": "Session Manager による踏み台廃止、Parameter Store と Secrets Manager の使い分け、Automation による自動化を判断できるか。",
+    "relatedTerms": [
+      "Session Manager",
+      "Parameter Store",
+      "Patch Manager",
+      "Run Command",
+      "SSM エージェント"
+    ],
+    "references": [
+      {
+        "title": "AWS Systems Manager ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-cloudformation",
+    "officialName": "AWS CloudFormation",
+    "shortName": "AWS CloudFormation",
+    "abbreviation": "CloudFormation",
+    "category": "monitoring",
+    "oneLiner": "AWS リソースをコードとして定義し、自動でプロビジョニングする IaC サービス",
+    "description": "JSON や YAML のテンプレートで AWS リソースの構成を定義し、スタックとして一括で作成・更新・削除できるサービスです。 Infrastructure as Code の基盤として、再現性と変更の追跡性を提供します。",
+    "keyFeatures": [
+      "テンプレートによる宣言的なリソース定義",
+      "スタック単位の作成・更新・ロールバック",
+      "変更セットとドリフト検出",
+      "StackSets による複数アカウント・リージョンへの展開"
+    ],
+    "useCases": [
+      "同じ構成の環境を複数リージョン・アカウントに再現",
+      "インフラ構成のバージョン管理とコードレビュー",
+      "標準化された構成を組織全体に展開"
+    ],
+    "typicalArchitecture": "Git で管理したテンプレートを CodePipeline 等でデプロイし、ネットワーク・アプリ・データベースのスタックを層ごとに分割する構成が代表的です。",
+    "pricingModel": "CloudFormation 自体の追加料金はなく、作成される AWS リソースの料金のみがかかります。",
+    "similarServices": [
+      "aws-cdk",
+      "aws-elastic-beanstalk",
+      "aws-service-catalog"
+    ],
+    "confusionPoints": [
+      "CloudFormation はテンプレートベースの IaC、CDK はプログラム言語で記述し CloudFormation テンプレートを生成する",
+      "CloudFormation は EC2 等のリソースを自動構築するが、アプリのデプロイや運用をすべて担う PaaS ではない",
+      "スタックの更新失敗時はロールバックが発生し、リソースが元に戻る場合がある"
+    ],
+    "clfFocus": "IaC を実現し、AWS リソースをテンプレートで自動構築するサービスとして理解しているか。",
+    "saaFocus": "スタックの分割、変更セット、StackSets、ドリフト検出、ネストスタックやクロススタック参照を判断できるか。",
+    "relatedTerms": [
+      "IaC",
+      "テンプレート",
+      "スタック",
+      "変更セット",
+      "StackSets"
+    ],
+    "references": [
+      {
+        "title": "AWS CloudFormation ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-cdk",
+    "officialName": "AWS Cloud Development Kit",
+    "shortName": "AWS CDK",
+    "abbreviation": "CDK",
+    "category": "monitoring",
+    "oneLiner": "プログラム言語で AWS インフラを定義できるオープンソースの IaC フレームワーク",
+    "description": "TypeScript、Python、Java、C#、Go などのプログラミング言語で AWS リソースを定義し、CloudFormation テンプレートに変換してデプロイする仕組みです。再利用可能な Constructs によって抽象化と標準化を進められます。",
+    "keyFeatures": [
+      "使い慣れたプログラミング言語でのインフラ定義",
+      "高レベルの Constructs によるベストプラクティスの再利用",
+      "CloudFormation テンプレートを生成してデプロイ",
+      "CDK CLI による synth・deploy・diff 等の操作"
+    ],
+    "useCases": [
+      "開発チームがアプリと同じ言語でインフラを管理",
+      "社内標準の Construct ライブラリによる構成の標準化",
+      "複数環境のインフラをパラメータ化して再利用"
+    ],
+    "typicalArchitecture": "TypeScript の CDK プロジェクトで VPC や ECS サービスを定義し、cdk synth で CloudFormation テンプレートを生成して CI/CD からデプロイする構成が例です。",
+    "pricingModel": "CDK 自体は無料のオープンソースフレームワークで、デプロイされる AWS リソースの料金のみがかかります。",
+    "similarServices": [
+      "aws-cloudformation",
+      "aws-service-catalog",
+      "aws-systems-manager"
+    ],
+    "confusionPoints": [
+      "CDK は CloudFormation の代替ではなく、テンプレートを生成して CloudFormation 経由でデプロイする",
+      "CDK で生成されるリソースの制約は基盤の CloudFormation に依存する",
+      "L1/L2/L3 Constructs の抽象度の違いを理解して使う必要がある"
+    ],
+    "clfFocus": "IaC をコードで実現するツールとしての位置づけを理解しているか。",
+    "saaFocus": "CloudFormation と CDK の関係、Constructs の活用、CI/CD との連携を判断できるか。",
+    "relatedTerms": [
+      "IaC",
+      "Constructs",
+      "CloudFormation テンプレート",
+      "cdk synth",
+      "CDK Toolkit"
+    ],
+    "references": [
+      {
+        "title": "AWS CDK デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-x-ray",
+    "officialName": "AWS X-Ray",
+    "shortName": "AWS X-Ray",
+    "abbreviation": "X-Ray",
+    "category": "monitoring",
+    "oneLiner": "分散アプリケーションのリクエストを追跡し、性能ボトルネックを分析するサービス",
+    "description": "Lambda、API Gateway、ECS、EC2 などのサービスをまたぐリクエストをトレースし、各処理にかかった時間やエラー箇所を可視化するサービスです。マイクロサービスやサーバーレスアプリのデバッグに役立ちます。",
+    "keyFeatures": [
+      "エンドツーエンドの分散トレーシング",
+      "サービスグラフによる依存関係とレイテンシの可視化",
+      "サンプリングによるトレース収集とフィルタリング",
+      "Lambda や API Gateway との統合"
+    ],
+    "useCases": [
+      "マイクロサービス間の遅延原因の特定",
+      "API のエラー発生箇所の追跡",
+      "サーバーレスアプリケーションの性能分析"
+    ],
+    "typicalArchitecture": "API Gateway → Lambda → DynamoDB の呼び出しを X-Ray でトレースし、サービスグラフでボトルネックやエラーを確認する構成が代表的です。",
+    "pricingModel": "記録したトレース数とスキャンされたデータ量に応じた従量課金です。",
+    "similarServices": [
+      "amazon-cloudwatch",
+      "aws-cloudtrail",
+      "aws-app-runner"
+    ],
+    "confusionPoints": [
+      "X-Ray はリクエストの分散トレース、CloudWatch はメトリクス・ログ・アラームの監視",
+      "X-Ray は性能や依存関係の分析向けであり、API 操作の監査ログは CloudTrail",
+      "すべてのリクエストを記録するわけではなく、サンプリングが行われる"
+    ],
+    "clfFocus": "マイクロサービスや分散システムのリクエストを追跡・分析するサービスとして理解しているか。",
+    "saaFocus": "X-Ray を使ったレイテンシ分析、サンプリング、CloudWatch との役割分担を判断できるか。",
+    "relatedTerms": [
+      "トレース",
+      "サービスグラフ",
+      "サンプリング",
+      "セグメント",
+      "サブセグメント"
+    ],
+    "references": [
+      {
+        "title": "AWS X-Ray デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-sqs",
+    "officialName": "Amazon Simple Queue Service",
+    "shortName": "Amazon SQS",
+    "abbreviation": "SQS",
+    "category": "integration",
+    "oneLiner": "マイクロサービスや分散システムを疎結合にするマネージドメッセージキュー",
+    "description": "プロデューサーとコンシューマーの間でメッセージを非同期にやり取りするためのフルマネージドキューサービスです。標準キューと FIFO キューがあり、システムの疎結合、バッファリング、負荷平準化を実現します。",
+    "keyFeatures": [
+      "標準キューと順序保証のある FIFO キュー",
+      "可視性タイムアウトとデッドレターキュー（DLQ）",
+      "メッセージ保持期間と遅延配信",
+      "サーバーサイド暗号化と IAM によるアクセス制御"
+    ],
+    "useCases": [
+      "Web リクエストとバックグラウンド処理の非同期化",
+      "マイクロサービス間の疎結合なメッセージ連携",
+      "処理負荷の急増をバッファリングして平準化"
+    ],
+    "typicalArchitecture": "API Gateway → Lambda が SQS にメッセージを投入し、別の Lambda や ECS ワーカーがポーリングして処理する非同期構成が定番です。",
+    "pricingModel": "リクエスト数に応じた従量課金です。標準キューと FIFO で料金体系が異なります。データ転送料金が発生する場合があります（メッセージの保持期間そのものに課金はありません）。",
+    "similarServices": [
+      "amazon-sns",
+      "amazon-eventbridge",
+      "amazon-kinesis-data-streams"
+    ],
+    "confusionPoints": [
+      "SQS はメッセージをキューに保持しコンシューマーがポーリングして取得するプル型",
+      "SNS はトピックへ発行したメッセージを複数の購読者へプッシュ配信する",
+      "FIFO キューは順序と重複排除を提供するが、標準キューに比べてスループットや料金の特性が異なる"
+    ],
+    "clfFocus": "メッセージキューによってシステムを疎結合にし、非同期処理を実現するサービスとして理解しているか。",
+    "saaFocus": "標準と FIFO の選択、可視性タイムアウト、DLQ、冪等性、Lambda のイベントソースマッピングを判断できるか。",
+    "relatedTerms": [
+      "キュー",
+      "メッセージ",
+      "可視性タイムアウト",
+      "デッドレターキュー",
+      "FIFO キュー"
+    ],
+    "references": [
+      {
+        "title": "Amazon SQS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-sns",
+    "officialName": "Amazon Simple Notification Service",
+    "shortName": "Amazon SNS",
+    "abbreviation": "SNS",
+    "category": "integration",
+    "oneLiner": "イベントやメッセージを多数の購読者へプッシュ配信する pub/sub サービス",
+    "description": "トピックに発行されたメッセージを、SQS、Lambda、HTTP エンドポイント、メール、SMS など複数の購読者へ配信するマネージド pub/sub サービスです。ファンアウトや通知の配信に使われます。",
+    "keyFeatures": [
+      "トピックベースの pub/sub とファンアウト",
+      "SQS・Lambda・HTTP・メール・SMS などの購読プロトコル",
+      "メッセージフィルタリングポリシー",
+      "FIFO トピックとサーバーサイド暗号化"
+    ],
+    "useCases": [
+      "1 つのイベントを複数のシステムへ同時通知",
+      "アラームや運用通知のメール・SMS 配信",
+      "SQS と組み合わせた疎結合なファンアウト構成"
+    ],
+    "typicalArchitecture": "アプリケーションが SNS トピックへイベントを発行し、複数の SQS キューや Lambda 関数へファンアウトし、各システムが独立して処理する構成が代表的です。",
+    "pricingModel": "発行されたメッセージ数と通知配信数に応じた従量課金で、SMS 等の配信チャネルは別途料金がかかります。",
+    "similarServices": [
+      "amazon-sqs",
+      "amazon-eventbridge",
+      "amazon-appflow"
+    ],
+    "confusionPoints": [
+      "SNS はプッシュ型の pub/sub、SQS はポーリングベースのキュー",
+      "SNS は通知・配信、EventBridge はイベントのルーティングやスケジュール、SaaS 連携に強み",
+      "SNS のメッセージは基本的にその場で配信され、SQS のようにキューに滞留して保持されるわけではない"
+    ],
+    "clfFocus": "通知や pub/sub 配信を担うサービスとして、SQS との違いを理解しているか。",
+    "saaFocus": "ファンアウト、フィルタリング、FIFO トピック、配信失敗時の再試行や DLQ を判断できるか。",
+    "relatedTerms": [
+      "トピック",
+      "サブスクリプション",
+      "ファンアウト",
+      "pub/sub",
+      "メッセージフィルタリング"
+    ],
+    "references": [
+      {
+        "title": "Amazon SNS デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-eventbridge",
+    "officialName": "Amazon EventBridge",
+    "shortName": "Amazon EventBridge",
+    "abbreviation": "EventBridge",
+    "category": "integration",
+    "oneLiner": "イベントをルーティングし、イベント駆動アプリケーションを構築するサーバーレスサービス",
+    "description": "AWS サービス、独自アプリケーション、SaaS からのイベントを受け取り、ルールに基づいてターゲットへルーティングするイベントバスサービスです。スケジュール実行やパイプ機能も提供します。",
+    "keyFeatures": [
+      "イベントバスとルールによるイベントルーティング",
+      "イベントパターンによるフィルタリング",
+      "スケジュール（cron/rate）による定期実行",
+      "SaaS パートナーイベントの取り込みと Pipes"
+    ],
+    "useCases": [
+      "EC2 状態変化などの AWS イベントを契機に自動処理を実行",
+      "定期的なバッチや Lambda のスケジュール実行",
+      "複数のマイクロサービス間のイベント連携"
+    ],
+    "typicalArchitecture": "S3 や EC2 のイベントを EventBridge のルールで受け、Lambda や Step Functions、SQS へルーティングして処理する構成が代表的です。",
+    "pricingModel": "発行されたカスタムイベント数、スケジュール実行数、Pipes の処理量などに応じた従量課金です（AWS サービスから発行されるイベントは追加料金なし）。",
+    "similarServices": [
+      "amazon-sns",
+      "amazon-sqs",
+      "aws-step-functions"
+    ],
+    "confusionPoints": [
+      "EventBridge はイベント内容に基づくルーティングとスケジューリング、SNS はトピックへの配信に特化",
+      "EventBridge は AWS イベントや SaaS イベントの統合に強く、SNS は通知チャネルや単純なファンアウトに使いやすい",
+      "スケジュール実行は EventBridge Scheduler や EventBridge のルールで行い、CloudWatch Events の後継として位置づけられる"
+    ],
+    "clfFocus": "イベント駆動のルーティングやスケジュール実行を担うサービスとして理解しているか。",
+    "saaFocus": "イベントバス・ルール・パターン、SQS/SNS との使い分け、スケジュールや Pipes、再試行と DLQ を判断できるか。",
+    "relatedTerms": [
+      "イベントバス",
+      "ルール",
+      "イベントパターン",
+      "スケジュール",
+      "Pipes"
+    ],
+    "references": [
+      {
+        "title": "Amazon EventBridge ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-step-functions",
+    "officialName": "AWS Step Functions",
+    "shortName": "AWS Step Functions",
+    "abbreviation": "Step Functions",
+    "category": "integration",
+    "oneLiner": "複数のサービスを連携させて業務ワークフローを可視化・自動化するサービス",
+    "description": "ステートマシンとしてワークフローを定義し、Lambda、ECS、SQS、SNS、DynamoDB などの処理を順序立てて実行・制御するサーバーレスオーケストレーションサービスです。分岐、並列処理、待機、リトライ、エラー処理を組み込めます。",
+    "keyFeatures": [
+      "ビジュアルなステートマシン定義（Amazon States Language）",
+      "分岐・並列・待機・リトライ・Catch によるエラー処理",
+      "Standard ワークフローと Express ワークフロー",
+      "企業向けの統合（AWS サービスや HTTP エンドポイントの呼び出し）"
+    ],
+    "useCases": [
+      "複数の Lambda やデータ処理を順序立てて実行するワークフロー",
+      "承認フローや注文処理などの業務プロセス自動化",
+      "長時間実行される処理の状態管理と再試行"
+    ],
+    "typicalArchitecture": "API Gateway → Step Functions → 複数の Lambda・ECS タスク・SQS を連携し、失敗時は Catch で通知、完了後に SNS で通知する構成が例です。",
+    "pricingModel": "Standard ワークフローは状態遷移数、Express ワークフローは実行回数・実行時間・メモリに応じた従量課金です。",
+    "similarServices": [
+      "amazon-eventbridge",
+      "amazon-sqs",
+      "aws-batch"
+    ],
+    "confusionPoints": [
+      "Step Functions はワークフローの順序や状態を管理するオーケストレーション、EventBridge はイベントのルーティング、SQS はキューによる疎結合が役割",
+      "Step Functions は単なるメッセージングサービスではなく、処理の流れと状態を明示的に制御する",
+      "Standard と Express は実行時間・起動方式・料金が異なるため用途で選ぶ"
+    ],
+    "clfFocus": "複数のサービスを連携させ、ワークフローとして自動化するサービスとして理解しているか。",
+    "saaFocus": "Standard と Express の選択、リトライ・エラー処理、コールバックパターン、他サービスとの統合を判断できるか。",
+    "relatedTerms": [
+      "ステートマシン",
+      "ワークフロー",
+      "状態遷移",
+      "Express ワークフロー",
+      "タスク"
+    ],
+    "references": [
+      {
+        "title": "AWS Step Functions デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-appflow",
+    "officialName": "Amazon AppFlow",
+    "shortName": "Amazon AppFlow",
+    "abbreviation": "AppFlow",
+    "category": "integration",
+    "oneLiner": "SaaS アプリケーションと AWS サービス間のデータ連携をコードなしで実現するサービス",
+    "description": "Salesforce、ServiceNow、Slack、Google Analytics などの SaaS と、S3、Redshift、Snowflake などのデータ先との間でデータを安全に転送・変換するマネージド統合サービスです。",
+    "keyFeatures": [
+      "SaaS コネクタと AWS サービス間のノーコード連携",
+      "スケジュール実行・イベント駆動・オンデマンドのフロー",
+      "フィールドマッピング、フィルタリング、検証などの簡易変換",
+      "プライベート接続と暗号化によるセキュリティ"
+    ],
+    "useCases": [
+      "Salesforce の CRM データを S3 データレイクへ定期連携",
+      "SaaS のイベントを契機に業務データを自動同期",
+      "ノーコードで部門横断のデータパイプラインを構築"
+    ],
+    "typicalArchitecture": "AppFlow フローで Salesforce のデータを S3 に転送し、Glue や Athena で分析する構成が代表的です。",
+    "pricingModel": "処理したデータ量と実行回数に応じた従量課金です。",
+    "similarServices": [
+      "aws-glue",
+      "amazon-data-firehose",
+      "aws-datasync"
+    ],
+    "confusionPoints": [
+      "AppFlow は SaaS と AWS のアプリケーション統合向け、Glue は ETL やデータカタログ、DataSync はファイルやオブジェクトの移行向け",
+      "AppFlow はノーコードに特化しており、複雑なデータ変換や大規模 ETL には Glue 等が適する",
+      "SaaS の種類によって利用可能なコネクタや機能に差がある"
+    ],
+    "clfFocus": "SaaS と AWS のデータ連携を簡易に実現する統合サービスとして理解しているか。",
+    "saaFocus": "AppFlow・Glue・DataSync・Firehose の役割の違いと、SaaS データ連携の要件での選定を判断できるか。",
+    "relatedTerms": [
+      "SaaS 統合",
+      "コネクタ",
+      "フロー",
+      "データ転送",
+      "ノーコード"
+    ],
+    "references": [
+      {
+        "title": "Amazon AppFlow ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-appsync",
+    "officialName": "AWS AppSync",
+    "shortName": "AWS AppSync",
+    "abbreviation": "AppSync",
+    "category": "integration",
+    "oneLiner": "GraphQL API とリアルタイムデータ同期をマネージドで提供するサービス",
+    "description": "アプリケーション向けの GraphQL API を構築し、DynamoDB、Lambda、HTTP などのデータソースへ接続するマネージドサービスです。WebSocket によるリアルタイムのサブスクリプションやオフライン同期も支援します。",
+    "keyFeatures": [
+      "マネージド GraphQL API とリゾルバー",
+      "リアルタイムサブスクリプション（WebSocket）",
+      "DynamoDB・Lambda・HTTP 等のデータソース統合",
+      "Cognito・IAM・API キー等による認証と細かな認可"
+    ],
+    "useCases": [
+      "モバイル・Web アプリ向けの GraphQL バックエンド",
+      "チャットや共同編集などのリアルタイム機能",
+      "複数データソースを集約する API レイヤー"
+    ],
+    "typicalArchitecture": "AppSync の GraphQL API から DynamoDB を直接解決し、Cognito で認証し、クライアントはサブスクリプションでリアルタイム更新を受信する構成が例です。",
+    "pricingModel": "クエリ・データ変更の操作数、リアルタイム接続時間、データ転送量に応じた従量課金です。",
+    "similarServices": [
+      "amazon-api-gateway",
+      "aws-lambda",
+      "amazon-cognito"
+    ],
+    "confusionPoints": [
+      "AppSync は GraphQL API 向け、API Gateway は REST/HTTP/WebSocket API 向け",
+      "AppSync はリアルタイム購読やオフライン同期の機能を持つが、すべてのユースケースで API Gateway の代替になるわけではない",
+      "スキーマ設計とリゾルバーの実装が必要で、単純な REST より学習コストがかかる場合がある"
+    ],
+    "clfFocus": "GraphQL API をマネージドで提供するサービスとして、API Gateway との違いを理解しているか。",
+    "saaFocus": "GraphQL の適用場面、リアルタイム要件、認証方式、DynamoDB 等との統合を判断できるか。",
+    "relatedTerms": [
+      "GraphQL",
+      "スキーマ",
+      "リゾルバー",
+      "サブスクリプション",
+      "リアルタイム API"
+    ],
+    "references": [
+      {
+        "title": "AWS AppSync デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-athena",
+    "officialName": "Amazon Athena",
+    "shortName": "Amazon Athena",
+    "abbreviation": "Athena",
+    "category": "analytics",
+    "oneLiner": "S3 のデータを標準 SQL で直接分析できるサーバーレスクエリサービス",
+    "description": "S3 に保存された CSV、JSON、Parquet などのデータを、サーバーを管理せずに標準 SQL でクエリできる分析サービスです。Glue Data Catalog と連携し、クエリごとにスキャンしたデータ量に基づいて課金されます。",
+    "keyFeatures": [
+      "サーバーレスでインフラ管理不要な SQL 分析",
+      "S3 上の多様なフォーマットとパーティションに対応",
+      "Glue Data Catalog との統合と連合クエリ",
+      "クエリ結果の S3 出力と BI ツール連携"
+    ],
+    "useCases": [
+      "S3 データレイク上のログやデータをアドホック分析",
+      "定期的な集計やレポート用クエリ",
+      "セキュリティログの調査・検索"
+    ],
+    "typicalArchitecture": "S3 にデータを保存し、Glue Crawler でカタログ化し、Athena で SQL クエリを実行して Quick Sight で可視化する構成が代表的です。",
+    "pricingModel": "クエリごとにスキャンしたデータ量に応じた従量課金です。パーティション分割や列指向フォーマットでスキャン量を削減できます。",
+    "similarServices": [
+      "amazon-redshift",
+      "aws-glue",
+      "amazon-emr"
+    ],
+    "confusionPoints": [
+      "Athena は S3 上のデータに直接クエリするサーバーレスサービスで、データを専用ストレージにロードする Redshift とは異なる",
+      "Athena は OLAP 分析向けであり、トランザクション処理向けの DB ではない",
+      "スキャン量課金のため、パーティションやファイル形式の最適化がコストに直結する"
+    ],
+    "clfFocus": "S3 のデータを SQL で分析できるサーバーレスクエリサービスとして理解しているか。",
+    "saaFocus": "スキャン量削減のためのパーティション・圧縮・列指向、Glue Data Catalog との連携、Redshift 等との使い分けを判断できるか。",
+    "relatedTerms": [
+      "サーバーレスクエリ",
+      "データレイク",
+      "Glue Data Catalog",
+      "パーティション",
+      "Parquet"
+    ],
+    "references": [
+      {
+        "title": "Amazon Athena ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-glue",
+    "officialName": "AWS Glue",
+    "shortName": "AWS Glue",
+    "abbreviation": "Glue",
+    "category": "analytics",
+    "oneLiner": "ETL とデータカタログをサーバーレスで提供するデータ統合サービス",
+    "description": "データの抽出・変換・ロード（ETL）をサーバーレスで実行し、データカタログでメタデータを一元管理するデータ統合サービスです。Crawler がデータソースを探索し、スキーマを自動検出します。",
+    "keyFeatures": [
+      "サーバーレス ETL ジョブ（Apache Spark ベース）",
+      "Glue Data Catalog と Crawler によるメタデータ管理",
+      "データ品質チェックとジョブのスケジューリング",
+      "ストリーミング ETL やノートブックによる開発"
+    ],
+    "useCases": [
+      "S3 や RDS のデータを変換してデータレイクへ取り込む ETL",
+      "Athena・Redshift の共通メタデータカタログの管理",
+      "定期的なデータ変換パイプラインの自動化"
+    ],
+    "typicalArchitecture": "Glue Crawler で S3 のデータをカタログ化し、Glue ETL ジョブで変換・クレンジングして Redshift へロードする構成が代表例です。",
+    "pricingModel": "ETL ジョブの実行時間（DPU 時間）、データカタログのリクエストや保管、対話型セッションの利用量に応じた従量課金です。",
+    "similarServices": [
+      "amazon-athena",
+      "amazon-data-firehose",
+      "amazon-emr"
+    ],
+    "confusionPoints": [
+      "Glue は ETL とデータカタログ、Athena はクエリ実行、EMR は Hadoop/Spark クラスタの管理サービス",
+      "Glue Data Catalog は Athena や Redshift Spectrum からも参照される共通のメタデータストア",
+      "Glue の ETL はサーバーレスだが、ジョブのチューニングや実行時間によるコスト管理は必要"
+    ],
+    "clfFocus": "ETL とデータカタログを提供するデータ統合サービスとして理解しているか。",
+    "saaFocus": "Glue Job・Crawler・Data Catalog の役割、Athena や Redshift との連携、コスト最適化を判断できるか。",
+    "relatedTerms": [
+      "ETL",
+      "Data Catalog",
+      "クローラー",
+      "Apache Spark",
+      "データ統合"
+    ],
+    "references": [
+      {
+        "title": "AWS Glue デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-kinesis-data-streams",
+    "officialName": "Amazon Kinesis Data Streams",
+    "shortName": "Amazon Kinesis Data Streams",
+    "abbreviation": "KDS",
+    "category": "analytics",
+    "oneLiner": "大量のストリーミングデータをリアルタイムに収集・処理するサービス",
+    "description": "クリックストリーム、ログ、IoT データなどの連続したデータをリアルタイムに取り込み、複数のコンシューマーが並行して処理できるストリームサービスです。データは指定した保持期間中、複数回読み取れます。",
+    "keyFeatures": [
+      "シャードまたはオンデマンドモードによるスケーリング",
+      "ストリーム内のデータ保持と複数コンシューマー",
+      "パーティションキーによる順序保証",
+      "KPL・KCL・Lambda・Firehose との統合"
+    ],
+    "useCases": [
+      "リアルタイムのログ・イベント収集と分析",
+      "IoT センサーデータの継続的な取り込み",
+      "クリックストリームのリアルタイム集計"
+    ],
+    "typicalArchitecture": "アプリケーションや IoT デバイスが Kinesis Data Streams にレコードを送信し、Lambda や Firehose、分析アプリが並行して処理する構成が代表的です。",
+    "pricingModel": "プロビジョンドモードではシャード時間と Put レコード単位、オンデマンドモードではストリーム時間とデータ量に応じた従量課金です。",
+    "similarServices": [
+      "amazon-data-firehose",
+      "amazon-sqs",
+      "amazon-redshift"
+    ],
+    "confusionPoints": [
+      "Kinesis Data Streams はデータを保持して複数コンシューマーが読み取れるストリーム、Firehose は配信先へ自動転送するサービス",
+      "SQS はメッセージを消費するとキューから削除されるが、Kinesis は保持期間内であれば複数回読み取れる",
+      "シャード数やパーティションキー設計がスループットと順序に影響する"
+    ],
+    "clfFocus": "リアルタイムのストリーミングデータを収集・処理するサービスとして理解しているか。",
+    "saaFocus": "シャード設計、オンデマンドモード、KCL による処理、Firehose との使い分け、SQS との違いを判断できるか。",
+    "relatedTerms": [
+      "ストリーム",
+      "シャード",
+      "パーティションキー",
+      "レコード",
+      "リアルタイム処理"
+    ],
+    "references": [
+      {
+        "title": "Amazon Kinesis Data Streams デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-data-firehose",
+    "officialName": "Amazon Data Firehose",
+    "shortName": "Amazon Data Firehose",
+    "abbreviation": "Firehose",
+    "category": "analytics",
+    "oneLiner": "ストリーミングデータを S3 や分析サービスへ自動配信するマネージドサービス",
+    "description": "Kinesis Data Streams や直接のレコードを、S3、Redshift、OpenSearch Service、Splunk などへほぼリアルタイムに配信するフルマネージドサービスです。以前は Amazon Kinesis Data Firehose と呼ばれていました。バッファリングや変換を自動的に行います。",
+    "keyFeatures": [
+      "配信先への自動バッファリングと配信",
+      "Lambda によるデータ変換とフォーマット変換",
+      "S3・Redshift・OpenSearch・Splunk 等への配信",
+      "シャード管理不要の自動スケーリング"
+    ],
+    "useCases": [
+      "リアルタイムログを S3 に集約して分析基盤へ連携",
+      "ストリームデータを Redshift にロードして集計",
+      "クリックストリームを OpenSearch に投入して検索可視化"
+    ],
+    "typicalArchitecture": "アプリケーション → Kinesis Data Streams → Firehose → S3（または Redshift/OpenSearch）の配信パイプラインが代表的です。",
+    "pricingModel": "取り込んだデータ量と配信先・変換処理に応じた従量課金です。",
+    "similarServices": [
+      "amazon-kinesis-data-streams",
+      "amazon-sqs",
+      "aws-glue"
+    ],
+    "confusionPoints": [
+      "Firehose は配信先へのロードに特化しており、複数コンシューマーが保持データを何度も読み取る用途は Kinesis Data Streams が適する",
+      "Firehose はストリーム内でデータを保持し続けるデータベースではなく、配信バッファを持つ",
+      "Firehose の変換は簡易な Lambda 変換やフォーマット変換であり、複雑な ETL には Glue 等を使う"
+    ],
+    "clfFocus": "ストリーミングデータを保存先や分析サービスへ自動配信するサービスとして理解しているか。",
+    "saaFocus": "Kinesis Data Streams との役割分担、バッファ設定、変換、配信先選択を判断できるか。",
+    "relatedTerms": [
+      "ストリーミング配信",
+      "バッファリング",
+      "配信ストリーム",
+      "データ変換",
+      "Kinesis Data Firehose"
+    ],
+    "references": [
+      {
+        "title": "Amazon Data Firehose デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-emr",
+    "officialName": "Amazon EMR",
+    "shortName": "Amazon EMR",
+    "abbreviation": "EMR",
+    "category": "analytics",
+    "oneLiner": "Hadoop や Spark などのビッグデータ処理をマネージドクラスタで実行するサービス",
+    "description": "Apache Hadoop、Spark、Hive、Presto などの分散処理フレームワークを実行するクラスタをマネージドで構築・管理するサービスです。大規模なデータ変換や分析を効率的に実行できます。",
+    "keyFeatures": [
+      "Spark・Hadoop・Hive 等のマネージドクラスタ",
+      "EC2、EKS、サーバーレスでの実行オプション",
+      "ステップ実行・クラスタの自動スケーリング",
+      "Spot インスタンス活用によるコスト削減"
+    ],
+    "useCases": [
+      "大規模データのバッチ ETL やログ分析",
+      "Spark による機械学習向けのデータ前処理",
+      "既存の Hadoop/Spark ジョブのクラウド移行"
+    ],
+    "typicalArchitecture": "S3 のデータを入力に EMR クラスタで Spark ジョブを実行し、結果を S3 や Redshift に書き出す一時クラスタ構成が代表的です。",
+    "pricingModel": "EMR のクラスタ料金（インスタンス時間等）に加え、基盤の EC2 や EBS、S3 などの利用料金がかかります。",
+    "similarServices": [
+      "aws-glue",
+      "amazon-athena",
+      "amazon-redshift"
+    ],
+    "confusionPoints": [
+      "EMR はクラスタを管理して Spark/Hadoop 等を実行するサービス、Glue はサーバーレス ETL、Athena はサーバーレス SQL クエリ",
+      "EMR はクラスタのサイズやインスタンスを利用者が設計する必要があり、サーバーレスオプションもあるが運用知識が求められる",
+      "大規模データ処理では一時クラスタを起動・終了する運用や Spot 活用がコストに影響する"
+    ],
+    "clfFocus": "大規模なビッグデータ処理を実行するマネージドクラスタサービスとして理解しているか。",
+    "saaFocus": "EMR・Glue・Athena の役割とコスト特性、Spot や自動スケーリング、一時クラスタ設計を判断できるか。",
+    "relatedTerms": [
+      "Apache Spark",
+      "Hadoop",
+      "Hive",
+      "ビッグデータ",
+      "一時クラスタ"
+    ],
+    "references": [
+      {
+        "title": "Amazon EMR 管理ガイド",
+        "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-quicksight",
+    "officialName": "Amazon Quick Sight",
+    "shortName": "Amazon Quick Sight",
+    "abbreviation": "Quick Sight",
+    "category": "analytics",
+    "oneLiner": "クラウドベースの BI ダッシュボードと可視化を提供するサービス",
+    "description": "S3、Redshift、Athena、RDS などのデータに接続し、対話型のダッシュボードやレポートを作成できるサーバーレスのビジネスインテリジェンス（BI）サービスです。SPICE によるインメモリ高速化や埋め込み分析も可能です。",
+    "keyFeatures": [
+      "サーバーレスな BI ダッシュボードと可視化",
+      "SPICE インメモリエンジンによる高速分析",
+      "ML Insights による予測や異常検出",
+      "アプリケーションへの埋め込み分析とユーザー管理"
+    ],
+    "useCases": [
+      "経営層や現場向けの KPI ダッシュボード",
+      "部門横断のデータ分析とレポート共有",
+      "SaaS への分析機能の埋め込み"
+    ],
+    "typicalArchitecture": "S3 のデータを Athena でクエリし、Quick Sight のデータセットとして SPICE に取り込み、ダッシュボードで可視化する構成が代表例です。",
+    "pricingModel": "作成者・読者のユーザー課金、SPICE 容量、追加機能に応じた料金です。",
+    "similarServices": [
+      "amazon-athena",
+      "amazon-redshift",
+      "amazon-opensearch-service"
+    ],
+    "confusionPoints": [
+      "Quick Sight は可視化・BI ツールであり、データの保存や大規模な ETL を行うサービスではない",
+      "Athena は SQL クエリエンジン、Quick Sight はその結果を分析・可視化するフロントエンド",
+      "SPICE に取り込むと高速だが、データの更新頻度や容量に注意が必要"
+    ],
+    "clfFocus": "データを可視化しダッシュボードを作成する BI サービスとして理解しているか。",
+    "saaFocus": "分析パイプラインにおける Quick Sight の位置づけ、SPICE や埋め込みの使いどころを判断できるか。",
+    "relatedTerms": [
+      "BI",
+      "ダッシュボード",
+      "SPICE",
+      "可視化",
+      "埋め込み分析"
+    ],
+    "references": [
+      {
+        "title": "Amazon Quick Sight ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-dms",
+    "officialName": "AWS Database Migration Service",
+    "shortName": "AWS DMS",
+    "abbreviation": "DMS",
+    "category": "migration",
+    "oneLiner": "データベースを安全に移行・レプリケーションするマネージドサービス",
+    "description": "オンプレミスや他のクラウドのデータベースから AWS 上のデータベースへ、あるいはデータベース間でデータを移行するサービスです。移行中もソースデータベースを稼働させたまま継続的なレプリケーションが可能です。",
+    "keyFeatures": [
+      "同種・異種データベース間の移行",
+      "変更データキャプチャ（CDC）による継続レプリケーション",
+      "スキーマ変換を支援する DMS Schema Conversion",
+      "複数の商用・オープンソース DB エンジンに対応"
+    ],
+    "useCases": [
+      "オンプレミスの Oracle や SQL Server から Aurora 等への移行",
+      "本番 DB を停止せずに AWS へ移行",
+      "データレイクやデータウェアハウスへのデータレプリケーション"
+    ],
+    "typicalArchitecture": "DMS レプリケーションインスタンスがソース DB とターゲット DB の間に立ち、フルロード後に CDC で差分を継続的に複製し、カットオーバーで切り替える構成が定番です。",
+    "pricingModel": "レプリケーションインスタンスの時間課金とストレージ料金です。ソース・ターゲットのデータベースや追加のデータ転送には別途料金がかかる場合があります。",
+    "similarServices": [
+      "aws-datasync",
+      "aws-snow-family",
+      "aws-application-migration-service"
+    ],
+    "confusionPoints": [
+      "DMS はデータベースのデータ移行、DataSync はファイルやオブジェクトストレージの移行",
+      "DMS はデータベースの移行を支援するが、アプリケーションコードの変換や全自動の移行を保証するものではない",
+      "異種移行ではスキーマ変換とテストが必要であり、CDC の設定も考慮する"
+    ],
+    "clfFocus": "データベースをクラウドへ移行・レプリケーションするサービスとして理解しているか。",
+    "saaFocus": "同種・異種移行、CDC、DMS Schema Conversion、カットオーバー設計、Snowball 等との組み合わせを判断できるか。",
+    "relatedTerms": [
+      "データベース移行",
+      "CDC",
+      "レプリケーションインスタンス",
+      "スキーマ変換",
+      "カットオーバー"
+    ],
+    "references": [
+      {
+        "title": "AWS DMS ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-datasync",
+    "officialName": "AWS DataSync",
+    "shortName": "AWS DataSync",
+    "abbreviation": "DataSync",
+    "category": "migration",
+    "oneLiner": "オンプレミスや他ストレージと AWS 間でファイル・オブジェクトを高速移行するサービス",
+    "description": "オンプレミスの NFS/SMB ファイルサーバーや HDFS、オブジェクトストレージと、AWS の S3、EFS、FSx などの間でデータを効率的に転送・同期するオンライン移行サービスです。",
+    "keyFeatures": [
+      "オンプレミスと AWS ストレージ間の高速なオンライン転送",
+      "増分転送とスケジュール実行",
+      "データ検証とメタデータの保持",
+      "DataSync エージェント（VM・ハイパーバイザー・EC2 など）による転送"
+    ],
+    "useCases": [
+      "オンプレミスファイルサーバーの EFS や FSx への移行",
+      "S3 への定期的なデータ転送とレプリケーション",
+      "他クラウドのオブジェクトストレージから S3 への移行"
+    ],
+    "typicalArchitecture": "オンプレミスに DataSync エージェントを配置し、NFS サーバーから EFS や S3 へ定期的に転送・検証する構成が代表的です。",
+    "pricingModel": "転送したデータ量に応じた従量課金です。DataSync エージェント用のコンピュートや AWS ストレージの料金は別途かかります。",
+    "similarServices": [
+      "aws-storage-gateway",
+      "aws-snow-family",
+      "aws-transfer-family"
+    ],
+    "confusionPoints": [
+      "DataSync はオンラインでのファイル・オブジェクト移行、Snow ファミリーはオフライン物理デバイスでの大容量移行",
+      "DataSync はデータベースの論理移行向けではなく、DMS と役割が異なる",
+      "Storage Gateway は継続的なハイブリッド利用、DataSync は移行・同期タスクに向く"
+    ],
+    "clfFocus": "オンラインでファイルやオブジェクトデータを AWS へ移行するサービスとして理解しているか。",
+    "saaFocus": "DataSync・Storage Gateway・Snow ファミリー・DMS の使い分けと、移行方式（オンライン/オフライン）を判断できるか。",
+    "relatedTerms": [
+      "データ移行",
+      "NFS",
+      "SMB",
+      "増分転送",
+      "DataSync エージェント"
+    ],
+    "references": [
+      {
+        "title": "AWS DataSync ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-snow-family",
+    "officialName": "AWS Snow Family",
+    "shortName": "AWS Snow Family",
+    "abbreviation": "Snow",
+    "category": "migration",
+    "oneLiner": "物理デバイスを使って大量データをオフラインで移行するサービス群（Snowball Edge は新規顧客受付終了）",
+    "description": "ネットワーク転送では時間がかかる大量のデータを、物理デバイスに格納して AWS に送付するオフライン移行サービス群です。Snowball Edge は新規顧客の受け付けを終了しています。既存の Snowball Edge 利用者向けにはデバイスによる移行が継続し、新規の大容量移行では AWS Data Transfer Terminal や AWS DataSync などの現行手段を検討します。",
+    "keyFeatures": [
+      "既存利用者向けの Snowball Edge によるオフラインでの大容量データ移行",
+      "デバイスの暗号化と安全な返送・取り込み",
+      "エッジコンピューティングでのデータ処理",
+      "データ移行の進捗を管理する Snow 管理ツール"
+    ],
+    "useCases": [
+      "既存の Snowball Edge 利用者による数百 TB〜PB 級のデータ移行",
+      "工場や船舶など接続が不安定な拠点でのデータ収集",
+      "データセンター閉鎖に伴う大容量データの退避"
+    ],
+    "typicalArchitecture": "既存の Snowball Edge 利用者がオンプレミスでデバイスにデータをコピーし、AWS へ送付して S3 バケットにインポートする流れが代表例です。新規の移行では AWS DataSync や AWS Data Transfer Terminal などの現行手段を確認します。",
+    "pricingModel": "デバイスの利用期間とデータ転送・処理に応じた料金で、デバイスの送料等も含む体系です。",
+    "similarServices": [
+      "aws-datasync",
+      "aws-storage-gateway",
+      "aws-dms"
+    ],
+    "confusionPoints": [
+      "Snow Family はオフライン物理デバイス移行、DataSync はオンライン転送",
+      "Snowball Edge は新規顧客の受け付けを終了している",
+      "新規のオフライン移行を検討する場合は AWS Data Transfer Terminal などの現行手段を確認する"
+    ],
+    "clfFocus": "大量データを物理デバイスでオフライン移行するサービス群として理解しつつ、Snowball Edge の新規受付終了も把握しているか。",
+    "saaFocus": "DataSync との選択基準（帯域・データ量・時間）、エッジ用途、Snowball Edge の新規受付終了と現行の代替手段を判断できるか。",
+    "relatedTerms": [
+      "Snowball Edge",
+      "オフライン移行",
+      "エッジコンピューティング",
+      "物理デバイス",
+      "AWS Data Transfer Terminal"
+    ],
+    "references": [
+      {
+        "title": "AWS Snow Family デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-transfer-family",
+    "officialName": "AWS Transfer Family",
+    "shortName": "AWS Transfer Family",
+    "abbreviation": "Transfer Family",
+    "category": "migration",
+    "oneLiner": "SFTP・FTPS・FTP・AS2 のマネージドエンドポイントで S3 や EFS と連携するサービス",
+    "description": "既存の SFTP、FTPS、FTP、AS2 クライアントから S3 や EFS へファイルを送受信できるマネージドファイル転送サービスです。サーバーの構築やスケーリングをせずに、セキュアなファイル交換環境を提供します。",
+    "keyFeatures": [
+      "SFTP・FTPS・FTP・AS2 のマネージドエンドポイント",
+      "S3 や EFS との直接連携",
+      "IAM やサービス管理 ID によるユーザー認証",
+      "既存のクライアントやパートナーとの共用",
+      "高可用性と自動スケーリング"
+    ],
+    "useCases": [
+      "取引先との安全なファイル交換基盤",
+      "既存の SFTP サーバーをマネージドサービスへ移行",
+      "EDI や業務データを S3 へ自動連携"
+    ],
+    "typicalArchitecture": "取引先が SFTP で Transfer Family のエンドポイントへ接続し、IAM ロールを通じて S3 バケットへファイルをアップロード・ダウンロードする構成が代表例です。",
+    "pricingModel": "エンドポイントの時間課金と、転送したデータ量に応じた従量課金です。",
+    "similarServices": [
+      "aws-datasync",
+      "amazon-efs",
+      "amazon-s3"
+    ],
+    "confusionPoints": [
+      "Transfer Family はプロトコルエンドポイントをマネージドで提供するもので、バックエンドの S3/EFS にデータを保存する",
+      "DataSync はサーバー間のデータ移行・同期、Transfer Family は既存のファイル転送プロトコルによるクライアント接続",
+      "SFTP/FTPS/FTP/AS2 ごとに利用可能な機能や設定が異なる"
+    ],
+    "clfFocus": "既存のファイル転送プロトコルを使って S3 等へ安全にファイルを授受できるサービスとして理解しているか。",
+    "saaFocus": "Transfer Family と DataSync・Storage Gateway の違い、認証方式、パートナー連携の設計を判断できるか。",
+    "relatedTerms": [
+      "SFTP",
+      "FTPS",
+      "AS2",
+      "ファイル転送",
+      "マネージドエンドポイント"
+    ],
+    "references": [
+      {
+        "title": "AWS Transfer Family ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-application-migration-service",
+    "officialName": "AWS Application Migration Service",
+    "shortName": "AWS Application Migration Service",
+    "abbreviation": "AWS MGN",
+    "category": "migration",
+    "oneLiner": "既存サーバーを AWS の EC2 へリホスト移行するサービス",
+    "description": "オンプレミスや他のクラウドにある物理・仮想サーバーを、継続的なブロックレプリケーションで AWS の EC2 インスタンスへ移行するサービスです。以前は CloudEndure Migration として提供されていました。一般的にリフト＆シフト（Rehost）移行に使われます。",
+    "keyFeatures": [
+      "継続的なブロックレプリケーションによる移行",
+      "自動で EC2 へ変換しテスト起動が可能",
+      "移行ウィンドウを短縮しカットオーバーを容易に",
+      "幅広い OS とサーバー環境に対応"
+    ],
+    "useCases": [
+      "オンプレミスの業務サーバーを EC2 へリホスト移行",
+      "大規模なデータセンター移行プロジェクトの効率化",
+      "テスト移行と本番カットオーバーの反復"
+    ],
+    "typicalArchitecture": "移行対象サーバーにエージェントを導入してステージング領域へ継続レプリケーションし、テストインスタンスで検証後に本番 EC2 へカットオーバーする構成が代表的です。",
+    "pricingModel": "移行対象サーバーのステージングリソース（EBS 等）と、テスト・本番で起動する EC2 等の利用料金に基づきます。",
+    "similarServices": [
+      "aws-elastic-disaster-recovery",
+      "aws-dms",
+      "aws-datasync"
+    ],
+    "confusionPoints": [
+      "MGN はサーバー移行（Rehost）向け、DRS は災害対策（DR）向けで目的が異なる",
+      "MGN はアプリケーションの依存関係やコード変換を自動化するわけではない",
+      "データベース移行には DMS 等を併用するのが一般的"
+    ],
+    "clfFocus": "サーバーを AWS へ移行するリフト＆シフト向けのサービスとして理解しているか。",
+    "saaFocus": "移行戦略（Rehost 等）における MGN と DMS・DataSync の分担、カットオーバー計画を判断できるか。",
+    "relatedTerms": [
+      "リフト＆シフト",
+      "Rehost",
+      "カットオーバー",
+      "レプリケーションエージェント",
+      "移行"
+    ],
+    "references": [
+      {
+        "title": "AWS Application Migration Service ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/mgn/latest/ug/what-is-mgn.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-bedrock",
+    "officialName": "Amazon Bedrock",
+    "shortName": "Amazon Bedrock",
+    "abbreviation": "Bedrock",
+    "category": "ml",
+    "oneLiner": "複数の基盤モデルを API 経由で利用できるマネージド生成 AI サービス",
+    "description": "複数のプロバイダーの基盤モデル（FM）を、インフラ管理なしで API から利用できるフルマネージドの生成 AI サービスです。RAG のための Knowledge Bases、エージェント構築、ガードレールなどの機能も提供します。",
+    "keyFeatures": [
+      "複数の基盤モデルを統一 API で利用",
+      "Knowledge Bases による RAG 構築",
+      "Agents と Guardrails によるアプリケーション制御",
+      "VPC エンドポイントやプライベート接続、IAM によるアクセス制御"
+    ],
+    "useCases": [
+      "社内文書を検索して回答する生成 AI アシスタント",
+      "テキスト生成・要約・チャットボット",
+      "画像生成やエージェント型の業務自動化"
+    ],
+    "typicalArchitecture": "社内データを S3 に置き、Bedrock Knowledge Bases でベクトル検索の RAG を構成し、Lambda や API Gateway 経由でアプリへ組み込む構成が代表的です。",
+    "pricingModel": "モデルごとの入力・出力トークン数に応じた従量課金や、プロビジョンドスループット、追加機能の利用量に応じた課金です。",
+    "similarServices": [
+      "amazon-sagemaker",
+      "amazon-comprehend",
+      "amazon-textract"
+    ],
+    "confusionPoints": [
+      "Bedrock は既存の基盤モデルを利用するサービス、SageMaker AI はモデルの構築・学習・デプロイのためのプラットフォーム",
+      "Bedrock はサーバー管理不要で生成 AI を組み込む用途に強く、独自モデルの大規模学習には SageMaker AI 等が適する",
+      "利用できるモデルや機能はリージョンにより異なる場合がある"
+    ],
+    "clfFocus": "生成 AI の基盤モデルをマネージドで利用できるサービスとして理解しているか。",
+    "saaFocus": "Bedrock と SageMaker AI の使い分け、RAG 構成、Guardrails やプライベート接続の設計を判断できるか。",
+    "relatedTerms": [
+      "基盤モデル",
+      "生成 AI",
+      "RAG",
+      "Knowledge Bases",
+      "Guardrails"
+    ],
+    "references": [
+      {
+        "title": "Amazon Bedrock ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-sagemaker",
+    "officialName": "Amazon SageMaker AI",
+    "shortName": "Amazon SageMaker AI",
+    "abbreviation": "SageMaker AI",
+    "category": "ml",
+    "oneLiner": "機械学習モデルの構築・学習・デプロイを一貫して支援するプラットフォーム",
+    "description": "データの準備からモデルの学習、チューニング、デプロイ、モニタリングまで、機械学習のライフサイクル全体を支援するマネージドサービスです。ノートブック、学習ジョブ、推論エンドポイント、パイプラインなどの機能を提供します。",
+    "keyFeatures": [
+      "SageMaker AI Studio などの開発環境とノートブック",
+      "分散学習やハイパーパラメータチューニング",
+      "リアルタイム・バッチ・サーバーレス推論",
+      "SageMaker AI Pipelines や Model Monitor による MLOps"
+    ],
+    "useCases": [
+      "独自の機械学習モデルの学習と推論 API の提供",
+      "大規模データでのモデル開発と実験管理",
+      "本番環境でのモデル監視と再学習パイプライン"
+    ],
+    "typicalArchitecture": "S3 の学習データを SageMaker AI の学習ジョブで学習し、モデルをエンドポイントまたはサーバーレス推論で公開し、CloudWatch で監視する構成が代表的です。",
+    "pricingModel": "ノートブック・学習・推論に使用したコンピュートインスタンスの時間課金と、ストレージ等の利用料金です。",
+    "similarServices": [
+      "amazon-bedrock",
+      "aws-lambda",
+      "amazon-emr"
+    ],
+    "confusionPoints": [
+      "SageMaker AI はモデル開発・学習・推論の総合プラットフォーム、Bedrock は既存の基盤モデルを API で利用するサービス",
+      "SageMaker AI は ML に特化しており、単なるアプリケーションサーバーや一般的な ETL サービスではない",
+      "フルマネージドだが、インスタンス選択やコスト管理、モデルの設計は利用者の責任範囲"
+    ],
+    "clfFocus": "機械学習モデルの構築・学習・デプロイを支援するサービスとして理解しているか。",
+    "saaFocus": "SageMaker AI の学習・推論オプション、Bedrock との使い分け、コスト最適化と MLOps の構成を判断できるか。",
+    "relatedTerms": [
+      "機械学習",
+      "学習ジョブ",
+      "推論エンドポイント",
+      "SageMaker AI Studio",
+      "MLOps"
+    ],
+    "references": [
+      {
+        "title": "Amazon SageMaker AI デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-rekognition",
+    "officialName": "Amazon Rekognition",
+    "shortName": "Amazon Rekognition",
+    "abbreviation": "Rekognition",
+    "category": "ml",
+    "oneLiner": "画像・動画から物体や顔、テキストなどを自動検出する画像分析サービス",
+    "description": "ディープラーニングを活用して、画像や動画内の物体、シーン、顔、テキスト、不適切なコンテンツなどを検出するマネージドサービスです。事前の機械学習の知識なしで画像・動画分析を組み込めます。",
+    "keyFeatures": [
+      "物体・シーン・有名人のラベル検出",
+      "顔検出・顔比較・顔検索",
+      "画像からのテキスト検出と不適切コンテンツの検出",
+      "カスタムラベルや動画分析への対応"
+    ],
+    "useCases": [
+      "メディアライブラリの自動タグ付けと検索",
+      "本人確認やアクセス制御での顔認証（法令・プライバシー配慮が必要）",
+      "ユーザー投稿画像のモデレーション"
+    ],
+    "typicalArchitecture": "S3 にアップロードされた画像を Lambda が Rekognition で分析し、ラベルを DynamoDB に保存して検索可能にする構成が例です。",
+    "pricingModel": "分析した画像・動画の枚数や処理時間、追加機能に応じた従量課金です。",
+    "similarServices": [
+      "amazon-comprehend",
+      "amazon-textract",
+      "amazon-sagemaker"
+    ],
+    "confusionPoints": [
+      "Rekognition は画像・動画の分析、Comprehend はテキストの自然言語処理、Textract は文書からのテキスト・表抽出",
+      "顔認識機能の利用にはプライバシーや法令上の配慮が必要",
+      "独自の画像分類モデルが必要な場合は SageMaker AI や Rekognition Custom Labels 等を検討する"
+    ],
+    "clfFocus": "画像・動画分析を提供する AI サービスとして、用途と代表的な機能を理解しているか。",
+    "saaFocus": "画像・動画処理の要件で Rekognition と SageMaker AI のどちらを使うか、プライバシー要件を判断できるか。",
+    "relatedTerms": [
+      "画像認識",
+      "物体検出",
+      "顔検出",
+      "動画分析",
+      "コンテンツモデレーション"
+    ],
+    "references": [
+      {
+        "title": "Amazon Rekognition デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-comprehend",
+    "officialName": "Amazon Comprehend",
+    "shortName": "Amazon Comprehend",
+    "abbreviation": "Comprehend",
+    "category": "ml",
+    "oneLiner": "テキストから感情・エンティティ・言語などを抽出する自然言語処理サービス",
+    "description": "機械学習を使ってテキストの内容を分析する自然言語処理（NLP）サービスです。感情分析、固有表現抽出、キーフレーズ抽出、言語検出、個人情報の検出などを API で提供します。",
+    "keyFeatures": [
+      "感情分析とキーフレーズ抽出",
+      "人名・組織名などのエンティティ抽出",
+      "言語検出と構文解析",
+      "カスタム分類・カスタムエンティティと PII 検出"
+    ],
+    "useCases": [
+      "カスタマーレビューや問い合わせの感情分析",
+      "文書やニュースからの固有表現抽出と分類",
+      "多言語テキストの言語判定や PII 検出"
+    ],
+    "typicalArchitecture": "S3 に蓄積した問い合わせログを Comprehend で感情分類し、結果を Athena や Quick Sight で分析する構成が例です。",
+    "pricingModel": "処理したテキストの文字数（単位あたり）と、カスタムモデルや追加機能に応じた従量課金です。",
+    "similarServices": [
+      "amazon-textract",
+      "amazon-rekognition",
+      "amazon-bedrock"
+    ],
+    "confusionPoints": [
+      "Comprehend はテキストの意味解析、Textract は画像・PDF からの文字抽出（OCR）、Rekognition は画像・動画分析",
+      "Comprehend はルールベースではなく機械学習による NLP サービス",
+      "生成 AI のような自由な文章生成を行うサービスではない"
+    ],
+    "clfFocus": "自然言語処理を提供する AI サービスとして、テキスト分析の用途を理解しているか。",
+    "saaFocus": "テキスト分析・文書処理の組み合わせで Comprehend・Textract・Bedrock を使い分けられるか。",
+    "relatedTerms": [
+      "自然言語処理",
+      "感情分析",
+      "固有表現抽出",
+      "PII",
+      "NLP"
+    ],
+    "references": [
+      {
+        "title": "Amazon Comprehend デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-polly",
+    "officialName": "Amazon Polly",
+    "shortName": "Amazon Polly",
+    "abbreviation": "Polly",
+    "category": "ml",
+    "oneLiner": "テキストを自然な音声に変換する音声合成（TTS）サービス",
+    "description": "入力したテキストを自然な発話音声に変換する音声合成サービスです。多言語・多声種の音声を提供し、リアルタイム配信や音声ファイルの生成に利用できます。",
+    "keyFeatures": [
+      "テキスト読み上げ（TTS）と多言語・多声種",
+      "SSML による発音や抑揚の制御",
+      "ニューラル音声やストリーミング配信",
+      "音声ファイル（MP3 等）の生成"
+    ],
+    "useCases": [
+      "音声ガイドや読み上げアプリの音声生成",
+      "eラーニングや動画コンテンツのナレーション",
+      "IVR やアクセシビリティ機能の読み上げ"
+    ],
+    "typicalArchitecture": "アプリケーションから Polly API でテキストを音声に変換し、S3 に MP3 を保存して CloudFront 経由で配信する構成が例です。",
+    "pricingModel": "変換したテキストの文字数（音声タイプ別）に応じた従量課金です。",
+    "similarServices": [
+      "amazon-comprehend",
+      "amazon-textract",
+      "amazon-bedrock"
+    ],
+    "confusionPoints": [
+      "Polly はテキスト→音声の音声合成、Transcribe は音声→テキストの音声認識であり逆方向",
+      "Polly は主に読み上げ音声の生成に使われ、双方向の会話エージェント機能を単体で提供するものではない",
+      "音声タイプや言語によって利用可能な声質や料金が異なる"
+    ],
+    "clfFocus": "テキストを音声に変換するサービスとして、Transcribe 等との違いを理解しているか。",
+    "saaFocus": "音声処理パイプラインで Polly と Transcribe・Comprehend をどう組み合わせるかを判断できるか。",
+    "relatedTerms": [
+      "音声合成",
+      "TTS",
+      "SSML",
+      "ニューラル音声",
+      "読み上げ"
+    ],
+    "references": [
+      {
+        "title": "Amazon Polly デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "amazon-textract",
+    "officialName": "Amazon Textract",
+    "shortName": "Amazon Textract",
+    "abbreviation": "Textract",
+    "category": "ml",
+    "oneLiner": "スキャン文書や画像からテキスト・表・フォームを自動抽出する OCR サービス",
+    "description": "スキャンした書類や PDF、画像から印刷されたテキストや手書き文字、表、フォームの項目と値を機械学習で抽出するサービスです。単純な OCR を超えて、文書構造を理解したデータ化ができます。",
+    "keyFeatures": [
+      "印刷・手書き文字のテキスト抽出",
+      "表やフォームのキーと値の抽出",
+      "クエリによる特定項目の抽出と署名検出",
+      "分析・ID 文書処理のための専用 API"
+    ],
+    "useCases": [
+      "請求書や領収書のデータ化と業務自動化",
+      "身分証明書や申請書の情報抽出",
+      "アーカイブ文書のデジタル化と検索可能化"
+    ],
+    "typicalArchitecture": "S3 に投入された PDF を Lambda が Textract で解析し、抽出結果を DynamoDB や A2I 等で確認・修正する構成が例です。",
+    "pricingModel": "処理したページ数と利用した機能（テキスト、表、フォーム、クエリ等）に応じた従量課金です。",
+    "similarServices": [
+      "amazon-comprehend",
+      "amazon-rekognition",
+      "amazon-bedrock"
+    ],
+    "confusionPoints": [
+      "Textract は文書画像からのテキスト・構造抽出、Comprehend は抽出済みテキストの意味解析",
+      "Textract は汎用の画像理解や生成 AI サービスではなく、文書処理に特化している",
+      "手書きやレイアウトの複雑さによって精度が変わるため、確認フローを組み合わせる設計が重要"
+    ],
+    "clfFocus": "文書や画像からテキストや表を抽出する AI サービスとして理解しているか。",
+    "saaFocus": "文書処理ワークフローで Textract と Comprehend・Bedrock・Lambda をどう組み合わせるかを判断できるか。",
+    "relatedTerms": [
+      "OCR",
+      "文書抽出",
+      "フォーム",
+      "表",
+      "手書き文字"
+    ],
+    "references": [
+      {
+        "title": "Amazon Textract デベロッパーガイド",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-cost-explorer",
+    "officialName": "AWS Cost Explorer",
+    "shortName": "AWS Cost Explorer",
+    "abbreviation": "Cost Explorer",
+    "category": "cost",
+    "oneLiner": "AWS の利用料金と使用量を可視化・分析・予測するサービス",
+    "description": "AWS のコストと使用量をグラフや表で可視化し、サービス・アカウント・タグ・リージョンなどでフィルタやグループ化して分析できるコスト管理サービスです。将来のコスト予測や Savings Plans・リザーブドインスタンスの推奨も提供します。",
+    "keyFeatures": [
+      "コストと使用量の可視化とフィルタ・グループ化",
+      "コストの予測と異常検出",
+      "Savings Plans・リザーブドインスタンスの推奨",
+      "Cost and Usage Report との連携"
+    ],
+    "useCases": [
+      "月次コストの内訳分析と原因調査",
+      "サービス別・タグ別のコスト配分の確認",
+      "将来のコスト予測と削減計画の立案"
+    ],
+    "typicalArchitecture": "Organizations の一括請求と連携し、Cost Explorer でタグ別・アカウント別にコストを分析し、Budgets で予算監視を行う運用が例です。",
+    "pricingModel": "Cost Explorer の基本的な利用は無料で、API 経由の一部の高度な機能にはリクエスト単位の料金がかかります。",
+    "similarServices": [
+      "aws-budgets",
+      "aws-pricing-calculator",
+      "aws-compute-optimizer"
+    ],
+    "confusionPoints": [
+      "Cost Explorer は分析・可視化、Budgets は予算設定とアラート、Pricing Calculator は構築前の試算",
+      "Cost Explorer は実際の利用実績を分析するもので、事前見積もりには向かない",
+      "タグ別に分析するにはリソースへのタグ付けとコスト配分タグの有効化が必要"
+    ],
+    "clfFocus": "AWS のコストと使用量を可視化・分析するサービスとして理解しているか。",
+    "saaFocus": "コスト最適化のための可視化、タグ配分、RI/SP 推奨、予測の活用を判断できるか。",
+    "relatedTerms": [
+      "コスト管理",
+      "コスト配分タグ",
+      "コスト予測",
+      "Savings Plans 推奨"
+    ],
+    "references": [
+      {
+        "title": "AWS Cost Explorer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-budgets",
+    "officialName": "AWS Budgets",
+    "shortName": "AWS Budgets",
+    "abbreviation": "Budgets",
+    "category": "cost",
+    "oneLiner": "コストや使用量の予算を設定し、しきい値超過を通知するサービス",
+    "description": "月間コスト、使用量、Savings Plans やリザーブドインスタンスのカバレッジ・利用率などに対して予算を設定し、しきい値を超えた場合や見込み超過時に通知できるサービスです。予算アクションによる自動対応も可能です。",
+    "keyFeatures": [
+      "コスト・使用量・RI/SP カバレッジ等の予算設定",
+      "メール・SNS によるアラート通知",
+      "予算アクションによる自動対応（IAM ポリシー付与等）",
+      "Organizations との連携と予算レポート"
+    ],
+    "useCases": [
+      "月次予算の超過防止と関係者への通知",
+      "サービス別のコスト上限監視",
+      "Savings Plans 利用率の低下検知"
+    ],
+    "typicalArchitecture": "サービス別・タグ別の予算を設定し、80%・100% などのしきい値で SNS 通知し、必要に応じて予算アクションでリソース制限を行う構成が例です。",
+    "pricingModel": "予算の作成・監視は無料です。アクション付き予算は最初の 2 つまで無料で、3 つ目以降は予算アクション付き予算として日額の料金がかかります。",
+    "similarServices": [
+      "aws-cost-explorer",
+      "aws-pricing-calculator",
+      "aws-trusted-advisor"
+    ],
+    "confusionPoints": [
+      "Budgets は監視・通知・アクションが中心で、コストの詳細分析は Cost Explorer を使う",
+      "Budgets は実際のコストや使用量に対する措置であり、静的見積もりには Pricing Calculator を使う",
+      "予算アラートは通知の仕組みであり、リソースを自動停止するデフォルト機能はない（予算アクションで別途設定）"
+    ],
+    "clfFocus": "予算を設定し、しきい値超過を通知するコスト管理サービスとして理解しているか。",
+    "saaFocus": "コストガバナンスにおける Budgets・Cost Explorer・予算アクションの活用を判断できるか。",
+    "relatedTerms": [
+      "予算",
+      "しきい値",
+      "アラート",
+      "予算アクション",
+      "コスト管理"
+    ],
+    "references": [
+      {
+        "title": "AWS Budgets ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-pricing-calculator",
+    "officialName": "AWS Pricing Calculator",
+    "shortName": "AWS Pricing Calculator",
+    "abbreviation": "Pricing Calculator",
+    "category": "cost",
+    "oneLiner": "AWS の構成にかかる費用を事前に見積もる無料ツール",
+    "description": "利用予定の AWS サービスと構成を入力して、月額・年間の概算コストを試算できる Web ツールです。リージョンや利用量、料金モデルを変えながら比較し、見積もりを共有・エクスポートできます。",
+    "keyFeatures": [
+      "サービスごとの利用量に基づくコスト試算",
+      "構成の保存・共有・エクスポート",
+      "リージョンや料金モデルの比較",
+      "無料で利用可能な見積もりツール"
+    ],
+    "useCases": [
+      "新規システム構築前の予算策定",
+      "複数構成案のコスト比較",
+      "関係者への見積もり共有"
+    ],
+    "typicalArchitecture": "利用予定の EC2、RDS、S3、データ転送量などを入力して見積もりを作成し、構成変更時のコスト影響を比較する使い方が一般的です。",
+    "pricingModel": "AWS Pricing Calculator の利用は無料です。",
+    "similarServices": [
+      "aws-cost-explorer",
+      "aws-budgets",
+      "aws-compute-optimizer"
+    ],
+    "confusionPoints": [
+      "Pricing Calculator は構築前の概算見積もり、Cost Explorer は実際の利用実績の分析",
+      "見積もりは実際の請求額を保証するものではなく、利用量や料金改定で変動する",
+      "無料枠や割引を適用する場合は条件を正しく入力する必要がある"
+    ],
+    "clfFocus": "AWS の利用料金を事前に試算できる無料ツールとして理解しているか。",
+    "saaFocus": "設計段階のコスト試算と、実績分析・予算管理の役割分担を判断できるか。",
+    "relatedTerms": [
+      "コスト見積もり",
+      "試算",
+      "料金計算",
+      "概算コスト"
+    ],
+    "references": [
+      {
+        "title": "AWS Pricing Calculator ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-compute-optimizer",
+    "officialName": "AWS Compute Optimizer",
+    "shortName": "AWS Compute Optimizer",
+    "abbreviation": "Compute Optimizer",
+    "category": "cost",
+    "oneLiner": "ワークロードに合わせたリソースサイズの最適化を推奨するサービス",
+    "description": "CloudWatch のメトリクスを分析し、EC2 インスタンス、Auto Scaling グループ、EBS ボリューム、Lambda 関数、ECS on Fargate などの過剰・不足プロビジョニングを検出して、より適切なリソース構成を推奨します。",
+    "keyFeatures": [
+      "機械学習によるリソース最適化の推奨",
+      "EC2・ASG・EBS・Lambda・Fargate 等への対応",
+      "コスト削減と性能リスクの可視化",
+      "Organizations との連携による全アカウント分析"
+    ],
+    "useCases": [
+      "過剰なスペックの EC2 インスタンスのダウンサイジング検討",
+      "Lambda のメモリ設定の最適化",
+      "コスト最適化と性能バランスの改善"
+    ],
+    "typicalArchitecture": "Compute Optimizer を有効化して全アカウントのリソースを分析し、推奨事項を確認しながら段階的にリソースサイズを変更する運用が例です。",
+    "pricingModel": "推奨機能の基本利用は追加料金なしで提供されています。",
+    "similarServices": [
+      "aws-cost-explorer",
+      "aws-trusted-advisor",
+      "aws-auto-scaling"
+    ],
+    "confusionPoints": [
+      "Compute Optimizer はリソースサイズの適正化を推奨するもので、インスタンスの自動変更までは行わない",
+      "Trusted Advisor のコスト最適化チェックと重なる部分はあるが、Compute Optimizer はメトリクスに基づく詳細なサイジング推奨を行う",
+      "推奨は過去の利用実績に基づくため、将来の負荷変化は別途検証する必要がある"
+    ],
+    "clfFocus": "リソースの適正化によりコストと性能を改善するサービスとして理解しているか。",
+    "saaFocus": "Rightsizing の判断、Auto Scaling や料金モデルとの組み合わせ、推奨の適用方法を判断できるか。",
+    "relatedTerms": [
+      "Rightsizing",
+      "過剰プロビジョニング",
+      "インスタンスタイプ",
+      "最適化"
+    ],
+    "references": [
+      {
+        "title": "AWS Compute Optimizer ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-organizations",
+    "officialName": "AWS Organizations",
+    "shortName": "AWS Organizations",
+    "abbreviation": "Organizations",
+    "category": "governance",
+    "oneLiner": "複数の AWS アカウントを一元的に管理し、統制を適用するサービス",
+    "description": "事業部や環境ごとに複数の AWS アカウントを作成・整理し、組織単位（OU）でポリシーを適用できるサービスです。一括請求、サービスコントロールポリシー（SCP）、タグポリシーなどにより、ガバナンスとコスト管理を強化します。",
+    "keyFeatures": [
+      "組織アカウントと OU による階層管理",
+      "一括請求（Consolidated Billing）",
+      "サービスコントロールポリシー（SCP）による権限ガードレール",
+      "タグポリシーやバックアップポリシー、委任管理者機能"
+    ],
+    "useCases": [
+      "本番・開発・監査用にアカウントを分離して管理",
+      "全アカウントへの共通の上限権限を適用",
+      "請求を 1 つに集約してボリュームディスカウントを活用"
+    ],
+    "typicalArchitecture": "管理アカウントの下に OU を分け、環境ごとのメンバーアカウントを配置し、SCP で禁止操作を制限し、一括請求でコストを集約する構成が定番です。",
+    "pricingModel": "AWS Organizations 自体は追加料金なしで利用できます。",
+    "similarServices": [
+      "aws-control-tower",
+      "aws-iam-identity-center",
+      "aws-service-catalog"
+    ],
+    "confusionPoints": [
+      "Organizations はアカウント管理と統制、Control Tower は Organizations を使ってランディングゾーンを自動構築する",
+      "SCP はメンバーアカウントの最大権限を制限するもので、IAM ポリシーの付与や代替にはならない",
+      "一括請求は請求の集約であり、各アカウントのリソースは論理的に分離される"
+    ],
+    "clfFocus": "複数アカウントの管理、一括請求、SCP によるガバナンスの仕組みを理解しているか。",
+    "saaFocus": "マルチアカウント戦略、OU 設計、SCP と IAM の併用、委任管理者による集中管理を判断できるか。",
+    "relatedTerms": [
+      "組織",
+      "OU",
+      "SCP",
+      "一括請求",
+      "管理アカウント"
+    ],
+    "references": [
+      {
+        "title": "AWS Organizations ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-control-tower",
+    "officialName": "AWS Control Tower",
+    "shortName": "AWS Control Tower",
+    "abbreviation": "Control Tower",
+    "category": "governance",
+    "oneLiner": "マルチアカウント環境のランディングゾーンを構築・統制するサービス",
+    "description": "AWS Organizations を基盤に、セキュリティとコンプライアンスのベストプラクティスに沿ったマルチアカウント環境（ランディングゾーン）を自動構築し、コントロールで統制するサービスです。",
+    "keyFeatures": [
+      "ランディングゾーンの自動セットアップ",
+      "Account Factory による統制されたアカウント作成",
+      "予防的・発見的コントロール（コントロール）",
+      "ダッシュボードによる組織全体の可視化"
+    ],
+    "useCases": [
+      "新しい組織のマルチアカウント基盤を迅速に立ち上げ",
+      "全アカウントへのセキュリティ基準の強制適用",
+      "統制された方法での新規アカウント払い出し"
+    ],
+    "typicalArchitecture": "Control Tower でランディングゾーンを作成し、OU ごとにコントロールを適用し、Account Factory から新規アカウントを発行する運用が代表的です。",
+    "pricingModel": "Control Tower 自体の追加料金はなく、基盤として利用する Organizations や作成されるリソースの料金がかかります。",
+    "similarServices": [
+      "aws-organizations",
+      "aws-service-catalog",
+      "aws-security-hub"
+    ],
+    "confusionPoints": [
+      "Control Tower は Organizations の上に構築される統制・自動化レイヤーであり、Organizations の代替ではない",
+      "コントロールは予防的（SCP 等）と発見的（Config ルール等）の組み合わせで、単一の機能ではない",
+      "既存のカスタム環境をそのまま移行できるとは限らず、設計上の制約や前提を確認する必要がある"
+    ],
+    "clfFocus": "マルチアカウント環境をベストプラクティスに沿って統制するサービスとして理解しているか。",
+    "saaFocus": "Organizations と Control Tower の関係、コントロール、アカウント作成の統制設計を判断できるか。",
+    "relatedTerms": [
+      "ランディングゾーン",
+      "Account Factory",
+      "コントロール",
+      "OU",
+      "予防的コントロール"
+    ],
+    "references": [
+      {
+        "title": "AWS Control Tower ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-trusted-advisor",
+    "officialName": "AWS Trusted Advisor",
+    "shortName": "AWS Trusted Advisor",
+    "abbreviation": "Trusted Advisor",
+    "category": "governance",
+    "oneLiner": "AWS 環境のベストプラクティスへの準拠状況をチェックし推奨事項を提供するサービス",
+    "description": "コスト最適化、セキュリティ、耐障害性、性能、サービス制限、運用上の優秀性などの観点で、AWS アカウントの構成をチェックし、改善のための推奨事項を提示します。",
+    "keyFeatures": [
+      "コスト・セキュリティ・耐障害性などのベストプラクティスチェック",
+      "重要度や影響に基づく推奨事項の提示",
+      "Organizations と連携した複数アカウントの集約",
+      "サポートプランに応じたチェック項目の拡充"
+    ],
+    "useCases": [
+      "未使用リソースやアイドル状態の検出によるコスト削減",
+      "セキュリティグループの過度に緩い設定の検出",
+      "サービス制限への近接リスクの確認"
+    ],
+    "typicalArchitecture": "Trusted Advisor のチェック結果を定期的に確認し、コスト最適化やセキュリティ改善のタスクとしてチケット化して対応する運用が例です。",
+    "pricingModel": "Trusted Advisor の利用自体は無料ですが、すべてのチェック項目を利用するには Business Support+ 以上のサポートプランが必要です。Basic Support では一部のチェックのみ利用できます。旧 Developer / Business / Enterprise On-Ramp は 2027 年 1 月 1 日に終了予定で、現行プランへの移行が案内されています。",
+    "similarServices": [
+      "aws-compute-optimizer",
+      "aws-security-hub",
+      "aws-cost-explorer"
+    ],
+    "confusionPoints": [
+      "Trusted Advisor はベストプラクティスのチェックと推奨、Compute Optimizer はメトリクスに基づくリソース最適化の詳細推奨",
+      "Trusted Advisor は自動で問題を修正せず、チェックと推奨が中心",
+      "利用できるチェック項目はサポートプランによって異なる"
+    ],
+    "clfFocus": "アカウントのベストプラクティス準拠を確認し推奨を得られるサービスとして理解しているか。",
+    "saaFocus": "Trusted Advisor・Compute Optimizer・Security Hub CSPM の違いと、コスト・セキュリティ改善への活用を判断できるか。",
+    "relatedTerms": [
+      "ベストプラクティスチェック",
+      "推奨事項",
+      "コスト最適化",
+      "セキュリティチェック"
+    ],
+    "references": [
+      {
+        "title": "AWS Trusted Advisor ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-service-catalog",
+    "officialName": "AWS Service Catalog",
+    "shortName": "AWS Service Catalog",
+    "abbreviation": "Service Catalog",
+    "category": "governance",
+    "oneLiner": "承認済みの IT 製品をカタログ化し、セルフサービスで提供するサービス",
+    "description": "組織が承認した AWS リソース構成を製品としてカタログ化し、利用者が自分で必要な環境をプロビジョニングできるようにするガバナンスサービスです。CloudFormation テンプレートを基に製品を作成し、制約で設定を統制します。",
+    "keyFeatures": [
+      "ポートフォリオと製品による承認済みカタログ",
+      "CloudFormation テンプレートに基づくプロビジョニング",
+      "起動制約・通知制約による統制",
+      "セルフサービスとアクセス制御"
+    ],
+    "useCases": [
+      "標準化された開発環境を利用者にセルフサービス提供",
+      "承認済みの構成のみをデプロイできるガバナンスの確立",
+      "部門ごとに利用可能な製品を分けたカタログ運用"
+    ],
+    "typicalArchitecture": "CloudFormation テンプレートから製品を作成し、ポートフォリオにまとめて対象ユーザーやロールに共有し、制約で IAM ロールや通知を統制する構成が例です。",
+    "pricingModel": "AWS Service Catalog の利用自体は追加料金なしで、プロビジョニングされるリソースの料金がかかります。",
+    "similarServices": [
+      "aws-cloudformation",
+      "aws-control-tower",
+      "aws-organizations"
+    ],
+    "confusionPoints": [
+      "Service Catalog は承認済み構成の配布とセルフサービス、CloudFormation はリソース定義の実行基盤",
+      "Service Catalog は開発者に自由な AWS リソース作成を許すものではなく、カタログ化された製品を通じて統制する",
+      "製品の更新と既存プロビジョニング済み製品の更新は別の概念"
+    ],
+    "clfFocus": "承認済みの IT サービスをカタログ化し、ガバナンスを保ちつつセルフサービス化するサービスとして理解しているか。",
+    "saaFocus": "Service Catalog と CloudFormation・Control Tower の役割分担、制約設計を判断できるか。",
+    "relatedTerms": [
+      "ポートフォリオ",
+      "製品",
+      "制約",
+      "セルフサービス",
+      "プロビジョニング済み製品"
+    ],
+    "references": [
+      {
+        "title": "AWS Service Catalog 管理者ガイド",
+        "url": "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-health-dashboard",
+    "officialName": "AWS Health Dashboard",
+    "shortName": "AWS Health Dashboard",
+    "abbreviation": "AWS Health",
+    "category": "governance",
+    "oneLiner": "AWS のサービス状態とアカウント固有のイベントを確認できるダッシュボード",
+    "description": "AWS の全体的なサービス状態と、利用中のアカウントに影響するイベントやメンテナンスを確認できる統合ダッシュボードです。サービスヘルスビュー（旧 Service Health Dashboard）と、アカウント固有の影響を表示するアカウントヘルスビュー（旧 Personal Health Dashboard）があります。",
+    "keyFeatures": [
+      "サービス全体の稼働状況の確認（サービスヘルスビュー）",
+      "アカウント固有のイベント・メンテナンス通知（アカウントヘルスビュー）",
+      "AWS Health API や EventBridge による自動連携",
+      "影響を受けるリソースやリージョンの詳細確認"
+    ],
+    "useCases": [
+      "障害発生時の影響範囲と推奨アクションの確認",
+      "計画メンテナンスの事前把握と通知自動化",
+      "EventBridge と組み合わせた運用自動化"
+    ],
+    "typicalArchitecture": "AWS Health のイベントを EventBridge で受け取り、SNS や Lambda 経由で運用チームへ通知し、チケットを作成する構成が例です。",
+    "pricingModel": "AWS Health Dashboard の基本利用は追加料金なしです。一部の API や通知連携はサポートプランや設定に依存します。",
+    "similarServices": [
+      "amazon-cloudwatch",
+      "aws-trusted-advisor",
+      "aws-control-tower"
+    ],
+    "confusionPoints": [
+      "AWS Health Dashboard は AWS 側のサービス状態やアカウントイベント、CloudWatch は自社リソースのメトリクスやログ",
+      "サービスヘルスビューは全体的な状態、アカウントヘルスビュー（旧 Personal Health Dashboard）はアカウント固有の影響を表示する（旧 Service Health Dashboard は統合済み）",
+      "計画メンテナンスの通知と、自社アプリの障害監視は別の仕組み"
+    ],
+    "clfFocus": "AWS サービスの状態や自アカウントへの影響を確認する仕組みとして理解しているか。",
+    "saaFocus": "Health イベントの自動通知や運用手順への組み込み、CloudWatch との役割分担を判断できるか。",
+    "relatedTerms": [
+      "サービス状態",
+      "ヘルスイベント",
+      "メンテナンス通知",
+      "EventBridge",
+      "Service Health"
+    ],
+    "references": [
+      {
+        "title": "AWS Health ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  },
+  {
+    "id": "aws-well-architected-tool",
+    "officialName": "AWS Well-Architected Tool",
+    "shortName": "AWS Well-Architected Tool",
+    "abbreviation": "Well-Architected Tool",
+    "category": "governance",
+    "oneLiner": "ワークロードを 6 つの柱で自己評価し、改善計画を立てるためのツール",
+    "description": "AWS Well-Architected Framework の 6 つの柱（運用上の優秀性、セキュリティ、信頼性、パフォーマンス効率、コスト最適化、持続可能性）に基づいてワークロードを評価し、リスクと改善計画を整理できる無料ツールです。",
+    "keyFeatures": [
+      "6 つの柱に沿った質問形式のセルフレビュー",
+      "高リスク項目（HRI）の特定と改善計画の作成",
+      "カスタムレンズや業界別レンズの適用",
+      "レビュー結果の保存と進捗管理"
+    ],
+    "useCases": [
+      "新規システムの設計レビューとリスク把握",
+      "既存ワークロードの定期的な改善点の洗い出し",
+      "チーム内でアーキテクチャ品質の共通認識を形成"
+    ],
+    "typicalArchitecture": "設計フェーズや定期レビューで Well-Architected Tool の質問に回答し、高リスク項目を改善バックログに落とし込む運用が代表的です。",
+    "pricingModel": "AWS Well-Architected Tool の利用は無料です。",
+    "similarServices": [
+      "aws-trusted-advisor",
+      "aws-control-tower",
+      "aws-compute-optimizer"
+    ],
+    "confusionPoints": [
+      "Well-Architected Tool はワークロードの自己評価ツールであり、AWS が自動で設定を検査する Trusted Advisor や Config とは異なる",
+      "ベストプラクティスへの評価であり、PCI 等のコンプライアンス認証を付与するものではない",
+      "改善計画は作成するが、リソースの自動修正は行わない"
+    ],
+    "clfFocus": "Well-Architected Framework の考え方と、ワークロード評価のためのツールとして理解しているか。",
+    "saaFocus": "6 つの柱に基づくトレードオフの検討や設計レビューでの活用を判断できるか。",
+    "relatedTerms": [
+      "Well-Architected Framework",
+      "6 つの柱",
+      "ランディングゾーン",
+      "改善計画"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Tool ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html"
+      }
+    ],
+    "examIds": [
+      "clf-c02",
+      "saa-c03"
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1
+  }
+]

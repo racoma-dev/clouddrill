@@ -1,0 +1,1186 @@
+[
+  {
+    "id": "clf-d04-001",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "pricing-models",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "Amazon EC2 のオンデマンドインスタンスの料金モデルの説明として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "1 年または 3 年の利用コミットメントと引き換えに割引を受ける。"
+      },
+      {
+        "id": "B",
+        "text": "需給に基づくスポット料金（Amazon EC2 が設定）で予備容量を利用し、容量が不足すると中断される可能性がある。"
+      },
+      {
+        "id": "C",
+        "text": "物理サーバー全体を 1 社専用で占有する。"
+      },
+      {
+        "id": "D",
+        "text": "長期契約や前払いなしで、インスタンスの利用時間に応じて料金を支払う。"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「長期契約や前払いなしで、インスタンスの利用時間に応じて料金を支払う」です。オンデマンドインスタンスは、契約期間のコミットメントや前払いなしで、実際に利用した時間（または秒単位の課金対象）に応じて料金を支払う最も柔軟な料金モデルです。利用期間が決まっていない開発環境や変動の大きいワークロードに向いています。1 年または 3 年の利用コミットメントで割引を受けるのは Reserved Instances や Savings Plans、需給に基づくスポット料金（Amazon EC2 が設定）で予備容量を利用し中断される可能性があるのは Spot Instances、物理サーバー全体を 1 社専用で占有するのは Dedicated Hosts の説明であり、それぞれ異なる料金オプションです。",
+    "optionExplanations": {
+      "A": "不正解です。1 年または 3 年のコミットメントで割引を受けるのは Reserved Instances や Savings Plans です。",
+      "B": "不正解です。需給に基づくスポット料金（Amazon EC2 が設定）で予備容量を低価格で利用し、中断される可能性があるのは Spot Instances です。",
+      "C": "不正解です。物理サーバーを 1 社専用で占有するのは Dedicated Hosts です。",
+      "D": "正解です。オンデマンドは長期契約や前払いを必要とせず、利用時間に応じて支払う料金モデルです。"
+    },
+    "keyPoints": [
+      "オンデマンドは前払い・長期契約なしで利用時間に応じて支払う。",
+      "変動が大きく予測しにくいワークロードや短期間の利用に適している。",
+      "Reserved Instances、Savings Plans、Spot、Dedicated Hosts との違いを整理する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "pricing",
+      "on-demand"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 オンデマンド料金",
+        "url": "https://aws.amazon.com/ec2/pricing/on-demand/"
+      },
+      {
+        "title": "Amazon EC2 の料金",
+        "url": "https://aws.amazon.com/ec2/pricing/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-002",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "pricing-models",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "オンデマンドより費用を抑えるための料金モデルとして、最も適切なものはどれか。",
+    "scenario": "ある企業は、3 年間継続して安定稼働することが分かっている基幹システムを Amazon EC2 で運用している。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Reserved Instances または Savings Plans を利用する。"
+      },
+      {
+        "id": "B",
+        "text": "Spot Instances のみを利用する。"
+      },
+      {
+        "id": "C",
+        "text": "すべてのインスタンスをオンデマンドのまま常時起動する。"
+      },
+      {
+        "id": "D",
+        "text": "インスタンスを毎日削除して翌日作り直す。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「Reserved Instances または Savings Plans を利用する」です。3 年間安定して稼働することが分かっているワークロードでは、1 年または 3 年の利用コミットメントを前提とする Reserved Instances や Savings Plans を利用することで、オンデマンド料金と比べて割引を受けられます。「Spot Instances のみを利用する」は中断される可能性があるため、常時安定稼働が必要な基幹システムには適していません。「すべてのインスタンスをオンデマンドのまま常時起動する」は割引を受けられずコストが高止まりします。「インスタンスを毎日削除して翌日作り直す」はインスタンスの削除・再作成を繰り返すだけで、安定稼働やコスト最適化の要件を満たしません。",
+    "optionExplanations": {
+      "A": "正解です。長期の安定稼働が見込めるワークロードには、コミットメント型の割引が適しています。",
+      "B": "不正解です。Spot Instances は中断される可能性があるため、基幹システムの常時稼働には適しません。",
+      "C": "不正解です。オンデマンドのままでは長期稼働の割引を受けられず、費用を抑えられません。",
+      "D": "不正解です。毎日の削除と再作成は運用負荷を高めるだけで、基幹システムの安定稼働に適しません。"
+    },
+    "keyPoints": [
+      "常時安定稼働するワークロードには Reserved Instances や Savings Plans が適する。",
+      "Reserved Instances と Savings Plans は 1 年または 3 年のコミットメントで割引を受ける。",
+      "中断が許容されない基幹システムに Spot Instances は適さない。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "pricing",
+      "reserved-instances",
+      "savings-plans"
+    ],
+    "references": [
+      {
+        "title": "AWS Savings Plans",
+        "url": "https://aws.amazon.com/savingsplans/"
+      },
+      {
+        "title": "Amazon EC2 リザーブドインスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-003",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "pricing-models",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "コストを最小化するために最も適した Amazon EC2 の料金モデルはどれか。",
+    "scenario": "医学研究の大規模な画像処理ジョブを、開始時刻の柔軟なバッチ処理として実行したい。処理が途中で中断されても、チェックポイントから再開できる設計になっている。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "オンデマンドインスタンス"
+      },
+      {
+        "id": "B",
+        "text": "Spot Instances"
+      },
+      {
+        "id": "C",
+        "text": "リザーブドインスタンス"
+      },
+      {
+        "id": "D",
+        "text": "専有ホスト"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「Spot Instances」です。Spot Instances は AWS の未使用キャパシティを低い料金で利用できるオプションで、開始時刻に柔軟性があり、中断されても再開できるバッチ処理に適しています。問題文のように中断を許容し、チェックポイントから再開できる設計であれば、大幅なコスト削減が期待できます。「オンデマンドインスタンス」は柔軟ですが割引はありません。「リザーブドインスタンス」は常時利用のコミットメント向けで、中断を前提とする処理には適しません。「専有ホスト」は物理サーバーを専用利用する高コストな選択肢で、この目的には不適切です。",
+    "optionExplanations": {
+      "A": "不正解です。オンデマンドは割引がなく、コスト最小化の観点では Spot に劣ります。",
+      "B": "正解です。中断を許容できるバッチ処理には、低コストな Spot Instances が最も適しています。",
+      "C": "不正解です。リザーブドインスタンスは継続的な利用のコミットメントであり、開始時刻が柔軟な一時的バッチ処理には向きません。",
+      "D": "不正解です。専有ホストは物理サーバーを占有する高コストなオプションで、コスト最小化にはつながりません。"
+    },
+    "keyPoints": [
+      "Spot Instances は未使用キャパシティを低価格で利用できるが、中断される可能性がある。",
+      "中断を許容でき、開始時刻が柔軟なバッチ処理やチェックポイント対応の処理に適する。",
+      "常時稼働が必要なワークロードには Spot を選ばない。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-batch"
+    ],
+    "tags": [
+      "pricing",
+      "spot"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Spot インスタンス",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+      },
+      {
+        "title": "Amazon EC2 Spot",
+        "url": "https://aws.amazon.com/ec2/spot/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-004",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "free-tier",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "AWS 無料利用枠（AWS Free Tier）の現行制度の説明として正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "新規アカウント向けに最大 $200 のクレジットが提供され、Free プランは 6 か月間利用できる。"
+      },
+      {
+        "id": "B",
+        "text": "AWS は常時無料（Always Free）のオファーを 30 種以上のサービスで提供している。"
+      },
+      {
+        "id": "C",
+        "text": "すべての AWS サービスをアカウント作成後 12 か月間、無制限に無料で利用できる。"
+      },
+      {
+        "id": "D",
+        "text": "無料クレジットは法人契約のアカウントにのみ付与される。"
+      },
+      {
+        "id": "E",
+        "text": "常時無料オファーの対象サービスは利用量の上限がなく、無制限に利用できる。"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "B"
+    ],
+    "explanation": "正解は「新規アカウント向けに最大 $200 のクレジットが提供され、Free プランは 6 か月間利用できる」と「AWS は常時無料（Always Free）のオファーを 30 種以上のサービスで提供している」です。2025 年 7 月以降の AWS 無料利用枠（Free Tier）は、新規アカウント向けに最大 $200 のクレジット（サインアップ時の $100 と学習タスク完了による最大 $100）を提供する 6 か月間の Free プラン／Paid プラン、30 種以上のサービスが対象の常時無料（Always Free）、短期トライアルで構成されます。以前の 12 か月間無料トライアルは旧制度の体系であり、解説の補足として押さえます。無料利用枠にはサービスごとに利用量や期間の上限があり、すべてのサービスが無制限に無料になるわけではなく、個人でも利用できます。",
+    "optionExplanations": {
+      "A": "正解です。新規アカウントはサインアップ時に $100、学習タスクの完了で最大 $100 のクレジットを受け取り、Free プランは 6 か月間利用できます。",
+      "B": "正解です。Always Free は 30 種以上のサービスが対象の常時無料オファーです。",
+      "C": "不正解です。12 か月間無料トライアルは旧制度の体系であり、現行では 6 か月間の Free プランと最大 $200 のクレジット、Always Free、短期トライアルの組み合わせになります。",
+      "D": "不正解です。無料クレジットは新規アカウント向けに提供され、法人契約に限定されません。",
+      "E": "不正解です。Always Free にもサービスごとの利用量の上限があり、上限を超えると通常料金が発生します。"
+    },
+    "keyPoints": [
+      "現行の Free Tier は、最大 $200 のクレジット（サインアップ時 $100＋学習タスクで最大 $100）を使える 6 か月間の Free プラン／Paid プラン、Always Free、短期トライアルで構成される。",
+      "Always Free は 30 種以上のサービスが対象で、無料利用枠にはサービスごとの上限がある。",
+      "旧 12 か月間無料トライアルは過去の制度であり、現行制度と区別する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "pricing",
+      "free-tier"
+    ],
+    "references": [
+      {
+        "title": "AWS 無料利用枠",
+        "url": "https://aws.amazon.com/free/"
+      },
+      {
+        "title": "AWS 無料利用枠のドキュメント",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-005",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "pricing-models",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "この要件に最も適した料金オプションはどれか。",
+    "scenario": "ある企業は、複数のインスタンスファミリーとリージョンにまたがる Amazon EC2、AWS Lambda、AWS Fargate の使用量を、1 年または 3 年間の一定の利用コミットメントで割引したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "EC2 Instance Savings Plans"
+      },
+      {
+        "id": "B",
+        "text": "Standard Reserved Instances"
+      },
+      {
+        "id": "C",
+        "text": "Compute Savings Plans"
+      },
+      {
+        "id": "D",
+        "text": "Spot Instances"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「Compute Savings Plans」です。Compute Savings Plans は、1 年または 3 年間に一定額（$/時間）のコンピュート使用をコミットすることで割引を受けられる料金オプションで、インスタンスファミリー、リージョン、オペレーティングシステム、テナンシーをまたいで適用でき、Amazon EC2 に加えて AWS Fargate と AWS Lambda の使用量も対象になります。「EC2 Instance Savings Plans」は特定のインスタンスファミリーとリージョンに限定され、Lambda や Fargate は対象外です。「Standard Reserved Instances」は特定のインスタンス属性に紐づき、複数ファミリーや Lambda・Fargate には適用されません。「Spot Instances」は中断の可能性がある割引オプションで、コミットメント型ではありません。",
+    "optionExplanations": {
+      "A": "不正解です。EC2 Instance Savings Plans は特定のインスタンスファミリーとリージョンに限定され、Lambda や Fargate には適用されません。",
+      "B": "不正解です。Standard Reserved Instances は対象が EC2 インスタンスに限定され、複数ファミリーや Lambda・Fargate を一括して割引できません。",
+      "C": "正解です。Compute Savings Plans はインスタンスファミリーやリージョンをまたいで EC2・Fargate・Lambda に適用できる柔軟なコミットメント型割引です。",
+      "D": "不正解です。Spot Instances は中断される可能性があるスポット容量の利用で、安定した利用コミットメント割引ではありません。"
+    },
+    "keyPoints": [
+      "Compute Savings Plans はインスタンスファミリー・リージョンをまたいで EC2、Fargate、Lambda に適用できる。",
+      "EC2 Instance Savings Plans は特定のインスタンスファミリーとリージョンに限定される。",
+      "柔軟性の高い割引が必要な場合は Compute Savings Plans を検討する。"
+    ],
+    "relatedServices": [
+      "amazon-ec2",
+      "aws-lambda",
+      "aws-fargate"
+    ],
+    "tags": [
+      "pricing",
+      "savings-plans"
+    ],
+    "references": [
+      {
+        "title": "AWS Savings Plans",
+        "url": "https://aws.amazon.com/savingsplans/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-006",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "pricing-models",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "この要件に対応する Amazon EC2 の購入オプションはどれか。",
+    "scenario": "ソフトウェアのライセンス要件により、物理サーバーを 1 社専用で占有する必要があり、ライセンスの持ち込み（BYOL）も考慮している。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Spot Instances"
+      },
+      {
+        "id": "B",
+        "text": "Dedicated Hosts"
+      },
+      {
+        "id": "C",
+        "text": "オンデマンドインスタンス"
+      },
+      {
+        "id": "D",
+        "text": "Savings Plans"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「Dedicated Hosts」です。Dedicated Hosts は物理サーバー全体を特定の顧客専用に割り当てる購入オプションで、既存のソフトウェアライセンスの持ち込み（BYOL）やライセンス要件への対応、コンプライアンス上の要件を満たすために利用されます。「Spot Instances」は未使用容量を低価格で利用するもので、物理サーバーの専有は保証されません。「オンデマンドインスタンス」は通常の共有マルチテナント環境で、物理サーバーの専有を目的としたオプションではありません。「Savings Plans」は利用コミットメントによる割引であり、物理サーバーを専有する機能ではありません。",
+    "optionExplanations": {
+      "A": "不正解です。Spot Instances はスポット容量を利用するもので、物理サーバーの専有を保証しません。",
+      "B": "正解です。Dedicated Hosts は物理サーバーを 1 社専用で占有でき、BYOL やライセンス要件に対応します。",
+      "C": "不正解です。オンデマンドインスタンスは共有環境で起動する通常のオプションであり、物理サーバーの専有にはなりません。",
+      "D": "不正解です。Savings Plans は料金の割引モデルであり、物理サーバーの専有という機能はありません。"
+    },
+    "keyPoints": [
+      "Dedicated Hosts は物理サーバー全体を 1 社専用で占有する。",
+      "BYOL やライセンス・コンプライアンス要件への対応で検討される。",
+      "Spot Instances や Savings Plans、オンデマンドとの役割の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "amazon-ec2"
+    ],
+    "tags": [
+      "pricing",
+      "dedicated-hosts"
+    ],
+    "references": [
+      {
+        "title": "Amazon EC2 Dedicated Hosts",
+        "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts-overview.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-007",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "organizations-billing",
+    "difficulty": "standard",
+    "type": "multiple",
+    "question": "AWS Organizations の一括請求（Consolidated Billing）で得られる利点として正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "組織内のすべてのアカウントで IAM ユーザーが自動的に共有される。"
+      },
+      {
+        "id": "B",
+        "text": "各アカウントのルートユーザーの MFA が自動で有効になる。"
+      },
+      {
+        "id": "C",
+        "text": "組織内の複数アカウントの費用を 1 つの請求書にまとめられる。"
+      },
+      {
+        "id": "D",
+        "text": "複数アカウントの使用量が合算され、ボリューム割引や Savings Plans・リザーブドインスタンスの割引共有を受けやすくなる。"
+      },
+      {
+        "id": "E",
+        "text": "すべての AWS サービスの利用料が無料になる。"
+      }
+    ],
+    "correctAnswers": [
+      "C",
+      "D"
+    ],
+    "explanation": "正解は「組織内の複数アカウントの費用を 1 つの請求書にまとめられる」と「複数アカウントの使用量が合算され、ボリューム割引や Savings Plans・リザーブドインスタンスの割引共有を受けやすくなる」です。AWS Organizations の一括請求では、組織内の複数のアカウントの費用を管理アカウントの 1 つの請求書にまとめられます。また、全アカウントの使用量が合算されるため、ボリューム割引の対象になりやすく、Savings Plans やリザーブドインスタンスの割引をアカウント間で共有できる利点があります。「組織内のすべてのアカウントで IAM ユーザーが自動的に共有される」は誤りで、IAM ユーザーや権限はアカウントごとに管理され、自動共有されません。「各アカウントのルートユーザーの MFA が自動で有効になる」も誤りで、MFA はアカウントごとに設定する必要があります。「すべての AWS サービスの利用料が無料になる」は誤りで、一括請求によって利用料が無料になるわけではありません。",
+    "optionExplanations": {
+      "A": "不正解です。IAM ユーザーやポリシーはアカウントごとに設定し、一括請求で自動共有されるわけではありません。",
+      "B": "不正解です。ルートユーザーの MFA は自動で有効にならず、各アカウントで設定する必要があります。",
+      "C": "正解です。一括請求は複数アカウントの費用を 1 つの請求書に集約します。",
+      "D": "正解です。使用量の合算によるボリューム割引や、Savings Plans・リザーブドインスタンスの割引共有が受けやすくなります。",
+      "E": "不正解です。一括請求は請求管理の機能であり、利用料が無料になるわけではありません。"
+    },
+    "keyPoints": [
+      "一括請求では複数アカウントの費用を 1 つの請求書にまとめられる。",
+      "使用量の合算によるボリューム割引や割引の共有が得られる。",
+      "IAM や MFA の設定は自動で共有・有効化されない。"
+    ],
+    "relatedServices": [
+      "aws-organizations"
+    ],
+    "tags": [
+      "pricing",
+      "organizations",
+      "consolidated-billing"
+    ],
+    "references": [
+      {
+        "title": "AWS Organizations の一括請求",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+      },
+      {
+        "title": "AWS Organizations ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-008",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "cost-management",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "複数部門で共有している AWS アカウントの費用を、部門ごと・プロジェクトごとに分けて分析したい。最も適切な方法はどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "リソースにコスト配分タグを付け、タグごとにコストを集計できるようにする。"
+      },
+      {
+        "id": "B",
+        "text": "アカウントを 1 つにまとめ、すべてのリソースからタグを削除する。"
+      },
+      {
+        "id": "C",
+        "text": "請求書の合計金額だけを確認し、内訳は見ない。"
+      },
+      {
+        "id": "D",
+        "text": "すべてのリソースを単一のリージョンに集約する。"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「リソースにコスト配分タグを付け、タグごとにコストを集計できるようにする」です。コスト配分タグは、リソースに部門名やプロジェクト名などのタグを付けて、コストと使用量の内訳をタグ別に集計するための機能です。タグを有効化してコスト管理レポートで利用することで、誰がどのリソースを使っているかを把握し、コストの配分や最適化に役立てられます。「アカウントを 1 つにまとめ、すべてのリソースからタグを削除する」のタグ削除は内訳の把握を妨げます。「請求書の合計金額だけを確認し、内訳は見ない」の合計金額だけの確認では、部門別の内訳は分かりません。「すべてのリソースを単一のリージョンに集約する」のリージョン集約はコスト配分とは関係ありません。",
+    "optionExplanations": {
+      "A": "正解です。コスト配分タグを使うと、タグの値ごとにコストを集計して内訳を分析できます。",
+      "B": "不正解です。タグを削除すると、リソースと部門・プロジェクトの対応が分からなくなり、内訳を集計できません。",
+      "C": "不正解です。合計金額だけでは、どの部門やプロジェクトにいくらかかったか分かりません。",
+      "D": "不正解です。リージョンを集約しても、部門ごとやプロジェクトごとのコスト内訳は把握できません。"
+    },
+    "keyPoints": [
+      "コスト配分タグを使うと、部門やプロジェクトなどの単位でコストを集計できる。",
+      "タグを有効化してからコスト管理機能で利用する。",
+      "コストの見える化は、予算管理や最適化の基礎になる。"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer"
+    ],
+    "tags": [
+      "pricing",
+      "cost-allocation-tags"
+    ],
+    "references": [
+      {
+        "title": "AWS コスト配分タグの使用",
+        "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-009",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "cost-management",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "この目的に最も適した AWS のサービスはどれか。",
+    "scenario": "経理担当者が、過去 6 か月のサービス別の AWS 利用料金の推移をグラフで確認し、今後 3 か月のコストを予測したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Budgets"
+      },
+      {
+        "id": "B",
+        "text": "AWS Pricing Calculator"
+      },
+      {
+        "id": "C",
+        "text": "AWS Trusted Advisor"
+      },
+      {
+        "id": "D",
+        "text": "AWS Cost Explorer"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「AWS Cost Explorer」です。AWS Cost Explorer は、AWS のコストと使用量を可視化・分析するサービスで、期間やサービス別のグラフ表示、過去の支出傾向の分析、将来のコスト予測に利用できます。「AWS Budgets」は予算に対するしきい値の設定と通知が中心です。「AWS Pricing Calculator」は構築前の構成見積もりに使うツールで、実際の過去支出の分析には使いません。「AWS Trusted Advisor」はベストプラクティスの確認に使うサービスであり、支出推移のグラフ分析を主目的とするものではありません。",
+    "optionExplanations": {
+      "A": "不正解です。Budgets は予算としきい値の監視・通知が主な用途です。",
+      "B": "不正解です。Pricing Calculator は事前のコスト見積もり用であり、実際の利用履歴の分析には使いません。",
+      "C": "不正解です。Trusted Advisor はベストプラクティスに基づくチェックが主な用途です。",
+      "D": "正解です。Cost Explorer は過去の支出の可視化、分析、将来予測に利用できます。"
+    },
+    "keyPoints": [
+      "Cost Explorer はコストと使用量の可視化、分析、予測に使う。",
+      "Budgets は予算監視と通知、Pricing Calculator は事前見積もりに使う。",
+      "ツールの目的の違いを問題文のキーワードから判断する。"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer"
+    ],
+    "tags": [
+      "pricing",
+      "cost-explorer"
+    ],
+    "references": [
+      {
+        "title": "AWS Cost Explorer の概要",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-010",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "cost-management",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "この要件に最も適したサービスはどれか。",
+    "scenario": "ある企業は、月間の AWS 利用料金が一定額を超えそうになったときに、担当者へ自動で通知を受け取りたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Cost Explorer"
+      },
+      {
+        "id": "B",
+        "text": "AWS Budgets"
+      },
+      {
+        "id": "C",
+        "text": "AWS Pricing Calculator"
+      },
+      {
+        "id": "D",
+        "text": "AWS Well-Architected Tool"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「AWS Budgets」です。AWS Budgets では、コストや使用量に対する予算を設定し、実際の値や予測値がしきい値を超えた場合にアラート通知を送るように設定できます。問題文のように「一定額を超えそうなときに通知」という要件に合致します。「AWS Cost Explorer」は支出の分析・可視化が中心で、しきい値通知による予算監視は主目的ではありません。「AWS Pricing Calculator」は事前見積もり用で、実運用の支出監視には使いません。「AWS Well-Architected Tool」はワークロードの設計評価用です。",
+    "optionExplanations": {
+      "A": "不正解です。Cost Explorer は支出の分析や予測の可視化が中心で、予算しきい値の通知機能が主目的ではありません。",
+      "B": "正解です。Budgets は予算に対する実際の支出や予測値を監視し、しきい値超過時に通知できます。",
+      "C": "不正解です。Pricing Calculator は構築前の見積もりツールであり、実運用の予算監視には使いません。",
+      "D": "不正解です。Well-Architected Tool は設計レビュー用であり、請求額の監視には使いません。"
+    },
+    "keyPoints": [
+      "AWS Budgets は予算を設定し、しきい値超過時に通知できる。",
+      "Cost Explorer は分析・可視化、Pricing Calculator は事前見積もりに使う。",
+      "「通知」「しきい値」「予算」というキーワードから Budgets を選ぶ。"
+    ],
+    "relatedServices": [
+      "aws-budgets"
+    ],
+    "tags": [
+      "pricing",
+      "budgets"
+    ],
+    "references": [
+      {
+        "title": "AWS Budgets によるコスト管理",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-011",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "cost-management",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "この要件に最も適した AWS の機能はどれか。",
+    "scenario": "ある企業は、AWS の利用明細を最も詳細な行項目レベルで取得し、Amazon S3 に保存して分析基盤で集計したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Budgets"
+      },
+      {
+        "id": "B",
+        "text": "AWS Pricing Calculator"
+      },
+      {
+        "id": "C",
+        "text": "AWS Support Center"
+      },
+      {
+        "id": "D",
+        "text": "AWS Cost and Usage Report（CUR）"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「AWS Cost and Usage Report（CUR）」です。AWS Cost and Usage Report（CUR）は、AWS のコストと使用量に関する最も包括的で詳細なデータセットを提供し、リソースや料金の行項目レベルでデータを出力できます。CUR は現在 AWS Data Exports のエクスポート機能として提供されており、出力先に Amazon S3 バケットを指定して、Athena や Quick Sight などの分析ツールと組み合わせて集計・分析できます。AWS Budgets は予算監視、AWS Pricing Calculator は事前見積もり、AWS Support Center はサポートケースの管理に使うため、詳細な利用明細データの取得には適しません。",
+    "optionExplanations": {
+      "A": "不正解です。Budgets は予算としきい値の管理が主目的で、詳細な利用明細データセットを提供する機能ではありません。",
+      "B": "不正解です。Pricing Calculator は構築前の見積もり用であり、実際の利用明細の出力には使いません。",
+      "C": "不正解です。Support Center はサポートケースの作成・管理に使うもので、請求明細の分析用ではありません。",
+      "D": "正解です。CUR は AWS Data Exports のエクスポートとして、行項目レベルの詳細なコスト・使用量データを S3 へ出力でき、分析基盤での集計に適します。"
+    },
+    "keyPoints": [
+      "CUR は最も詳細な行項目レベルのコスト・使用量データを提供し、現在は AWS Data Exports のエクスポートとして利用する。",
+      "CUR の出力先として S3 を指定でき、分析ツールと連携しやすい。",
+      "Budgets や Pricing Calculator との用途の違いを押さえる。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "tags": [
+      "pricing",
+      "cost-and-usage-report"
+    ],
+    "references": [
+      {
+        "title": "AWS Cost and Usage Report とは",
+        "url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-012",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "cost-management",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "この目的に最も適したツールはどれか。",
+    "scenario": "新しいシステムを AWS に構築する前に、予定している構成の月額費用を見積もりたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Cost Explorer"
+      },
+      {
+        "id": "B",
+        "text": "AWS Budgets"
+      },
+      {
+        "id": "C",
+        "text": "AWS Cost and Usage Report"
+      },
+      {
+        "id": "D",
+        "text": "AWS Pricing Calculator"
+      }
+    ],
+    "correctAnswers": [
+      "D"
+    ],
+    "explanation": "正解は「AWS Pricing Calculator」です。AWS Pricing Calculator は、AWS の構成を設計して費用を見積もるためのツールで、利用予定のサービスやリージョン、使用量を入力して月額費用の概算を算出できます。構築前の予算計画や構成比較に適しています。「AWS Cost Explorer」は実際の支出の分析、「AWS Budgets」は予算監視、「AWS Cost and Usage Report」の CUR は実際の利用明細データの出力に使うものであり、事前の見積もりには適しません。",
+    "optionExplanations": {
+      "A": "不正解です。Cost Explorer は実際に発生したコストの可視化と分析に使います。",
+      "B": "不正解です。Budgets は予算の設定と通知による監視に使います。",
+      "C": "不正解です。CUR は実際の利用明細データを出力する機能であり、事前見積もりには使いません。",
+      "D": "正解です。Pricing Calculator は構築予定の構成から費用を見積もるためのツールです。"
+    },
+    "keyPoints": [
+      "Pricing Calculator は構築前の構成見積もりに使う。",
+      "Cost Explorer・Budgets・CUR は実際の利用後のコスト管理に使う。",
+      "問題文の「構築前に月額費用を見積もる」が判断の手がかりになる。"
+    ],
+    "relatedServices": [
+      "aws-pricing-calculator"
+    ],
+    "tags": [
+      "pricing",
+      "pricing-calculator"
+    ],
+    "references": [
+      {
+        "title": "AWS Pricing Calculator の概要",
+        "url": "https://docs.aws.amazon.com/pricing-calculator/latest/userguide/what-is-pricing-calculator.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-013",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "cost-management",
+    "difficulty": "applied",
+    "type": "single",
+    "question": "この要件に最も適した機能はどれか。",
+    "scenario": "ある企業のクラウド支出は通常あまり変動しないが、先週から特定のサービスの費用が普段と異なるペースで急増している。機械学習による自動検知で早期に把握したい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Budgets の固定予算"
+      },
+      {
+        "id": "B",
+        "text": "AWS Cost Anomaly Detection"
+      },
+      {
+        "id": "C",
+        "text": "AWS Pricing Calculator"
+      },
+      {
+        "id": "D",
+        "text": "AWS Trusted Advisor"
+      }
+    ],
+    "correctAnswers": [
+      "B"
+    ],
+    "explanation": "正解は「AWS Cost Anomaly Detection」です。AWS Cost Anomaly Detection は、機械学習を用いて AWS のコストや使用量の異常な変化を自動で検知し、アラートを通知する機能です。通常とは異なる支出パターンを早期に把握したいという要件に合致します。「AWS Budgets の固定予算」は設定した予算に対するしきい値監視が中心で、固定額では急増の兆候を機械学習で検知するものではありません。「AWS Pricing Calculator」は事前の見積もりツール、「AWS Trusted Advisor」はベストプラクティスの確認ツールであり、支出の異常検知を主目的とするものではありません。",
+    "optionExplanations": {
+      "A": "不正解です。Budgets は固定の予算しきい値に対する監視が中心で、機械学習による異常検知の機能ではありません。",
+      "B": "正解です。Cost Anomaly Detection は機械学習で異常なコスト・使用量の変化を検知し、通知します。",
+      "C": "不正解です。Pricing Calculator は構築前の費用見積もりに使うもので、実運用の支出監視には使いません。",
+      "D": "不正解です。Trusted Advisor はコスト最適化などのベストプラクティスを確認するサービスで、異常検知が主目的ではありません。"
+    },
+    "keyPoints": [
+      "Cost Anomaly Detection は機械学習で異常な支出を自動検知して通知する。",
+      "Budgets はあらかじめ設定した予算に対する監視に使う。",
+      "「機械学習」「異常」「通常と異なる支出」というキーワードから判断する。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "pricing",
+      "cost-anomaly-detection"
+    ],
+    "references": [
+      {
+        "title": "AWS Cost Anomaly Detection のドキュメント",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+      },
+      {
+        "title": "AWS Cost Anomaly Detection",
+        "url": "https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-014",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "support-plans",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "2027年1月以降も継続提供され、新規契約可能な現行の AWS Support プランとして正しいものを 2 つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "Business Support+"
+      },
+      {
+        "id": "B",
+        "text": "Premier サポート"
+      },
+      {
+        "id": "C",
+        "text": "Standard サポート"
+      },
+      {
+        "id": "D",
+        "text": "Developer サポート"
+      },
+      {
+        "id": "E",
+        "text": "Enterprise Support"
+      }
+    ],
+    "correctAnswers": [
+      "A",
+      "E"
+    ],
+    "explanation": "正解は「Business Support+」と「Enterprise Support」です。2027年1月以降も継続提供され新規契約可能な現行の AWS Support プランは、Basic Support、Business Support+、Enterprise Support、Unified Operations の 4 種類です。Business Support+ は 24 時間 365 日のクラウドサポートエンジニアによる技術サポート、重大なシステム障害への 30 分以内の応答、すべての Trusted Advisor チェックを含みます。Enterprise Support は専任のテクニカルアカウントマネージャー（TAM）と 15 分以内の応答を含み、Unified Operations は 5 分以内の応答を提供します。Premier サポート、Standard サポートという名称のプランは存在しません。Developer サポートは旧制度のプランで 2027 年 1 月 1 日に終了予定のため、2027 年 1 月以降も新規契約できる現行プランとしては選びません。旧 Developer / Business / Enterprise On-Ramp からの移行が案内されています。",
+    "optionExplanations": {
+      "A": "正解です。Business Support+ は 2027年1月以降も継続提供され新規契約可能な現行の 4 プランの 1 つです。",
+      "B": "不正解です。Premier という名称の AWS Support プランは存在しません。",
+      "C": "不正解です。Standard という名称の AWS Support プランは存在しません。",
+      "D": "不正解です。Developer サポートは旧制度のプランで、2027 年 1 月 1 日に終了予定のため、2027年1月以降も新規契約できる現行プランには該当しません。旧プランからの移行が案内されています。",
+      "E": "正解です。Enterprise Support は 2027年1月以降も継続提供され新規契約可能な現行の 4 プランの 1 つです。"
+    },
+    "keyPoints": [
+      "現行の AWS Support プランは Basic Support、Business Support+、Enterprise Support、Unified Operations の 4 種類である。",
+      "旧 Developer / Business / Enterprise On-Ramp は 2027 年 1 月 1 日に終了予定で、現行プランへの移行が案内されている。",
+      "Business Support+ は重大障害 30 分以内、Enterprise Support は TAM と 15 分以内、Unified Operations は 5 分以内の応答が目安である。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "support",
+      "support-plans"
+    ],
+    "references": [
+      {
+        "title": "AWS Support プラン",
+        "url": "https://aws.amazon.com/premiumsupport/plans/"
+      },
+      {
+        "title": "AWS Support Plans - AWS Support User Guide",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 2,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-015",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "support-plans",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "この要件に最も適したサポートプランはどれか。",
+    "scenario": "本番環境で問題が発生した際に 24 時間 365 日のクラウドサポートエンジニアによる電話・チャット・メールの技術サポートを受けたい。TAM は不要で、重大なシステム障害時は 30 分以内の応答とすべての Trusted Advisor チェックを希望しており、できるだけ費用を抑えたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Business Support+"
+      },
+      {
+        "id": "B",
+        "text": "Basic Support"
+      },
+      {
+        "id": "C",
+        "text": "Unified Operations"
+      },
+      {
+        "id": "D",
+        "text": "Enterprise Support"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「Business Support+」です。Business Support+ では、24 時間 365 日のクラウドサポートエンジニアによる電話・チャット・メールの技術サポート、重大なシステム障害に対する 30 分以内の応答目標、すべての Trusted Advisor チェックが提供されます。TAM は Enterprise Support 以上で提供されるため、TAM 不要で費用を抑えたいこの要件では Business Support+ が最も適しています。Basic Support は技術サポートケースを利用できず、Enterprise Support は TAM を含む上位プラン、Unified Operations は 5 分以内の応答を提供するさらに上位のプランで、いずれも要件に対して過剰です。旧 Developer / Business / Enterprise On-Ramp は 2027 年 1 月 1 日に終了予定で、Business Support+ への移行が案内されています。",
+    "optionExplanations": {
+      "A": "正解です。Business Support+ は 24 時間 365 日のクラウドサポートエンジニアによる技術サポート、重大障害への 30 分以内の応答、すべての Trusted Advisor チェックを提供します。",
+      "B": "不正解です。Basic Support は請求・アカウントに関するカスタマーサービスとドキュメントが中心で、技術サポートケースを利用できません。",
+      "C": "不正解です。Unified Operations は 5 分以内の応答を提供する上位プランで、TAM 不要で費用を抑えたい要件には過剰です。",
+      "D": "不正解です。Enterprise Support は TAM を含む上位プランであり、TAM 不要という要件には合いません。"
+    },
+    "keyPoints": [
+      "Business Support+ は 24 時間 365 日のクラウドサポートエンジニア、重大システム障害への 30 分以内の応答、すべての Trusted Advisor チェックを含む。",
+      "TAM は Enterprise Support 以上で提供される。",
+      "旧 Developer / Business / Enterprise On-Ramp は 2027 年 1 月 1 日に終了予定である。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "support",
+      "business-support"
+    ],
+    "references": [
+      {
+        "title": "AWS Support プラン",
+        "url": "https://aws.amazon.com/premiumsupport/plans/"
+      },
+      {
+        "title": "AWS Support Plans - AWS Support User Guide",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-016",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "support-plans",
+    "difficulty": "standard",
+    "type": "single",
+    "question": "この要件に最も適したサポートプランはどれか。",
+    "scenario": "大規模な基幹システムを運用しており、ビジネス上重要なシステムが停止した際に 15 分以内の応答と、専任のテクニカルアカウントマネージャー（TAM）による支援を受けたい。",
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "Enterprise Support"
+      },
+      {
+        "id": "B",
+        "text": "Business Support+"
+      },
+      {
+        "id": "C",
+        "text": "Unified Operations"
+      },
+      {
+        "id": "D",
+        "text": "Basic Support"
+      }
+    ],
+    "correctAnswers": [
+      "A"
+    ],
+    "explanation": "正解は「Enterprise Support」です。Enterprise Support では、専任のテクニカルアカウントマネージャー（TAM）による支援を受けられ、ビジネスに重大な影響を与えるシステムダウン時には 15 分以内の応答目標が設定されています。Business Support+ は TAM を含まず、重大な問題への応答は 30 分以内が目安です。Unified Operations は 5 分以内の応答を提供するさらに上位のプランで、Basic Support は技術サポートケースを利用できません。15 分以内の応答と TAM の両方を満たす最小のプランは Enterprise Support です。旧 Developer / Business / Enterprise On-Ramp は 2027 年 1 月 1 日に終了予定で、現行プランへの移行が案内されています。",
+    "optionExplanations": {
+      "A": "正解です。Enterprise Support は専任 TAM とビジネスクリティカルな問題への 15 分以内の応答目標を提供します。",
+      "B": "不正解です。Business Support+ は TAM を含まず、重大な問題への応答は 30 分以内が目安です。",
+      "C": "不正解です。Unified Operations は 5 分以内の応答を提供しますが、要件に対して上位すぎます。",
+      "D": "不正解です。Basic Support は追加料金なしの範囲で、技術サポートケースや TAM は利用できません。"
+    },
+    "keyPoints": [
+      "Enterprise Support には専任の TAM と 15 分以内の応答目標が含まれる。",
+      "Business Support+ は TAM を含まず、重大な問題への応答は 30 分以内が目安である。",
+      "Unified Operations は 5 分以内の応答を提供する上位プランである。"
+    ],
+    "relatedServices": [],
+    "tags": [
+      "support",
+      "enterprise-support"
+    ],
+    "references": [
+      {
+        "title": "AWS Support プラン",
+        "url": "https://aws.amazon.com/premiumsupport/plans/"
+      },
+      {
+        "title": "AWS Support Plans - AWS Support User Guide",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-017",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "support-plans",
+    "difficulty": "beginner",
+    "type": "single",
+    "question": "AWS の Basic Support に含まれるサポート内容として、最も適切なものはどれか。",
+    "scenario": null,
+    "requiredAnswers": 1,
+    "options": [
+      {
+        "id": "A",
+        "text": "24 時間 365 日の技術サポートと重大な障害発生時の 30 分以内の応答"
+      },
+      {
+        "id": "B",
+        "text": "専任のテクニカルアカウントマネージャー（TAM）による設計支援"
+      },
+      {
+        "id": "C",
+        "text": "請求・アカウントに関するカスタマーサービス、AWS ドキュメントへのアクセス、一部の Trusted Advisor チェック"
+      },
+      {
+        "id": "D",
+        "text": "すべての Trusted Advisor チェックと 15 分以内の応答"
+      }
+    ],
+    "correctAnswers": [
+      "C"
+    ],
+    "explanation": "正解は「請求・アカウントに関するカスタマーサービス、AWS ドキュメントへのアクセス、一部の Trusted Advisor チェック」です。Basic Support はすべての AWS 顧客に追加料金なしで提供されるプランで、請求・アカウントに関するカスタマーサービス、AWS ドキュメントへのアクセス、AWS Health Dashboard の確認、一部の Trusted Advisor チェックなどを利用できます。24 時間 365 日の技術サポートと 30 分以内の応答は Business Support+ 以上で提供されます。専任 TAM と 15 分以内の応答は Enterprise Support 以上の内容です。旧 Developer / Business / Enterprise On-Ramp は 2027 年 1 月 1 日に終了予定で、現行プランへの移行が案内されています。",
+    "optionExplanations": {
+      "A": "不正解です。24 時間 365 日の技術サポートと 30 分以内の応答は Business Support+ 以上で提供されます。",
+      "B": "不正解です。専任の TAM は Enterprise Support 以上で提供されます。",
+      "C": "正解です。Basic Support には請求・アカウントに関するカスタマーサービス、ドキュメント、一部の Trusted Advisor チェックが含まれます。",
+      "D": "不正解です。すべての Trusted Advisor チェックと 15 分以内の応答は Enterprise Support 以上の内容です。"
+    },
+    "keyPoints": [
+      "Basic Support は追加費用なしで提供され、請求・アカウントの問い合わせやドキュメント、一部の Trusted Advisor チェックが含まれる。",
+      "24 時間 365 日の技術サポートと 30 分以内の応答は Business Support+ 以上で提供される。",
+      "専任 TAM は Enterprise Support 以上で特徴である。"
+    ],
+    "relatedServices": [
+      "aws-trusted-advisor"
+    ],
+    "tags": [
+      "support",
+      "basic-support"
+    ],
+    "references": [
+      {
+        "title": "AWS Support プラン",
+        "url": "https://aws.amazon.com/premiumsupport/plans/"
+      },
+      {
+        "title": "AWS Support Plans - AWS Support User Guide",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      },
+      {
+        "title": "AWS Trusted Advisor",
+        "url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  },
+  {
+    "id": "clf-d04-018",
+    "examId": "clf-c02",
+    "exam": "CLF-C02",
+    "domain": "clf-d4",
+    "category": "cost-management",
+    "difficulty": "beginner",
+    "type": "multiple",
+    "question": "AWS のコスト管理に関する説明として正しいものを2つ選択してください。",
+    "scenario": null,
+    "requiredAnswers": 2,
+    "options": [
+      {
+        "id": "A",
+        "text": "AWS Pricing Calculator は、実際に発生した請求書を出力するサービスである。"
+      },
+      {
+        "id": "B",
+        "text": "AWS Cost Explorer は、支出の傾向を分析し、将来のコストを予測できる。"
+      },
+      {
+        "id": "C",
+        "text": "AWS Cost and Usage Report は、異常な支出を機械学習で自動検知する専用サービスである。"
+      },
+      {
+        "id": "D",
+        "text": "AWS Budgets は、予算に対する実際の支出や予測がしきい値を超えた場合に通知を設定できる。"
+      },
+      {
+        "id": "E",
+        "text": "AWS Cost Anomaly Detection は、リソースにタグを一括付与するサービスである。"
+      }
+    ],
+    "correctAnswers": [
+      "B",
+      "D"
+    ],
+    "explanation": "正解は「AWS Cost Explorer は、支出の傾向を分析し、将来のコストを予測できる」と「AWS Budgets は、予算に対する実際の支出や予測がしきい値を超えた場合に通知を設定できる」です。AWS Cost Explorer は実際のコストと使用量を可視化・分析し、傾向から将来のコストを予測できます。AWS Budgets は予算を設定し、実際の支出や予測がしきい値を超えた場合に通知する機能を提供します。「AWS Pricing Calculator は、実際に発生した請求書を出力するサービスである」は誤りで、Pricing Calculator は構築前の費用見積もりツールであり、請求書を出力するサービスではありません。「AWS Cost and Usage Report は、異常な支出を機械学習で自動検知する専用サービスである」も誤りで、CUR は詳細なコスト・使用量データを出力する機能であり、機械学習による異常検知は Cost Anomaly Detection の役割です。「AWS Cost Anomaly Detection は、リソースにタグを一括付与するサービスである」も誤りで、Cost Anomaly Detection は支出の異常を検知する機能であり、タグを一括付与するサービスではありません。",
+    "optionExplanations": {
+      "A": "不正解です。Pricing Calculator は事前の費用見積もり用であり、実際の請求書を出力するものではありません。",
+      "B": "正解です。Cost Explorer は支出の可視化、分析、将来予測に利用できます。",
+      "C": "不正解です。CUR は詳細な利用明細データを出力する機能で、異常検知は Cost Anomaly Detection の役割です。",
+      "D": "正解です。Budgets は予算に対する支出や予測を監視し、しきい値超過時に通知できます。",
+      "E": "不正解です。Cost Anomaly Detection は異常な支出を検知するサービスであり、タグの一括付与を行うものではありません。"
+    },
+    "keyPoints": [
+      "Cost Explorer は分析・予測、Budgets は予算監視と通知に使う。",
+      "Pricing Calculator は事前見積もり、CUR は詳細な利用明細データの出力に使う。",
+      "Cost Anomaly Detection は機械学習による異常支出の検知に使う。"
+    ],
+    "relatedServices": [
+      "aws-cost-explorer",
+      "aws-budgets"
+    ],
+    "tags": [
+      "pricing",
+      "cost-tools"
+    ],
+    "references": [
+      {
+        "title": "AWS Cost Explorer の概要",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+      },
+      {
+        "title": "AWS Budgets によるコスト管理",
+        "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+      }
+    ],
+    "reviewStatus": "verified",
+    "lastVerifiedAt": "2026-12-29T17:30:00+09:00",
+    "version": 1,
+    "deprecatedAt": null
+  }
+]

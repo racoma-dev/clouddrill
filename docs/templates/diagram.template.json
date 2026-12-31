@@ -1,0 +1,499 @@
+[
+  {
+    "id": "diag-template-fill",
+    "pattern": "fill-in-blank",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "saa-d1",
+    "title": "テンプレート例: スロットに保存先サービスを配置する",
+    "difficulty": "standard",
+    "scenario": "テンプレート例: 利用者がアップロードした画像を、後から HTTP 経由で参照できるように保存したい。",
+    "prompt": "図のスロット1に、要件を満たす保存先サービスを候補から1つ配置せよ。",
+    "altText": "利用者からスロット1へアップロードし、スロット1から保存先の Amazon S3 バケットへデータを保存する構成図。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "利用者",
+        "kind": "user",
+        "x": 60,
+        "y": 100
+      },
+      {
+        "id": "slot-1",
+        "label": "スロット1",
+        "sublabel": "保存先ストレージ",
+        "kind": "slot",
+        "slotId": "slot-1",
+        "x": 280,
+        "y": 100
+      },
+      {
+        "id": "bucket",
+        "label": "Amazon S3 バケット",
+        "kind": "aws",
+        "x": 500,
+        "y": 100
+      }
+    ],
+    "edges": [
+      {
+        "id": "e1",
+        "from": "user",
+        "to": "slot-1",
+        "label": "HTTPS"
+      },
+      {
+        "id": "e2",
+        "from": "slot-1",
+        "to": "bucket",
+        "label": "保存"
+      }
+    ],
+    "groups": [
+      {
+        "id": "group-template",
+        "label": "テンプレート用グループ",
+        "nodeIds": [
+          "user",
+          "slot-1",
+          "bucket"
+        ],
+        "x": 20,
+        "y": 40,
+        "width": 560,
+        "height": 130,
+        "tone": "public"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slot-1",
+        "label": "保存先ストレージ",
+        "x": 280,
+        "y": 100
+      }
+    ],
+    "candidates": [
+      {
+        "id": "cand-s3",
+        "label": "Amazon S3",
+        "category": "storage"
+      },
+      {
+        "id": "cand-ebs",
+        "label": "Amazon EBS",
+        "category": "storage"
+      },
+      {
+        "id": "cand-efs",
+        "label": "Amazon EFS",
+        "category": "storage"
+      }
+    ],
+    "validSolutions": [
+      {
+        "slot-1": "cand-s3"
+      }
+    ],
+    "hints": [
+      "テンプレート例: HTTP 経由でオブジェクトを参照する要件に注目する。"
+    ],
+    "explanation": "テンプレート例: HTTP 経由で参照できるオブジェクトストレージが必要なため、スロット1には Amazon S3 を配置します。Amazon EBS はインスタンスに接続するブロックストレージ、Amazon EFS は共有ファイルストレージであり、今回の HTTP 参照の要件とは異なります。",
+    "keyPoints": [
+      "テンプレート例: オブジェクト・ブロック・ファイルの違いを配置要件から判断する。",
+      "テンプレート例: 図のノードとエッジが示すデータの流れを読み取る。"
+    ],
+    "relatedServices": [
+      "amazon-s3"
+    ],
+    "references": [
+      {
+        "title": "Amazon S3 ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+      }
+    ],
+    "reviewStatus": "draft",
+    "lastVerifiedAt": null,
+    "version": 1
+  },
+  {
+    "id": "diag-template-select",
+    "pattern": "service-selection",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "saa-d1",
+    "title": "テンプレート例: 対象ノードに適したサービスを選ぶ",
+    "difficulty": "standard",
+    "scenario": "テンプレート例: インターネットからの HTTP/HTTPS リクエストを、複数のアプリケーションインスタンスへ振り分けたい。",
+    "prompt": "図の対象ノードに入るサービスとして最も適切なものを選べ。",
+    "altText": "利用者から対象ノードへ HTTPS で接続し、対象ノードから2台のアプリケーションサーバーへ振り分ける構成図。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "利用者",
+        "kind": "user",
+        "x": 60,
+        "y": 100
+      },
+      {
+        "id": "target",
+        "label": "対象ノード",
+        "kind": "target",
+        "highlight": true,
+        "x": 280,
+        "y": 100
+      },
+      {
+        "id": "app-1",
+        "label": "アプリ1",
+        "kind": "aws",
+        "x": 500,
+        "y": 60
+      },
+      {
+        "id": "app-2",
+        "label": "アプリ2",
+        "kind": "aws",
+        "x": 500,
+        "y": 140
+      }
+    ],
+    "edges": [
+      {
+        "from": "user",
+        "to": "target",
+        "label": "HTTPS"
+      },
+      {
+        "from": "target",
+        "to": "app-1",
+        "label": "HTTP"
+      },
+      {
+        "from": "target",
+        "to": "app-2",
+        "label": "HTTP"
+      }
+    ],
+    "groups": [],
+    "targetNodeId": "target",
+    "options": [
+      {
+        "id": "opt-alb",
+        "label": "Application Load Balancer",
+        "description": "HTTP/HTTPS のリクエストを複数のターゲットへ振り分けるロードバランサー。"
+      },
+      {
+        "id": "opt-s3",
+        "label": "Amazon S3",
+        "description": "オブジェクトを保存するストレージサービス。"
+      },
+      {
+        "id": "opt-rds",
+        "label": "Amazon RDS",
+        "description": "リレーショナルデータベースを提供するマネージドサービス。"
+      }
+    ],
+    "validOptionIds": [
+      "opt-alb"
+    ],
+    "optionExplanations": {
+      "opt-alb": "正解です。HTTP/HTTPS のリクエストを複数のアプリケーションサーバーへ振り分けられます。",
+      "opt-s3": "不正解です。オブジェクトストレージであり、アプリケーションサーバーへのリクエスト振り分けは行いません。",
+      "opt-rds": "不正解です。リレーショナルデータベースであり、HTTP リクエストの負荷分散には使いません。"
+    },
+    "hints": [
+      "テンプレート例: 利用者からの接続と、その先の複数サーバーへの振り分けに注目する。"
+    ],
+    "explanation": "テンプレート例: 利用者からの HTTP/HTTPS リクエストを複数のアプリケーションサーバーへ振り分ける要件では、Application Load Balancer が適切です。Amazon S3 はオブジェクト保存、Amazon RDS はデータベースのためのサービスであり、この役割には当てはまりません。",
+    "keyPoints": [
+      "テンプレート例: 負荷分散、ストレージ、データベースの役割を区別する。",
+      "テンプレート例: プロトコル（HTTP/HTTPS）と対象ノードの位置からサービスを判断する。"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing"
+    ],
+    "references": [
+      {
+        "title": "Elastic Load Balancing ユーザーガイド",
+        "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+      }
+    ],
+    "reviewStatus": "draft",
+    "lastVerifiedAt": null,
+    "version": 1
+  },
+  {
+    "id": "diag-template-flow",
+    "pattern": "data-flow",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "saa-d1",
+    "title": "テンプレート例: リクエストの処理順序を並べる",
+    "difficulty": "beginner",
+    "scenario": "テンプレート例: Web アプリケーションで、利用者のリクエストがフロントエンド、API、データベースの順に処理される流れを確認したい。",
+    "prompt": "図の構成でリクエストが処理される順序として正しいものを、手順を並べ替えて答えよ。",
+    "altText": "利用者からフロントエンド、API、データベースへ順に接続する構成図。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "利用者",
+        "kind": "user",
+        "x": 60,
+        "y": 100
+      },
+      {
+        "id": "frontend",
+        "label": "フロントエンド",
+        "kind": "aws",
+        "x": 220,
+        "y": 100
+      },
+      {
+        "id": "api",
+        "label": "API",
+        "kind": "aws",
+        "x": 380,
+        "y": 100
+      },
+      {
+        "id": "db",
+        "label": "データベース",
+        "kind": "aws",
+        "x": 540,
+        "y": 100
+      }
+    ],
+    "edges": [
+      {
+        "from": "user",
+        "to": "frontend",
+        "label": "リクエスト"
+      },
+      {
+        "from": "frontend",
+        "to": "api",
+        "label": "API 呼び出し"
+      },
+      {
+        "from": "api",
+        "to": "db",
+        "label": "クエリ"
+      }
+    ],
+    "groups": [],
+    "steps": [
+      {
+        "id": "step-1",
+        "nodeId": "user",
+        "label": "利用者がリクエストを送る"
+      },
+      {
+        "id": "step-2",
+        "nodeId": "frontend",
+        "label": "フロントエンドがリクエストを受け付ける"
+      },
+      {
+        "id": "step-3",
+        "nodeId": "api",
+        "label": "API が処理を実行する"
+      },
+      {
+        "id": "step-4",
+        "nodeId": "db",
+        "label": "データベースがデータを読み書きする"
+      }
+    ],
+    "validOrders": [
+      [
+        "step-1",
+        "step-2",
+        "step-3",
+        "step-4"
+      ]
+    ],
+    "hints": [
+      "テンプレート例: 矢印の向きに沿って、リクエストが通過する順に並べる。"
+    ],
+    "explanation": "テンプレート例: リクエストは利用者からフロントエンドへ送られ、フロントエンドが API を呼び出し、API がデータベースへクエリを実行する順に処理されます。図の矢印の向きと処理の役割を対応させます。",
+    "keyPoints": [
+      "テンプレート例: 各ノードの役割と矢印の向きを対応させる。",
+      "テンプレート例: クライアントからデータベースへ向かう処理順序を追う。"
+    ],
+    "relatedServices": [
+      "amazon-rds"
+    ],
+    "references": [
+      {
+        "title": "AWS アーキテクチャセンター",
+        "url": "https://aws.amazon.com/architecture/"
+      }
+    ],
+    "reviewStatus": "draft",
+    "lastVerifiedAt": null,
+    "version": 1
+  },
+  {
+    "id": "diag-template-improve",
+    "pattern": "architecture-improvement",
+    "examIds": [
+      "saa-c03"
+    ],
+    "domain": "saa-d1",
+    "title": "テンプレート例: 単一障害点を解消する構成改善",
+    "difficulty": "standard",
+    "scenario": "テンプレート例: 現在は 1 台のアプリケーションサーバーと 1 台のデータベースで構成されている。アプリケーションサーバーの障害でもサービスを継続できるように改善したい。",
+    "prompt": "改善案として最も適切なものを選べ。",
+    "goal": "テンプレート例: アプリケーション層の単一障害点を解消し、可用性を高める。",
+    "altText": "利用者から単一のアプリケーションサーバーへ接続し、そのアプリケーションサーバーから単一のデータベースへ接続する現状の構成図。",
+    "nodes": [
+      {
+        "id": "user",
+        "label": "利用者",
+        "kind": "user",
+        "x": 60,
+        "y": 100
+      },
+      {
+        "id": "app",
+        "label": "アプリケーションサーバー",
+        "kind": "aws",
+        "x": 280,
+        "y": 100
+      },
+      {
+        "id": "db",
+        "label": "データベース",
+        "kind": "aws",
+        "x": 500,
+        "y": 100
+      }
+    ],
+    "edges": [
+      {
+        "from": "user",
+        "to": "app",
+        "label": "HTTPS"
+      },
+      {
+        "from": "app",
+        "to": "db",
+        "label": "接続"
+      }
+    ],
+    "groups": [],
+    "options": [
+      {
+        "id": "opt-multiaz",
+        "label": "アプリケーションサーバーを複数の可用性ゾーンに分散し、ロードバランサーを配置する",
+        "description": "複数のサーバーへ負荷を分散し、1 台の障害でも継続できるようにする改善案。"
+      },
+      {
+        "id": "opt-bigger",
+        "label": "アプリケーションサーバーのインスタンスサイズを大きくする",
+        "description": "性能は上がる可能性があるが、単一障害点は残る改善案。"
+      },
+      {
+        "id": "opt-backup",
+        "label": "アプリケーションサーバーのバックアップだけを毎日取得する",
+        "description": "復旧の準備にはなるが、障害中の継続提供はできない改善案。"
+      }
+    ],
+    "correctOptionIds": [
+      "opt-multiaz"
+    ],
+    "optionExplanations": {
+      "opt-multiaz": "正解です。複数のサーバーとロードバランサーを組み合わせ、単一障害点を減らすことで可用性を高められます。",
+      "opt-bigger": "不正解です。サイズを大きくしても 1 台構成のままでは、そのサーバーの障害でサービスが停止します。",
+      "opt-backup": "不正解です。バックアップは復旧に役立ちますが、障害発生中にサービスを継続する構成にはなっていません。"
+    },
+    "improvedNodes": [
+      {
+        "id": "user",
+        "label": "利用者",
+        "kind": "user",
+        "x": 60,
+        "y": 100
+      },
+      {
+        "id": "alb",
+        "label": "ロードバランサー",
+        "kind": "aws",
+        "x": 230,
+        "y": 100
+      },
+      {
+        "id": "app-a",
+        "label": "アプリ (AZ-A)",
+        "kind": "aws",
+        "x": 420,
+        "y": 60
+      },
+      {
+        "id": "app-b",
+        "label": "アプリ (AZ-B)",
+        "kind": "aws",
+        "x": 420,
+        "y": 140
+      },
+      {
+        "id": "db",
+        "label": "データベース",
+        "kind": "aws",
+        "x": 600,
+        "y": 100
+      }
+    ],
+    "improvedEdges": [
+      {
+        "from": "user",
+        "to": "alb",
+        "label": "HTTPS"
+      },
+      {
+        "from": "alb",
+        "to": "app-a",
+        "label": "HTTP"
+      },
+      {
+        "from": "alb",
+        "to": "app-b",
+        "label": "HTTP"
+      },
+      {
+        "from": "app-a",
+        "to": "db",
+        "label": "接続"
+      },
+      {
+        "from": "app-b",
+        "to": "db",
+        "label": "接続"
+      }
+    ],
+    "hints": [
+      "テンプレート例: 1 台の障害でも処理を継続できるか、という観点で各案を比べる。"
+    ],
+    "explanation": "テンプレート例: 単一障害点を解消するには、アプリケーションサーバーを複数用意してロードバランサーで振り分ける構成が適切です。サイズ変更やバックアップ取得だけでは、障害中の継続提供という要件を満たしません。",
+    "keyPoints": [
+      "テンプレート例: 単一障害点の解消には冗長化と負荷分散を組み合わせる。",
+      "テンプレート例: 復旧手段と継続提供の仕組みを区別する。"
+    ],
+    "relatedServices": [
+      "elastic-load-balancing",
+      "amazon-ec2"
+    ],
+    "references": [
+      {
+        "title": "AWS Well-Architected Framework: Reliability pillar",
+        "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html"
+      }
+    ],
+    "reviewStatus": "draft",
+    "lastVerifiedAt": null,
+    "version": 1
+  }
+]
